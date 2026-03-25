@@ -1,0 +1,26 @@
+.DS_Store
+
+# Node dependencies (very large)
+node_modules/
+mcp-server/node_modules/
+
+# Logs / debug artifacts
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local env files (avoid committing credentials)
+.env
+.env.*
+
+# Editor / Cursor artifacts
+.vscode/
+.idea/
+.cursor/
+
+# Cache / build outputs (add if they appear)
+dist/
+build/
+out/
+

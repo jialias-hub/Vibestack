@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibeStack Backend Monitor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="sidebar">
+        <h1>VibeStack</h1>
+        <p>Backend Ops Console</p>
+        <nav class="nav">
+          <a href="#ops">服务状态</a>
+          <a href="#llm">LLM 配置</a>
+          <a href="#request">业务请求</a>
+          <a href="#usage">用量看板</a>
+          <a href="#logs">业务日志</a>
+        </nav>
+      </aside>
+
+      <section class="content">
+        <header class="header">
+          <div class="header-main">
+            <h2>VibeStack Backend Monitor</h2>
+            <span class="badge-live">LIVE</span>
+          </div>
+          <p>日志只记录业务输入请求与返回结果，不记录自动健康检查。</p>
+        </header>
+
+        <section id="ops" class="panel">
+          <h3>连接设置与服务状态</h3>
+          <div class="form-row">
+            <label for="baseUrl">Backend Base URL</label>
+            <input id="baseUrl" type="text" value="http://127.0.0.1:3000" />
+          </div>
+          <div class="form-row inline">
+            <label for="autoRefresh">
+              <input id="autoRefresh" type="checkbox" checked />
+              自动刷新健康状态（每 10 秒）
+            </label>
+          </div>
+          <div class="actions">
+            <button id="saveConfigBtn">保存设置</button>
+            <button id="checkAllBtn">立即检查全部</button>
+          </div>
+          <div id="summary" class="summary neutral">等待检查...</div>
+
+          <div class="grid">
+            <article class="card">
+              <h4>/health</h4>
+              <div id="healthStatus" class="status neutral">未检查</div>
+              <pre id="healthResult" class="result"></pre>
+            </article>
+            <article class="card">
+              <h4>/api/v1/tool-exec (github_search)</h4>
+              <div id="toolExecStatus" class="status neutral">未检查</div>
+              <pre id="toolExecResult" class="result"></pre>
+            </article>
+            <article class="card">
+              <h4>/api/v1/vibestack</h4>
+              <div id="pipelineStatus" class="status neutral">未检查</div>
+              <pre id="pipelineResult" class="result"></pre>
+            </article>
+            <article class="card">
+              <h4>/api/recommend</h4>
+              <div id="recommendStatus" class="status neutral">未检查</div>
+              <pre id="recommendResult" class="result"></pre>
+            </article>
+          </div>
+        </section>
+
+        <section id="llm" class="panel">
+          <h3>当前 LLM 配置</h3>
+          <div class="form-row">
+            <label for="llmModel">当前模型</label>
+            <input id="llmModel" type="text" value="gpt-5.4-mini" />
+          </div>
+          <div class="form-row">
+            <label for="llmPrompt">系统提示词 / 业务提示词</label>
+            <textarea id="llmPrompt" rows="7">你是一个软件架构助手，请根据用户需求输出可执行方案。</textarea>
+          </div>
+          <div class="actions">
+            <button id="saveLlmBtn">刷新真实 LLM 配置</button>
+          </div>
+        </section>
+
+        <section id="request" class="panel">
+          <h3>业务请求（会写入日志）</h3>
+          <div class="form-row">
+            <label for="bizPath">业务接口</label>
+            <select id="bizPath">
+              <option value="/api/recommend">/api/recommend</option>
+              <option value="/api/prompt">/api/prompt</option>
+              <option value="/api/refine-query">/api/refine-query</option>
+              <option value="/api/v1/vibestack">/api/v1/vibestack</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="bizInput">用户输入需求</label>
+            <textarea id="bizInput" rows="4">我想做一个客服saas</textarea>
+          </div>
+          <div class="form-row inline">
+            <label for="bizUseLlm">
+              <input id="bizUseLlm" type="checkbox" checked />
+              本次请求使用 LLM
+            </label>
+          </div>
+          <div class="actions">
+            <button id="runBizBtn">发送业务请求</button>
+          </div>
+          <pre id="bizResult" class="result"></pre>
+        </section>
+
+        <section id="usage" class="panel">
+          <h3>用量看板（仅业务日志）</h3>
+          <div class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-label">总请求数</div><div id="kpiTotalRequests" class="kpi-value">0</div></article>
+            <article class="kpi-card"><div class="kpi-label">成功率</div><div id="kpiSuccessRate" class="kpi-value">0%</div></article>
+            <article class="kpi-card"><div class="kpi-label">平均耗时</div><div id="kpiAvgLatency" class="kpi-value">0 ms</div></article>
+            <article class="kpi-card"><div class="kpi-label">LLM 调用率</div><div id="kpiLlmRate" class="kpi-value">0%</div></article>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>接口</th>
+                  <th>调用次数</th>
+                  <th>成功率</th>
+                  <th>平均耗时</th>
+                  <th>LLM占比</th>
+                </tr>
+              </thead>
+              <tbody id="endpointMetricsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="logs" class="panel">
+          <h3>业务日志（用户输入 / 返回结果 / LLM）</h3>
+          <div class="actions">
+            <button id="clearLogsBtn">清空日志</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>接口</th>
+                  <th>用户输入</th>
+                  <th>状态</th>
+                  <th>耗时</th>
+                  <th>LLM</th>
+                  <th>模型</th>
+                  <th>返回结果</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+  </html>

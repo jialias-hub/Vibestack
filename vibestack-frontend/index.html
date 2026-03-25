@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeStack AI — AI 创业者的开源技术栈智能猎手</title>
+  <meta name="description" content="输入创业想法，智能推荐最佳开源项目组合。技术栈搭配、风险分析、Vibe Coding 提示，一键生成完整方案。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="js/vibestack-styles.css">
+  <link rel="stylesheet" href="js/user-friendly-styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainStage">跳到主内容</a>
+
+  <!-- ===== 主体内容 ===== -->
+  <main class="main-content">
+    <div class="app-shell">
+      <aside class="app-sidebar">
+        <div class="sidebar-brand nav-brand">
+          <span class="sidebar-brand-mark">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 96 96" class="brand-logo-svg" role="img">
+                <defs>
+                  <linearGradient id="vibestackBrandGradient" x1="12%" y1="8%" x2="78%" y2="92%">
+                    <stop offset="0%" stop-color="#0f1fcf"></stop>
+                    <stop offset="55%" stop-color="#157dff"></stop>
+                    <stop offset="100%" stop-color="#6ee7f9"></stop>
+                  </linearGradient>
+                </defs>
+                <g fill="none" stroke="url(#vibestackBrandGradient)" stroke-width="6.8" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M13 82 L38 14 H67 L83 48 L71 74" />
+                  <path d="M29 82 L40 54 H31 L49 54 L60 82" />
+                  <path d="M49 54 L58 29 L66 46" />
+                  <path d="M60 82 L78 36 L90 82" />
+                </g>
+              </svg>
+            </span>
+          </span>
+          <div class="sidebar-brand-copy">
+            <span class="brand-text">VibeStack AI</span>
+            <span id="rateLimit" class="rate-limit is-hidden">API: --</span>
+          </div>
+        </div>
+
+        <button class="sidebar-new-btn" id="newSearchBtn">新搜索</button>
+
+        <div class="sidebar-panel sidebar-nav-panel">
+          <div class="sidebar-nav">
+            <button class="nav-btn active" id="navHome" title="首页"><span class="nav-btn-label">首页</span></button>
+            <button class="nav-btn" id="navCandidates" title="候选">
+              <span class="nav-btn-label">候选</span>
+              <span class="badge" id="candidateCount" style="display:none">0</span>
+            </button>
+            <button class="nav-btn" id="navCompare" title="对比">
+              <span class="nav-btn-label">对比</span>
+              <span class="badge" id="compareCount" style="display:none">0</span>
+            </button>
+            <button class="nav-btn" id="navSettings" title="设置"><span class="nav-btn-label">设置</span></button>
+          </div>
+        </div>
+
+        <div class="sidebar-panel sidebar-history-panel">
+          <div class="sidebar-panel-title">历史对话</div>
+          <div id="historyContainer" class="sidebar-history-list"></div>
+        </div>
+      </aside>
+
+      <div class="app-stage" id="mainStage">
+        <!-- 首页视图 -->
+        <div class="view active" id="homeView">
+          <div class="hero">
+            <div class="hero-center">
+              <h1 class="hero-title hero-title-brand"><span class="gradient-text">VibeStack AI</span></h1>
+              <p class="hero-subtitle hero-value-prop">面向创业者的开源技术栈推荐器，自动生成可直接用于 Vibe Coding 的完整方案</p>
+              <div class="search-mode-switch" id="searchModeSwitch">
+                <button class="search-mode-btn active" data-mode="stack">创业方案推荐</button>
+                <button class="search-mode-btn" data-mode="feature">单功能找项目</button>
+                <button class="search-mode-btn" data-mode="repo">分析 GitHub 项目</button>
+              </div>
+
+              <details class="profile-drawer" id="profileDrawer">
+                <summary class="profile-drawer-summary">
+                  <span class="profile-drawer-title">你的创业画像</span>
+                  <span class="profile-drawer-copy" id="profileSummaryText">可选补充，用来提升创业适配度</span>
+                </summary>
+                <div class="entrepreneur-profile-bar entrepreneur-profile-panel">
+                  <div class="entrepreneur-profile-grid">
+                    <label class="profile-field">
+                      <span>阶段</span>
+                      <select id="profileStartupStage">
+                        <option value="">未选择</option>
+                        <option value="prototype">种子期 / MVP</option>
+                        <option value="growth">成长期 / 商用化</option>
+                        <option value="mature">成熟期 / 稳定扩张</option>
+                      </select>
+                    </label>
+                    <label class="profile-field">
+                      <span>核心痛点</span>
+                      <select id="profilePainPoint">
+                        <option value="">未选择</option>
+                        <option value="cost">降本优先</option>
+                        <option value="speed">快速上线</option>
+                        <option value="learning">低学习成本</option>
+                        <option value="compliance">商用合规</option>
+                        <option value="scale">可扩展性</option>
+                      </select>
+                    </label>
+                    <label class="profile-field">
+                      <span>团队技术栈</span>
+                      <select id="profileTeamStack">
+                        <option value="">未选择</option>
+                        <option value="Python">Python</option>
+                        <option value="TypeScript">TypeScript</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="Go">Go</option>
+                        <option value="Java">Java</option>
+                        <option value="Mixed">全栈混合</option>
+                      </select>
+                    </label>
+                    <label class="profile-field">
+                      <span>团队规模</span>
+                      <select id="profileTeamSize">
+                        <option value="">未选择</option>
+                        <option value="solo">1-2 人</option>
+                        <option value="small">3-5 人</option>
+                        <option value="medium">5 人以上</option>
+                      </select>
+                    </label>
+                    <label class="profile-field">
+                      <span>运维能力</span>
+                      <select id="profileOpsLevel">
+                        <option value="">未选择</option>
+                        <option value="none">几乎没有</option>
+                        <option value="docker">会 Docker</option>
+                        <option value="cloud">可维护云服务</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+              </details>
+
+              <div class="quick-scenes">
+                <div class="quick-scenes-label">快速场景</div>
+                <div class="categories-grid hero-categories-grid" id="categoriesGrid"></div>
+              </div>
+            </div>
+
+            <div class="home-composer-shell">
+              <div class="home-composer">
+                <div class="composer-input-shell">
+                  <textarea id="searchInput" class="composer-textarea" placeholder="发送想法或输入“/”选择技能&#10;&#10;例如：[场景] + [技术偏好] + [约束] → 做一个 AI 客服 SaaS，需要 RAG、商用友好协议"></textarea>
+                  <div class="composer-toolbar">
+                    <div class="composer-toolbar-left">
+                      <button class="composer-refine-btn" id="refineQueryBtn" type="button" aria-label="AI 帮我完善需求">
+                        <span class="composer-refine-icon" aria-hidden="true"></span>
+                        <span class="composer-refine-label">AI 帮我完善需求</span>
+                      </button>
+                      <span class="composer-divider" aria-hidden="true"></span>
+                      <div class="composer-tools" id="composerTools">
+                        <button class="composer-tool composer-menu-trigger" data-menu="language">
+                          <span class="composer-tool-icon">&lt;/&gt;</span>
+                          <span class="composer-tool-label">语言</span>
+                        </button>
+                        <button class="composer-tool composer-menu-trigger" data-menu="license">
+                          <span class="composer-tool-icon">◎</span>
+                          <span class="composer-tool-label">协议</span>
+                        </button>
+                        <button class="composer-tool composer-menu-trigger" data-menu="stage">
+                          <span class="composer-tool-icon">⚡</span>
+                          <span class="composer-tool-label">阶段</span>
+                        </button>
+                        <button class="composer-tool composer-menu-trigger" data-menu="quality">
+                          <span class="composer-tool-icon">◌</span>
+                          <span class="composer-tool-label">偏好</span>
+                        </button>
+                        <button class="composer-tool composer-menu-trigger" data-menu="output">
+                          <span class="composer-tool-icon">⋯</span>
+                          <span class="composer-tool-label">输出</span>
+                        </button>
+                      </div>
+                    </div>
+                    <button id="searchBtn" class="composer-submit-btn" type="button" aria-label="生成我的技术栈">
+                      <span class="composer-submit-label">生成我的技术栈</span>
+                      <span class="composer-submit-icon" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="composer-menu-layer" id="composerMenuLayer">
+                    <div class="composer-menu" data-menu-panel="language">
+                      <div class="composer-menu-title">代码语言</div>
+                      <div class="composer-menu-options">
+                        <button class="composer-menu-option" data-filter-key="language" data-filter-value="Python">Python</button>
+                        <button class="composer-menu-option" data-filter-key="language" data-filter-value="JavaScript">JavaScript</button>
+                        <button class="composer-menu-option" data-filter-key="language" data-filter-value="TypeScript">TypeScript</button>
+                        <button class="composer-menu-option" data-filter-key="language" data-filter-value="Go">Go</button>
+                      </div>
+                    </div>
+                    <div class="composer-menu" data-menu-panel="license">
+                      <div class="composer-menu-title">协议要求</div>
+                      <div class="composer-menu-options">
+                        <button class="composer-menu-option" data-filter-key="license" data-filter-value="permissive">商用友好</button>
+                        <button class="composer-menu-option" data-filter-key="license" data-filter-value="mit">MIT</button>
+                        <button class="composer-menu-option" data-filter-key="license" data-filter-value="apache">Apache 2.0</button>
+                      </div>
+                    </div>
+                    <div class="composer-menu" data-menu-panel="stage">
+                      <div class="composer-menu-title">项目阶段</div>
+                      <div class="composer-menu-options">
+                        <button class="composer-menu-option" data-filter-key="stage" data-filter-value="prototype">MVP 优先</button>
+                        <button class="composer-menu-option" data-filter-key="stage" data-filter-value="growth">生产可用</button>
+                      </div>
+                    </div>
+                    <div class="composer-menu" data-menu-panel="quality">
+                      <div class="composer-menu-title">质量偏好</div>
+                      <div class="composer-menu-options">
+                        <button class="composer-menu-option" data-filter-key="quality" data-filter-value="active">活跃维护</button>
+                        <button class="composer-menu-option" data-filter-key="quality" data-filter-value="docs">文档完善</button>
+                        <button class="composer-menu-option" data-filter-key="quality" data-filter-value="simple">简单易用</button>
+                        <button class="composer-menu-option" data-filter-key="quality" data-filter-value="performance">高性能</button>
+                      </div>
+                    </div>
+                    <div class="composer-menu" data-menu-panel="output">
+                      <div class="composer-menu-title">输出偏好</div>
+                      <div class="composer-menu-options">
+                        <button class="composer-menu-option" data-filter-key="output" data-filter-value="prompt">Vibe Prompt</button>
+                        <button class="composer-menu-option" data-filter-key="output" data-filter-value="stack">组合方案</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 结果视图 -->
+        <div class="view" id="resultsView">
+          <div class="results-top-panel">
+            <div class="results-search-bar">
+              <button id="backToHomeBtn" class="btn-ghost results-back-btn">返回</button>
+              <div class="search-box results-search-box">
+                <span class="search-icon"></span>
+                <input type="text" id="resultsSearchInput" placeholder="继续调整你的需求描述" autocomplete="off">
+                <button id="resultsSearchBtn" class="search-btn">重新搜索</button>
+              </div>
+              <button id="composeStackBtn" class="btn-primary compose-btn">生成技术栈组合</button>
+            </div>
+            <div class="results-overview-bar">
+              <div class="results-overview-main">
+                <div class="results-overview-heading">
+                  <span id="resultCount" class="result-count"></span>
+                  <span class="results-overview-hint">按匹配度与可落地性排序</span>
+                </div>
+                <div id="resultsSearchMeta" class="results-search-meta"></div>
+              </div>
+            </div>
+            <div id="queryAnalysis" class="query-analysis" style="display:none"></div>
+          </div>
+          <div class="results-container" id="resultsContainer"></div>
+        </div>
+
+        <div class="view candidates-view" id="candidatesPanel">
+          <div class="view-toolbar">
+            <button class="btn-ghost" id="backFromCandidates">返回</button>
+            <h2>候选项目</h2>
+            <div>
+              <button class="btn-ghost" id="refreshCandidates">刷新</button>
+            </div>
+          </div>
+          <div class="candidates-summary" id="candidatesSummary"></div>
+          <div id="candidatesContainer" class="candidates-container"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== 详情面板 ===== -->
+  <div class="detail-panel" id="detailPanel"></div>
+  <div class="panel-overlay" id="panelOverlay"></div>
+
+  <!-- ===== 对比面板 ===== -->
+  <div class="view compare-view" id="comparePanel">
+    <div class="view-toolbar">
+      <button class="btn-ghost" id="backFromCompare">返回</button>
+      <h2>项目对比</h2>
+      <div>
+        <button class="btn-ghost" id="clearCompare">清空</button>
+        <button class="btn-ghost" id="closeCompare">关闭</button>
+      </div>
+    </div>
+    <div id="compareContent"></div>
+  </div>
+
+  <!-- ===== 设置面板 ===== -->
+  <div class="view settings-view" id="settingsPanel">
+    <div class="settings-content">
+      <div class="view-toolbar settings-toolbar">
+        <button class="btn-ghost" id="backFromSettings">返回</button>
+        <h2>设置</h2>
+        <span class="toolbar-spacer"></span>
+      </div>
+
+      <div class="setting-group">
+        <h3>VibeStack API</h3>
+        <p class="setting-desc">前端只负责展示，推荐/筛选/组合/Prompt 生成都走服务端 API。</p>
+        <div class="token-input-group">
+          <input type="text" id="apiBaseInput" placeholder="http://127.0.0.1:3000" class="token-input">
+          <button id="saveApiBase" class="btn-primary">保存</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>GitHub Token</h3>
+        <p class="setting-desc">配置 Personal Access Token 可将 API 速率限制从 60 提升到 5000 次/小时。</p>
+        <p class="setting-desc">在 <a href="https://github.com/settings/tokens" target="_blank">GitHub Settings → Tokens</a> 生成，只需 <code>public_repo</code> 权限。</p>
+        <div id="tokenStatus" class="token-status not-configured">未配置 Token（60 次/小时）</div>
+        <div class="token-input-group">
+          <input type="password" id="tokenInput" placeholder="ghp_xxxxx..." class="token-input">
+          <button id="saveToken" class="btn-primary">保存</button>
+          <button id="clearToken" class="btn-ghost">清除</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>评分权重</h3>
+        <p class="setting-desc">当前使用的评分维度及权重（创业场景优化）：</p>
+        <div class="weight-list">
+          <div class="weight-item"><span>Stars</span><span class="weight-value">10%</span></div>
+          <div class="weight-item"><span>更新频率</span><span class="weight-value">15%</span></div>
+          <div class="weight-item"><span>Issue 活跃度</span><span class="weight-value">10%</span></div>
+          <div class="weight-item"><span>许可证</span><span class="weight-value">15%</span></div>
+          <div class="weight-item"><span>文档质量</span><span class="weight-value">8%</span></div>
+          <div class="weight-item"><span>维护者</span><span class="weight-value">5%</span></div>
+          <div class="weight-item"><span>Release 频率</span><span class="weight-value">8%</span></div>
+          <div class="weight-item"><span>安全性</span><span class="weight-value">8%</span></div>
+          <div class="weight-item"><span>创业适配度</span><span class="weight-value">8%</span></div>
+          <div class="weight-item"><span>Vibe 友好度</span><span class="weight-value">8%</span></div>
+          <div class="weight-item"><span>兼容性</span><span class="weight-value">5%</span></div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>关于</h3>
+        <p class="setting-desc">VibeStack AI 是 AI 创业者的开源技术栈智能猎手。输入创业想法，自动筛选 GitHub 优质项目，生成技术栈组合方案和 Vibe Coding 专用提示词。</p>
+        <p class="setting-desc version">v1.0.0 · 创业版</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 脚本 ===== -->
+  <script src="js/github-api.js"></script>
+  <script src="js/vibestack-scoring.js"></script>
+  <script src="js/tags.js"></script>
+  <script src="js/risk.js"></script>
+  <script src="js/query.js"></script>
+  <script src="js/stack-composer.js"></script>
+  <script src="js/user-friendly-explainer.js"></script>
+  <script src="js/user-friendly-ui.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/vibestack-app.js"></script>
+
+</body>
+</html>

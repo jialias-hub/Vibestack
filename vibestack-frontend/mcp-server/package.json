@@ -1,0 +1,20 @@
+{
+  "name": "github-insight-mcp",
+  "version": "1.0.0",
+  "description": "GitHub Insight — 技术选型决策工具 MCP Server",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "github-insight": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "start:api": "node server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
