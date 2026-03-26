@@ -33,6 +33,7 @@ async function loadLegacyModules() {
       return {
         recommendStack: recommendModule.recommendStack,
         refineSearchQuery: refineModule.refineSearchQuery,
+        assistSemanticFill: llmModule.assistSemanticFill,
         generateVibePrompt: promptModule.generateVibePrompt,
         getLLMRuntimeInfo: llmModule.getLLMRuntimeInfo,
         GitHubAPI: githubApiModule,
@@ -63,6 +64,11 @@ async function refineSearchQuery(query, options = {}) {
 async function generateVibePrompt(payload) {
   const legacy = await loadLegacyModules();
   return legacy.generateVibePrompt(payload);
+}
+
+async function assistSemanticFill(payload) {
+  const legacy = await loadLegacyModules();
+  return legacy.assistSemanticFill ? legacy.assistSemanticFill(payload) : null;
 }
 
 async function getLLMRuntimeInfo() {
@@ -127,6 +133,7 @@ module.exports = {
   loadLegacyModules,
   recommendStack,
   refineSearchQuery,
+  assistSemanticFill,
   generateVibePrompt,
   getLLMRuntimeInfo,
   getRepoBundle,

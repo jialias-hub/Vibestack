@@ -1,10 +1,10 @@
 # VibeStack 项目进度总览
 
-更新时间：2026-03-24
+更新时间：2026-03-26
 
 ## 一、项目当前阶段
 
-当前处于 **第一阶段：推荐主链路可用化 + 结果页产品化重构 + 知识库/自适应学习方案沉淀**。
+当前处于 **第一阶段收口 + 第二阶段启动：语义填充驱动的推荐工作流升级**。
 
 目标分为两条主线：
 
@@ -17,6 +17,7 @@
    - 提升自然语言需求解析能力
    - 建立知识库体系与项目特征层
    - 打通用户反馈 → 权重调整 → 推荐优化闭环
+   - 将 `semanticFill` 从展示层推进到追问、排序、组合解释三层
 
 ---
 
@@ -170,6 +171,350 @@
 
 ---
 
+### 10. 第二阶段已完成：语义填充中间层落地
+
+本轮已正式进入 **“Transformer / LLM / 规则兜底 + semanticFill 中间层 + 模块化创业工作流”** 的第二阶段。
+
+本阶段核心目标不是继续堆 parser，而是让系统形成一条更清晰的链路：
+
+- 用户自然语言需求
+- 结构化语义补全（`semanticFill`）
+- 自然追问
+- 项目排序与组合建议
+
+当前已经落地的关键能力：
+
+- 已新增语义填充引擎：
+  - `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/semantic-fill-engine.js`
+- 已将语义填充接入输入模块：
+  - `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/input-semantic-module.js`
+- 已将 `semanticFill` 注入工作流结果：
+  - `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/entrepreneur-stack-workflow.js`
+- 已将 `semanticFill` 展示到前端分析区：
+  - `/Users/rick/Desktop/VibeStack/vibestack-frontend/js/app.js`
+- 已让 `nlp-plugin` 支持 `semantic_fill` 任务：
+  - `/Users/rick/Desktop/VibeStack/vibestack-backend/nlp_plugin/app.py`
+
+`semanticFill` 当前至少包含：
+
+- `explicitSlots`
+- `inferredSlots`
+- `missingQuestionIds`
+- `overallIntent`
+- `architecture`
+- `summary`
+
+当前意义：
+
+- 系统不再只是“改写 query + 搜索仓库”
+- 开始具备“显式信息 / 推断信息 / 缺失信息”三层语义状态
+- 为后续追问、排序和组合建议提供统一中间对象
+- 当前后端主链路与职责边界说明已补充：
+  - `/Users/rick/Desktop/VibeStack/vibestack-core/docs/project-documents/VibeStack后端调用链与职责边界说明.md`
+
+---
+
+### 11. 第二阶段已完成：排序层开始消费 `semanticFill`
+
+这轮最重要的算法升级是：
+
+- `semanticFill` 已不再只是前端展示信息
+- 已开始真实影响推荐结果排序
+
+关键改动位置：
+
+- `/Users/rick/Desktop/VibeStack/vibestack-frontend/mcp-server/lib/recommend-service.js`
+- `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/filter-ranking-module.js`
+- `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/scoring-evaluator-module.js`
+
+已落地的语义加权方向包括：
+
+- `embedded_analytics`
+  - 更偏图表组件、可嵌入分析能力、SDK、widget、embed
+- `knowledge_base_platform`
+  - 更偏知识库平台、帮助中心、搜索、权限、文档管理
+- `support_workspace`
+  - 更偏客服台、chatbot、helpdesk、ticket、客服/工单组合能力
+- `existing_product`
+  - 更偏 API / SDK / plugin / widget / headless / integration
+- `non_technical / ready_made_or_low_code`
+  - 更偏托管、低运维、starter/template、低学习成本方案
+  - 对 infra-heavy 项目做轻量惩罚
+
+当前新增的可解释字段包括：
+
+- `semanticBoost`
+- `semanticReasons`
+- `semanticIntent`
+- `semanticBoostAverage`
+- `semanticFillIntent`
+
+这意味着当前系统已具备：
+
+- 语义驱动的轻量 rerank
+- 可解释的语义加权痕迹
+- 后端工作流层可观测的语义排序结果
+
+---
+
+### 12. 第二阶段已完成：客服场景专属追问题库
+
+当前系统已不再只用知识库问题去追问客服场景。
+
+关键改动位置：
+
+- `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/clarification-engine.js`
+- `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/semantic-fill-engine.js`
+- `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/feedback-rag-module.js`
+
+已新增客服专属追问：
+
+- `customer_service_entry`
+- `customer_service_handoff`
+- `customer_service_knowledge_source`
+- `customer_service_ticket_mode`
+
+当前已支持的客服语义信号包括：
+
+- 会话入口
+  - 网页聊天窗 / 站内消息 / 工单中心 / 多渠道接入
+- 人工协同
+  - 仅机器人 / 机器人 + 人工坐席 / 必须转工单
+- 知识接入
+  - FAQ / 帮助中心 / 内部文档 RAG / 混合知识
+- 工单联动
+  - 无工单 / 简单工单 / 完整 Helpdesk
+
+当前效果：
+
+- “智能客服后台 + 知识库 + 工单” 这类混合场景下
+- 主场景已从“默认知识库”修正为更合理的客服场景
+- 追问优先级也会优先给客服问题，而不是直接落到知识库问题
+
+---
+
+### 13. 第二阶段已完成：组合层开始读取语义形态
+
+当前 `stack-composer` 已开始读取 `semanticFill.overallIntent`，用于增强组合解释和下一步缺口建议。
+
+关键改动位置：
+
+- `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/stack-composer-module.js`
+- `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/entrepreneur-stack-workflow.js`
+
+当前新增：
+
+- `compositionIntent`
+  - `solutionShape`
+  - `integrationMode`
+  - `customerServiceEntry`
+  - `customerServiceHandoff`
+  - `customerServiceTicketMode`
+
+`nextGaps` 已支持按场景输出差异化建议：
+
+- `embedded_analytics`
+  - 嵌入式 UI / SDK / 宿主集成 / 权限映射 / 指标存储
+- `knowledge_base_platform`
+  - 文档管理 / 索引存储 / 检索与 RAG / API 透传
+- `support_workspace`
+  - 客服台 / 知识接入 / 转人工 / 转工单 / 会话入口
+
+注意：
+
+- 当前组合层的升级属于 **解释增强**
+- 还不是完全重写 `composeStack` 主选型逻辑
+- 也就是说，当前已经做到“组合建议懂场景”，但还没做到“组合选型完全由场景驱动”
+
+---
+
+### 14. 当前调试与监测重点
+
+后续如果会话丢失，下一轮优先不要再从 parser 开始，而应直接围绕以下验证项做调试与监测：
+
+#### 2026-03-26 `tracewatch` 第一轮回归结论
+
+本轮已按 6 条真实自然语言样本完成一轮联调回归，结论需要分成“旧进程污染”与“真实代码状态”两部分看：
+
+- 旧进程污染已确认存在
+  - `3000` 端口曾一度跑着旧 Node 进程
+  - `compositionIntent = null`、`nextGaps` 旧文案等现象，部分来自旧进程未重启
+- 真实代码状态已确认：
+  - 组合层已经接通
+  - 语义填充层已经接通
+  - 真正没闭环的是“排序层消费 `semanticFill`”
+
+6 条样本联调后的核心判断：
+
+- `ea_1`
+  - `primaryScenario = data_dashboard`
+  - `solutionShape = embedded_analytics`
+  - 追问与组合层表现基本正确
+  - 但 `semanticBoostAverage` 仍接近 `0`
+- `ea_2`
+  - 原先误判为 `saas`
+  - 本质应优先落到 `data_dashboard + embedded_analytics`
+- `kb_1`
+  - 原先误判为 `ai-customer-service + support_workspace`
+  - 本质应优先落到 `knowledge_base + knowledge_base_platform`
+- `kb_2`
+  - `knowledge_base + knowledge_base_platform` 基本正确
+- `sw_1 / sw_2`
+  - 客服场景主分类、追问和组合层已大体正确
+  - 但排序层仍未真正拿到后端 `semanticFill`
+
+根因归纳：
+
+- `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/entrepreneur-stack-workflow.js`
+  - 之前在 `scoringEvaluator` 之后才把 `semanticFill` 合并回 `rawRecommendation.parsed`
+- `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/filter-ranking-module.js`
+  - 之前调用 `recommendStack()` 时没有把后端 `semanticFill` 传给前端推荐服务
+- `/Users/rick/Desktop/VibeStack/vibestack-frontend/mcp-server/lib/recommend-service.js`
+  - 已有 rerank 逻辑，但必须拿到 `parsed.semanticFill` 才会生效
+
+#### 2026-03-26 本轮已落地修复
+
+针对上述联调结论，本轮已完成以下修复：
+
+- 已修排序语义注入闭环
+  - `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/filter-ranking-module.js`
+  - `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/entrepreneur-stack-workflow.js`
+  - `/Users/rick/Desktop/VibeStack/vibestack-frontend/mcp-server/lib/recommend-service.js`
+  - 当前链路已改为：后端 `semanticFill` 在进入 `recommendStack()` 前注入，并在评分汇总前完成合并
+- 已修主场景优先级误判规则
+  - `/Users/rick/Desktop/VibeStack/vibestack-frontend/mcp-server/lib/nlp-service.js`
+  - `/Users/rick/Desktop/VibeStack/vibestack-backend/lib/workflow/semantic-fill-engine.js`
+  - `/Users/rick/Desktop/VibeStack/vibestack-backend/nlp_plugin/app.py`
+  - 新增“场景优先级排序”规则：
+    - `SaaS + 商家/客户登录后报表` 优先判为 `data_dashboard`
+    - `帮助中心 + 搜文档 + 找不到再提工单` 优先判为 `knowledge_base`
+- 已补 `integrationMode` 的推断逻辑
+  - 对“商家登录后看报表 / 客户登录后看报表”这类表达，不再必须依赖“接入/嵌入”字样
+  - 现在可推断为 `existing_product`
+  - 从而让 `ea_2` 进一步落到 `embedded_analytics`
+- 已补 provider 兼容收敛
+  - `/Users/rick/Desktop/VibeStack/vibestack-frontend/mcp-server/lib/llm-service.js`
+  - 已把客服场景问题 ID 补进允许白名单，避免 provider 回传后被静默丢弃
+
+#### 2026-03-26 `tracewatch` 第二轮回归结论
+
+本轮回归是在 **WebUI 代理链路** 上完成的，使用入口：
+
+- `POST http://127.0.0.1:3010/api/vibestack`
+
+本轮运行态确认：
+
+- `3000` backend：存活，本轮未重启
+- `3010` WebUI：存活，本轮未重启
+- `8787` NLP plugin：本轮已重启，旧 PID `74625` → 新 PID `45323`
+
+这一轮的关键意义在于：
+
+- 已确认 WebUI 当前真实走的是 `v2` 工作流，而不是旧的 `/api/recommend`
+- 已确认 `8787` 插件吃到最新代码后，先前两个高价值误判都已修正
+- 已确认排序层 `semanticBoost` 不再是 `0`，链路已经从“未闭环”进入“已生效、可继续调权重”阶段
+
+本轮最关键结论：
+
+- `ea_2` 已修正
+  - `primaryScenario = data_dashboard`
+  - `solutionShape = embedded_analytics`
+  - `integrationMode = existing_product`
+- `kb_1` 已修正
+  - `primaryScenario = knowledge_base`
+  - `solutionShape = knowledge_base_platform`
+- 6 条固定样本的 `semanticBoostAverage` 全部稳定非 `0`
+  - `ea_1 = 0.68`
+  - `ea_2 = 0.62`
+  - `kb_1 = 0.65`
+  - `kb_2 = 0.65`
+  - `sw_1 = 0.65`
+  - `sw_2 = 0.65`
+
+这意味着当前系统状态已经从：
+
+- “语义层有了，但排序层没吃到”
+
+进入到：
+
+- “语义层、排序层、WebUI 展示链路都已接通，可以开始做更细的残余优化”
+
+第二轮验证后的固定认识：
+
+- `8787` 是否已重启到最新代码，会直接影响语义回归结果
+- 之前 `kb_1` 持续误判，极大概率确实受旧 plugin 进程影响
+- 后续任何算法结论，都必须绑定运行态确认一起看，不能只看代码 diff
+
+当前仍值得继续盯的残余点：
+
+- `sw_1` 中提到“后面还想接公众号”，但当前：
+  - `compositionIntent.customerServiceEntry` 仍为空
+  - 还没有进一步推成 `omnichannel`
+- `clarification.questions` 当前更像“前 4 个高优先问题”
+  - 而 `missingQuestionIds` 可能还有更多未问项
+  - 这更像当前追问展示策略问题，未必是算法 bug，但需要后续明确
+
+当前阶段判断更新：
+
+- 第一阶段收口中的“运行态统一 + WebUI 接 `v2` + 排序闭环修复”已经基本形成闭环
+- 当前接下来最值钱的工作，不再是继续证明“有没有接上”，而是：
+  - 调优残余场景细节
+  - 固化回归样本
+  - 明确追问展示策略
+  - 继续减少 provider 旧进程带来的误判风险
+
+#### 核心验证样本
+
+建议固定至少 6 条回归样本：
+
+1. `embedded_analytics` 场景 × 2
+2. `knowledge_base_platform` 场景 × 2
+3. `support_workspace` 场景 × 2
+
+#### 每条样本建议重点观测
+
+- `parsed.semanticFill.overallIntent`
+- `modules.inputSemantic.clarification.questions`
+- `repos[*].score.semanticBoost`
+- `modules.filterRanking.semanticFillIntent`
+- `modules.scoringEvaluator.overview.semanticBoostAverage`
+- `modules.stackComposer.compositionIntent`
+- `modules.stackComposer.nextGaps`
+
+#### 当前最值得重点盯的风险
+
+- 仪表盘需求再次漂回知识库
+- 客服混合场景再次优先问知识库问题
+- 非技术用户仍被复杂基础设施项目顶到前面
+- 组合建议和排序结果语义不一致
+- `8787` 若未重启到最新代码，回归结果会再次出现“代码已修、运行态未生效”的假象
+- `sw_1` 这类“多渠道入口”混合需求，当前仍可能没有完全映射到 `customerServiceEntry`
+
+---
+
+### 15. 当前注意事项（防止后续线程误操作）
+
+1. 不要再把“知识库”当作默认产品形态
+2. 不要继续只增强 parser，而忽略下游消费
+3. 不要贸然重写 `legacy-llm.js`，它仍是主桥接层
+4. 不要直接破坏 `/api/v2/entrepreneur-stack` 的响应兼容性
+5. `semanticFill` 已经是当前统一语义中间层，后续新增模块应优先读取它
+6. 客服场景现在已有专属追问，但仍以规则推断为主，弱表达仍需谨慎验证
+7. 组合层目前是“解释增强”，不是“主选型重写”，不要误判完成度
+8. 当前工作区仍有其他历史脏文件，开发前要先区分“本轮算法/架构改动”与“其他线程遗留改动”
+9. 后续新增场景必须优先遵循：
+   - `/Users/rick/Desktop/VibeStack/vibestack-core/docs/project-documents/VibeStack场景扩展规范.md`
+10. 后续做后端重构或联调前，优先先看：
+   - `/Users/rick/Desktop/VibeStack/vibestack-core/docs/project-documents/VibeStack后端调用链与职责边界说明.md`
+11. 联调前先做运行态收口，统一使用：
+   - `/Users/rick/Desktop/VibeStack/scripts/vibestack-runtime.sh`
+   - `/Users/rick/Desktop/VibeStack/vibestack-core/docs/project-documents/VibeStack运行态收口说明.md`
+12. 当前工作区与算法调用边界收口，优先看：
+   - `/Users/rick/Desktop/VibeStack/vibestack-core/docs/project-documents/VibeStack工作区收口清单.md`
+   - `/Users/rick/Desktop/VibeStack/vibestack-core/docs/project-documents/VibeStack算法调用边界规范.md`
+
+---
+
 ## 三、正在推进事项
 
 ### 1. 第一阶段中台方案设计
@@ -204,6 +549,18 @@
 
 ---
 
+### 4. 第二阶段剩余任务
+
+当前第二阶段尚未完成的关键点：
+
+- 建立最小回归样本与快照校验
+- 为 `support_workspace`、`embedded_analytics`、`knowledge_base_platform` 增加更稳定的监测基线
+- 让 `composeStack` 主选型逻辑进一步消费 `solutionShape`
+- 建立更明确的“硬约束 / 软推断 / 展示解释”字段消费规范
+- 把当前规则型增强逐步沉淀为可评测、可回归的算法演进流程
+
+---
+
 ## 四、下一步计划
 
 ### P0：第一阶段必须完成
@@ -228,6 +585,14 @@
 2. 建立用户行为库与反馈标签库
 3. 建立项目协同关系表
 4. 建立离线更新机制
+
+### P3：第二阶段稳定化（新增）
+
+1. 固定 6 条语义回归样本
+2. 为 `semanticFill / clarification / ranking / stackComposer` 建立快照验证
+3. 增加语义形态命中率与语义加权观测字段
+4. 明确 `semanticFill` 在排序层、评分层、组合层的消费规范
+5. 评估是否进入第三阶段：场景驱动的主选型逻辑重构
 
 ---
 

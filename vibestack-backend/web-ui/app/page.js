@@ -95,10 +95,35 @@ export default function Home() {
             </div>
 
             {/* 技术栈组合方案 */}
-            <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+            <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 space-y-6">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">技术栈组合方案</h2>
-              <div className="bg-gray-50 p-6 rounded-xl mb-6">
+              <div className="bg-gray-50 p-6 rounded-xl">
                 <p className="text-gray-800 text-lg font-mono">{results.techStack}</p>
+              </div>
+              <div className="grid gap-6 md:grid-cols-2">
+                <div className="space-y-3">
+                  <p className="text-sm text-gray-500">语义洞察</p>
+                  <p className="text-gray-800 text-base leading-relaxed">{results.sceneExplanation}</p>
+                </div>
+                {results.compositionIntent && (
+                  <div className="space-y-2">
+                    <p className="text-sm text-gray-500">Composition Intent</p>
+                    {['primaryScenario', 'solutionShape', 'integrationMode'].map((key) => (
+                      results.compositionIntent[key] ? (
+                        <div key={key} className="text-gray-800 text-sm">
+                          <span className="font-semibold">{key}: </span>
+                          <span>{results.compositionIntent[key]}</span>
+                        </div>
+                      ) : null
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="space-y-2">
+                <p className="text-sm text-gray-500">Next Gaps / 场景差距</p>
+                <pre className="bg-gray-900 text-green-200 p-4 rounded-xl text-sm leading-relaxed whitespace-pre-wrap">
+                  {results.nextGaps}
+                </pre>
               </div>
             </div>
 

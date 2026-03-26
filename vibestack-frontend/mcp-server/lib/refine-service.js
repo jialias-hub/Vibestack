@@ -135,6 +135,31 @@ function buildFallbackRefinedQuery(rawQuery, parsed = {}, uiFilters = {}, entrep
 
 function buildSuggestions(parsed = {}, uiFilters = {}) {
   const suggestions = [];
+  const domains = parsed.userTags?.domain || [];
+  const capabilities = parsed.requiredCapabilities || [];
+  const isDashboard =
+    domains.includes('data_dashboard') ||
+    capabilities.includes('dashboard') ||
+    capabilities.includes('visualization');
+  const isKnowledge =
+    domains.includes('knowledge_base') ||
+    capabilities.includes('knowledge-base') ||
+    capabilities.includes('document-qa');
+  const isRag = domains.includes('rag') || capabilities.includes('rag');
+
+  if (!capabilities.some(item => ['api', 'sdk', 'widget'].includes(item))) {
+    if (isDashboard) {
+      suggestions.push('可补充仪表盘形态，例如嵌入现有产品、内部运营看板或对外客户报表。');
+    } else if (isKnowledge || isRag) {
+      suggestions.push('可补充知识库接入方式，例如 API、SDK、网页组件或独立帮助中心。');
+    }
+  }
+  if (isDashboard && !capabilities.includes('visualization')) {
+    suggestions.push('可补充核心重点，例如报表分析、实时监控或可嵌入图表组件。');
+  }
+  if ((isKnowledge || isRag) && !capabilities.includes('search') && !capabilities.includes('document-qa')) {
+    suggestions.push('可补充核心能力，例如文档管理、全文检索或 AI 问答。');
+  }
 
   if (!(parsed.languages || []).length && !uiFilters.language) {
     suggestions.push('可补充偏好的语言或运行时，例如 Python、TypeScript、Go。');

@@ -29,15 +29,23 @@ const KEYWORD_MAP = {
 };
 
 export function enhanceQuery(query) {
+  const matchedKeywords = [];
   let enhanced = query;
   for (const [cnKey, enKeys] of Object.entries(KEYWORD_MAP)) {
     if (query.includes(cnKey)) {
       enhanced = enhanced.replace(cnKey, '');
-      enhanced = `${enhanced} ${enKeys.join(' OR ')}`.trim();
-      break;
+      matchedKeywords.push(...enKeys);
     }
   }
-  const remove = ['找', '推荐', '有什么', '哪个好', '我要', '我想要', '求', '最好的'];
+  const remove = ['找', '推荐', '有什么', '哪个好', '我要', '我想要', '我想', '我需要', '求', '最好的', '给我的产品', '给产品', '接入一个', '接入', '做一个'];
   for (const w of remove) enhanced = enhanced.replace(w, '');
+  enhanced = enhanced.replace(/[，。；、]/g, ' ').replace(/\s+/g, ' ').trim();
+  const english = [...new Set(matchedKeywords)].slice(0, 6);
+  if (english.length > 0 && enhanced) {
+    return `${enhanced} ${english.join(' ')}`.trim();
+  }
+  if (english.length > 0) {
+    return english.join(' ');
+  }
   return enhanced.trim() || query;
 }

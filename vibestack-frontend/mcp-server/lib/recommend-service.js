@@ -39,6 +39,9 @@ export async function recommendStack(rawQuery, options = {}) {
   parsed.uiFilters = options.uiFilters || {};
   parsed.entrepreneurProfile = entrepreneurProfile;
   parsed.searchMode = searchMode;
+  if (options.semanticFill && typeof options.semanticFill === 'object') {
+    parsed.semanticFill = options.semanticFill;
+  }
   if (parsed.stage === 'unknown' && entrepreneurProfile.startupStage) {
     parsed.stage = entrepreneurProfile.startupStage === 'mature' ? 'growth' : entrepreneurProfile.startupStage;
     parsed.userTags = {
@@ -92,6 +95,8 @@ export async function recommendStack(rawQuery, options = {}) {
   items = items.filter(item => !unsafeProjectNames.has(item.repo?.full_name) && !unsafeProjectNames.has(item.repo?.name));
   items = items.filter(item => shouldKeepCandidate(item, effectiveQuery, parsed));
   items = applyLanguagePreference(items, parsed);
+  const semanticIntent = extractSemanticIntentSignals(parsed);
+  items = applySemanticIntentRerank(items, semanticIntent);
   items.sort((a, b) => b.score.total - a.score.total);
 
   const composition = composeStack(items, effectiveQuery, searchMode);
@@ -243,15 +248,25 @@ function applyLLMRerank(items, adjustments) {
 
 function shouldKeepCandidate(item, rawQuery, parsed) {
   const repo = item?.repo || {};
-  const text = [
-    repo.name,
-    repo.full_name,
-    repo.description,
-    ...(repo.topics || []),
-    repo.language,
-  ].filter(Boolean).join(' ').toLowerCase();
+  const text = buildRepositoryText(repo);
+
+  const q = ` ${String(rawQuery || '').toLowerCase()} `;
+  const excludeRag =
+    // "连RAG都不是"
+    /连\s*(?:rag|r\s*\.\s*a\s*\.\s*g|retrieval-augmented)\s*都\s*不\s*是/i.test(q) ||
+    // "不是RAG / 非RAG"
+    /(?:不是|非)\s*(?:rag|r\s*\.\s*a\s*\.\s*g|retrieval-augmented)/i.test(q) ||
+    // "不要/不需要/不用 RAG"
+    /(不要|不需要|不用|排除|不想要|拒绝)\s*(?:rag|r\s*\.\s*a\s*\.\s*g|retrieval-augmented)/i.test(q) ||
+    // "不要向量检索/不做语义检索/不需要embedding"
+    /(不要|不需要|不用|排除|不想要|拒绝).{0,18}(?:检索增强|向量检索|语义检索|embedding|embeddings|向量数据库|retrieval-augmented)/i.test(q);
+  const repoLooksLikeRag =
+    /(rag|r\\s*\\.\\s*a\\s*\\.\\s*g|retrieval-augmented|检索增强|向量检索|语义检索|embedding|embeddings|向量数据库|vector\\s*database|vector\\s*store)/i.test(text);
+
+  if (excludeRag && repoLooksLikeRag) return false;
 
   if ((item?.score?.llmBoost || 0) <= -0.5) return false;
+  if (!isTechnicallyRelevantRepository(repo, text, rawQuery, parsed)) return false;
 
   const preferredLanguages = parsed?.languages || [];
   if (preferredLanguages.length > 0) {
@@ -272,7 +287,10 @@ function shouldKeepCandidate(item, rawQuery, parsed) {
   if (hitCount >= 1) return true;
 
   if ((repo.stargazers_count || 0) < 50) return false;
-  return /(rag|llm|agent|saas|auth|admin|dashboard|chat|客服|知识库|multi-tenant)/.test(text);
+  if (isKnowledgeBaseIntent(rawQuery, parsed)) {
+    return hasKnowledgeProductSignal(text);
+  }
+  return /(\brag\b|\bllm\b|\bagent\b|\bsaas\b|\bauth\b|\badmin\b|\bdashboard\b|\bchat\b|客服|知识库|multi-tenant)/.test(text);
 }
 
 function applyLanguagePreference(items, parsed) {
@@ -338,8 +356,319 @@ function applyLanguagePreference(items, parsed) {
     });
 }
 
+function extractSemanticIntentSignals(parsed = {}) {
+  const semanticFill = parsed?.semanticFill || {};
+  const overallIntent = semanticFill?.overallIntent || {};
+  const slotMap = buildSemanticSlotMap(semanticFill);
+  const solutionShape = normalizeSemanticValue(
+    overallIntent.solutionShape || slotMap.solutionShape
+  );
+  const integrationMode = normalizeSemanticValue(
+    overallIntent.integrationMode || slotMap.integrationMode
+  );
+  const userSkillLevel = normalizeSemanticValue(
+    overallIntent.userSkillLevel || slotMap.userSkillLevel
+  );
+  const deliveryStage = normalizeSemanticValue(
+    slotMap.deliveryStage || parsed?.stage
+  );
+  const deploymentPreference = normalizeSemanticValue(
+    slotMap.deploymentPreference
+  );
+  const builderPreference = normalizeSemanticValue(
+    slotMap.builderPreference
+  );
+  const governancePriority = normalizeSemanticValue(
+    slotMap.governancePriority
+  );
+
+  const enabled = [
+    solutionShape,
+    integrationMode,
+    userSkillLevel,
+    deliveryStage,
+    deploymentPreference,
+    builderPreference,
+    governancePriority,
+  ].some(Boolean);
+
+  return {
+    enabled,
+    source: String(semanticFill?.source || '').trim() || 'none',
+    confidence: Number(semanticFill?.confidence || 0),
+    solutionShape,
+    integrationMode,
+    userSkillLevel,
+    deliveryStage,
+    deploymentPreference,
+    builderPreference,
+    governancePriority,
+  };
+}
+
+function buildSemanticSlotMap(semanticFill = {}) {
+  const map = {};
+  const slots = [
+    ...(Array.isArray(semanticFill?.explicitSlots) ? semanticFill.explicitSlots : []),
+    ...(Array.isArray(semanticFill?.inferredSlots) ? semanticFill.inferredSlots : []),
+  ];
+
+  for (const slot of slots) {
+    const field = normalizeSemanticValue(slot?.field);
+    const value = normalizeSemanticValue(slot?.value);
+    if (!field || !value || map[field]) continue;
+    map[field] = value;
+  }
+
+  return map;
+}
+
+function normalizeSemanticValue(value) {
+  const normalized = String(value || '').trim().toLowerCase().replace(/\s+/g, '_');
+  if (!normalized) return '';
+  if (normalized === 'self_hosted') return 'self-hosted';
+  if (normalized === 'production') return 'growth';
+  return normalized;
+}
+
+function applySemanticIntentRerank(items = [], semanticIntent = {}) {
+  if (!semanticIntent?.enabled) return items;
+
+  return items.map(item => {
+    const semanticRerank = evaluateSemanticIntentBoost(item?.repo, semanticIntent);
+    if (!semanticRerank) return item;
+
+    const boost = semanticRerank.boost || 0;
+    if (Math.abs(boost) < 0.01) return item;
+
+    const nextTotal = clamp(
+      Math.round(((item?.score?.total || 0) + boost) * 10) / 10,
+      0,
+      10
+    );
+
+    return {
+      ...item,
+      score: {
+        ...(item?.score || {}),
+        total: nextTotal,
+        semanticBoost: clamp(
+          Number(((item?.score?.semanticBoost || 0) + boost).toFixed(2)),
+          -2,
+          2
+        ),
+        semanticReasons: dedupeTextList([
+          ...(item?.score?.semanticReasons || []),
+          ...(semanticRerank.reasons || []),
+        ]).slice(0, 6),
+        semanticIntent: {
+          solutionShape: semanticIntent.solutionShape || '',
+          integrationMode: semanticIntent.integrationMode || '',
+          userSkillLevel: semanticIntent.userSkillLevel || '',
+          deliveryStage: semanticIntent.deliveryStage || '',
+          deploymentPreference: semanticIntent.deploymentPreference || '',
+          builderPreference: semanticIntent.builderPreference || '',
+          governancePriority: semanticIntent.governancePriority || '',
+          source: semanticIntent.source || 'none',
+        },
+      },
+    };
+  });
+}
+
+function evaluateSemanticIntentBoost(repo = {}, semanticIntent = {}) {
+  const text = buildRepositoryText(repo);
+  let boost = 0;
+  const reasons = [];
+
+  const analyticsSignal = /(dashboard|analytics|bi|chart|visualization|widget|embeddable|embed|sdk|headless|plugin|图表|仪表盘|看板|可视化)/i;
+  const knowledgeSignal = /(knowledge[- ]base|help center|document|docs|faq|wiki|search|rbac|permission|auth|知识库|帮助中心|文档|权限)/i;
+  const supportSignal = /(customer support|helpdesk|ticket|客服|工单|chatbot|assistant|conversation|inbox|support desk)/i;
+  const integrationSignal = /(api|sdk|plugin|embed|widget|headless|integration|webhook|extensibility|extension)/i;
+  const hostedSignal = /(hosted|cloud|saas|managed|vercel|netlify|云托管)/i;
+  const simpleSignal = /(simple|easy|starter|template|boilerplate|quick start|one-click|low-code|no-code|开箱即用|低代码|易用|简单)/i;
+  const infraHeavySignal = /(kubernetes|terraform|helm|service mesh|cluster|distributed|operator|microservice|istio|consul|运维平台)/i;
+  const growthSignal = /(enterprise|scalable|rbac|audit|monitoring|observability|high availability|多租户|审计|高可用|生产级)/i;
+  const selfHostedSignal = /(self-hosted|on-prem|docker|kubernetes|helm|私有化|本地部署|自部署)/i;
+
+  if (semanticIntent.solutionShape === 'embedded_analytics') {
+    if (analyticsSignal.test(text)) {
+      boost += 0.65;
+      reasons.push('语义意图匹配：嵌入式分析能力');
+    } else {
+      boost -= 0.2;
+      reasons.push('语义意图偏差：缺少嵌入式分析信号');
+    }
+  } else if (semanticIntent.solutionShape === 'knowledge_base_platform') {
+    if (knowledgeSignal.test(text)) {
+      boost += 0.65;
+      reasons.push('语义意图匹配：知识库平台能力');
+    } else {
+      boost -= 0.2;
+      reasons.push('语义意图偏差：知识库平台信号不足');
+    }
+  } else if (semanticIntent.solutionShape === 'support_workspace') {
+    if (supportSignal.test(text)) {
+      boost += 0.65;
+      reasons.push('语义意图匹配：客服工作台能力');
+    } else if (knowledgeSignal.test(text)) {
+      boost += 0.2;
+      reasons.push('语义意图部分匹配：具备知识支持能力');
+    } else {
+      boost -= 0.2;
+      reasons.push('语义意图偏差：缺少客服与工单信号');
+    }
+  }
+
+  if (semanticIntent.integrationMode === 'existing_product') {
+    if (integrationSignal.test(text)) {
+      boost += 0.45;
+      reasons.push('接入方式匹配：更适合集成到现有产品');
+    } else {
+      boost -= 0.15;
+      reasons.push('接入方式偏差：集成接口信号较弱');
+    }
+  }
+
+  const prefersLowOps =
+    semanticIntent.userSkillLevel === 'non_technical' ||
+    semanticIntent.builderPreference === 'ready_made_or_low_code' ||
+    semanticIntent.builderPreference === 'ready_made' ||
+    semanticIntent.builderPreference === 'low_code';
+
+  if (prefersLowOps) {
+    if (hostedSignal.test(text)) {
+      boost += 0.3;
+      reasons.push('团队能力匹配：托管/低运维更友好');
+    }
+    if (simpleSignal.test(text)) {
+      boost += 0.35;
+      reasons.push('团队能力匹配：上手与交付成本较低');
+    }
+    if (infraHeavySignal.test(text)) {
+      boost -= 0.7;
+      reasons.push('团队能力偏差：基础设施复杂度偏高');
+    }
+  }
+
+  if (semanticIntent.deliveryStage === 'prototype') {
+    if (simpleSignal.test(text)) boost += 0.2;
+    if (infraHeavySignal.test(text)) boost -= 0.25;
+  } else if (semanticIntent.deliveryStage === 'growth') {
+    if (growthSignal.test(text)) boost += 0.25;
+  }
+
+  if (semanticIntent.deploymentPreference === 'self-hosted') {
+    if (selfHostedSignal.test(text)) {
+      boost += 0.3;
+      reasons.push('部署偏好匹配：支持私有化/自部署');
+    } else if (hostedSignal.test(text)) {
+      boost -= 0.12;
+      reasons.push('部署偏差：更偏托管而非私有化');
+    }
+  } else if (semanticIntent.deploymentPreference === 'hosted') {
+    if (hostedSignal.test(text)) {
+      boost += 0.3;
+      reasons.push('部署偏好匹配：更偏云托管');
+    } else if (selfHostedSignal.test(text)) {
+      boost -= 0.12;
+      reasons.push('部署偏差：部署方式更偏自建');
+    }
+  } else if (semanticIntent.deploymentPreference === 'docker') {
+    if (/(docker|compose|container)/i.test(text)) {
+      boost += 0.2;
+      reasons.push('部署偏好匹配：支持 Docker 交付');
+    }
+  }
+
+  const clampedBoost = clamp(Number(boost.toFixed(2)), -1.6, 1.6);
+  return {
+    boost: clampedBoost,
+    reasons: dedupeTextList(reasons),
+  };
+}
+
+function dedupeTextList(items = []) {
+  const seen = new Set();
+  const result = [];
+  for (const item of items) {
+    const text = String(item || '').trim();
+    if (!text || seen.has(text)) continue;
+    seen.add(text);
+    result.push(text);
+  }
+  return result;
+}
+
 function normalizeLanguageName(language) {
   return String(language || '').trim().toLowerCase();
+}
+
+function buildRepositoryText(repo = {}) {
+  return [
+    repo.name,
+    repo.full_name,
+    repo.description,
+    ...(repo.topics || []),
+    repo.language,
+    repo.homepage,
+  ].filter(Boolean).join(' ').toLowerCase();
+}
+
+function hasSoftwareProjectSignal(text = '') {
+  return /(\bapi\b|\bsdk\b|\bcli\b|\bserver\b|\bbackend\b|\bfrontend\b|\bplatform\b|\bapp\b|\bapplication\b|\bservice\b|\bframework\b|\btool\b|\btemplate\b|\bstarter\b|\bboilerplate\b|\bplugin\b|\bintegration\b|\bagent\b|\bassistant\b|\bchatbot\b|\brag\b|\bretrieval\b|\bvector\b|\bembedding\b|\bsearch\b|\bworkflow\b|\bautomation\b|\bmcp\b|self-hosted|\bdocker\b|\bkubernetes\b|\bhelm\b|\boauth\b|\bsso\b|\brbac\b|\bcms\b|\bheadless\b|\bdatabase\b|\bpostgres\b|\bmysql\b|\bredis\b|\bfastapi\b|\bexpress\b|\bnestjs\b|\bflask\b|\bdjango\b|\bspring\b|next\.?js|\breact\b|\bvue\b|\bsvelte\b|\belectron\b|\bdesktop\b)/.test(text);
+}
+
+function hasKnowledgeProductSignal(text = '') {
+  return /(\bplatform\b|\bapp\b|\bapplication\b|\bservice\b|\btool\b|\btemplate\b|\bstarter\b|\bboilerplate\b|\bworkspace\b|\bportal\b|\bagent\b|\bassistant\b|\bchatbot\b|\brag\b|\bretrieval\b|\bvector\b|\bembedding\b|\bsearch\b|\bplugin\b|\bintegration\b|self-hosted|\bdocker\b|faq app|ready to use|\bdeploy\b|\bhosted\b)/.test(text);
+}
+
+function mentionsKnowledgeBase(text = '') {
+  return /(knowledge[- ]base|document[- ]qa|文档问答|知识库|help center|帮助中心)/.test(text);
+}
+
+function looksLikeTopicalKnowledgeBase(text = '') {
+  return /(knowledge[- ]base (about|covering|of)\b|knowledge[- ]base .*topics\b|comprehensive[^.]*knowledge[- ]base\b|authoritative[^.]*knowledge[- ]base\b|encyclopedia|resource hub|reference site)/.test(text);
+}
+
+function looksLikeContentRepository(repo = {}, text = '') {
+  const contentName = String(repo.full_name || repo.name || '').toLowerCase();
+  const contentSignals = /(curated|resources?\b|awesome[-\s]|wiki\b|guide\b|tutorial\b|documentation\b|docs\b|blog\b|articles?\b|notes?\b|handbook\b|playbook\b|cheatsheet\b|knowledge-base-content)/.test(text);
+  const contentLikeName = /(?:^|[\/-])(docs?|wiki|blog|notes|articles|handbook|playbook|knowledge-base-content)(?:$|[-/])/.test(contentName);
+  return !hasSoftwareProjectSignal(text) && (contentSignals || contentLikeName || looksLikeTopicalKnowledgeBase(text));
+}
+
+function hasKnowledgeSolutionRelevance(text = '') {
+  return mentionsKnowledgeBase(text)
+    || /(document[- ]qa|help center|\bfaq\b|\brag\b|\bretrieval\b|\bvector\b|\bembedding\b|semantic search|\bchatbot\b|\bassistant\b)/.test(text);
+}
+
+function looksLikeReferenceRepository(text = '') {
+  return /(api-directory|awesome-list|data-catalog|data-sources|datasets?\b|reference-data|public-data|research-data|statistics|open-data|directory\b|catalog\b)/.test(text);
+}
+
+function isKnowledgeBaseIntent(rawQuery, parsed) {
+  const raw = String(rawQuery || '').toLowerCase();
+  const domains = (parsed?.userTags?.domain || []).map(item => String(item).toLowerCase());
+  return raw.includes('知识库')
+    || raw.includes('文档问答')
+    || raw.includes('help center')
+    || raw.includes('knowledge base')
+    || domains.includes('knowledge_base')
+    || domains.includes('rag');
+}
+
+function isTechnicallyRelevantRepository(repo = {}, text = '', rawQuery, parsed) {
+  if (repo.archived || repo.disabled) return false;
+  if (String(repo.description || '').length > 500) return false;
+  if (looksLikeContentRepository(repo, text)) return false;
+  if (isKnowledgeBaseIntent(rawQuery, parsed) && !hasKnowledgeSolutionRelevance(text)) return false;
+  if (isKnowledgeBaseIntent(rawQuery, parsed) && !hasKnowledgeProductSignal(text)) return false;
+  if (isKnowledgeBaseIntent(rawQuery, parsed) && looksLikeReferenceRepository(text)) return false;
+  if (isKnowledgeBaseIntent(rawQuery, parsed) && mentionsKnowledgeBase(text) && looksLikeTopicalKnowledgeBase(text) && !hasKnowledgeProductSignal(text)) {
+    return false;
+  }
+  return true;
 }
 
 function isSameLanguageFamily(expected, actual) {
@@ -356,8 +685,11 @@ function extractIntentSignals(rawQuery, parsed) {
   const raw = String(rawQuery || '').toLowerCase();
   const domainMap = {
     rag: ['rag', 'retrieval', 'knowledge-base', '知识库'],
+    knowledge_base: ['knowledge-base', 'knowledge base', 'document-qa', 'document qa', 'vector-database', '知识库', '文档问答', '帮助中心'],
     saas: ['saas', 'multi-tenant', 'billing'],
     'ai-customer-service': ['customer service', 'chatbot', '客服', 'chat'],
+    auth: ['auth', 'oauth', 'sso', 'rbac', '权限', '认证'],
+    deployment: ['docker', 'kubernetes', 'self-hosted', '私有化', '部署'],
     data_collection: ['scraper', 'crawler', 'spider', 'web-scraping', 'data extraction', '抓取', '采集', '爬虫'],
   };
 
@@ -370,6 +702,12 @@ function extractIntentSignals(rawQuery, parsed) {
   }
   if (raw.includes('商用')) {
     ['mit', 'apache', 'bsd', 'license'].forEach(signal => signals.add(signal));
+  }
+  if (raw.includes('知识库') || raw.includes('文档问答') || raw.includes('帮助中心')) {
+    ['knowledge base', 'knowledge-base', 'document qa', 'document-qa'].forEach(signal => signals.add(signal));
+  }
+  if (raw.includes('私有化') || raw.includes('本地部署')) {
+    ['self-hosted', 'private deployment'].forEach(signal => signals.add(signal));
   }
 
   return [...signals].filter(Boolean);
@@ -384,6 +722,11 @@ function buildRelaxedCandidates(rawQuery, parsed) {
     candidates.push('open source rag chatbot');
     candidates.push('rag knowledge base chat');
   }
+  if (domains.includes('knowledge_base')) {
+    candidates.push('open source knowledge base');
+    candidates.push('open source document qa');
+    candidates.push('self hosted knowledge base');
+  }
   if (domains.includes('data_collection')) {
     candidates.push('open source web scraper');
     candidates.push('crawler framework');
@@ -395,9 +738,17 @@ function buildRelaxedCandidates(rawQuery, parsed) {
   }
   if (domains.includes('ai-customer-service')) {
     candidates.push('open source ai customer service chatbot');
+    candidates.push('customer support knowledge base open source');
   }
   if (domains.includes('admin')) {
     candidates.push('open source admin dashboard');
+  }
+  if (domains.includes('auth')) {
+    candidates.push('open source auth oauth sso');
+  }
+  if (domains.includes('deployment')) {
+    candidates.push('docker deploy open source');
+    candidates.push('self hosted open source');
   }
   if (qualityLabels.some(label => label.includes('commercial') || label.includes('license'))) {
     candidates.push('mit apache open source chatbot');
@@ -409,6 +760,10 @@ function buildRelaxedCandidates(rawQuery, parsed) {
   }
   if (lower.includes('客服') || lower.includes('chat')) {
     candidates.push('open source chatbot');
+  }
+  if (lower.includes('知识库') || lower.includes('文档问答') || lower.includes('帮助中心')) {
+    candidates.push('open source knowledge base');
+    candidates.push('document qa open source');
   }
   if (lower.includes('抓取') || lower.includes('采集') || lower.includes('爬虫')) {
     candidates.push('web scraper');
@@ -461,13 +816,20 @@ function categorizeProjects(projects) {
 function determineCategory(project = {}) {
   const name = String(project.name || '').toLowerCase();
   const description = String(project.description || '').toLowerCase();
-  const language = String(project.language || '').toLowerCase();
+  const language = normalizeLanguageName(project.language);
+  const text = buildRepositoryText(project);
+
+  if (looksLikeContentRepository(project, text) || (mentionsKnowledgeBase(text) && looksLikeTopicalKnowledgeBase(text) && !hasKnowledgeProductSignal(text))) return 'utilities';
 
   if (/scrap|crawler|spider|puppeteer|playwright|selenium|beautifulsoup|colly/.test(name) || /web scraping|crawler|scraper|browser automation|data extraction/.test(description)) return 'backend';
-  if (/ai|ml|machine|deep|neural|langchain|llm|transformer/.test(name) || /artificial intelligence|machine learning|large language model/.test(description)) return 'ai_ml';
+  if ((/(ai|ml|machine|deep|neural|langchain|llm|transformer|rag|embedding|vector|retrieval|agent|chatbot|assistant|mcp)/.test(name) || /(artificial intelligence|machine learning|large language model|rag|retrieval|vector|embedding|agent|chatbot|assistant|model-context-protocol)/.test(description)) && hasSoftwareProjectSignal(text)) return 'ai_ml';
+  if (mentionsKnowledgeBase(text) && hasKnowledgeProductSignal(text)) {
+    if (/(rag|retrieval|vector|embedding|agent|assistant|chatbot|llm|mcp)/.test(text)) return 'ai_ml';
+    return 'backend';
+  }
   if (/db|database|sql|mongo|redis|postgres|mysql|sqlite|cassandra|elasticsearch|chroma/.test(name) || /database|storage|vector|embedding/.test(description)) return 'database';
-  if (['javascript', 'typescript'].includes(language) || /react|vue|angular|next|nuxt|svelte|frontend|ui|web/.test(name) || /frontend|ui|user interface|web application/.test(description)) return 'frontend';
   if (['python', 'go', 'rust', 'java', 'c#', 'php'].includes(language) || /api|server|backend|fastapi|express|flask|django|spring/.test(name) || /backend|server|api|microservice/.test(description)) return 'backend';
+  if (['javascript', 'typescript', 'astro'].includes(language) || /react|vue|angular|next|nuxt|svelte|frontend|ui|web/.test(name) || /frontend|ui|user interface|web application/.test(description)) return 'frontend';
   if (/docker|k8s|kubernetes|deploy|ci|cd|terraform|ansible|jenkins/.test(name) || /deployment|container|infrastructure|orchestration/.test(description)) return 'devops';
   return 'utilities';
 }

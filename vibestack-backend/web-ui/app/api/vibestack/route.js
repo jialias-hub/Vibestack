@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 const DEFAULT_BASE_URL = process.env.OPENCLAW_BASE_URL || 'http://127.0.0.1:3000';
 const REQUEST_TIMEOUT_MS = 20000;
 const ENABLE_LLM = process.env.VIBESTACK_ENABLE_LLM !== 'false';
+const V2_STACK_ENDPOINT = `${DEFAULT_BASE_URL}/api/v2/entrepreneur-stack`;
 
 export async function POST(request) {
   try {
@@ -13,13 +14,11 @@ export async function POST(request) {
     }
 
     const recommendPayload = await postJsonWithTimeout(
-      `${DEFAULT_BASE_URL}/api/recommend`,
-      {
-        query: requirement,
+      V2_STACK_ENDPOINT,
+      buildV2Payload({
+        requirement,
         limit: 10,
-        enableLLM: ENABLE_LLM,
-        uiFilters: {},
-      },
+      }),
     );
 
     if (recommendPayload?.contentSafetyViolation) {
@@ -67,16 +66,38 @@ async function postJsonWithTimeout(url, payload) {
   }
 }
 
+function buildV2Payload({ requirement, limit = 10, uiFilters = {} }) {
+  return {
+    requirement,
+    enableLLM: ENABLE_LLM,
+    uiFilters,
+    entrepreneurProfile: {},
+    clarificationAnswers: {},
+    continueWhenClarificationNeeded: true,
+    limit,
+    searchMode: 'stack',
+  };
+}
+
 function normalizeRecommendation(requirement, payload = {}) {
-  const repos = Array.isArray(payload.repos) ? payload.repos : [];
-  const projects = repos.slice(0, 6).map(item => normalizeProject(item));
-  const standardStack = payload?.composition?.stackVariants?.standard || {};
-  const prompt =
-    payload?.prompts?.standard?.vibeCodingPrompt?.content ||
-    payload?.prompts?.standard?.prompt ||
-    payload?.prompts?.lean?.vibeCodingPrompt?.content ||
-    payload?.prompts?.lean?.prompt ||
-    '';
+  const modules = payload?.modules || {};
+  const stackComposer = modules.stackComposer || {};
+  const inputSemantic = modules.inputSemantic || {};
+  const filterRankingRaw = modules.filterRanking?.rawRecommendation || {};
+  const scoringRepos = modules.scoringEvaluator?.scoredRepos || [];
+  const repos = Array.isArray(filterRankingRaw?.repos)
+    ? filterRankingRaw.repos
+    : scoringRepos;
+  const projects = (Array.isArray(repos) ? repos : []).slice(0, 6).map(item => normalizeProject(item));
+  const standardStack = stackComposer?.standard || stackComposer?.stackVariants?.standard || [];
+  const prompt = resolveVibePrompt(payload);
+  const nextGaps = formatNextGaps(stackComposer?.nextGaps);
+  const semanticIntent = inputSemantic?.semanticFill?.overallIntent || {};
+  const sceneExplanation = formatSceneExplanation({
+    primaryScenario: semanticIntent?.primaryScenario || '',
+    solutionShape: stackComposer?.compositionIntent?.solutionShape || semanticIntent?.solutionShape || '',
+    integrationMode: stackComposer?.compositionIntent?.integrationMode || semanticIntent?.integrationMode || '',
+  });
 
   return {
     success: true,
@@ -84,6 +105,14 @@ function normalizeRecommendation(requirement, payload = {}) {
     projects,
     techStack: formatStackSummary(standardStack),
     vibePrompt: prompt,
+    stackSummary: stackComposer?.summary || '',
+    compositionIntent: stackComposer?.compositionIntent || {},
+    nextGaps,
+    sceneExplanation,
+    semanticFill: inputSemantic?.semanticFill || null,
+    clarification: {
+      questions: inputSemantic?.clarification?.questions || [],
+    },
     deploymentSteps: [
       '1. 选择推荐主栈并确认语言与协议',
       '2. 按 Prompt 在 Vibe Coding 中生成项目骨架',
@@ -92,6 +121,46 @@ function normalizeRecommendation(requirement, payload = {}) {
     ],
     rawRecommendation: payload,
   };
+}
+
+function resolveVibePrompt(payload = {}) {
+  return (
+    payload?.prompts?.standard?.vibeCodingPrompt?.content ||
+    payload?.prompts?.standard?.prompt ||
+    payload?.prompts?.lean?.vibeCodingPrompt?.content ||
+    payload?.prompts?.lean?.prompt ||
+    payload?.rawRecommendation?.prompts?.standard?.vibeCodingPrompt?.content ||
+    payload?.rawRecommendation?.prompts?.standard?.prompt ||
+    payload?.rawRecommendation?.prompts?.lean?.vibeCodingPrompt?.content ||
+    payload?.rawRecommendation?.prompts?.lean?.prompt ||
+    ''
+  );
+}
+
+function formatSceneExplanation(intent = {}) {
+  const parts = [];
+  if (intent.primaryScenario) {
+    parts.push(`主场景：${intent.primaryScenario}`);
+  }
+  if (intent.solutionShape) {
+    parts.push(`方案形态：${intent.solutionShape}`);
+  }
+  if (intent.integrationMode) {
+    parts.push(`接入方式：${intent.integrationMode}`);
+  }
+  return parts.length > 0 ? parts.join('；') : '暂无场景解释';
+}
+
+function formatNextGaps(gaps = []) {
+  if (!Array.isArray(gaps) || gaps.length === 0) {
+    return '暂无下一步建议';
+  }
+  const lines = gaps.map((gap) => {
+    const title = typeof gap === 'string' ? gap : gap?.title || gap?.id || '';
+    const desc = typeof gap === 'object' && gap?.description ? gap.description : '';
+    return [title, desc].filter(Boolean).join('：');
+  }).filter(Boolean);
+  return lines.length > 0 ? lines.join('\n') : '暂无下一步建议';
 }
 
 function normalizeProject(item = {}) {
@@ -113,14 +182,23 @@ function normalizeProject(item = {}) {
 }
 
 function formatStackSummary(stack = {}) {
-  const lines = Object.entries(stack)
-    .map(([category, item]) => {
-      const repo = item?.repo || {};
-      const label = repo.full_name || repo.name;
-      if (!label) return null;
-      return `${category}: ${label}${repo.language ? ` (${repo.language})` : ''}`;
-    })
-    .filter(Boolean);
+  const lines = Array.isArray(stack)
+    ? stack
+      .map(item => {
+        const role = item?.role || 'component';
+        const label = item?.fullName || item?.name || '';
+        if (!label) return null;
+        return `${role}: ${label}${item?.language ? ` (${item.language})` : ''}`;
+      })
+      .filter(Boolean)
+    : Object.entries(stack)
+      .map(([category, item]) => {
+        const repo = item?.repo || {};
+        const label = repo.full_name || repo.name;
+        if (!label) return null;
+        return `${category}: ${label}${repo.language ? ` (${repo.language})` : ''}`;
+      })
+      .filter(Boolean);
 
   return lines.length > 0 ? lines.join('\n') : '暂无可用技术栈组合';
 }

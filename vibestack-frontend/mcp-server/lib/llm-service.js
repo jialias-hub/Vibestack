@@ -3,7 +3,7 @@
  * 规则优先，LLM 只做增强；未配置时自动降级。
  */
 
-const DEFAULT_TIMEOUT_MS = 30000;
+const DEFAULT_TIMEOUT_MS = Number(process.env.VIBESTACK_LLM_TIMEOUT_MS || 30000);
 const CACHE_TTL_MS = 10 * 60 * 1000;
 const responseCache = new Map();
 let llmCooldownUntil = 0;
@@ -28,46 +28,11 @@ function buildSystemPrompt(taskPrompt) {
 }
 
 function getConfig() {
-  const provider = String(process.env.VIBESTACK_LLM_PROVIDER || 'primary').trim().toLowerCase();
-
-  const providerConfigs = {
-    primary: {
-      apiKey: process.env.VIBESTACK_LLM_API_KEY || '',
-      apiUrl: process.env.VIBESTACK_LLM_API_URL || '',
-      model: process.env.VIBESTACK_LLM_MODEL || '',
-      fallbackModels: process.env.VIBESTACK_LLM_MODEL_FALLBACKS || '',
-      provider: 'primary',
-    },
-    qwen: {
-      apiKey: process.env.VIBESTACK_LLM_API_KEY || '',
-      apiUrl: process.env.VIBESTACK_LLM_API_URL || '',
-      model: process.env.VIBESTACK_LLM_MODEL || '',
-      fallbackModels: process.env.VIBESTACK_LLM_MODEL_FALLBACKS || '',
-      provider: 'qwen',
-    },
-    openai: {
-      apiKey: process.env.OPENAI_API_KEY || '',
-      apiUrl: process.env.OPENAI_API_URL || '',
-      model: process.env.OPENAI_MODEL || '',
-      fallbackModels: process.env.OPENAI_MODEL_FALLBACKS || '',
-      provider: 'openai',
-    },
-  };
-
-  const selected = providerConfigs[provider] || providerConfigs.primary;
-  const apiKey = selected.apiKey || process.env.VIBESTACK_LLM_API_KEY || process.env.OPENAI_API_KEY || '';
-  const apiUrl = selected.apiUrl || process.env.VIBESTACK_LLM_API_URL || process.env.OPENAI_API_URL || '';
-  const model = selected.model || process.env.VIBESTACK_LLM_MODEL || process.env.OPENAI_MODEL || '';
-  const fallbackModels = parseFallbackModels(selected.fallbackModels);
-
-  return {
-    provider: selected.provider,
-    apiKey,
-    apiUrl: normalizeApiUrl(apiUrl),
-    model,
-    modelCandidates: buildModelCandidates(selected.provider, model, fallbackModels),
-    enabled: Boolean(apiKey && apiUrl && model),
-  };
+  const provider = normalizeProviderName(process.env.VIBESTACK_LLM_PROVIDER || 'primary');
+  if (isPluginProvider(provider)) {
+    return buildPluginProviderConfig(provider);
+  }
+  return buildOpenAICompatibleConfig(provider);
 }
 
 export function isLLMConfigured() {
@@ -78,6 +43,7 @@ export function getLLMRuntimeInfo() {
   const config = getConfig();
   return {
     provider: config.provider,
+    adapter: config.adapter,
     model: config.model,
     modelCandidates: config.modelCandidates || [],
     apiUrl: config.apiUrl,
@@ -115,7 +81,24 @@ export async function assistQueryParsing(rawQuery, ruleParsed = {}) {
     },
   });
 
-  const result = await requestJson(system, user);
+  const result = await requestJson(system, user, {
+    taskType: 'query_parsing',
+    input: { rawQuery, ruleParsed },
+    outputSchema: {
+      searchQueries: ['string'],
+      inferredStage: 'prototype|growth|unknown',
+      inferredLanguages: ['string'],
+      inferredQualities: ['string'],
+      inferredDomains: ['string'],
+      inferredComponents: ['string'],
+      inferredPainPoints: ['string'],
+      inferredDeployment: ['string'],
+      inferredCompliance: ['string'],
+      inferredCapabilities: ['string'],
+      confidence: 0.0,
+      notes: 'string',
+    },
+  });
   if (!result || !Array.isArray(result.searchQueries)) return null;
 
   return {
@@ -174,7 +157,19 @@ export async function assistRepositoryRerank({ rawQuery, parsedQuery, repos }) {
     },
   });
 
-  const result = await requestJson(system, user);
+  const result = await requestJson(system, user, {
+    taskType: 'repository_rerank',
+    input: { rawQuery, parsedQuery, repos: compactRepos },
+    outputSchema: {
+      adjustments: [
+        {
+          full_name: 'string',
+          boost: 0.0,
+          reason: 'string',
+        },
+      ],
+    },
+  });
   if (!result || !Array.isArray(result.adjustments)) return null;
 
   const normalized = result.adjustments
@@ -209,12 +204,152 @@ export async function assistPromptGeneration({ startupIdea, variantName, stackSu
     },
   });
 
-  const result = await requestJson(system, user);
+  const result = await requestJson(system, user, {
+    taskType: 'prompt_generation',
+    input: { startupIdea, variantName, stackSummary, constraints },
+    outputSchema: {
+      prompt: 'string',
+      summary: 'string',
+    },
+  });
   if (!result?.prompt) return null;
 
   return {
     prompt: String(result.prompt).trim(),
     summary: String(result.summary || '').trim(),
+  };
+}
+
+const ALLOWED_SEMANTIC_QUESTION_IDS = [
+  'dashboard_mode',
+  'dashboard_focus',
+  'knowledge_base_mode',
+  'knowledge_core_capability',
+  'customer_service_entry',
+  'customer_service_handoff',
+  'customer_service_knowledge_source',
+  'customer_service_ticket_mode',
+  'delivery_stage',
+  'deployment_preference',
+  'builder_preference',
+  'governance_priority',
+];
+
+export async function assistSemanticFill({
+  rawQuery,
+  contextualQuery,
+  parsedQuery,
+  uiFilters,
+  entrepreneurProfile,
+  clarificationAnswers,
+}) {
+  if (!isLLMConfigured()) return null;
+
+  const system = buildSystemPrompt([
+    '任务：补全用户需求的语义槽位，供后端筛选、排序和自然追问使用。',
+    'explicitSlots 只放用户明确说过的信息；inferredSlots 只放高概率推断，且要简短 rationale。',
+    '如果仍缺关键决策信息，只输出 missingQuestionIds，并且必须从 allowedQuestionIds 中选择。',
+    '不要臆造技术栈，不要把低置信度猜测写成 explicit。',
+    '中文输入就返回中文 label、displayValue、summary、rationale。',
+  ].join(' '));
+
+  const user = JSON.stringify({
+    task: 'Fill semantic slots for a startup-tech-stack requirement.',
+    rawQuery,
+    contextualQuery,
+    parsedQuery,
+    uiFilters,
+    entrepreneurProfile,
+    clarificationAnswers,
+    allowedQuestionIds: ALLOWED_SEMANTIC_QUESTION_IDS,
+    outputSchema: {
+      summary: 'string',
+      explicitSlots: [
+        {
+          field: 'string',
+          label: 'string',
+          value: 'string',
+          displayValue: 'string',
+          source: 'explicit',
+          confidence: 0.0,
+        },
+      ],
+      inferredSlots: [
+        {
+          field: 'string',
+          label: 'string',
+          value: 'string',
+          displayValue: 'string',
+          source: 'inferred',
+          confidence: 0.0,
+          rationale: 'string',
+        },
+      ],
+      missingQuestionIds: ['string'],
+      overallIntent: {
+        primaryScenario: 'string',
+        integrationMode: 'string',
+        userSkillLevel: 'string',
+        solutionShape: 'string',
+      },
+      confidence: 0.0,
+    },
+  });
+
+  const result = await requestJson(system, user, {
+    taskType: 'semantic_fill',
+    input: {
+      rawQuery,
+      contextualQuery,
+      parsedQuery,
+      uiFilters,
+      entrepreneurProfile,
+      clarificationAnswers,
+      allowedQuestionIds: ALLOWED_SEMANTIC_QUESTION_IDS,
+    },
+    outputSchema: {
+      summary: 'string',
+      explicitSlots: [
+        {
+          field: 'string',
+          label: 'string',
+          value: 'string',
+          displayValue: 'string',
+          source: 'explicit',
+          confidence: 0.0,
+        },
+      ],
+      inferredSlots: [
+        {
+          field: 'string',
+          label: 'string',
+          value: 'string',
+          displayValue: 'string',
+          source: 'inferred',
+          confidence: 0.0,
+          rationale: 'string',
+        },
+      ],
+      missingQuestionIds: ['string'],
+      overallIntent: {
+        primaryScenario: 'string',
+        integrationMode: 'string',
+        userSkillLevel: 'string',
+        solutionShape: 'string',
+      },
+      confidence: 0.0,
+    },
+  });
+
+  if (!result) return null;
+
+  return {
+    summary: String(result.summary || '').trim(),
+    explicitSlots: normalizeSemanticSlots(result.explicitSlots, 'explicit'),
+    inferredSlots: normalizeSemanticSlots(result.inferredSlots, 'inferred'),
+    missingQuestionIds: normalizeSemanticQuestionIds(result.missingQuestionIds),
+    overallIntent: normalizeSemanticIntent(result.overallIntent),
+    confidence: normalizeConfidence(result.confidence),
   };
 }
 
@@ -248,7 +383,27 @@ export async function assistRecommendationNarrative({ rawQuery, entrepreneurProf
     },
   });
 
-  const result = await requestJson(system, user);
+  const result = await requestJson(system, user, {
+    taskType: 'recommendation_narrative',
+    input: {
+      rawQuery,
+      entrepreneurProfile,
+      repo: {
+        fullName: repo?.full_name || repo?.name || '',
+        language: repo?.language || '',
+        license: repo?.license?.spdx_id || '',
+        stars: repo?.stargazers_count || 0,
+        description: repo?.description || '',
+      },
+      summary,
+    },
+    outputSchema: {
+      whyItFits: 'string',
+      teamFit: 'string',
+      deliveryCost: 'string',
+      watchouts: 'string',
+    },
+  });
   if (!result) return null;
 
   return {
@@ -281,7 +436,15 @@ export async function assistQueryRefinement({ rawQuery, contextualQuery, parsedQ
     },
   });
 
-  const result = await requestJson(system, user);
+  const result = await requestJson(system, user, {
+    taskType: 'query_refinement',
+    input: { rawQuery, contextualQuery, parsedQuery, uiFilters },
+    outputSchema: {
+      refinedQuery: 'string',
+      summary: 'string',
+      suggestions: ['string'],
+    },
+  });
   if (!result?.refinedQuery) return null;
 
   return {
@@ -291,14 +454,37 @@ export async function assistQueryRefinement({ rawQuery, contextualQuery, parsedQ
   };
 }
 
-async function requestJson(systemPrompt, userPrompt) {
+async function requestJson(systemPrompt, userPrompt, requestMeta = {}) {
   const config = getConfig();
   if (!config.enabled) return null;
   if (Date.now() < llmCooldownUntil) return null;
-  const cacheKey = `${config.provider}::${config.modelCandidates.join('|')}::${systemPrompt}::${userPrompt}`;
+  const cacheKey = [
+    config.provider,
+    config.adapter,
+    config.apiUrl,
+    config.modelCandidates.join('|'),
+    requestMeta.taskType || 'generic',
+    systemPrompt,
+    userPrompt,
+  ].join('::');
   const cached = getCache(cacheKey);
   if (cached) return cached;
 
+  try {
+    const parsed = config.adapter === 'nlp-plugin'
+      ? await requestJsonViaPlugin(config, { systemPrompt, userPrompt, requestMeta })
+      : await requestJsonViaOpenAICompatible(config, { systemPrompt, userPrompt });
+    if (parsed) {
+      setCache(cacheKey, parsed);
+      return parsed;
+    }
+  } catch (err) {
+    logLLMWarning(err?.message || err);
+  }
+  return null;
+}
+
+async function requestJsonViaOpenAICompatible(config, { systemPrompt, userPrompt }) {
   let lastError = null;
 
   for (const modelName of config.modelCandidates) {
@@ -308,18 +494,8 @@ async function requestJson(systemPrompt, userPrompt) {
     try {
       const response = await fetch(config.apiUrl, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${config.apiKey}`,
-        },
-        body: JSON.stringify({
-          model: modelName,
-          temperature: 0.1,
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt },
-          ],
-        }),
+        headers: buildRequestHeaders(config),
+        body: JSON.stringify(buildOpenAICompatiblePayload(config, modelName, systemPrompt, userPrompt)),
         signal: controller.signal,
       });
 
@@ -328,34 +504,70 @@ async function requestJson(systemPrompt, userPrompt) {
         if (response.status === 429) {
           llmCooldownUntil = Date.now() + (5 * 60 * 1000);
         }
-        lastError = `model=${modelName} status=${response.status} body=${errorText}`;
+        lastError = `provider=${config.provider} model=${modelName} status=${response.status} body=${errorText}`;
         continue;
       }
 
       const data = await response.json();
       const content = extractContentFromResponse(data);
       if (!content) {
-        lastError = `model=${modelName} returned empty content`;
+        lastError = `provider=${config.provider} model=${modelName} returned empty content`;
         continue;
       }
 
       const parsed = extractJson(content);
-      if (parsed) {
-        setCache(cacheKey, parsed);
-        return parsed;
-      }
-      lastError = `model=${modelName} returned non-json content`;
+      if (parsed) return parsed;
+      lastError = `provider=${config.provider} model=${modelName} returned non-json content`;
     } catch (err) {
-      lastError = `model=${modelName} failed: ${err?.message || err}`;
+      lastError = `provider=${config.provider} model=${modelName} failed: ${err?.message || err}`;
     } finally {
       clearTimeout(timeout);
     }
   }
 
-  if (lastError) {
-    logLLMWarning(lastError);
-  }
+  if (lastError) throw new Error(lastError);
   return null;
+}
+
+async function requestJsonViaPlugin(config, { systemPrompt, userPrompt, requestMeta = {} }) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(config.apiUrl, {
+      method: 'POST',
+      headers: buildRequestHeaders(config),
+      body: JSON.stringify({
+        taskType: requestMeta.taskType || 'generic',
+        systemPrompt,
+        userPrompt,
+        input: requestMeta.input || null,
+        outputSchema: requestMeta.outputSchema || null,
+        responseFormat: 'json',
+        model: config.model || null,
+        meta: {
+          product: 'vibestack',
+          provider: config.provider,
+        },
+      }),
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      const errorText = await safeReadText(response);
+      if (response.status === 429) {
+        llmCooldownUntil = Date.now() + (5 * 60 * 1000);
+      }
+      throw new Error(`provider=${config.provider} status=${response.status} body=${errorText}`);
+    }
+
+    const data = await response.json();
+    const parsed = extractPluginJson(data);
+    if (parsed) return parsed;
+    throw new Error(`provider=${config.provider} returned non-json content`);
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function extractContentFromResponse(data) {
@@ -414,6 +626,56 @@ function ensureArray(value) {
     : [];
 }
 
+function normalizeSemanticSlots(value, fallbackSource = 'inferred') {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set();
+  return value
+    .map(item => {
+      if (!item || typeof item !== 'object') return null;
+      const field = String(item.field || '').trim();
+      const slotValue = String(item.value || '').trim();
+      if (!field || !slotValue) return null;
+      return {
+        field,
+        label: String(item.label || field).trim(),
+        value: slotValue,
+        displayValue: String(item.displayValue || slotValue).trim(),
+        source: String(item.source || fallbackSource).trim() || fallbackSource,
+        confidence: normalizeConfidence(item.confidence),
+        rationale: String(item.rationale || '').trim(),
+      };
+    })
+    .filter(Boolean)
+    .filter(item => {
+      const key = `${item.field}::${item.value}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
+function normalizeSemanticQuestionIds(value) {
+  return ensureArray(value).filter(item => ALLOWED_SEMANTIC_QUESTION_IDS.includes(item));
+}
+
+function normalizeSemanticIntent(value) {
+  if (!isPlainObject(value)) {
+    return {
+      primaryScenario: '',
+      integrationMode: '',
+      userSkillLevel: '',
+      solutionShape: '',
+    };
+  }
+
+  return {
+    primaryScenario: String(value.primaryScenario || '').trim(),
+    integrationMode: String(value.integrationMode || '').trim(),
+    userSkillLevel: String(value.userSkillLevel || '').trim(),
+    solutionShape: String(value.solutionShape || '').trim(),
+  };
+}
+
 function normalizeEnum(value, allowed, fallback) {
   const normalized = String(value || '').trim().toLowerCase();
   return allowed.includes(normalized) ? normalized : fallback;
@@ -423,6 +685,167 @@ function normalizeConfidence(value) {
   const num = Number(value);
   if (Number.isNaN(num)) return null;
   return clamp(Math.round(num * 100) / 100, 0, 1);
+}
+
+function normalizeProviderName(value) {
+  return String(value || '').trim().toLowerCase() || 'primary';
+}
+
+function isPluginProvider(provider) {
+  return ['nlp-plugin', 'plugin', 'custom-json', 'http-plugin'].includes(provider);
+}
+
+function buildOpenAICompatibleConfig(provider) {
+  const providerConfigs = {
+    primary: {
+      apiKey: process.env.VIBESTACK_LLM_API_KEY || '',
+      apiUrl: process.env.VIBESTACK_LLM_API_URL || '',
+      model: process.env.VIBESTACK_LLM_MODEL || '',
+      fallbackModels: process.env.VIBESTACK_LLM_MODEL_FALLBACKS || '',
+      provider: 'primary',
+    },
+    qwen: {
+      apiKey: process.env.VIBESTACK_LLM_API_KEY || '',
+      apiUrl: process.env.VIBESTACK_LLM_API_URL || '',
+      model: process.env.VIBESTACK_LLM_MODEL || '',
+      fallbackModels: process.env.VIBESTACK_LLM_MODEL_FALLBACKS || '',
+      provider: 'qwen',
+    },
+    openai: {
+      apiKey: process.env.OPENAI_API_KEY || '',
+      apiUrl: process.env.OPENAI_API_URL || '',
+      model: process.env.OPENAI_MODEL || '',
+      fallbackModels: process.env.OPENAI_MODEL_FALLBACKS || '',
+      provider: 'openai',
+    },
+    'openai-compatible': {
+      apiKey: process.env.VIBESTACK_LLM_API_KEY || process.env.OPENAI_API_KEY || '',
+      apiUrl: process.env.VIBESTACK_LLM_API_URL || process.env.OPENAI_API_URL || '',
+      model: process.env.VIBESTACK_LLM_MODEL || process.env.OPENAI_MODEL || '',
+      fallbackModels: process.env.VIBESTACK_LLM_MODEL_FALLBACKS || process.env.OPENAI_MODEL_FALLBACKS || '',
+      provider: 'openai-compatible',
+    },
+  };
+
+  const selected = providerConfigs[provider] || providerConfigs.primary;
+  const apiKey = selected.apiKey || process.env.VIBESTACK_LLM_API_KEY || process.env.OPENAI_API_KEY || '';
+  const apiUrl = selected.apiUrl || process.env.VIBESTACK_LLM_API_URL || process.env.OPENAI_API_URL || '';
+  const model = selected.model || process.env.VIBESTACK_LLM_MODEL || process.env.OPENAI_MODEL || '';
+  const fallbackModels = parseFallbackModels(selected.fallbackModels);
+
+  return {
+    provider: selected.provider,
+    adapter: 'openai-compatible',
+    apiKey,
+    apiUrl: normalizeApiUrl(apiUrl),
+    model,
+    modelCandidates: buildModelCandidates(selected.provider, model, fallbackModels),
+    authMode: apiKey ? 'bearer' : 'none',
+    enabled: Boolean(apiUrl && model),
+  };
+}
+
+function buildPluginProviderConfig(provider) {
+  const apiUrl = normalizePluginUrl(
+    process.env.VIBESTACK_NLP_PLUGIN_URL ||
+    process.env.VIBESTACK_LLM_API_URL ||
+    '',
+  );
+  const apiKey = process.env.VIBESTACK_NLP_PLUGIN_API_KEY || process.env.VIBESTACK_LLM_API_KEY || '';
+  const model = process.env.VIBESTACK_NLP_PLUGIN_MODEL || process.env.VIBESTACK_LLM_MODEL || '';
+  const authMode = normalizePluginAuthMode(
+    process.env.VIBESTACK_NLP_PLUGIN_AUTH_MODE || (apiKey ? 'bearer' : 'none'),
+  );
+
+  return {
+    provider,
+    adapter: 'nlp-plugin',
+    apiKey,
+    apiUrl,
+    model,
+    modelCandidates: model ? [model] : [],
+    authMode,
+    enabled: Boolean(apiUrl),
+  };
+}
+
+function buildRequestHeaders(config) {
+  const headers = {
+    'Content-Type': 'application/json',
+  };
+
+  if (!config.apiKey || config.authMode === 'none') {
+    return headers;
+  }
+
+  if (config.authMode === 'x-api-key') {
+    headers['x-api-key'] = config.apiKey;
+    return headers;
+  }
+
+  headers.Authorization = `Bearer ${config.apiKey}`;
+  return headers;
+}
+
+function buildOpenAICompatiblePayload(config, modelName, systemPrompt, userPrompt) {
+  if (/\/responses$/i.test(config.apiUrl)) {
+    return {
+      model: modelName,
+      temperature: 0.1,
+      input: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt },
+      ],
+    };
+  }
+
+  return {
+    model: modelName,
+    temperature: 0.1,
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt },
+    ],
+  };
+}
+
+function extractPluginJson(data) {
+  const directCandidates = [
+    data?.result,
+    data?.data,
+    data?.output,
+    data?.json,
+    data?.content,
+  ];
+
+  for (const candidate of directCandidates) {
+    const parsed = parseJsonCandidate(candidate);
+    if (parsed) return parsed;
+  }
+
+  if (isPlainObject(data) && !Array.isArray(data) && !data?.choices && !data?.output_text) {
+    return data;
+  }
+
+  const content = extractContentFromResponse(data);
+  return content ? extractJson(content) : null;
+}
+
+function parseJsonCandidate(candidate) {
+  if (!candidate) return null;
+  if (isPlainObject(candidate)) return candidate;
+  if (typeof candidate === 'string') {
+    try {
+      return extractJson(candidate);
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+function isPlainObject(value) {
+  return Object.prototype.toString.call(value) === '[object Object]';
 }
 
 function clamp(value, min, max) {
@@ -460,6 +883,16 @@ function normalizeApiUrl(apiUrl) {
     return `${normalized}/chat/completions`;
   }
   return normalized;
+}
+
+function normalizePluginUrl(apiUrl) {
+  return String(apiUrl || '').trim().replace(/\/+$/, '');
+}
+
+function normalizePluginAuthMode(value) {
+  const normalized = String(value || '').trim().toLowerCase();
+  if (['bearer', 'x-api-key', 'none'].includes(normalized)) return normalized;
+  return 'bearer';
 }
 
 function parseFallbackModels(value) {

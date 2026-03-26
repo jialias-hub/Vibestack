@@ -6,8 +6,9 @@ const bodyParser = require('body-parser');
 const githubSearchTool = require('./plugins/github_search');
 const projectEvaluatorTool = require('./plugins/project_evaluator');
 const stackComposerTool = require('./plugins/stack_composer');
-const legacyLLMBridge = require('./bridges/legacy-llm');
+const algorithmProvider = require('./lib/providers/vibestack-algorithm-provider');
 const candidateStore = require('./lib/candidate-store');
+const { runEntrepreneurStackWorkflow } = require('./lib/workflow/entrepreneur-stack-workflow');
 
 const app = express();
 app.use((req, res, next) => {
@@ -30,7 +31,7 @@ app.get('/health', (req, res) => {
 
 app.get('/api/llm-config', async (req, res) => {
   try {
-    const runtime = await legacyLLMBridge.getLLMRuntimeInfo();
+    const runtime = await algorithmProvider.getRuntimeInfo();
     return res.json({
       ok: true,
       ...runtime,
@@ -50,7 +51,7 @@ app.post('/api/recommend', async (req, res) => {
       return res.status(400).json({ error: 'query is required' });
     }
 
-    const result = await legacyLLMBridge.recommendStack(query, {
+    const result = await algorithmProvider.recommendProjects(query, {
       limit: body.limit,
       enableLLM: body.enableLLM !== false,
       uiFilters: body.uiFilters || {},
@@ -75,7 +76,7 @@ app.post('/api/refine-query', async (req, res) => {
       return res.status(400).json({ error: 'query is required' });
     }
 
-    const result = await legacyLLMBridge.refineSearchQuery(query, {
+    const result = await algorithmProvider.refineRequirement(query, {
       enableLLM: body.enableLLM !== false,
       uiFilters: body.uiFilters || {},
       entrepreneurProfile: body.entrepreneurProfile || {},
@@ -84,6 +85,41 @@ app.post('/api/refine-query', async (req, res) => {
     return res.json(result);
   } catch (err) {
     console.error('refine-query api error:', err);
+    return res.status(500).json({ error: String(err?.message || err) });
+  }
+});
+
+app.post('/api/v2/entrepreneur-stack', async (req, res) => {
+  try {
+    const {
+      requirement,
+      enableLLM = true,
+      uiFilters = {},
+      entrepreneurProfile = {},
+      clarificationAnswers = {},
+      continueWhenClarificationNeeded = false,
+      limit = 12,
+      searchMode = 'stack',
+    } = req.body || {};
+
+    if (!requirement) {
+      return res.status(400).json({ error: 'requirement is required' });
+    }
+
+    const result = await runEntrepreneurStackWorkflow({
+      requirement,
+      enableLLM,
+      uiFilters,
+      entrepreneurProfile,
+      clarificationAnswers,
+      continueWhenClarificationNeeded,
+      limit,
+      searchMode,
+    });
+
+    return res.json(result);
+  } catch (err) {
+    console.error('entrepreneur-stack api error:', err);
     return res.status(500).json({ error: String(err?.message || err) });
   }
 });
@@ -97,7 +133,7 @@ app.post('/api/prompt', async (req, res) => {
       return res.status(400).json({ error: 'startupIdea is required' });
     }
 
-    const result = await legacyLLMBridge.generateVibePrompt({
+    const result = await algorithmProvider.generatePrompt({
       startupIdea,
       variantName: body.variantName || 'standard',
       stack: body.stack || {},
@@ -125,7 +161,7 @@ app.post('/api/repo', async (req, res) => {
       return res.status(400).json({ error: 'fullName is required, format owner/repo' });
     }
 
-    const result = await legacyLLMBridge.getRepoBundle({
+    const result = await algorithmProvider.getRepoBundle({
       fullName,
       startupIdea: String(body.startupIdea || '').trim(),
       parsedQuery: body.parsedQuery || null,
@@ -141,7 +177,7 @@ app.post('/api/repo', async (req, res) => {
 app.post('/api/repo-analyze', async (req, res) => {
   try {
     const body = req.body || {};
-    const result = await legacyLLMBridge.analyzeRepoInput({
+    const result = await algorithmProvider.analyzeRepoInput({
       repoUrl: String(body.repoUrl || '').trim(),
       fullName: String(body.fullName || '').trim(),
       startupIdea: String(body.startupIdea || '').trim(),
@@ -205,37 +241,29 @@ app.post('/api/v1/vibestack', async (req, res) => {
   try {
     const {
       requirement,
-      minStars = 100,
-      daysActive = 180,
-      licenses = ['mit', 'apache-2.0'],
+      searchMode = 'feature',
+      enableLLM = true,
+      uiFilters = {},
+      entrepreneurProfile = {},
     } = req.body || {};
 
     if (!requirement) {
       return res.status(400).json({ error: 'requirement is required' });
     }
 
-    const searchResult = await githubSearchTool.execute(
-      requirement,
-      minStars,
-      daysActive,
-      licenses,
-    );
+    const semanticResult = await runSemanticRecommendation(requirement, {
+      limit: 12,
+      enableLLM,
+      uiFilters,
+      entrepreneurProfile,
+      searchMode,
+    });
 
-    if (!searchResult?.success) {
-      return res.status(500).json({ error: searchResult?.error || 'search failed' });
+    if (semanticResult?.contentSafetyViolation) {
+      return res.status(400).json({ error: semanticResult.violationReason || '请求触发内容安全校验' });
     }
 
-    const evaluated = await projectEvaluatorTool.execute(searchResult.projects || []);
-    const composed = await stackComposerTool.execute(evaluated, requirement);
-
-    return res.json({
-      success: true,
-      requirement,
-      projects: evaluated.slice(0, 3),
-      techStack: composed.techStack,
-      vibePrompt: composed.vibePrompt,
-      deploymentSteps: composed.deploymentSteps,
-    });
+    return res.json(buildLegacyPipelinePayload(requirement, semanticResult));
   } catch (err) {
     console.error('vibestack api error:', err);
     return res.status(500).json({ error: String(err?.message || err) });
@@ -292,34 +320,59 @@ app.post('/api/v1/tool-exec', async (req, res) => {
     if (tool === 'vibestack_pipeline') {
       const {
         requirement,
-        min_stars,
-        days_active,
-        minStars,
-        daysActive,
-        licenses,
+        enableLLM = true,
+        uiFilters = {},
+        entrepreneurProfile = {},
+        searchMode = 'feature',
       } = params || {};
 
-      const searchResult = await githubSearchTool.execute(
-        requirement,
-        min_stars ?? minStars ?? 100,
-        days_active ?? daysActive ?? 180,
-        licenses ?? ['mit', 'apache-2.0'],
-      );
-
-      if (!searchResult?.success) {
-        return res.status(500).json({ error: searchResult?.error || 'search failed' });
+      if (!requirement) {
+        return res.status(400).json({ error: 'requirement is required' });
       }
 
-      const evaluated = await projectEvaluatorTool.execute(searchResult.projects || []);
-      const composed = await stackComposerTool.execute(evaluated, requirement || '');
-
-      return res.json({
-        success: true,
-        projects: evaluated.slice(0, 3),
-        techStack: composed.techStack,
-        vibePrompt: composed.vibePrompt,
-        deploymentSteps: composed.deploymentSteps,
+      const semanticResult = await runSemanticRecommendation(requirement, {
+        limit: 12,
+        enableLLM,
+        uiFilters,
+        entrepreneurProfile,
+        searchMode,
       });
+
+      if (semanticResult?.contentSafetyViolation) {
+        return res.status(400).json({ error: semanticResult.violationReason || '请求触发内容安全校验' });
+      }
+
+      return res.json(buildLegacyPipelinePayload(requirement, semanticResult));
+    }
+
+    if (tool === 'vibestack_workflow') {
+      const {
+        requirement,
+        enableLLM = true,
+        uiFilters = {},
+        entrepreneurProfile = {},
+        clarificationAnswers = {},
+        continueWhenClarificationNeeded = false,
+        limit = 12,
+        searchMode = 'stack',
+      } = params || {};
+
+      if (!requirement) {
+        return res.status(400).json({ error: 'requirement is required' });
+      }
+
+      const result = await runEntrepreneurStackWorkflow({
+        requirement,
+        enableLLM,
+        uiFilters,
+        entrepreneurProfile,
+        clarificationAnswers,
+        continueWhenClarificationNeeded,
+        limit,
+        searchMode,
+      });
+
+      return res.json(result);
     }
 
     return res.status(400).json({ error: `unsupported tool: ${tool}` });
@@ -334,3 +387,78 @@ const HOST = process.env.HOST || '127.0.0.1';
 app.listen(PORT, HOST, () => {
   console.log(`tool-exec server listening on http://${HOST}:${PORT}`);
 });
+
+async function runSemanticRecommendation(requirement, options = {}) {
+  return legacyLLMBridge.recommendStack(requirement, {
+    limit: options.limit || 12,
+    enableLLM: options.enableLLM !== false,
+    uiFilters: options.uiFilters || {},
+    entrepreneurProfile: options.entrepreneurProfile || {},
+    searchMode: options.searchMode || 'feature',
+  });
+}
+
+function buildLegacyPipelinePayload(requirement, semanticResult = {}) {
+  const repos = Array.isArray(semanticResult.repos) ? semanticResult.repos : [];
+  const projects = repos.slice(0, 3).map(normalizeSemanticProject);
+  const standardPrompt =
+    semanticResult?.prompts?.standard?.vibeCodingPrompt?.content ||
+    semanticResult?.prompts?.standard?.prompt ||
+    semanticResult?.prompts?.lean?.vibeCodingPrompt?.content ||
+    semanticResult?.prompts?.lean?.prompt ||
+    '';
+  const techStack =
+    semanticResult?.composition?.summary ||
+    formatSemanticTechStack(semanticResult?.composition?.stackVariants?.standard) ||
+    '暂无可用技术栈组合';
+
+  return {
+    success: true,
+    source: 'semantic_recommend',
+    requirement,
+    projects,
+    techStack,
+    vibePrompt: standardPrompt,
+    deploymentSteps: [
+      '1. 先确认知识库/问答/权限等核心能力是否齐全',
+      '2. 选择最匹配的开源项目并验证部署方式',
+      '3. 用推荐 Prompt 生成接入层与配置代码',
+      '4. 联调搜索、权限、知识导入与回答链路',
+    ],
+    parsed: semanticResult.parsed || null,
+    search: semanticResult.search || null,
+    rawRecommendation: semanticResult,
+  };
+}
+
+function normalizeSemanticProject(item = {}) {
+  const repo = item.repo || {};
+  const risks = Array.isArray(item.risks) && item.risks.length > 0
+    ? item.risks.map(risk => risk.label || risk.message || risk.title).filter(Boolean).join('；')
+    : '无';
+
+  return {
+    name: repo.full_name || repo.name || '未知项目',
+    url: repo.html_url || '#',
+    description: repo.description || '',
+    stars: Number(repo.stargazers_count || 0),
+    language: repo.language || 'Unknown',
+    license: repo.license?.spdx_id || '未声明',
+    totalScore: Number(item.score?.total || 0).toFixed(1),
+    risks,
+    tags: item.tags || {},
+  };
+}
+
+function formatSemanticTechStack(stack = {}) {
+  const lines = Object.entries(stack || {})
+    .map(([category, item]) => {
+      const repo = item?.repo || {};
+      const label = repo.full_name || repo.name;
+      if (!label) return null;
+      return `${category}: ${label}${repo.language ? ` (${repo.language})` : ''}`;
+    })
+    .filter(Boolean);
+
+  return lines.length > 0 ? lines.join('\n') : '';
+}
