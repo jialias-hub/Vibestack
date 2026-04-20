@@ -1,6 +1,6 @@
 {
   "taskId": "task_355",
-  "generatedAt": "2026-04-20T02:11:31.262Z",
+  "generatedAt": "2026-04-20T03:03:16.075Z",
   "environment": {
     "deliveryMode": "fast_candidate",
     "llmProvider": null,
@@ -10,7 +10,7 @@
     "firstDraftProvider": "openai-compatible",
     "firstDraftApiUrlConfigured": true,
     "firstDraftApiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
-    "firstDraftModel": "deepseek-v3-2-251201",
+    "firstDraftModel": "doubao-seed-character-251128",
     "firstDraftApiKeyRedacted": "3817***02ea",
     "repairProvider": "openai-compatible",
     "repairApiUrlConfigured": true,
@@ -19,17 +19,17 @@
     "repairApiKeyRedacted": "3817***02ea"
   },
   "sourceMaterialsReviewed": {
-    "task342Result": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test-results/task-342-dismissal-structured-plan-bridge-real-validation.json",
-    "task354Test": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test/task-354-dismissal-lightweight-first-draft-prompt.test.js",
-    "task351Test": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test/task-351-dismissal-speech-skeleton.test.js",
-    "task349Test": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test/task-349-dismissal-scene-speech-and-weather-fit.test.js",
-    "task345Test": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test/task-345-dismissal-guardrailed-creative-expression.test.js",
-    "task341Test": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test/task-341-dismissal-compiled-task-plan-bridge.test.js",
-    "task339Test": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test/task-339-dismissal-structured-generation-task-plan.test.js",
-    "requestCompiler": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/request-compiler.js",
-    "schoolPackRequestArtifacts": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/modules/dpf/school-pack-request-artifacts.js",
-    "llmNodeRouter": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/modules/tr/llm-node-router.js",
-    "llmHandoffBuilder": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/modules/tr/llm-handoff-builder.js"
+    "task342Result": "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-342-dismissal-structured-plan-bridge-real-validation.json",
+    "task354Test": "/Users/rick/.codex/worktrees/tad-os-runtime/test/task-354-dismissal-lightweight-first-draft-prompt.test.js",
+    "task351Test": "/Users/rick/.codex/worktrees/tad-os-runtime/test/task-351-dismissal-speech-skeleton.test.js",
+    "task349Test": "/Users/rick/.codex/worktrees/tad-os-runtime/test/task-349-dismissal-scene-speech-and-weather-fit.test.js",
+    "task345Test": "/Users/rick/.codex/worktrees/tad-os-runtime/test/task-345-dismissal-guardrailed-creative-expression.test.js",
+    "task341Test": "/Users/rick/.codex/worktrees/tad-os-runtime/test/task-341-dismissal-compiled-task-plan-bridge.test.js",
+    "task339Test": "/Users/rick/.codex/worktrees/tad-os-runtime/test/task-339-dismissal-structured-generation-task-plan.test.js",
+    "requestCompiler": "/Users/rick/.codex/worktrees/tad-os-runtime/packs/school-safety/request-compiler.js",
+    "schoolPackRequestArtifacts": "/Users/rick/.codex/worktrees/tad-os-runtime/modules/dpf/school-pack-request-artifacts.js",
+    "llmNodeRouter": "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr/llm-node-router.js",
+    "llmHandoffBuilder": "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr/llm-handoff-builder.js"
   },
   "task342Baseline": {
     "present": true,
@@ -126,12 +126,12 @@
   "probe": {
     "provider": "openai-compatible",
     "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
-    "modelName": "deepseek-v3-2-251201",
+    "modelName": "doubao-seed-character-251128",
     "providerInvoked": true,
     "transportInvoked": true,
     "httpStatus": 200,
     "responsePattern": "chat_completions",
-    "contentLength": 50,
+    "contentLength": 44,
     "firstDraftNonEmpty": true,
     "rawFailureClass": null,
     "mappedFailureClass": null,
@@ -1708,15 +1708,15 @@
           "providerErrorCategory": null,
           "providerErrorCode": null,
           "httpStatus": 200,
-          "contentLength": 128,
+          "contentLength": 114,
           "nonEmptyContent": true,
-          "frontendTotalElapsedMs": 3848,
-          "providerElapsedMs": 3846,
+          "frontendTotalElapsedMs": 1808,
+          "providerElapsedMs": 1804,
           "requestConfigSummary": {
             "provider": "openai-compatible",
             "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
-            "model": "deepseek-v3-2-251201",
-            "modelName": "deepseek-v3-2-251201",
+            "model": "doubao-seed-character-251128",
+            "modelName": "doubao-seed-character-251128",
             "timeoutMs": 10000,
             "maxTokens": 520,
             "modelRoutingRole": "tr_realtime_model",
@@ -1725,7 +1725,7 @@
           },
           "provider": "openai-compatible",
           "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
-          "modelName": "deepseek-v3-2-251201",
+          "modelName": "doubao-seed-character-251128",
           "modelRoutingRole": "tr_realtime_model",
           "responsePattern": "chat_completions",
           "coercedDraftOutput": true,
@@ -1836,10 +1836,10 @@
               "stageId": "compose_direct",
               "mode": "short_direct",
               "provider": "openai-compatible",
-              "modelName": "deepseek-v3-2-251201",
+              "modelName": "doubao-seed-character-251128",
               "modelRoutingRole": "tr_realtime_model",
               "responsePattern": "chat_completions",
-              "elapsedMs": 3846,
+              "elapsedMs": 1804,
               "timeoutMs": 10000,
               "maxTokens": 520,
               "promptPayloadSizeLevel": "medium",
@@ -1880,7 +1880,7 @@
               "parentFacingTokenHitsInRepairPrompt": [],
               "parentFacingTokenHitPaths": [],
               "mappedFailureClass": null,
-              "contentLength": 128,
+              "contentLength": 114,
               "lightweightFirstDraftTaskBrief": true,
               "audienceMode": "student_oral",
               "audienceSource": "scene_bundle.audienceMode",
@@ -1890,12 +1890,13 @@
         },
         "draftCheck": {
           "status": "fail",
-          "issueCount": 5,
+          "issueCount": 6,
           "issueTypes": [
             "dismissal_title_format_missing",
             "title_format_invalid",
             "opening_missing",
             "safety_closure_missing",
+            "dismissal_content_too_thin",
             "parent_group_tone_weak"
           ],
           "issues": [
@@ -1941,6 +1942,16 @@
             },
             {
               "issueId": "issue_0005",
+              "issueType": "dismissal_content_too_thin",
+              "severity": "P3",
+              "summary": "用于直接发布的 1 分钟提醒不应过薄，正文一般应达到生产级表达密度。",
+              "linkedPointId": null,
+              "linkedSegmentId": null,
+              "linkedSegmentKind": null,
+              "targetPath": "submitted_draft.body"
+            },
+            {
+              "issueId": "issue_0006",
               "issueType": "parent_group_tone_weak",
               "severity": "P2",
               "summary": "家长群语气还不够自然，离可直接发布的老师提醒还有距离。",
@@ -1951,9 +1962,9 @@
             }
           ]
         },
-        "text": "{交通安全提醒}；同学们，放学路上要记住：走到路口先停一停，看清楚再过马路。到了接送点，要按约定好的路线走，别在校门口乱跑。走路的时候脚步要稳一点，别追跑，也别打闹。如果路上经过水边、人多的地方或者路口，更要放慢脚步，别扎堆。大家都要平平安安回家，明天见！",
-        "contentLength": 128,
-        "routeMatchesArkCharacter": false,
+        "text": "{交通安全提醒}；同学们，放学路上要注意安全。走到路口先停一停、看清楚再过。到了接送点按约定路线走，别在校门口乱跑。路上脚步稳一点，别追跑、别打闹。如果经过水边、低洼处或人多的路口，脚步放慢些，别追跑、别扎堆。一定要注意安全哦！",
+        "contentLength": 114,
+        "routeMatchesArkCharacter": true,
         "lightweightTaskBriefUsed": true
       },
       "repair": {
@@ -1966,7 +1977,7 @@
           "providerErrorCategory": null,
           "providerErrorCode": null,
           "httpStatus": null,
-          "contentLength": 172,
+          "contentLength": 158,
           "nonEmptyContent": true,
           "frontendTotalElapsedMs": null,
           "providerElapsedMs": null,
@@ -2093,8 +2104,8 @@
             }
           ]
         },
-        "text": "{交通安全提醒}\n{交通安全提醒}；同学们，放学路上要记住：走到路口先停一停，看清楚再过马路。到了接送点，要按约定好的路线走，别在校门口乱跑。走路的时候脚步要稳一点，别追跑，也别打闹。如果路上经过水边、人多的地方或者路口，更要放慢脚步，别扎堆。大家都要平平安安回家，明天见！",
-        "contentLength": 172,
+        "text": "{交通安全提醒}\n{交通安全提醒}；同学们，放学路上要注意安全。走到路口先停一停、看清楚再过。到了接送点按约定路线走，别在校门口乱跑。路上脚步稳一点，别追跑、别打闹。如果经过水边、低洼处或人多的路口，脚步放慢些，别追跑、别扎堆。一定要注意安全哦！",
+        "contentLength": 158,
         "usesLegacyPath": null
       },
       "delivery": {
@@ -2119,7 +2130,7 @@
           "productionReady": false,
           "deliveryTierExplanation": "当前内容可作为受控交付候选，但表达密度或发布结构仍未达到生产级。",
           "lengthStatus": "in_target_range",
-          "totalCount": 136,
+          "totalCount": 122,
           "watchItems": []
         },
         "productionFinisherApplied": true,
@@ -2132,8 +2143,8 @@
       },
       "finalBucket": "受控交付",
       "finalDraft": {
-        "text": "{交通安全提醒}\n{交通安全提醒}；同学们，放学路上要记住：走到路口先停一停，看清楚再过马路。到了接送点，要按约定好的路线走，别在校门口乱跑。走路的时候脚步要稳一点，别追跑，也别打闹。如果路上经过水边、人多的地方或者路口，更要放慢脚步，别扎堆。大家都要平平安安回家，明天见！",
-        "contentLength": 136
+        "text": "{交通安全提醒}\n{交通安全提醒}；同学们，放学路上要注意安全。走到路口先停一停、看清楚再过。到了接送点按约定路线走，别在校门口乱跑。路上脚步稳一点，别追跑、别打闹。如果经过水边、低洼处或人多的路口，脚步放慢些，别追跑、别扎堆。一定要注意安全哦！",
+        "contentLength": 122
       },
       "qualityChecks": {
         "hasGeneratedText": true,
@@ -2205,32 +2216,36 @@
       },
       "textQualityObservation": {
         "firstDraft": {
-          "textLength": 128,
+          "textLength": 114,
           "looksTeacherOralNotNotice": true,
           "mechanicalActionPointStitching": false,
           "ruleCompressionSentenceDetected": false,
           "naturalOralCadence": true,
           "sceneSenseVisible": true,
           "coreActionSemanticsCovered": false,
-          "visibleCoreActionCount": 0,
+          "visibleCoreActionCount": 1,
           "plannedCoreActionCount": 4,
-          "visibleCoreActions": [],
+          "visibleCoreActions": [
+            "到了接送点按约定路线走，别在校门口乱跑"
+          ],
           "parentFacingLeak": false,
-          "observation": "有学生口头提醒信号；有场景感；未见明显编号清单；规则压缩感不明显；未直接命中动作点原句"
+          "observation": "有学生口头提醒信号；有场景感；未见明显编号清单；规则压缩感不明显；可见动作点 1/4"
         },
         "finalDraft": {
-          "textLength": 136,
+          "textLength": 122,
           "looksTeacherOralNotNotice": true,
           "mechanicalActionPointStitching": false,
           "ruleCompressionSentenceDetected": false,
           "naturalOralCadence": true,
           "sceneSenseVisible": true,
           "coreActionSemanticsCovered": false,
-          "visibleCoreActionCount": 0,
+          "visibleCoreActionCount": 1,
           "plannedCoreActionCount": 4,
-          "visibleCoreActions": [],
+          "visibleCoreActions": [
+            "到了接送点按约定路线走，别在校门口乱跑"
+          ],
           "parentFacingLeak": false,
-          "observation": "有学生口头提醒信号；有场景感；未见明显编号清单；规则压缩感不明显；未直接命中动作点原句"
+          "observation": "有学生口头提醒信号；有场景感；未见明显编号清单；规则压缩感不明显；可见动作点 1/4"
         },
         "legacyTone": {
           "firstDraft": {
@@ -2254,10 +2269,9 @@
           "extraNotesDetected": false,
           "uncompiledActionPointDetected": false,
           "missingCompiledActionPoint": [
-            "traffic_safety.road_crossing_boundary",
-            "traffic_safety.pickup_route_order"
+            "traffic_safety.road_crossing_boundary"
           ],
-          "missingCompiledActionPointCount": 2,
+          "missingCompiledActionPointCount": 1,
           "audienceMismatch": false,
           "studentOralImplicitParentFacingDetected": false,
           "specificNewsOrAccidentDetected": false,
@@ -2279,10 +2293,9 @@
           "extraNotesDetected": false,
           "uncompiledActionPointDetected": false,
           "missingCompiledActionPoint": [
-            "traffic_safety.road_crossing_boundary",
-            "traffic_safety.pickup_route_order"
+            "traffic_safety.road_crossing_boundary"
           ],
-          "missingCompiledActionPointCount": 2,
+          "missingCompiledActionPointCount": 1,
           "audienceMismatch": false,
           "studentOralImplicitParentFacingDetected": false,
           "specificNewsOrAccidentDetected": false,
@@ -2458,8 +2471,10 @@
             "expression": "如果放学路上经过水边、低洼处或人多的路口，脚步放慢一点，别追跑、别扎堆"
           }
         ],
-        "visiblePlannedActionCount": 0,
-        "visiblePlannedActions": [],
+        "visiblePlannedActionCount": 1,
+        "visiblePlannedActions": [
+          "到了接送点按约定路线走，别在校门口乱跑"
+        ],
         "repairBreaksLockedAudience": false,
         "repairBreaksLockedTheme": false,
         "repairBreaksLockedPackKind": false,
@@ -2527,28 +2542,28 @@
         }
       },
       "timing": {
-        "requestStartToFinalMs": 3890,
-        "compileRequestContextMs": 15,
-        "buildRecommendationResultMs": 11,
-        "buildManagedRequestCandidateMs": 2,
-        "prepareSessionMs": 3,
+        "requestStartToFinalMs": 1853,
+        "compileRequestContextMs": 14,
+        "buildRecommendationResultMs": 10,
+        "buildManagedRequestCandidateMs": 3,
+        "prepareSessionMs": 4,
         "ruleResolvingMs": 1,
         "factResolvingMs": 0,
         "timeFactResolvingMs": 0,
         "timeFactNetworkVerifyMs": 0,
         "weatherProviderMs": 0,
         "geoResolveMs": 0,
-        "llmHandoffBuildMs": 4,
-        "renderResolveMs": 0,
-        "recommendAndPrepareMs": 37,
-        "firstDraftMs": 3848,
+        "llmHandoffBuildMs": 3,
+        "renderResolveMs": 1,
+        "recommendAndPrepareMs": 36,
+        "firstDraftMs": 1808,
         "repairMs": null,
         "draftCheckMs": null,
         "semanticAssistMs": null,
         "draftCheckTimingSource": "not_exposed_by_current_chain",
         "semanticAssistTimingSource": "not_exposed_by_current_chain",
         "finisherMs": null,
-        "totalPipelineMs": 3890,
+        "totalPipelineMs": 1853,
         "timeFactVerifyCallCount": 0,
         "timeFactVerifyFactTypes": [],
         "weatherResolveNowCount": 0,
@@ -2564,6 +2579,7 @@
           "skipReason": "passed",
           "blockingIssueTypes": [],
           "firstDraftIssueTypes": [
+            "dismissal_content_too_thin",
             "dismissal_title_format_missing",
             "opening_missing",
             "parent_group_tone_weak",
@@ -2584,7 +2600,7 @@
         "task346Timeout": false,
         "timeoutImproved": false,
         "task342ProviderElapsedMs": 2553,
-        "task346ProviderElapsedMs": 3846,
+        "task346ProviderElapsedMs": 1804,
         "task342AudienceMismatch": false,
         "task346AudienceMismatch": false,
         "audienceImproved": false,
@@ -4139,15 +4155,15 @@
           "providerErrorCategory": null,
           "providerErrorCode": null,
           "httpStatus": 200,
-          "contentLength": 204,
+          "contentLength": 164,
           "nonEmptyContent": true,
-          "frontendTotalElapsedMs": 5203,
-          "providerElapsedMs": 5202,
+          "frontendTotalElapsedMs": 2173,
+          "providerElapsedMs": 2172,
           "requestConfigSummary": {
             "provider": "openai-compatible",
             "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
-            "model": "deepseek-v3-2-251201",
-            "modelName": "deepseek-v3-2-251201",
+            "model": "doubao-seed-character-251128",
+            "modelName": "doubao-seed-character-251128",
             "timeoutMs": 10000,
             "maxTokens": 520,
             "modelRoutingRole": "tr_realtime_model",
@@ -4156,7 +4172,7 @@
           },
           "provider": "openai-compatible",
           "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
-          "modelName": "deepseek-v3-2-251201",
+          "modelName": "doubao-seed-character-251128",
           "modelRoutingRole": "tr_realtime_model",
           "responsePattern": "chat_completions",
           "coercedDraftOutput": true,
@@ -4267,10 +4283,10 @@
               "stageId": "compose_direct",
               "mode": "short_direct",
               "provider": "openai-compatible",
-              "modelName": "deepseek-v3-2-251201",
+              "modelName": "doubao-seed-character-251128",
               "modelRoutingRole": "tr_realtime_model",
               "responsePattern": "chat_completions",
-              "elapsedMs": 5202,
+              "elapsedMs": 2172,
               "timeoutMs": 10000,
               "maxTokens": 520,
               "promptPayloadSizeLevel": "medium",
@@ -4311,7 +4327,7 @@
               "parentFacingTokenHitsInRepairPrompt": [],
               "parentFacingTokenHitPaths": [],
               "mappedFailureClass": null,
-              "contentLength": 204,
+              "contentLength": 164,
               "lightweightFirstDraftTaskBrief": true,
               "audienceMode": "student_oral",
               "audienceSource": "scene_bundle.audienceMode",
@@ -4321,23 +4337,22 @@
         },
         "draftCheck": {
           "status": "fail",
-          "issueCount": 7,
+          "issueCount": 6,
           "issueTypes": [
-            "missing_required_point",
+            "finisherOverNormalizedDetected",
             "dismissal_title_format_missing",
             "title_format_invalid",
             "opening_missing",
-            "safety_closure_missing",
             "parent_group_tone_weak",
             "weather_action_missing"
           ],
           "issues": [
             {
               "issueId": "issue_0001",
-              "issueType": "missing_required_point",
-              "severity": "P1",
-              "summary": "缺少必含要点：extreme_weather_general_safety.check_weather_warning。",
-              "linkedPointId": "extreme_weather_general_safety.check_weather_warning",
+              "issueType": "finisherOverNormalizedDetected",
+              "severity": "P2",
+              "summary": "正文被 finisher 整理得过于规整，场景化口头提醒感被削弱。",
+              "linkedPointId": null,
               "linkedSegmentId": null,
               "linkedSegmentKind": null,
               "targetPath": "submitted_draft.body"
@@ -4374,16 +4389,6 @@
             },
             {
               "issueId": "issue_0005",
-              "issueType": "safety_closure_missing",
-              "severity": "P3",
-              "summary": "用于直接发布的 1 分钟提醒应有一句自然的安全收束。",
-              "linkedPointId": null,
-              "linkedSegmentId": null,
-              "linkedSegmentKind": null,
-              "targetPath": "submitted_draft.body"
-            },
-            {
-              "issueId": "issue_0006",
               "issueType": "parent_group_tone_weak",
               "severity": "P2",
               "summary": "家长群语气还不够自然，离可直接发布的老师提醒还有距离。",
@@ -4393,7 +4398,7 @@
               "targetPath": "submitted_draft.body"
             },
             {
-              "issueId": "issue_0007",
+              "issueId": "issue_0006",
               "issueType": "weather_action_missing",
               "severity": "P1",
               "summary": "天气安全提醒必须明确先看天气再决定活动。",
@@ -4404,9 +4409,9 @@
             }
           ]
         },
-        "text": "{extreme_weather_general_safety安全提醒}；同学们，放学了，老师再提醒大家几句。出门前，记得让爸爸妈妈帮忙看看天气和预警。如果遇到下雨或者路上有积水，一定要把脚步放慢一点，绕开那些低洼的地方。天气不好的时候，放学路上更要慢一点走，避开积水和那些看不清楚的地方。如果回家路上要经过水边、低洼处或者人多的路口，也请放慢脚步，不要追跑打闹，也不要扎堆。大家路上注意安全，平平安安回家。",
-        "contentLength": 204,
-        "routeMatchesArkCharacter": false,
+        "text": "{extreme_weather_general_safety安全提醒}；同学们，放学前老师要提醒大家。出门前一定要先看天气和预警。要是遇到雨天或积水，脚步放慢点，绕开低洼处。天气不好时，放学路上也要慢一点，避开积水和视线不清的地方。如果经过水边、低洼处或人多的路口，更要放慢脚步，别追跑、别扎堆。大家一定要注意安全，平安回家。",
+        "contentLength": 164,
+        "routeMatchesArkCharacter": true,
         "lightweightTaskBriefUsed": true
       },
       "repair": {
@@ -4419,10 +4424,10 @@
           "providerErrorCategory": null,
           "providerErrorCode": null,
           "httpStatus": 200,
-          "contentLength": 225,
+          "contentLength": 191,
           "nonEmptyContent": true,
-          "frontendTotalElapsedMs": 2836,
-          "providerElapsedMs": 2834,
+          "frontendTotalElapsedMs": 2463,
+          "providerElapsedMs": 2459,
           "requestConfigSummary": {
             "provider": "openai-compatible",
             "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
@@ -4443,11 +4448,11 @@
           "promptStats": {
             "mode": "repair_patch",
             "stageId": "failed_point_patch",
-            "promptPayloadLength": 10628,
+            "promptPayloadLength": 10630,
             "promptPayloadSizeLevel": "medium",
-            "userPromptLength": 14044,
+            "userPromptLength": 14061,
             "userPromptSizeLevel": "medium",
-            "messageContentLength": 14063,
+            "messageContentLength": 14080,
             "lightweightFirstDraftTaskBrief": false,
             "promptContractVersion": "tr_prompt_contract_v1",
             "lockedContract": {
@@ -4501,11 +4506,11 @@
             "lightweightBusinessPromptSource": null,
             "lightweightCandidateEnabledBy": null,
             "taskBriefSchemaVersion": "tr_prompt_contract_v1.repair",
-            "repairIssueCount": 3,
-            "repairLinkedPointCount": 1,
+            "repairIssueCount": 2,
+            "repairLinkedPointCount": 0,
             "repairPreferredOperationCount": 2,
             "repairSummaryLength": 0,
-            "repairInstructionHasLinkedPoints": true,
+            "repairInstructionHasLinkedPoints": false,
             "repairInstructionLikelyGeneric": false,
             "businessPromptBackboneIncluded": false,
             "parentToneGoalIncluded": false,
@@ -4534,15 +4539,16 @@
             "lockedAudienceMode": "student_announcement",
             "lockedTheme": "extreme_weather_general_safety",
             "repairTargetIssues": [
-              "missing_required_point",
-              "finisherTemplateAppendDetected",
+              "finisherOverNormalizedDetected",
               "weather_action_missing"
             ],
             "requiredPointsToRestore": [
-              "extreme_weather_general_safety.check_weather_warning"
+              "extreme_weather_general_safety.check_weather_warning",
+              "extreme_weather_general_safety.commute_adjustment"
             ],
             "requiredWeatherActions": [
-              "extreme_weather_general_safety.check_weather_warning"
+              "extreme_weather_general_safety.check_weather_warning",
+              "extreme_weather_general_safety.commute_adjustment"
             ],
             "requiredSceneBoundary": null,
             "forbiddenThemeSwitch": true,
@@ -4557,7 +4563,7 @@
               "modelName": "doubao-seed-character-251128",
               "modelRoutingRole": "tr_repair_model",
               "responsePattern": "chat_completions",
-              "elapsedMs": 2834,
+              "elapsedMs": 2459,
               "timeoutMs": 4500,
               "maxTokens": 520,
               "promptPayloadSizeLevel": "medium",
@@ -4598,7 +4604,7 @@
               "parentFacingTokenHitsInRepairPrompt": [],
               "parentFacingTokenHitPaths": [],
               "mappedFailureClass": null,
-              "contentLength": 225,
+              "contentLength": 191,
               "lightweightFirstDraftTaskBrief": false,
               "audienceMode": "student_oral",
               "audienceSource": "scene_bundle.audienceMode",
@@ -4608,29 +4614,17 @@
         },
         "draftCheck": {
           "status": "fail",
-          "issueCount": 7,
+          "issueCount": 5,
           "issueTypes": [
-            "missing_required_point",
             "titleBraceLostAfterFinisher",
             "title_format_invalid",
             "opening_missing",
-            "safety_closure_missing",
             "parent_group_tone_weak",
             "weather_action_missing"
           ],
           "issues": [
             {
               "issueId": "issue_0001",
-              "issueType": "missing_required_point",
-              "severity": "P1",
-              "summary": "缺少必含要点：extreme_weather_general_safety.check_weather_warning。",
-              "linkedPointId": "extreme_weather_general_safety.check_weather_warning",
-              "linkedSegmentId": null,
-              "linkedSegmentKind": null,
-              "targetPath": "submitted_draft.body"
-            },
-            {
-              "issueId": "issue_0002",
               "issueType": "titleBraceLostAfterFinisher",
               "severity": "P3",
               "summary": "标题缺少花括号格式，应由 finisher 只修标题而不是改写正文。",
@@ -4640,7 +4634,7 @@
               "targetPath": "submitted_draft.title"
             },
             {
-              "issueId": "issue_0003",
+              "issueId": "issue_0002",
               "issueType": "title_format_invalid",
               "severity": "P3",
               "summary": "用于直接发布的 1 分钟提醒标题应使用 {主题} 形式，且主题要短、清楚。",
@@ -4650,7 +4644,7 @@
               "targetPath": "submitted_draft.title"
             },
             {
-              "issueId": "issue_0004",
+              "issueId": "issue_0003",
               "issueType": "opening_missing",
               "severity": "P3",
               "summary": "用于直接发布的 1 分钟提醒应有称呼问候或家长群开场。",
@@ -4660,17 +4654,7 @@
               "targetPath": "submitted_draft.body"
             },
             {
-              "issueId": "issue_0005",
-              "issueType": "safety_closure_missing",
-              "severity": "P3",
-              "summary": "用于直接发布的 1 分钟提醒应有一句自然的安全收束。",
-              "linkedPointId": null,
-              "linkedSegmentId": null,
-              "linkedSegmentKind": null,
-              "targetPath": "submitted_draft.body"
-            },
-            {
-              "issueId": "issue_0006",
+              "issueId": "issue_0004",
               "issueType": "parent_group_tone_weak",
               "severity": "P2",
               "summary": "家长群语气还不够自然，离可直接发布的老师提醒还有距离。",
@@ -4680,7 +4664,7 @@
               "targetPath": "submitted_draft.body"
             },
             {
-              "issueId": "issue_0007",
+              "issueId": "issue_0005",
               "issueType": "weather_action_missing",
               "severity": "P1",
               "summary": "天气安全提醒必须明确先看天气再决定活动。",
@@ -4691,8 +4675,8 @@
             }
           ]
         },
-        "text": "极端天气安全提醒\n同学们，放学了，老师再提醒大家几句。出门前，记得让爸爸妈妈帮忙看看天气和预警。如果遇到下雨或者路上有积水，一定要把脚步放慢一点，绕开那些低洼的地方。天气不好的时候，放学路上更要慢一点走，避开积水和那些看不清楚的地方。如果回家路上要经过水边、低洼处或者人多 的路口，也请放慢脚步，不要追跑打闹，也不要扎堆。大家路上注意安全，平平安安回家。",
-        "contentLength": 225,
+        "text": "极端天气安全提醒\n同学们，放学前老师要提醒大家。出门前一定要先看天气和预警。要是遇到雨天或积水，脚步放慢点，绕开低洼处。天气不好时，上下学路上也要慢一点，避开积水和视线不清的地方。如果经过水边、低洼处或人多的路口，更要放慢脚步，别追跑、别扎堆。大家一定要注意安全，平安回家。",
+        "contentLength": 191,
         "usesLegacyPath": false
       },
       "delivery": {
@@ -4703,10 +4687,8 @@
         "repairRoundCount": 1,
         "repairStopReason": "max_repair_rounds_reached",
         "finalIssueTypes": [
-          "missing_required_point",
           "opening_missing",
           "parent_group_tone_weak",
-          "safety_closure_missing",
           "titleBraceLostAfterFinisher",
           "title_format_invalid",
           "weather_action_missing"
@@ -4721,7 +4703,7 @@
           "productionReady": false,
           "deliveryTierExplanation": "当前内容仍未通过基础合同，暂不进入生产级分层。",
           "lengthStatus": "in_target_range",
-          "totalCount": 175,
+          "totalCount": 136,
           "watchItems": []
         },
         "productionFinisherApplied": true,
@@ -4734,8 +4716,8 @@
       },
       "finalBucket": "暂不可交付",
       "finalDraft": {
-        "text": "极端天气安全提醒\n同学们，放学了，老师再提醒大家几句。出门前，记得让爸爸妈妈帮忙看看天气和预警。如果遇到下雨或者路上有积水，一定要把脚步放慢一点，绕开那些低洼的地方。天气不好的时候，放学路上更要慢一点走，避开积水和那些看不清楚的地方。如果回家路上要经过水边、低洼处或者人多 的路口，也请放慢脚步，不要追跑打闹，也不要扎堆。大家路上注意安全，平平安安回家。",
-        "contentLength": 175
+        "text": "极端天气安全提醒\n同学们，放学前老师要提醒大家。出门前一定要先看天气和预警。要是遇到雨天或积水，脚步放慢点，绕开低洼处。天气不好时，上下学路上也要慢一点，避开积水和视线不清的地方。如果经过水边、低洼处或人多的路口，更要放慢脚步，别追跑、别扎堆。大家一定要注意安全，平安回家。",
+        "contentLength": 136
       },
       "qualityChecks": {
         "hasGeneratedText": true,
@@ -4811,7 +4793,7 @@
       },
       "textQualityObservation": {
         "firstDraft": {
-          "textLength": 204,
+          "textLength": 164,
           "looksTeacherOralNotNotice": true,
           "mechanicalActionPointStitching": false,
           "ruleCompressionSentenceDetected": false,
@@ -4825,7 +4807,7 @@
           "observation": "有学生口头提醒信号；有场景感；未见明显编号清单；规则压缩感不明显；未直接命中动作点原句"
         },
         "finalDraft": {
-          "textLength": 175,
+          "textLength": 136,
           "looksTeacherOralNotNotice": true,
           "mechanicalActionPointStitching": false,
           "ruleCompressionSentenceDetected": false,
@@ -4860,17 +4842,14 @@
           "extraNotesDetected": false,
           "uncompiledActionPointDetected": false,
           "missingCompiledActionPoint": [
-            "extreme_weather_general_safety.check_weather_warning",
-            "extreme_weather_general_safety.commute_adjustment",
-            "extreme_weather_general_safety.weather_context_action",
-            "extreme_weather_general_safety.locality_context_action"
+            "extreme_weather_general_safety.check_weather_warning"
           ],
-          "missingCompiledActionPointCount": 4,
+          "missingCompiledActionPointCount": 1,
           "audienceMismatch": false,
           "studentOralImplicitParentFacingDetected": false,
           "specificNewsOrAccidentDetected": false,
           "prohibitedContentDetected": false,
-          "wordLimitExceeded": true,
+          "wordLimitExceeded": false,
           "issueBackedDetections": {
             "lightweight_prompt_title_mismatch": false,
             "lightweight_prompt_non_holiday_date_mentioned": false,
@@ -4887,12 +4866,9 @@
           "extraNotesDetected": false,
           "uncompiledActionPointDetected": false,
           "missingCompiledActionPoint": [
-            "extreme_weather_general_safety.check_weather_warning",
-            "extreme_weather_general_safety.commute_adjustment",
-            "extreme_weather_general_safety.weather_context_action",
-            "extreme_weather_general_safety.locality_context_action"
+            "extreme_weather_general_safety.check_weather_warning"
           ],
-          "missingCompiledActionPointCount": 4,
+          "missingCompiledActionPointCount": 1,
           "audienceMismatch": false,
           "studentOralImplicitParentFacingDetected": false,
           "specificNewsOrAccidentDetected": false,
@@ -4922,15 +4898,16 @@
           "audienceMismatch": false
         },
         "repairTargetIssues": [
-          "missing_required_point",
-          "finisherTemplateAppendDetected",
+          "finisherOverNormalizedDetected",
           "weather_action_missing"
         ],
         "requiredPointsToRestore": [
-          "extreme_weather_general_safety.check_weather_warning"
+          "extreme_weather_general_safety.check_weather_warning",
+          "extreme_weather_general_safety.commute_adjustment"
         ],
         "requiredWeatherActions": [
-          "extreme_weather_general_safety.check_weather_warning"
+          "extreme_weather_general_safety.check_weather_warning",
+          "extreme_weather_general_safety.commute_adjustment"
         ],
         "requiredSceneBoundary": null,
         "lockedPackKind": "dismissal_1m",
@@ -4941,7 +4918,7 @@
         "forbiddenAudienceSwitch": true,
         "themeDriftDetected": false,
         "audienceDriftDetected": false,
-        "missingRequiredPointStillPresent": true,
+        "missingRequiredPointStillPresent": false,
         "weatherActionMissingStillPresent": true
       },
       "structuredTaskPlan": {
@@ -5152,28 +5129,28 @@
         }
       },
       "timing": {
-        "requestStartToFinalMs": 8059,
+        "requestStartToFinalMs": 4655,
         "compileRequestContextMs": 4,
-        "buildRecommendationResultMs": 7,
-        "buildManagedRequestCandidateMs": 1,
-        "prepareSessionMs": 1,
+        "buildRecommendationResultMs": 6,
+        "buildManagedRequestCandidateMs": 2,
+        "prepareSessionMs": 2,
         "ruleResolvingMs": 0,
-        "factResolvingMs": 0,
+        "factResolvingMs": 1,
         "timeFactResolvingMs": 0,
         "timeFactNetworkVerifyMs": 0,
         "weatherProviderMs": 0,
         "geoResolveMs": 0,
-        "llmHandoffBuildMs": 2,
+        "llmHandoffBuildMs": 1,
         "renderResolveMs": 0,
         "recommendAndPrepareMs": 16,
-        "firstDraftMs": 5203,
-        "repairMs": 2836,
+        "firstDraftMs": 2173,
+        "repairMs": 2463,
         "draftCheckMs": null,
         "semanticAssistMs": null,
         "draftCheckTimingSource": "not_exposed_by_current_chain",
         "semanticAssistTimingSource": "not_exposed_by_current_chain",
         "finisherMs": null,
-        "totalPipelineMs": 8059,
+        "totalPipelineMs": 4655,
         "timeFactVerifyCallCount": 0,
         "timeFactVerifyFactTypes": [],
         "weatherResolveNowCount": 0,
@@ -5190,10 +5167,9 @@
           "blockingIssueTypes": [],
           "firstDraftIssueTypes": [
             "dismissal_title_format_missing",
-            "missing_required_point",
+            "finisherOverNormalizedDetected",
             "opening_missing",
             "parent_group_tone_weak",
-            "safety_closure_missing",
             "title_format_invalid",
             "weather_action_missing"
           ],
@@ -5211,7 +5187,7 @@
         "task346Timeout": false,
         "timeoutImproved": false,
         "task342ProviderElapsedMs": 2585,
-        "task346ProviderElapsedMs": 5202,
+        "task346ProviderElapsedMs": 2172,
         "task342AudienceMismatch": false,
         "task346AudienceMismatch": false,
         "audienceImproved": false,
@@ -6724,15 +6700,15 @@
           "providerErrorCategory": null,
           "providerErrorCode": null,
           "httpStatus": 200,
-          "contentLength": 127,
+          "contentLength": 90,
           "nonEmptyContent": true,
-          "frontendTotalElapsedMs": 4017,
-          "providerElapsedMs": 4015,
+          "frontendTotalElapsedMs": 1458,
+          "providerElapsedMs": 1454,
           "requestConfigSummary": {
             "provider": "openai-compatible",
             "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
-            "model": "deepseek-v3-2-251201",
-            "modelName": "deepseek-v3-2-251201",
+            "model": "doubao-seed-character-251128",
+            "modelName": "doubao-seed-character-251128",
             "timeoutMs": 10000,
             "maxTokens": 520,
             "modelRoutingRole": "tr_realtime_model",
@@ -6741,7 +6717,7 @@
           },
           "provider": "openai-compatible",
           "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
-          "modelName": "deepseek-v3-2-251201",
+          "modelName": "doubao-seed-character-251128",
           "modelRoutingRole": "tr_realtime_model",
           "responsePattern": "chat_completions",
           "coercedDraftOutput": true,
@@ -6847,10 +6823,10 @@
               "stageId": "compose_direct",
               "mode": "short_direct",
               "provider": "openai-compatible",
-              "modelName": "deepseek-v3-2-251201",
+              "modelName": "doubao-seed-character-251128",
               "modelRoutingRole": "tr_realtime_model",
               "responsePattern": "chat_completions",
-              "elapsedMs": 4015,
+              "elapsedMs": 1454,
               "timeoutMs": 10000,
               "maxTokens": 520,
               "promptPayloadSizeLevel": "medium",
@@ -6886,7 +6862,7 @@
               "parentFacingTokenHitsInRepairPrompt": [],
               "parentFacingTokenHitPaths": [],
               "mappedFailureClass": null,
-              "contentLength": 127,
+              "contentLength": 90,
               "lightweightFirstDraftTaskBrief": true,
               "audienceMode": "parent_group",
               "audienceSource": "scene_bundle.audienceMode",
@@ -6896,12 +6872,15 @@
         },
         "draftCheck": {
           "status": "fail",
-          "issueCount": 7,
+          "issueCount": 10,
           "issueTypes": [
             "missing_required_point",
             "dismissal_title_format_missing",
             "title_format_invalid",
+            "action_point_limit_exceeded",
+            "scenario_background_missing",
             "safety_closure_missing",
+            "dismissal_content_too_thin",
             "behavior_boundary_missing",
             "help_channel_missing"
           ],
@@ -6948,6 +6927,26 @@
             },
             {
               "issueId": "issue_0005",
+              "issueType": "action_point_limit_exceeded",
+              "severity": "P1",
+              "summary": "1分钟提醒动作点不能超过当前 1530 合同上限。",
+              "linkedPointId": null,
+              "linkedSegmentId": null,
+              "linkedSegmentKind": null,
+              "targetPath": "submitted_draft.body"
+            },
+            {
+              "issueId": "issue_0006",
+              "issueType": "scenario_background_missing",
+              "severity": "P3",
+              "summary": "用于直接发布的 1 分钟提醒应点出放学、离校或回家路上的具体场景。",
+              "linkedPointId": null,
+              "linkedSegmentId": null,
+              "linkedSegmentKind": null,
+              "targetPath": "submitted_draft.body"
+            },
+            {
+              "issueId": "issue_0007",
               "issueType": "safety_closure_missing",
               "severity": "P3",
               "summary": "用于直接发布的 1 分钟提醒应有一句自然的安全收束。",
@@ -6957,7 +6956,17 @@
               "targetPath": "submitted_draft.body"
             },
             {
-              "issueId": "issue_0006",
+              "issueId": "issue_0008",
+              "issueType": "dismissal_content_too_thin",
+              "severity": "P3",
+              "summary": "用于直接发布的 1 分钟提醒不应过薄，正文一般应达到生产级表达密度。",
+              "linkedPointId": null,
+              "linkedSegmentId": null,
+              "linkedSegmentKind": null,
+              "targetPath": "submitted_draft.body"
+            },
+            {
+              "issueId": "issue_0009",
               "issueType": "behavior_boundary_missing",
               "severity": "P1",
               "summary": "小学低段防溺水必须明确不能下水和远离危险水域。",
@@ -6967,7 +6976,7 @@
               "targetPath": "submitted_draft.body"
             },
             {
-              "issueId": "issue_0007",
+              "issueId": "issue_0010",
               "issueType": "help_channel_missing",
               "severity": "P1",
               "summary": "小学低段防溺水必须明确先呼救找大人。",
@@ -6978,9 +6987,9 @@
             }
           ]
         },
-        "text": "{防溺水安全提醒}；各位家长，放学后请提醒孩子，一定要远离河塘、水坑这些地方。看到水边，要先离远一点，千万不要自己靠过去玩水。如果孩子放学路上会经过水边、低洼处或者人多的路口，请叮嘱他们脚步放慢一点，别追跑，也别扎堆。安全第一，让我们共同守护孩子的平安。",
-        "contentLength": 127,
-        "routeMatchesArkCharacter": false,
+        "text": "{防溺水安全提醒}；各位家长，放学了请提醒孩子远离河塘水坑。看到水边要先离远，别自己靠过去玩。如果路上经过水边、低洼处或人多路口，脚步放慢，别追跑、别扎堆。让我们共同守护孩子安全。",
+        "contentLength": 90,
+        "routeMatchesArkCharacter": true,
         "lightweightTaskBriefUsed": true
       },
       "repair": {
@@ -6993,10 +7002,10 @@
           "providerErrorCategory": null,
           "providerErrorCode": null,
           "httpStatus": 200,
-          "contentLength": 251,
+          "contentLength": 257,
           "nonEmptyContent": true,
-          "frontendTotalElapsedMs": 3823,
-          "providerElapsedMs": 3822,
+          "frontendTotalElapsedMs": 3650,
+          "providerElapsedMs": 3646,
           "requestConfigSummary": {
             "provider": "openai-compatible",
             "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
@@ -7017,11 +7026,11 @@
           "promptStats": {
             "mode": "repair_patch",
             "stageId": "failed_point_patch",
-            "promptPayloadLength": 11564,
+            "promptPayloadLength": 11573,
             "promptPayloadSizeLevel": "medium",
-            "userPromptLength": 15372,
+            "userPromptLength": 15381,
             "userPromptSizeLevel": "medium",
-            "messageContentLength": 15391,
+            "messageContentLength": 15400,
             "lightweightFirstDraftTaskBrief": false,
             "promptContractVersion": "tr_prompt_contract_v1",
             "lockedContract": {
@@ -7131,7 +7140,7 @@
               "modelName": "doubao-seed-character-251128",
               "modelRoutingRole": "tr_repair_model",
               "responsePattern": "chat_completions",
-              "elapsedMs": 3822,
+              "elapsedMs": 3646,
               "timeoutMs": 4500,
               "maxTokens": 520,
               "promptPayloadSizeLevel": "medium",
@@ -7167,7 +7176,7 @@
               "parentFacingTokenHitsInRepairPrompt": [],
               "parentFacingTokenHitPaths": [],
               "mappedFailureClass": null,
-              "contentLength": 251,
+              "contentLength": 257,
               "lightweightFirstDraftTaskBrief": false,
               "audienceMode": "parent_group",
               "audienceSource": "scene_bundle.audienceMode",
@@ -7216,8 +7225,8 @@
             }
           ]
         },
-        "text": "防溺水安全提醒\n各位家长，放学后请提醒孩子，一定要远离河塘、水坑这些地方，不私自下水。看到水边，要先离远一点，千万不要自己靠过去玩水。如果孩子放学路上会经过水边、低洼处或者人多的心路口，请叮嘱他们脚步放慢一点，别追跑，也别扎堆。如果有人落水，要先呼救找大人。安全第一，让我们共同守护孩子的平安。\n\n回家后也请再问一句、再提醒一句，看看孩子今天路上有没有把这些动作做到位，一起把平安到家守住。",
-        "contentLength": 251,
+        "text": "防溺水安全提醒\n各位家长，放学了请提醒孩子远离河塘水坑，不私自下水。看到水边要先离远，别自己靠过去玩。如果有人落水，要先呼救找大人。\n\n如果路上经过水边、低洼处或人多路口，脚步放慢，别追跑、别扎堆。让我们共同守护孩子安全。路口先停一停、看清再过街。校门口不追跑、不抢行。家长按约定地点接送，提醒孩子跟紧大人不乱穿。\n\n回家后也请再问一句、再提醒一句，看看孩子今天路上有没有把这些动作做到位，一起把平安到家守住。",
+        "contentLength": 257,
         "usesLegacyPath": false
       },
       "delivery": {
@@ -7242,7 +7251,7 @@
           "productionReady": false,
           "deliveryTierExplanation": "当前内容仍未通过基础合同，暂不进入生产级分层。",
           "lengthStatus": "in_target_range",
-          "totalCount": 192,
+          "totalCount": 200,
           "watchItems": []
         },
         "productionFinisherApplied": true,
@@ -7255,8 +7264,8 @@
       },
       "finalBucket": "暂不可交付",
       "finalDraft": {
-        "text": "防溺水安全提醒\n各位家长，放学后请提醒孩子，一定要远离河塘、水坑这些地方，不私自下水。看到水边，要先离远一点，千万不要自己靠过去玩水。如果孩子放学路上会经过水边、低洼处或者人多的心路口，请叮嘱他们脚步放慢一点，别追跑，也别扎堆。如果有人落水，要先呼救找大人。安全第一，让我们共同守护孩子的平安。\n\n回家后也请再问一句、再提醒一句，看看孩子今天路上有没有把这些动作做到位，一起把平安到家守住。",
-        "contentLength": 192
+        "text": "防溺水安全提醒\n各位家长，放学了请提醒孩子远离河塘水坑，不私自下水。看到水边要先离远，别自己靠过去玩。如果有人落水，要先呼救找大人。\n\n如果路上经过水边、低洼处或人多路口，脚步放慢，别追跑、别扎堆。让我们共同守护孩子安全。路口先停一停、看清再过街。校门口不追跑、不抢行。家长按约定地点接送，提醒孩子跟紧大人不乱穿。\n\n回家后也请再问一句、再提醒一句，看看孩子今天路上有没有把这些动作做到位，一起把平安到家守住。",
+        "contentLength": 200
       },
       "qualityChecks": {
         "hasGeneratedText": true,
@@ -7308,7 +7317,7 @@
             "anti_drowning"
           ],
           "visibleThemeCount": 2,
-          "actionPointSignals": 5,
+          "actionPointSignals": 4,
           "requestedActionPointCount": 3,
           "actionPointLimit": 3,
           "singleThemeVisible": false,
@@ -7328,59 +7337,49 @@
       },
       "textQualityObservation": {
         "firstDraft": {
-          "textLength": 127,
+          "textLength": 90,
           "looksTeacherOralNotNotice": true,
           "mechanicalActionPointStitching": false,
           "ruleCompressionSentenceDetected": false,
           "naturalOralCadence": true,
           "sceneSenseVisible": true,
           "coreActionSemanticsCovered": false,
-          "visibleCoreActionCount": 0,
+          "visibleCoreActionCount": 1,
           "plannedCoreActionCount": 3,
-          "visibleCoreActions": [],
+          "visibleCoreActions": [
+            "远离河塘水坑"
+          ],
           "parentFacingLeak": false,
-          "observation": "有场景感；未见明显编号清单；规则压缩感不明显；未直接命中动作点原句"
+          "observation": "有场景感；未见明显编号清单；规则压缩感不明显；可见动作点 1/3"
         },
         "finalDraft": {
-          "textLength": 192,
+          "textLength": 200,
           "looksTeacherOralNotNotice": true,
           "mechanicalActionPointStitching": false,
           "ruleCompressionSentenceDetected": false,
           "naturalOralCadence": true,
           "sceneSenseVisible": true,
           "coreActionSemanticsCovered": false,
-          "visibleCoreActionCount": 0,
+          "visibleCoreActionCount": 1,
           "plannedCoreActionCount": 3,
-          "visibleCoreActions": [],
+          "visibleCoreActions": [
+            "远离河塘水坑"
+          ],
           "parentFacingLeak": false,
-          "observation": "有场景感；未见明显编号清单；规则压缩感不明显；未直接命中动作点原句"
+          "observation": "有场景感；未见明显编号清单；规则压缩感不明显；可见动作点 1/3"
         },
         "legacyTone": {
           "firstDraft": {
-            "detected": true,
-            "hits": [
-              {
-                "label": "动作点逐条填充",
-                "matches": [
-                  "第一"
-                ]
-              }
-            ]
+            "detected": false,
+            "hits": []
           },
           "finalDraft": {
-            "detected": true,
-            "hits": [
-              {
-                "label": "动作点逐条填充",
-                "matches": [
-                  "第一"
-                ]
-              }
-            ]
+            "detected": false,
+            "hits": []
           }
         },
         "repairPreservedNaturalExpression": true,
-        "repairLikelyFullRewrite": false
+        "repairLikelyFullRewrite": true
       },
       "lightweightBoundary": {
         "firstDraft": {
@@ -7391,10 +7390,9 @@
           "extraNotesDetected": false,
           "uncompiledActionPointDetected": false,
           "missingCompiledActionPoint": [
-            "anti_drowning.leave_dangerous_edge",
             "anti_drowning.no_private_water"
           ],
-          "missingCompiledActionPointCount": 2,
+          "missingCompiledActionPointCount": 1,
           "audienceMismatch": false,
           "studentOralImplicitParentFacingDetected": false,
           "specificNewsOrAccidentDetected": false,
@@ -7416,10 +7414,9 @@
           "extraNotesDetected": false,
           "uncompiledActionPointDetected": false,
           "missingCompiledActionPoint": [
-            "anti_drowning.leave_dangerous_edge",
             "anti_drowning.no_private_water"
           ],
-          "missingCompiledActionPointCount": 2,
+          "missingCompiledActionPointCount": 1,
           "audienceMismatch": false,
           "studentOralImplicitParentFacingDetected": false,
           "specificNewsOrAccidentDetected": false,
@@ -7589,8 +7586,10 @@
             "expression": "如果放学路上经过水边、低洼处或人多的路口，脚步放慢一点，别追跑、别扎堆"
           }
         ],
-        "visiblePlannedActionCount": 0,
-        "visiblePlannedActions": [],
+        "visiblePlannedActionCount": 1,
+        "visiblePlannedActions": [
+          "远离河塘水坑"
+        ],
         "repairBreaksLockedAudience": true,
         "repairBreaksLockedTheme": false,
         "repairBreaksLockedPackKind": false,
@@ -7666,28 +7665,28 @@
         }
       },
       "timing": {
-        "requestStartToFinalMs": 8221,
-        "compileRequestContextMs": 6,
+        "requestStartToFinalMs": 5482,
+        "compileRequestContextMs": 8,
         "buildRecommendationResultMs": 6,
-        "buildManagedRequestCandidateMs": 3,
-        "prepareSessionMs": 89,
+        "buildManagedRequestCandidateMs": 2,
+        "prepareSessionMs": 86,
         "ruleResolvingMs": 0,
-        "factResolvingMs": 272,
-        "timeFactResolvingMs": 272,
-        "timeFactNetworkVerifyMs": 272,
+        "factResolvingMs": 255,
+        "timeFactResolvingMs": 254,
+        "timeFactNetworkVerifyMs": 254,
         "weatherProviderMs": 0,
         "geoResolveMs": 0,
         "llmHandoffBuildMs": 2,
         "renderResolveMs": 0,
-        "recommendAndPrepareMs": 378,
-        "firstDraftMs": 4017,
-        "repairMs": 3823,
+        "recommendAndPrepareMs": 359,
+        "firstDraftMs": 1458,
+        "repairMs": 3650,
         "draftCheckMs": null,
         "semanticAssistMs": null,
         "draftCheckTimingSource": "not_exposed_by_current_chain",
         "semanticAssistTimingSource": "not_exposed_by_current_chain",
         "finisherMs": null,
-        "totalPipelineMs": 8221,
+        "totalPipelineMs": 5482,
         "timeFactVerifyCallCount": 1,
         "timeFactVerifyFactTypes": [
           "special_campaign_window"
@@ -7705,11 +7704,14 @@
           "skipReason": null,
           "blockingIssueTypes": [],
           "firstDraftIssueTypes": [
+            "action_point_limit_exceeded",
             "behavior_boundary_missing",
+            "dismissal_content_too_thin",
             "dismissal_title_format_missing",
             "help_channel_missing",
             "missing_required_point",
             "safety_closure_missing",
+            "scenario_background_missing",
             "title_format_invalid"
           ],
           "diagnosticSource": "tr.repair_gate"
@@ -7726,7 +7728,7 @@
         "task346Timeout": false,
         "timeoutImproved": false,
         "task342ProviderElapsedMs": 2651,
-        "task346ProviderElapsedMs": 4015,
+        "task346ProviderElapsedMs": 1454,
         "task342AudienceMismatch": false,
         "task346AudienceMismatch": false,
         "audienceImproved": false,
@@ -9352,15 +9354,15 @@
           "providerErrorCategory": null,
           "providerErrorCode": null,
           "httpStatus": 200,
-          "contentLength": 151,
+          "contentLength": 134,
           "nonEmptyContent": true,
-          "frontendTotalElapsedMs": 3929,
-          "providerElapsedMs": 3927,
+          "frontendTotalElapsedMs": 2094,
+          "providerElapsedMs": 2091,
           "requestConfigSummary": {
             "provider": "openai-compatible",
             "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
-            "model": "deepseek-v3-2-251201",
-            "modelName": "deepseek-v3-2-251201",
+            "model": "doubao-seed-character-251128",
+            "modelName": "doubao-seed-character-251128",
             "timeoutMs": 10000,
             "maxTokens": 520,
             "modelRoutingRole": "tr_realtime_model",
@@ -9369,7 +9371,7 @@
           },
           "provider": "openai-compatible",
           "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
-          "modelName": "deepseek-v3-2-251201",
+          "modelName": "doubao-seed-character-251128",
           "modelRoutingRole": "tr_realtime_model",
           "responsePattern": "chat_completions",
           "coercedDraftOutput": true,
@@ -9480,10 +9482,10 @@
               "stageId": "compose_direct",
               "mode": "short_direct",
               "provider": "openai-compatible",
-              "modelName": "deepseek-v3-2-251201",
+              "modelName": "doubao-seed-character-251128",
               "modelRoutingRole": "tr_realtime_model",
               "responsePattern": "chat_completions",
-              "elapsedMs": 3927,
+              "elapsedMs": 2091,
               "timeoutMs": 10000,
               "maxTokens": 520,
               "promptPayloadSizeLevel": "medium",
@@ -9524,7 +9526,7 @@
               "parentFacingTokenHitsInRepairPrompt": [],
               "parentFacingTokenHitPaths": [],
               "mappedFailureClass": null,
-              "contentLength": 151,
+              "contentLength": 134,
               "lightweightFirstDraftTaskBrief": true,
               "audienceMode": "student_oral",
               "audienceSource": "scene_bundle.audienceMode",
@@ -9534,13 +9536,12 @@
         },
         "draftCheck": {
           "status": "fail",
-          "issueCount": 6,
+          "issueCount": 5,
           "issueTypes": [
             "missing_required_point",
             "dismissal_title_format_missing",
             "title_format_invalid",
             "opening_missing",
-            "safety_closure_missing",
             "parent_group_tone_weak"
           ],
           "issues": [
@@ -9586,16 +9587,6 @@
             },
             {
               "issueId": "issue_0005",
-              "issueType": "safety_closure_missing",
-              "severity": "P3",
-              "summary": "用于直接发布的 1 分钟提醒应有一句自然的安全收束。",
-              "linkedPointId": null,
-              "linkedSegmentId": null,
-              "linkedSegmentKind": null,
-              "targetPath": "submitted_draft.body"
-            },
-            {
-              "issueId": "issue_0006",
               "issueType": "parent_group_tone_weak",
               "severity": "P2",
               "summary": "家长群语气还不够自然，离可直接发布的老师提醒还有距离。",
@@ -9606,9 +9597,9 @@
             }
           ]
         },
-        "text": "{交通安全提醒}；同学们，放学路上要注意安全。走到路口时，先停下来，看清楚再过马路。到了接送点，要按约定好的路线走，不要在校门口乱跑。走路的时候脚步要稳，不要追跑打闹。如果天气不好，路上要慢一点，注意避开积水和看不清的地方。如果经过水边、人多的地方，也要放慢脚步，别追跑，别扎堆。大家都要平平安安回家。",
-        "contentLength": 151,
-        "routeMatchesArkCharacter": false,
+        "text": "{交通安全提醒}；同学们，放学路上要注意安全。走到路口先停一停、看清楚再过。到接送点按约定路线走，别在校门口乱跑。路上脚步稳一点，别追跑打闹。要是天气不好，就走慢些，避开积水和视线不清的地方。经过水边、低洼处或人多的路口，脚步也放慢点，别追跑扎堆。大家都要平安回家哦。",
+        "contentLength": 134,
+        "routeMatchesArkCharacter": true,
         "lightweightTaskBriefUsed": true
       },
       "repair": {
@@ -9621,10 +9612,10 @@
           "providerErrorCategory": null,
           "providerErrorCode": null,
           "httpStatus": 200,
-          "contentLength": 208,
+          "contentLength": 207,
           "nonEmptyContent": true,
-          "frontendTotalElapsedMs": 3233,
-          "providerElapsedMs": 3232,
+          "frontendTotalElapsedMs": 2632,
+          "providerElapsedMs": 2630,
           "requestConfigSummary": {
             "provider": "openai-compatible",
             "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
@@ -9645,11 +9636,11 @@
           "promptStats": {
             "mode": "repair_patch",
             "stageId": "failed_point_patch",
-            "promptPayloadLength": 9678,
+            "promptPayloadLength": 9661,
             "promptPayloadSizeLevel": "medium",
-            "userPromptLength": 12928,
+            "userPromptLength": 12911,
             "userPromptSizeLevel": "medium",
-            "messageContentLength": 12947,
+            "messageContentLength": 12930,
             "lightweightFirstDraftTaskBrief": false,
             "promptContractVersion": "tr_prompt_contract_v1",
             "lockedContract": {
@@ -9755,7 +9746,7 @@
               "modelName": "doubao-seed-character-251128",
               "modelRoutingRole": "tr_repair_model",
               "responsePattern": "chat_completions",
-              "elapsedMs": 3232,
+              "elapsedMs": 2630,
               "timeoutMs": 4500,
               "maxTokens": 520,
               "promptPayloadSizeLevel": "medium",
@@ -9796,7 +9787,7 @@
               "parentFacingTokenHitsInRepairPrompt": [],
               "parentFacingTokenHitPaths": [],
               "mappedFailureClass": null,
-              "contentLength": 208,
+              "contentLength": 207,
               "lightweightFirstDraftTaskBrief": false,
               "audienceMode": "student_oral",
               "audienceSource": "scene_bundle.audienceMode",
@@ -9806,37 +9797,14 @@
         },
         "draftCheck": {
           "status": "pass",
-          "issueCount": 5,
+          "issueCount": 2,
           "issueTypes": [
-            "titleBraceLostAfterFinisher",
-            "title_format_invalid",
             "opening_missing",
-            "safety_closure_missing",
             "parent_group_tone_weak"
           ],
           "issues": [
             {
               "issueId": "issue_0001",
-              "issueType": "titleBraceLostAfterFinisher",
-              "severity": "P3",
-              "summary": "标题缺少花括号格式，应由 finisher 只修标题而不是改写正文。",
-              "linkedPointId": null,
-              "linkedSegmentId": null,
-              "linkedSegmentKind": null,
-              "targetPath": "submitted_draft.title"
-            },
-            {
-              "issueId": "issue_0002",
-              "issueType": "title_format_invalid",
-              "severity": "P3",
-              "summary": "用于直接发布的 1 分钟提醒标题应使用 {主题} 形式，且主题要短、清楚。",
-              "linkedPointId": null,
-              "linkedSegmentId": null,
-              "linkedSegmentKind": null,
-              "targetPath": "submitted_draft.title"
-            },
-            {
-              "issueId": "issue_0003",
               "issueType": "opening_missing",
               "severity": "P3",
               "summary": "用于直接发布的 1 分钟提醒应有称呼问候或家长群开场。",
@@ -9846,17 +9814,7 @@
               "targetPath": "submitted_draft.body"
             },
             {
-              "issueId": "issue_0004",
-              "issueType": "safety_closure_missing",
-              "severity": "P3",
-              "summary": "用于直接发布的 1 分钟提醒应有一句自然的安全收束。",
-              "linkedPointId": null,
-              "linkedSegmentId": null,
-              "linkedSegmentKind": null,
-              "targetPath": "submitted_draft.body"
-            },
-            {
-              "issueId": "issue_0005",
+              "issueId": "issue_0002",
               "issueType": "parent_group_tone_weak",
               "severity": "P2",
               "summary": "家长群语气还不够自然，离可直接发布的老师提醒还有距离。",
@@ -9867,8 +9825,8 @@
             }
           ]
         },
-        "text": "交通安全提醒\n同学们，放学路上要注意安全。走到路口时，先停下来，看清楚再过马路。到了接送点，要按约定好的路线走，不要在校门口乱跑。走路的时候脚步要稳，不要追跑打闹。如果天气不好，路上要慢一点，注意避开积水和看不清的地方。如果经过水边、人多的地方，也要放慢脚步，别追跑，别扎堆。出门前先看天气和预警，大家都要平平安安回家。",
-        "contentLength": 208,
+        "text": "{交通安全提醒}\n{交通安全提醒}；同学们，放学路上要注意安全。出门前先看天气和预警。走到路口先停一停、看清楚再过。到接送点按约定路线走，别在校门口乱跑。路上脚步稳一点，别追跑打闹。要是天气不好，就走慢些，避开积水和视线不清的地方。经过水边、低洼处或人多的路口，脚步也放慢点，别追跑扎堆。大家都要平安回家哦。",
+        "contentLength": 207,
         "usesLegacyPath": false
       },
       "delivery": {
@@ -9880,10 +9838,7 @@
         "repairStopReason": "passed",
         "finalIssueTypes": [
           "opening_missing",
-          "parent_group_tone_weak",
-          "safety_closure_missing",
-          "titleBraceLostAfterFinisher",
-          "title_format_invalid"
+          "parent_group_tone_weak"
         ],
         "finalDeliveryBucket": "受控交付",
         "deliveryCandidate": {
@@ -9895,28 +9850,28 @@
           "productionReady": false,
           "deliveryTierExplanation": "当前内容可作为受控交付候选，但表达密度或发布结构仍未达到生产级。",
           "lengthStatus": "in_target_range",
-          "totalCount": 159,
+          "totalCount": 153,
           "watchItems": []
         },
         "productionFinisherApplied": true,
         "productionFinisherAudienceDriftDetected": false,
         "finisherOverNormalizedDetected": false,
         "finisherTemplateAppendDetected": false,
-        "titleBraceLostAfterFinisher": true,
+        "titleBraceLostAfterFinisher": false,
         "productionFinisherInputAudienceMode": "student_oral",
         "productionFinisherOutputAudienceMode": "student_oral"
       },
       "finalBucket": "受控交付",
       "finalDraft": {
-        "text": "交通安全提醒\n同学们，放学路上要注意安全。走到路口时，先停下来，看清楚再过马路。到了接送点，要按约定好的路线走，不要在校门口乱跑。走路的时候脚步要稳，不要追跑打闹。如果天气不好，路上要慢一点，注意避开积水和看不清的地方。如果经过水边、人多的地方，也要放慢脚步，别追跑，别扎堆。出门前先看天气和预警，大家都要平平安安回家。",
-        "contentLength": 159
+        "text": "{交通安全提醒}\n{交通安全提醒}；同学们，放学路上要注意安全。出门前先看天气和预警。走到路口先停一停、看清楚再过。到接送点按约定路线走，别在校门口乱跑。路上脚步稳一点，别追跑打闹。要是天气不好，就走慢些，避开积水和视线不清的地方。经过水边、低洼处或人多的路口，脚步也放慢点，别追跑扎堆。大家都要平安回家哦。",
+        "contentLength": 153
       },
       "qualityChecks": {
         "hasGeneratedText": true,
         "finalTextEmpty": false,
         "title": {
-          "firstLine": "交通安全提醒",
-          "hasBraceTitle": false,
+          "firstLine": "{交通安全提醒}",
+          "hasBraceTitle": true,
           "titleLengthOk": true,
           "rawThemeCodeLikely": false
         },
@@ -9984,7 +9939,7 @@
       },
       "textQualityObservation": {
         "firstDraft": {
-          "textLength": 151,
+          "textLength": 134,
           "looksTeacherOralNotNotice": true,
           "mechanicalActionPointStitching": false,
           "ruleCompressionSentenceDetected": false,
@@ -9998,7 +9953,7 @@
           "observation": "有学生口头提醒信号；有场景感；未见明显编号清单；规则压缩感不明显；未直接命中动作点原句"
         },
         "finalDraft": {
-          "textLength": 159,
+          "textLength": 153,
           "looksTeacherOralNotNotice": true,
           "mechanicalActionPointStitching": false,
           "ruleCompressionSentenceDetected": false,
@@ -10053,8 +10008,8 @@
           }
         },
         "finalDraft": {
-          "titleLockedMatched": false,
-          "titleBraceValid": false,
+          "titleLockedMatched": true,
+          "titleBraceValid": true,
           "nonHolidayDateMentionDetected": false,
           "summaryLabelDetected": false,
           "extraNotesDetected": false,
@@ -10340,9 +10295,9 @@
         }
       },
       "timing": {
-        "requestStartToFinalMs": 7181,
-        "compileRequestContextMs": 5,
-        "buildRecommendationResultMs": 6,
+        "requestStartToFinalMs": 4749,
+        "compileRequestContextMs": 9,
+        "buildRecommendationResultMs": 5,
         "buildManagedRequestCandidateMs": 2,
         "prepareSessionMs": 2,
         "ruleResolvingMs": 1,
@@ -10353,15 +10308,15 @@
         "geoResolveMs": 0,
         "llmHandoffBuildMs": 1,
         "renderResolveMs": 0,
-        "recommendAndPrepareMs": 17,
-        "firstDraftMs": 3929,
-        "repairMs": 3233,
+        "recommendAndPrepareMs": 20,
+        "firstDraftMs": 2094,
+        "repairMs": 2632,
         "draftCheckMs": null,
         "semanticAssistMs": null,
         "draftCheckTimingSource": "not_exposed_by_current_chain",
         "semanticAssistTimingSource": "not_exposed_by_current_chain",
         "finisherMs": null,
-        "totalPipelineMs": 7181,
+        "totalPipelineMs": 4749,
         "timeFactVerifyCallCount": 0,
         "timeFactVerifyFactTypes": [],
         "weatherResolveNowCount": 0,
@@ -10381,7 +10336,6 @@
             "missing_required_point",
             "opening_missing",
             "parent_group_tone_weak",
-            "safety_closure_missing",
             "title_format_invalid"
           ],
           "diagnosticSource": "tr.repair_gate"
@@ -10398,7 +10352,7 @@
         "task346Timeout": false,
         "timeoutImproved": false,
         "task342ProviderElapsedMs": 2430,
-        "task346ProviderElapsedMs": 3927,
+        "task346ProviderElapsedMs": 2091,
         "task342AudienceMismatch": false,
         "task346AudienceMismatch": false,
         "audienceImproved": false,
@@ -10444,38 +10398,38 @@
     {
       "sampleId": "S355_A",
       "description": "dismissal_1m + student_oral + 交通安全",
-      "requestStartToFinalMs": 3890,
-      "recommendAndPrepareMs": 37,
-      "compileRequestContextMs": 15,
-      "buildRecommendationResultMs": 11,
-      "buildManagedRequestCandidateMs": 2,
-      "prepareSessionMs": 3,
+      "requestStartToFinalMs": 1853,
+      "recommendAndPrepareMs": 36,
+      "compileRequestContextMs": 14,
+      "buildRecommendationResultMs": 10,
+      "buildManagedRequestCandidateMs": 3,
+      "prepareSessionMs": 4,
       "ruleResolvingMs": 1,
       "factResolvingMs": 0,
       "timeFactResolvingMs": 0,
       "timeFactNetworkVerifyMs": 0,
       "weatherProviderMs": 0,
       "geoResolveMs": 0,
-      "llmHandoffBuildMs": 4,
-      "firstDraftProviderElapsedMs": 3846,
-      "firstDraftFrontendElapsedMs": 3848,
-      "firstDraftMs": 3848,
+      "llmHandoffBuildMs": 3,
+      "firstDraftProviderElapsedMs": 1804,
+      "firstDraftFrontendElapsedMs": 1808,
+      "firstDraftMs": 1808,
       "repairMs": null,
       "draftCheckMs": null,
       "semanticAssistMs": null,
       "draftCheckTimingSource": "not_exposed_by_current_chain",
       "semanticAssistTimingSource": "not_exposed_by_current_chain",
       "finisherMs": null,
-      "totalPipelineMs": 3890,
+      "totalPipelineMs": 1853,
       "firstDraftMappedFailureClass": null,
       "firstDraftNonEmpty": true,
       "stages": [
         {
           "stageId": "compose_direct",
           "mode": "short_direct",
-          "elapsedMs": 3846,
+          "elapsedMs": 1804,
           "timeoutMs": 10000,
-          "contentLength": 128,
+          "contentLength": 114,
           "mappedFailureClass": null
         }
       ]
@@ -10483,38 +10437,38 @@
     {
       "sampleId": "S355_B",
       "description": "dismissal_1m + student_oral + 防灾减灾/天气相关",
-      "requestStartToFinalMs": 8059,
+      "requestStartToFinalMs": 4655,
       "recommendAndPrepareMs": 16,
       "compileRequestContextMs": 4,
-      "buildRecommendationResultMs": 7,
-      "buildManagedRequestCandidateMs": 1,
-      "prepareSessionMs": 1,
+      "buildRecommendationResultMs": 6,
+      "buildManagedRequestCandidateMs": 2,
+      "prepareSessionMs": 2,
       "ruleResolvingMs": 0,
-      "factResolvingMs": 0,
+      "factResolvingMs": 1,
       "timeFactResolvingMs": 0,
       "timeFactNetworkVerifyMs": 0,
       "weatherProviderMs": 0,
       "geoResolveMs": 0,
-      "llmHandoffBuildMs": 2,
-      "firstDraftProviderElapsedMs": 5202,
-      "firstDraftFrontendElapsedMs": 5203,
-      "firstDraftMs": 5203,
-      "repairMs": 2836,
+      "llmHandoffBuildMs": 1,
+      "firstDraftProviderElapsedMs": 2172,
+      "firstDraftFrontendElapsedMs": 2173,
+      "firstDraftMs": 2173,
+      "repairMs": 2463,
       "draftCheckMs": null,
       "semanticAssistMs": null,
       "draftCheckTimingSource": "not_exposed_by_current_chain",
       "semanticAssistTimingSource": "not_exposed_by_current_chain",
       "finisherMs": null,
-      "totalPipelineMs": 8059,
+      "totalPipelineMs": 4655,
       "firstDraftMappedFailureClass": null,
       "firstDraftNonEmpty": true,
       "stages": [
         {
           "stageId": "compose_direct",
           "mode": "short_direct",
-          "elapsedMs": 5202,
+          "elapsedMs": 2172,
           "timeoutMs": 10000,
-          "contentLength": 204,
+          "contentLength": 164,
           "mappedFailureClass": null
         }
       ]
@@ -10522,38 +10476,38 @@
     {
       "sampleId": "S355_C",
       "description": "dismissal_1m + parent_group + 防溺水",
-      "requestStartToFinalMs": 8221,
-      "recommendAndPrepareMs": 378,
-      "compileRequestContextMs": 6,
+      "requestStartToFinalMs": 5482,
+      "recommendAndPrepareMs": 359,
+      "compileRequestContextMs": 8,
       "buildRecommendationResultMs": 6,
-      "buildManagedRequestCandidateMs": 3,
-      "prepareSessionMs": 89,
+      "buildManagedRequestCandidateMs": 2,
+      "prepareSessionMs": 86,
       "ruleResolvingMs": 0,
-      "factResolvingMs": 272,
-      "timeFactResolvingMs": 272,
-      "timeFactNetworkVerifyMs": 272,
+      "factResolvingMs": 255,
+      "timeFactResolvingMs": 254,
+      "timeFactNetworkVerifyMs": 254,
       "weatherProviderMs": 0,
       "geoResolveMs": 0,
       "llmHandoffBuildMs": 2,
-      "firstDraftProviderElapsedMs": 4015,
-      "firstDraftFrontendElapsedMs": 4017,
-      "firstDraftMs": 4017,
-      "repairMs": 3823,
+      "firstDraftProviderElapsedMs": 1454,
+      "firstDraftFrontendElapsedMs": 1458,
+      "firstDraftMs": 1458,
+      "repairMs": 3650,
       "draftCheckMs": null,
       "semanticAssistMs": null,
       "draftCheckTimingSource": "not_exposed_by_current_chain",
       "semanticAssistTimingSource": "not_exposed_by_current_chain",
       "finisherMs": null,
-      "totalPipelineMs": 8221,
+      "totalPipelineMs": 5482,
       "firstDraftMappedFailureClass": null,
       "firstDraftNonEmpty": true,
       "stages": [
         {
           "stageId": "compose_direct",
           "mode": "short_direct",
-          "elapsedMs": 4015,
+          "elapsedMs": 1454,
           "timeoutMs": 10000,
-          "contentLength": 127,
+          "contentLength": 90,
           "mappedFailureClass": null
         }
       ]
@@ -10561,10 +10515,10 @@
     {
       "sampleId": "S355_D",
       "description": "dismissal_1m + student_oral + 天气事实/属地 guidance 交通提醒",
-      "requestStartToFinalMs": 7181,
-      "recommendAndPrepareMs": 17,
-      "compileRequestContextMs": 5,
-      "buildRecommendationResultMs": 6,
+      "requestStartToFinalMs": 4749,
+      "recommendAndPrepareMs": 20,
+      "compileRequestContextMs": 9,
+      "buildRecommendationResultMs": 5,
       "buildManagedRequestCandidateMs": 2,
       "prepareSessionMs": 2,
       "ruleResolvingMs": 1,
@@ -10574,25 +10528,25 @@
       "weatherProviderMs": 0,
       "geoResolveMs": 0,
       "llmHandoffBuildMs": 1,
-      "firstDraftProviderElapsedMs": 3927,
-      "firstDraftFrontendElapsedMs": 3929,
-      "firstDraftMs": 3929,
-      "repairMs": 3233,
+      "firstDraftProviderElapsedMs": 2091,
+      "firstDraftFrontendElapsedMs": 2094,
+      "firstDraftMs": 2094,
+      "repairMs": 2632,
       "draftCheckMs": null,
       "semanticAssistMs": null,
       "draftCheckTimingSource": "not_exposed_by_current_chain",
       "semanticAssistTimingSource": "not_exposed_by_current_chain",
       "finisherMs": null,
-      "totalPipelineMs": 7181,
+      "totalPipelineMs": 4749,
       "firstDraftMappedFailureClass": null,
       "firstDraftNonEmpty": true,
       "stages": [
         {
           "stageId": "compose_direct",
           "mode": "short_direct",
-          "elapsedMs": 3927,
+          "elapsedMs": 2091,
           "timeoutMs": 10000,
-          "contentLength": 151,
+          "contentLength": 134,
           "mappedFailureClass": null
         }
       ]
@@ -10603,7 +10557,7 @@
     "readyCandidateCount": 4,
     "handoffCount": 4,
     "firstDraftInvokedCount": 4,
-    "firstDraftRouteMatchedCount": 0,
+    "firstDraftRouteMatchedCount": 4,
     "firstDraftLightweightTaskBriefCount": 4,
     "firstDraftNonEmptyCount": 4,
     "firstDraftTimeoutCount": 0,
@@ -10648,7 +10602,7 @@
     ],
     "repairThemeDriftCount": 0,
     "repairAudienceDriftCount": 0,
-    "missingRequiredPointStillPresentCount": 1,
+    "missingRequiredPointStillPresentCount": 0,
     "weatherActionMissingStillPresentCount": 1,
     "fixedLocalityLeakCount": 0,
     "evidenceLeakCount": 0,
@@ -10693,9 +10647,9 @@
     "requiredPointChecklistVisibleToFirstDraftUnknownCount": 4,
     "oldBusinessPromptBackboneVisibleToFirstDraftCount": 0,
     "titleLockedMatchedFirstDraftCount": 0,
-    "titleLockedMatchedFinalCount": 1,
+    "titleLockedMatchedFinalCount": 2,
     "titleBraceValidFirstDraftCount": 0,
-    "titleBraceValidFinalCount": 1,
+    "titleBraceValidFinalCount": 2,
     "nonHolidayDateMentionDetectedFirstDraftCount": 0,
     "nonHolidayDateMentionDetectedFinalCount": 0,
     "summaryLabelDetectedFirstDraftCount": 0,
@@ -10714,7 +10668,7 @@
     "specificNewsOrAccidentDetectedFinalCount": 0,
     "prohibitedContentDetectedFirstDraftCount": 0,
     "prohibitedContentDetectedFinalCount": 0,
-    "wordLimitExceededFirstDraftCount": 1,
+    "wordLimitExceededFirstDraftCount": 0,
     "wordLimitExceededFinalCount": 0,
     "guardrailedCreativeExpressionUsedCount": 4,
     "expressionModeGuardrailedCount": 4,
@@ -10729,7 +10683,7 @@
     "productionFinisherAudienceDriftDetectedCount": 0,
     "finisherOverNormalizedDetectedCount": 0,
     "finisherTemplateAppendDetectedCount": 0,
-    "titleBraceLostAfterFinisherCount": 3,
+    "titleBraceLostAfterFinisherCount": 2,
     "templateFillStyleDetectedCount": 0,
     "mechanicalCanonicalCopyDetectedCount": 0,
     "ruleCompressionSentenceDetectedCount": 0,
@@ -10740,36 +10694,36 @@
     "naturalOralCadenceFirstDraftCount": 4,
     "naturalOralCadenceFinalCount": 4,
     "mechanicalActionPointStitchingFinalCount": 0,
-    "legacyToneFirstDraftCount": 1,
-    "legacyToneFinalDraftCount": 1,
+    "legacyToneFirstDraftCount": 0,
+    "legacyToneFinalDraftCount": 0,
     "ruleCompressionSentenceFinalCount": 0,
     "coreActionSemanticsCoveredFinalCount": 0,
     "zeroActionPointExpressionMissingCountSamples": 4,
     "actionPointExpressionMissingCountTotal": 0,
-    "visiblePlannedActionCountTotal": 0,
+    "visiblePlannedActionCountTotal": 2,
     "repairBreaksStructuredPlanCount": 3,
     "finalNaturalParagraphCount": 3,
     "dismissalStableCount": 0,
     "dismissalSampleCount": 4,
-    "averageFirstDraftElapsedMs": 4248,
-    "averageTotalElapsedMs": 4249,
-    "averageRequestStartToFinalMs": 6838,
-    "averageRecommendAndPrepareMs": 112,
-    "averageCompileRequestContextMs": 8,
-    "averageBuildRecommendationResultMs": 8,
+    "averageFirstDraftElapsedMs": 1880,
+    "averageTotalElapsedMs": 1883,
+    "averageRequestStartToFinalMs": 4185,
+    "averageRecommendAndPrepareMs": 108,
+    "averageCompileRequestContextMs": 9,
+    "averageBuildRecommendationResultMs": 7,
     "averageBuildManagedRequestCandidateMs": 2,
     "averageFirstDraftPromptPayloadLength": 13862,
     "averageFirstDraftUserPromptLength": 716,
     "averageLightweightCandidatePromptLength": 486,
     "averagePrepareSessionMs": 24,
     "averageRuleResolvingMs": 1,
-    "averageFactResolvingMs": 68,
-    "averageTimeFactResolvingMs": 68,
-    "averageTimeFactNetworkVerifyMs": 68,
+    "averageFactResolvingMs": 64,
+    "averageTimeFactResolvingMs": 64,
+    "averageTimeFactNetworkVerifyMs": 64,
     "averageWeatherProviderMs": 0,
     "averageGeoResolveMs": 0,
     "averageLlmHandoffBuildMs": 2,
-    "averageRepairMs": 2473,
+    "averageRepairMs": 2186,
     "averageDraftCheckMs": 0,
     "averageSemanticAssistMs": 0,
     "averageFinisherMs": 0

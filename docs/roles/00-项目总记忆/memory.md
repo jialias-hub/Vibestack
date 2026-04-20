@@ -19563,3 +19563,25 @@ planned 区域包至少要满足以下条件才允许升级为 verified：
   - /Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test-results/task-355-dismissal-lightweight-first-draft-real-validation.json
   - /Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test-results/task-355-dismissal-lightweight-first-draft-real-validation.md
   - /Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/docs/project-documents/SchoolSafety-dismissal_1m轻量业务提示词真实复验-v1-task_355-TraceWatch.md
+
+## task_355 / TraceWatch：dismissal_1m 轻量业务提示词候选链路真实复验 v1
+
+- 时间：2026-04-20T02:56:11.422Z
+- 任务口径：只做真实复验与报告，不改 PMA / DPF / TR 主逻辑 / 前端入参 / TAD OS，不开启新候选链，不恢复旧属地包执行权，模型沿用当前真实链路配置。
+- 结论：dismissal_1m 轻量业务提示词候选链路已真实命中，首稿非空和时延明显改善，且日期、元信息、受众和未编译主题边界稳定；当前主要问题是模型把标题与正文输出在同一行，导致标题锁定格式不稳，后链又可能出现标题括号丢失或重复标题。
+- 核心结果：lightweightFirstDraftPromptUsed 4/4，firstDraftPromptMode=lightweight_business_prompt_candidate 4/4，compiledGenerationTaskPlan used 4/4，lockedTitleUsed 4/4，compiledActionPointsInjected 4/4，speechSkeletonFallbackUsed 0/4，canonicalExpression 可见层命中 0/4，nonHolidayDateMention 首稿 0/4，summaryLabel 首稿 0/4，templateFillStyleDetected 0/4，旧腔调最终稿命中 0/4，首稿非空 4/4，受控交付 2/4，平均 requestStartToFinalMs 3983，平均 firstDraftUserPromptLength 716。
+- 产物：
+  - /Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-355-dismissal-lightweight-first-draft-real-validation.json
+  - /Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-355-dismissal-lightweight-first-draft-real-validation.md
+  - /Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/SchoolSafety-dismissal_1m轻量业务提示词真实复验-v1-task_355-TraceWatch.md
+
+## task_355 / TraceWatch：dismissal_1m 轻量业务提示词候选链路真实复验 v1
+
+- 时间：2026-04-20T03:03:16.075Z
+- 任务口径：只做真实复验与报告，不改 PMA / DPF / TR 主逻辑 / 前端入参 / TAD OS，不开启新候选链，不恢复旧属地包执行权，模型沿用当前真实链路配置。
+- 结论：dismissal_1m 轻量业务提示词候选链路已真实命中，首稿非空和时延明显改善，且日期、元信息、受众和未编译主题边界稳定；当前主要问题是模型把标题与正文输出在同一行，导致标题锁定格式不稳，后链又可能出现标题括号丢失或重复标题。
+- 核心结果：lightweightFirstDraftPromptUsed 4/4，firstDraftPromptMode=lightweight_business_prompt_candidate 4/4，compiledGenerationTaskPlan used 4/4，lockedTitleUsed 4/4，compiledActionPointsInjected 4/4，speechSkeletonFallbackUsed 0/4，canonicalExpression 可见层命中 0/4，nonHolidayDateMention 首稿 0/4，summaryLabel 首稿 0/4，templateFillStyleDetected 0/4，旧腔调最终稿命中 0/4，首稿非空 4/4，受控交付 2/4，平均 requestStartToFinalMs 4185，平均 firstDraftUserPromptLength 716。
+- 产物：
+  - /Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-355-dismissal-lightweight-first-draft-real-validation.json
+  - /Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-355-dismissal-lightweight-first-draft-real-validation.md
+  - /Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/SchoolSafety-dismissal_1m轻量业务提示词真实复验-v1-task_355-TraceWatch.md
