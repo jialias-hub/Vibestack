@@ -22,7 +22,7 @@
         "forbiddenDirectBinding": true
       },
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -43,7 +43,7 @@
         "forbiddenDirectBinding": true
       },
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -64,7 +64,7 @@
         "forbiddenDirectBinding": true
       },
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -85,7 +85,7 @@
         "forbiddenDirectBinding": true
       },
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -106,7 +106,7 @@
         "forbiddenDirectBinding": true
       },
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     }
   ],

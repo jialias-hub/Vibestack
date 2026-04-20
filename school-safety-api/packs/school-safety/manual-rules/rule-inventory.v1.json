@@ -14,7 +14,7 @@
       "sourceType": "manual_existing",
       "title": "School Pack 主画像",
       "sourceName": "school-safety-pack-profile-v1",
-      "sourceRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/profiles/school-safety-pack-profile-v1.json",
+      "sourceRef": "packs/school-safety/profiles/school-safety-pack-profile-v1.json",
       "summary": "提供业务 Prompt 主干槽位、输出格式规则、修补策略、部分属地 guidance 与编译策略来源。",
       "applicableThemes": [
         "all"
@@ -35,7 +35,7 @@
       "sourceType": "manual_existing",
       "title": "1530 表达合同",
       "sourceName": "school-safety-1530-expression-contract-v1",
-      "sourceRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/profiles/school-safety-1530-expression-contract-v1.json",
+      "sourceRef": "packs/school-safety/profiles/school-safety-1530-expression-contract-v1.json",
       "summary": "提供 dismissal_1m、weekly_5m、holiday_30m 的目标对象、口吻、结构、长度和禁用表达。",
       "applicableThemes": [
         "all"
@@ -56,7 +56,7 @@
       "sourceType": "manual_existing",
       "title": "School Pack PDE/Policy 画像",
       "sourceName": "school-safety-policy-profile-v1",
-      "sourceRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/profiles/school-safety-policy-profile-v1.json",
+      "sourceRef": "packs/school-safety/profiles/school-safety-policy-profile-v1.json",
       "summary": "提供主题关键词、默认位形、时间信号提示与一部分属地基础画像。",
       "applicableThemes": [
         "all"
@@ -75,7 +75,7 @@
       "sourceType": "manual_existing",
       "title": "School Pack 场景注册表",
       "sourceName": "school-safety-scenario-registry-v1",
-      "sourceRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/profiles/school-safety-scenario-registry-v1.json",
+      "sourceRef": "packs/school-safety/profiles/school-safety-scenario-registry-v1.json",
       "summary": "提供当前主题成熟度、支持位形和适用年级带。",
       "applicableThemes": [
         "anti_drowning",
@@ -102,7 +102,7 @@
       "sourceType": "manual_existing",
       "title": "三类业务 Prompt 主干资产",
       "sourceName": "dismissal_1m / weekly_5m / holiday_30m business prompts",
-      "sourceRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/prompts/",
+      "sourceRef": "packs/school-safety/prompts/",
       "summary": "提供三个位形的生成硬约束、动态字段和禁用项。",
       "applicableThemes": [
         "all"
@@ -123,7 +123,7 @@
       "sourceType": "manual_existing",
       "title": "School Pack 请求策略源码",
       "sourceName": "request-strategies",
-      "sourceRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/request-strategies/",
+      "sourceRef": "packs/school-safety/request-strategies/",
       "summary": "提供 audience、time、generation plan、theme recommendation 等请求解释规则。",
       "applicableThemes": [
         "all"
@@ -142,7 +142,7 @@
       "sourceType": "manual_existing",
       "title": "内容质量画像",
       "sourceName": "school-safety-content-quality-profile-v1",
-      "sourceRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/knowledge/rule-library/school-safety-content-quality-profile-v1.json",
+      "sourceRef": "packs/school-safety/knowledge/rule-library/school-safety-content-quality-profile-v1.json",
       "summary": "提供主题级、年级级和地区级的质检要求。",
       "applicableThemes": [
         "anti_drowning",
@@ -173,7 +173,7 @@
       "sourceType": "manual_existing",
       "title": "推荐画像与属地画像",
       "sourceName": "school-safety-recommendation-profile-v1",
-      "sourceRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/knowledge/rule-library/school-safety-recommendation-profile-v1.json",
+      "sourceRef": "packs/school-safety/knowledge/rule-library/school-safety-recommendation-profile-v1.json",
       "summary": "提供主题推荐池、天气强中弱证据、属地画像与历史属地底板。",
       "applicableThemes": [
         "all"
@@ -194,7 +194,7 @@
       "sourceType": "manual_existing",
       "title": "属地主题差异资产基线",
       "sourceName": "task_275",
-      "sourceRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/docs/project-documents/SchoolSafety-SchoolPack属地主题差异资产重构基线-v1-task_275-Verdo.md",
+      "sourceRef": "docs/project-documents/SchoolSafety-SchoolPack属地主题差异资产重构基线-v1-task_275-Verdo.md",
       "summary": "明确属地包是 region x theme x time-window 的差异资产层，不再作为默认主主题拍板器。",
       "applicableThemes": [
         "all"

@@ -26,17 +26,17 @@ test("task307 接收层只应读取规范化材料，不应包含显型属地固
   assert.equal(receptionLayer.trustedForRuntime, false);
   assert.equal(
     receptionLayer.uniqueReferenceEntry,
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/README.md"
+    "packs/school-safety/source-materials/1530/README.md"
   );
   assert.ok(Array.isArray(receptionLayer.sourcePaths));
   assert.ok(receptionLayer.sourcePaths.length > 0);
   assert.ok(receptionLayer.sourcePaths.every((item) => item.includes("normalized")));
   assert.ok(Array.isArray(receptionLayer.sourceMaterialRefs));
   assert.ok(receptionLayer.sourceMaterialRefs.every((item) => item.includes("v1.1-normalized") || item.includes("v1.2-normalized")));
-  assert.ok(receptionLayer.sourceMaterialRefs.every((item) => !item.includes("/Users/rick/Desktop/")));
+  assert.ok(receptionLayer.sourceMaterialRefs.every((item) => !path.isAbsolute(item)));
   assert.ok(Array.isArray(receptionLayer.traceOnlySourcePaths));
-  assert.ok(receptionLayer.traceOnlySourcePaths.some((item) => item.endsWith("/v1.1/")));
-  assert.ok(receptionLayer.traceOnlySourcePaths.some((item) => item.endsWith("/v1.2-raw/")));
+  assert.ok(receptionLayer.traceOnlySourcePaths.some((item) => item.endsWith("v1.1/")));
+  assert.ok(receptionLayer.traceOnlySourcePaths.some((item) => item.endsWith("v1.2-raw/")));
   assert.ok(receptionLayer.forbiddenRuntimeAssumptions.some((item) => item.includes("杭州") && item.includes("固定运行时字段")));
   assert.ok(receptionLayer.referenceOnlyFields.includes("referenceExample"));
   assert.ok(receptionLayer.referenceOnlyFields.includes("teacherLeadPoints"));

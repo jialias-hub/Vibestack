@@ -5,17 +5,17 @@
   "packId": "school-safety",
   "domain": "school_safety",
   "sourceGuideRefs": [
-    "/Users/rick/Desktop/1530安全教育规则包（Rule Pack）指导纲要.md",
-    "/Users/rick/Desktop/IMG_7447.PNG",
-    "/Users/rick/Desktop/IMG_7448.PNG",
-    "/Users/rick/Desktop/IMG_7449.PNG",
-    "/Users/rick/Desktop/IMG_7450.PNG",
-    "/Users/rick/Desktop/IMG_7451.PNG",
-    "/Users/rick/Desktop/IMG_7452.PNG",
-    "/Users/rick/Desktop/IMG_7453.PNG",
-    "/Users/rick/Desktop/IMG_7454.PNG"
+    "external-original:1530安全教育规则包（Rule Pack）指导纲要.md",
+    "external-original:IMG_7447.PNG",
+    "external-original:IMG_7448.PNG",
+    "external-original:IMG_7449.PNG",
+    "external-original:IMG_7450.PNG",
+    "external-original:IMG_7451.PNG",
+    "external-original:IMG_7452.PNG",
+    "external-original:IMG_7453.PNG",
+    "external-original:IMG_7454.PNG"
   ],
-  "manualRuleInventoryRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/rule-inventory.v1.json",
+  "manualRuleInventoryRef": "packs/school-safety/manual-rules/rule-inventory.v1.json",
   "notes": [
     "本文件只定义 School Pack 可消费的 1530 机器规则，不改请求期代码，不改 TR。",
     "本文件固定的是 PackKind 位形、主题动作边界、学段适配、属地表达、天气角色、受众模式和 draft-check 检查口径。",

@@ -4,7 +4,7 @@
   "packKind": "weekly_5m",
   "assetType": "business_prompt_backbone",
   "sourceOfTruth": "task_267",
-  "sourceDocument": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/docs/project-documents/SchoolSafety-业务原Prompt融合生产版-v3-task_267-Codex.md",
+  "sourceDocument": "docs/project-documents/SchoolSafety-业务原Prompt融合生产版-v3-task_267-Codex.md",
   "description": "周度与周末前重点提醒用的融合生产版业务 Prompt 主干。",
   "dynamicFields": [
     "[datetime]",

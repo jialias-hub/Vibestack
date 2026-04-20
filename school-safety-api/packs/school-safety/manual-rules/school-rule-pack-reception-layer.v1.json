@@ -4,27 +4,27 @@
   "domain": "school_safety",
   "normalizedMaterialVersion": "v1.2-normalized",
   "sourceMaterialVersion": "v1.1-normalized",
-  "uniqueReferenceEntry": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/README.md",
+  "uniqueReferenceEntry": "packs/school-safety/source-materials/1530/README.md",
   "trustedForRuntime": false,
   "sourcePaths": [
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/README.md",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School 1530 Rule Pack v1_ Comprehensive Guide.normalized.md",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/学校草稿检查与运行主题映射.normalized.md",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/README.md",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/README.md",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School 1530 Rule Pack v1_ Comprehensive Guide.normalized.md",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/学校草稿检查与运行主题映射.normalized.md",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/README.md",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
   ],
   "sourceMaterialRefs": [
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/README.md",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School 1530 Rule Pack v1_ Comprehensive Guide.normalized.md",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/学校草稿检查与运行主题映射.normalized.md",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/README.md",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/README.md",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School 1530 Rule Pack v1_ Comprehensive Guide.normalized.md",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/学校草稿检查与运行主题映射.normalized.md",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/README.md",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
   ],
   "traceOnlySourcePaths": [
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1/",
-    "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-raw/"
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1/",
+    "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-raw/"
   ],
   "referenceOnlyFields": [
     "referenceExample",

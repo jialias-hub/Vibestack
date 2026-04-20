@@ -3,7 +3,7 @@
   "moduleMode": "build_strategy_contract_only",
   "packId": "school_safety_default_pack",
   "domain": "school_safety",
-  "inputInventoryRef": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/rule-inventory.v1.json",
+  "inputInventoryRef": "packs/school-safety/manual-rules/rule-inventory.v1.json",
   "outputAudience": "dpf_only",
   "notes": [
     "本文件只定义 PDE-light 到 DPF 的建包策略合同，不承载请求期解释逻辑。",

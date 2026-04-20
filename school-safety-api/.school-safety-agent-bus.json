@@ -1,7 +1,27 @@
 {
-  "project": "school-safety-api",
-  "lastTaskNumber": 355,
+  "project": "tad-os-runtime",
+  "lastTaskNumber": 356,
   "tasks": [
+    {
+      "id": "task_356",
+      "owner": "Codex",
+      "title": "TAD OS 工作区迁移路径兼容审计与最小改造",
+      "status": "done",
+      "summary": "已将运行时、Pack 资产和测试中的旧工作区绝对路径改为项目相对路径，并把主系统项目名调整为 tad-os-runtime；School Safety 继续作为 packs/school-safety 下的 Pack 保留。",
+      "artifacts": [
+        "test/task-356-tad-os-path-migration-compat.test.js",
+        "package.json",
+        "api/server.js",
+        "packs/school-safety/manual-rules/1530-packkind-policy.v1.json",
+        "packs/school-safety/manual-rules/school-rule-pack-reception-layer.v1.json",
+        "docs/project-documents/TADOS-工作区迁移路径兼容审计与最小改造-v1-task_356-Codex.md"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-356-tad-os-path-migration-compat.test.js test/task-307-school-rule-pack-reception-layer.test.js test/task-310-retired-locality-pack.test.js: 14/14 pass",
+        "full": "npm test: 535/535 pass",
+        "result": "passed"
+      }
+    },
     {
       "id": "task_001",
       "owner": "Adrian",

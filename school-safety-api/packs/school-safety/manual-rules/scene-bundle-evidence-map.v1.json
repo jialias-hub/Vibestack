@@ -16,7 +16,7 @@
       "runtimeUsage": "compile_trace_only",
       "mustNotAppearInGeneratedDraft": true,
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -31,7 +31,7 @@
       "runtimeUsage": "compile_trace_only",
       "mustNotAppearInGeneratedDraft": true,
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -46,7 +46,7 @@
       "runtimeUsage": "compile_trace_only",
       "mustNotAppearInGeneratedDraft": true,
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -61,7 +61,7 @@
       "runtimeUsage": "compile_trace_only",
       "mustNotAppearInGeneratedDraft": true,
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -76,7 +76,7 @@
       "runtimeUsage": "compile_trace_only",
       "mustNotAppearInGeneratedDraft": true,
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -91,7 +91,7 @@
       "runtimeUsage": "compile_trace_only",
       "mustNotAppearInGeneratedDraft": true,
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -111,8 +111,8 @@
       "runtimeUsage": "overlay_trace_only",
       "mustNotAppearInGeneratedDraft": true,
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/README.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+        "packs/school-safety/source-materials/1530/README.md",
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
       ]
     },
     {
@@ -132,8 +132,8 @@
       "runtimeUsage": "non_executable_trace_only",
       "mustNotAppearInGeneratedDraft": true,
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     }
   ],

@@ -35,7 +35,7 @@ function createDefaultTransport(fetchImpl) {
         redirect: "follow",
         signal: controller.signal,
         headers: {
-          "User-Agent": "school-safety-api/0.1"
+          "User-Agent": "tad-os-runtime/0.1"
         }
       });
 

@@ -131,5 +131,5 @@ test("task310 .school-safety-agent-bus.json 必须保持合法 JSON", () => {
   const busPath = path.join(PROJECT_ROOT, ".school-safety-agent-bus.json");
   const parsed = JSON.parse(fs.readFileSync(busPath, "utf8"));
 
-  assert.equal(parsed.project, "school-safety-api");
+  assert.equal(parsed.project, "tad-os-runtime");
 });

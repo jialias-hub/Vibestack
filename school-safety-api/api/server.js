@@ -109,7 +109,7 @@ function createApp(overrides = {}) {
     if (request.method === "GET" && pathname === "/health") {
       sendJson(response, 200, {
         status: "ok",
-        service: "school-safety-api",
+        service: "tad-os-runtime",
         host: HOST,
         port: PORT,
         timestamp: new Date().toISOString()

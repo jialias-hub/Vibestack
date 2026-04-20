@@ -39,8 +39,8 @@
         "不得把 teacherLeadPoints 当成逐字生成文案"
       ],
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     },
     {
@@ -76,8 +76,8 @@
         "不得把属地消防样例建筑或具体街区写成固定学校情境"
       ],
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     },
     {
@@ -113,8 +113,8 @@
         "不得把某条具体江河湖库名称写成全国默认水域"
       ],
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     },
     {
@@ -150,8 +150,8 @@
         "不得把某地专项治理口号直接当作全国统一表达"
       ],
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     },
     {
@@ -187,8 +187,8 @@
         "不得把某地市场名称或特色食品写成全国默认情境"
       ],
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     },
     {
@@ -224,8 +224,8 @@
         "不得把某个具体小区、楼栋或社区样例写成固定运行时场景"
       ],
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     }
   ],
@@ -254,8 +254,8 @@
         "网络安全主题当前存在 runtime ID 冲突，不得编译为 ready 执行资产"
       ],
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     },
     {
@@ -282,8 +282,8 @@
         "防灾减灾与极端天气一般安全不完全等价，不得直接编译为 ready 执行资产"
       ],
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     },
     {
@@ -310,8 +310,8 @@
         "国家安全教育当前不得默认写入 TR 或通用主链"
       ],
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     },
     {
@@ -338,8 +338,8 @@
         "心理健康当前不得被编译为 ready 执行资产"
       ],
       "sourceMaterialRefs": [
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
-        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+        "packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+        "packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
       ]
     }
   ],

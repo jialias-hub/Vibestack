@@ -330,7 +330,7 @@
       "托管式映射：把自然语言里的多种风险拆成多个 warningTags。",
       "本样本显式使用 warning regression fixture，验证 llm_handoff 只能放行 verified_current。"
     ],
-    "timeFactFixture": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test/fixtures/time-fact-source-v1-warning-regression.json",
+    "timeFactFixture": "test/fixtures/time-fact-source-v1-warning-regression.json",
     "request": {
       "schemaVersion": "school_safety_request_contract_v1",
       "requestId": "req_task016_s6",

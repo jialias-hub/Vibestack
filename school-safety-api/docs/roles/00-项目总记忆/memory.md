@@ -19502,6 +19502,16 @@ planned 区域包至少要满足以下条件才允许升级为 verified：
   - /Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test-results/task-355-dismissal-lightweight-first-draft-real-validation.md
   - /Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/docs/project-documents/SchoolSafety-dismissal_1m轻量业务提示词真实复验-v1-task_355-TraceWatch.md
 
+## task_356 / Codex：TAD OS 工作区迁移路径兼容审计与最小改造
+
+- 时间：2026-04-20
+- 任务口径：为迁移到 TAD OS 主命名工作区做路径兼容准备，不改 PMA / DPF / PDE / TR 业务逻辑，不改前端入参，不开启 scene bundle 候选链，不恢复旧属地包执行权。
+- 结论：运行时、Pack 资产和测试中的旧工作区绝对路径已改为项目相对路径；主系统项目名调整为 `tad-os-runtime`，School Safety 继续作为 `packs/school-safety` 下的 Pack 保留。
+- 核心改动：`package.json`、`api/server.js`、网络 provider User-Agent、接收层与场景包证据引用、业务 Prompt sourceDocument、活动需求导入脚本默认路径、task_307 / task_310 测试口径。
+- 新增保护：`test/task-356-tad-os-path-migration-compat.test.js` 会扫描运行时、Pack、脚本和测试目录，阻止再次出现旧工作区绝对路径或旧主系统名。
+- 正式文档：`docs/project-documents/TADOS-工作区迁移路径兼容审计与最小改造-v1-task_356-Codex.md`。
+- 边界说明：历史文档和历史 test-results 中的旧绝对路径作为历史记录暂不批量改写；迁移执行前仍需决定是否把 `.school-safety-agent-bus.json` 文件名也改成 TAD OS 命名。
+
 ## task_355 / TraceWatch：dismissal_1m 轻量业务提示词候选链路真实复验 v1
 
 - 时间：2026-04-20T02:06:41.669Z

@@ -1,8 +1,8 @@
 {
-  "name": "school-safety-api",
+  "name": "tad-os-runtime",
   "version": "0.1.0",
   "private": true,
-  "description": "School Safety API 最小后端骨架",
+  "description": "TAD OS 运行时主链与 School Safety Pack",
   "main": "api/server.js",
   "scripts": {
     "start": "node api/server.js",

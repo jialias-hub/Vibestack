@@ -132,7 +132,12 @@ print(json.dumps(output, ensure_ascii=False, indent=2))
 function main() {
   const inputPath =
     process.argv[2] ||
-    "/Users/rick/Desktop/2025开学第一课+2024119年消防专题.xlsx";
+    process.env.SCHOOL_SAFETY_ACTIVITY_DEMAND_XLSX;
+  if (!inputPath) {
+    throw new Error(
+      "请通过命令参数或 SCHOOL_SAFETY_ACTIVITY_DEMAND_XLSX 指定活动需求表格路径，避免脚本依赖个人桌面路径。"
+    );
+  }
   const projectRoot = path.resolve(__dirname, "..");
   const outputDir = path.join(projectRoot, "modules/dkb");
   const outputPath = path.join(outputDir, "activity-demand-signals-v1.json");
