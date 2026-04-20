@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "school_safety_1530_expression_contract_v1",
+  "packId": "school_safety_default_pack",
+  "contracts": {
+    "dismissal_1m": {
+      "packKind": "dismissal_1m",
+      "targetAudience": "班主任或任课老师发家长群，家长可顺手转给孩子听，正文应达到可直接发布的提醒密度",
+      "targetAudienceByAudienceMode": {
+        "parent_group": "班主任或任课老师发家长群，家长可顺手转给孩子听，正文应达到可直接发布的提醒密度",
+        "student_oral": "班主任面向学生做离校前口头提醒，正文应达到一听就能照着做的提醒密度"
+      },
+      "voice": {
+        "styleGoal": "像老师在家长群发的正式提醒，清楚自然、可直接发布，不像正式通知",
+        "styleGoalByAudienceMode": {
+          "parent_group": "像老师在家长群发的正式提醒，清楚自然、可直接发布，不像正式通知",
+          "student_oral": "像老师离校前面对学生口头提醒，短句直接、一听就懂，不像通知转发稿"
+        },
+        "toneKeywords": [
+          "温和",
+          "直接",
+          "一听就能执行"
+        ],
+        "antiToneKeywords": [
+          "公文腔",
+          "命令式通告语",
+          "长段政策解释"
+        ]
+      },
+      "structure": [
+        "标题",
+        "称呼问候",
+        "场景背景",
+        "3个动作点",
+        "1句家长配合",
+        "1句安全收束"
+      ],
+      "lengthPolicy": {
+        "targetRange": [
+          120,
+          220
+        ],
+        "softCeiling": 240,
+        "hardCeiling": 260
+      },
+      "templateSectionKinds": [
+        "title",
+        "risk_tip",
+        "action_list"
+      ],
+      "bannedPatterns": [
+        "现将有关事项通知如下",
+        "请各位家长认真学习并严格执行",
+        "根据学校工作安排"
+      ],
+      "positiveExamples": [
+        "{交通安全提醒}\n各位家长，今天放学前和回家路上请继续帮孩子把交通边界记牢：路口先停一停、看清再过街；校门口不追跑、不抢行；家长按约定地点接送，提醒孩子跟紧大人不乱穿。回家后也请再问一句、再提醒一句，一起把平安到家守住。"
+      ],
+      "positiveExamplesByAudienceMode": {
+        "parent_group": [
+          "{交通安全提醒}\n各位家长，今天放学前和回家路上请继续帮孩子把交通边界记牢：路口先停一停、看清再过街；校门口不追跑、不抢行；家长按约定地点接送，提醒孩子跟紧大人不乱穿。回家后也请再问一句、再提醒一句，一起把平安到家守住。"
+        ],
+        "student_oral": [
+          "{交通安全提醒}\n同学们，今天放学前把交通边界记牢：过路口先停一停、看清再走斑马线；校门口不追跑、不横穿；跟着老师和家长安排的路线走。把这三点记住，平平安安回家。"
+        ]
+      }
+    },
+    "weekly_5m": {
+      "packKind": "weekly_5m",
+      "targetAudience": "班主任或年级老师发给家长群，家长可顺手转给孩子",
+      "targetAudienceByAudienceMode": {
+        "parent_group": "班主任或年级老师发给家长群，家长可顺手转给孩子",
+        "student_oral": "班主任在班会课面对学生做每周重点安全提醒"
+      },
+      "voice": {
+        "styleGoal": "像老师在家长群做每周小结和下周提醒，不像工作通知",
+        "styleGoalByAudienceMode": {
+          "parent_group": "像老师在家长群做每周小结和下周提醒，不像工作通知",
+          "student_oral": "像老师在班会课做每周重点提醒，分段自然、口头能讲，不像群公告或周报体"
+        },
+        "toneKeywords": [
+          "复盘",
+          "前瞻",
+          "少量重点"
+        ],
+        "antiToneKeywords": [
+          "会议纪要腔",
+          "工作总结腔",
+          "堆满条款"
+        ]
+      },
+      "structure": [
+        "标题",
+        "回看本周重点",
+        "提醒接下来几天或下周",
+        "2到3个关键提醒",
+        "给家长的承接一句话"
+      ],
+      "lengthPolicy": {
+        "targetRange": [
+          180,
+          260
+        ],
+        "softCeiling": 320,
+        "hardCeiling": 420
+      },
+      "templateSectionKinds": [
+        "title",
+        "weekly_recap",
+        "next_window_preview",
+        "action_list"
+      ],
+      "bannedPatterns": [
+        "根据学校工作安排",
+        "现将本周安全工作开展情况及下一步要求通知如下",
+        "请认真贯彻落实"
+      ],
+      "positiveExamples": [
+        "本周我们提醒孩子注意了两件事：校门口慢行、课间不追跑。下周如果遇到雨天，请继续提前提醒孩子按时回家、路上不嬉闹。"
+      ],
+      "positiveExamplesByAudienceMode": {
+        "parent_group": [
+          "本周我们提醒孩子注意了两件事：校门口慢行、课间不追跑。下周如果遇到雨天，请继续提前提醒孩子按时回家、路上不嬉闹。"
+        ],
+        "student_oral": [
+          "同学们，这周我们反复提醒了校门口慢行、课间不追跑。接下来几天如果遇到雨天，过路口和上下楼都再慢一点，不要为了赶时间挤和冲。"
+        ]
+      }
+    },
+    "holiday_30m": {
+      "packKind": "holiday_30m",
+      "targetAudience": "老师用于家长群长文、家长会或转发给孩子的假期安全说明",
+      "targetAudienceByAudienceMode": {
+        "parent_group": "老师用于家长群长文、家长会或转发给孩子的假期安全说明",
+        "student_oral": "老师在假前班会课面对学生做专题宣讲"
+      },
+      "voice": {
+        "styleGoal": "像老师给家长群的长文说明，讲清为什么、怎么做、遇到问题先做什么，语气稳而不官样",
+        "styleGoalByAudienceMode": {
+          "parent_group": "像老师给家长群的长文说明，讲清为什么、怎么做、遇到问题先做什么，语气稳而不官样",
+          "student_oral": "像老师在假前班会课做专题宣讲，讲清风险、边界和正确做法，语气庄重但不官样"
+        },
+        "toneKeywords": [
+          "解释型",
+          "具体",
+          "可讲解"
+        ],
+        "antiToneKeywords": [
+          "行政公文腔",
+          "正式通知模板",
+          "空泛政策堆砌"
+        ]
+      },
+      "structure": [
+        "标题",
+        "政策或风险锚点",
+        "主题讲解",
+        "互动提问或案例",
+        "家校协同",
+        "留痕确认"
+      ],
+      "lengthPolicy": {
+        "targetRange": [
+          650,
+          900
+        ],
+        "softCeiling": 1100,
+        "hardCeiling": 1500
+      },
+      "templateSectionKinds": [
+        "title",
+        "policy_anchor",
+        "topic_explanation",
+        "interaction_block",
+        "family_coordination",
+        "record_requirement"
+      ],
+      "bannedPatterns": [
+        "为落实上级有关要求",
+        "现开展假期安全教育专题活动并通知如下",
+        "请严格遵照执行"
+      ],
+      "positiveExamples": [
+        "假期前这段安全提醒，我们只讲三件事：为什么要远离水边、孩子在家怎么管、遇到危险先做什么。"
+      ],
+      "positiveExamplesByAudienceMode": {
+        "parent_group": [
+          "假期前这段安全提醒，我们只讲三件事：为什么要远离水边、孩子在家怎么管、遇到危险先做什么。"
+        ],
+        "student_oral": [
+          "同学们，假期前这节安全提醒，我们重点讲三件事：哪些地方最危险、碰到危险先怎么做、回家后还要把哪些边界继续守住。"
+        ]
+      }
+    }
+  }
+}

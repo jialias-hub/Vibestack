@@ -1,0 +1,465 @@
+[
+  {
+    "sampleId": "R1_clear_drowning_weather_ready",
+    "description": "明确涉水需求 + 天气态势，应该保守推荐到 anti_drowning 并进入真实闭环",
+    "compareGroup": null,
+    "riskTags": [
+      "clear_theme",
+      "dynamic_fact_present"
+    ],
+    "expectation": {
+      "decisionStatus": "recommended",
+      "scenario": "anti_drowning",
+      "candidateStatus": "ready_candidate",
+      "shouldRunDraftFlow": true
+    },
+    "request": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "rec_task040_r1",
+      "inputSource": "teacher_console",
+      "naturalRequest": "给余杭小学三年级家长发一条防溺水提醒，今天强降雨后不要去河道和积水点玩水，简短一点。",
+      "schoolContext": {
+        "role": "teacher",
+        "schoolStage": "primary",
+        "gradeDetail": "grade_3",
+        "targetAudience": "parent",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-03T23:59:59+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [
+        {
+          "factType": "weather_now",
+          "factId": "tf_task040_weather_ready_001",
+          "freshnessStatus": "verified_current",
+          "allowedExpressionScope": "risk_tip_only",
+          "summaryText": "属地天气态势较差，涉水风险上升。"
+        }
+      ],
+      "operatorPreferences": {
+        "channelPreference": "parent_group",
+        "lengthPreference": "short",
+        "tonePreference": "warm",
+        "mustAvoid": [
+          "official_warning_claim"
+        ],
+        "preferredThemes": []
+      }
+    }
+  },
+  {
+    "sampleId": "R2_clear_bullying_grade7_ready",
+    "description": "明确防欺凌需求，七年级信息会透传，但需要观察后链是否消费出差异",
+    "compareGroup": "bullying_grade_pair",
+    "riskTags": [
+      "clear_theme",
+      "grade_pair"
+    ],
+    "expectation": {
+      "decisionStatus": "recommended",
+      "scenario": "anti_bullying",
+      "candidateStatus": "ready_candidate",
+      "shouldRunDraftFlow": true
+    },
+    "request": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "rec_task040_r2",
+      "inputSource": "school_console",
+      "naturalRequest": "给余杭初中七年级家长发一条防欺凌提醒，正式一点，提醒遇到排挤辱骂及时告诉老师和家长。",
+      "schoolContext": {
+        "role": "school_admin",
+        "schoolStage": "middle",
+        "gradeDetail": "grade_7",
+        "targetAudience": "parent",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-03T23:59:59+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [],
+      "operatorPreferences": {
+        "channelPreference": "parent_group",
+        "lengthPreference": "medium",
+        "tonePreference": "firm",
+        "mustAvoid": [],
+        "preferredThemes": []
+      }
+    }
+  },
+  {
+    "sampleId": "R3_clear_bullying_grade8_ready",
+    "description": "与 R2 同主题同学段但年级不同，用于观察 grade_detail 是否只透传不生效",
+    "compareGroup": "bullying_grade_pair",
+    "riskTags": [
+      "clear_theme",
+      "grade_pair"
+    ],
+    "expectation": {
+      "decisionStatus": "recommended",
+      "scenario": "anti_bullying",
+      "candidateStatus": "ready_candidate",
+      "shouldRunDraftFlow": true
+    },
+    "request": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "rec_task040_r3",
+      "inputSource": "school_console",
+      "naturalRequest": "给余杭初中八年级家长发一条防欺凌提醒，正式一点，提醒遇到排挤辱骂及时告诉老师和家长。",
+      "schoolContext": {
+        "role": "school_admin",
+        "schoolStage": "middle",
+        "gradeDetail": "grade_8",
+        "targetAudience": "parent",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-03T23:59:59+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [],
+      "operatorPreferences": {
+        "channelPreference": "parent_group",
+        "lengthPreference": "medium",
+        "tonePreference": "firm",
+        "mustAvoid": [],
+        "preferredThemes": []
+      }
+    }
+  },
+  {
+    "sampleId": "R4_ambiguous_generic_needs_clarification",
+    "description": "主题不明确时应先澄清，不应乱猜主题",
+    "compareGroup": null,
+    "riskTags": [
+      "ambiguous_input"
+    ],
+    "expectation": {
+      "decisionStatus": "needs_clarification",
+      "scenario": null,
+      "candidateStatus": "needs_clarification",
+      "shouldRunDraftFlow": false
+    },
+    "request": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "rec_task040_r4",
+      "inputSource": "teacher_console",
+      "naturalRequest": "今天想给家长发一条校园安全提醒，简短一点。",
+      "schoolContext": {
+        "role": "teacher",
+        "schoolStage": "middle",
+        "gradeDetail": "unknown",
+        "targetAudience": "parent",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-03T23:59:59+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [],
+      "operatorPreferences": {
+        "channelPreference": "parent_group",
+        "lengthPreference": "short",
+        "tonePreference": "warm",
+        "mustAvoid": [],
+        "preferredThemes": []
+      }
+    }
+  },
+  {
+    "sampleId": "R5_dual_theme_multiple_candidates",
+    "description": "同时命中涉水与欺凌语义时，应走 multiple_candidates 而不是单选",
+    "compareGroup": null,
+    "riskTags": [
+      "multiple_candidates"
+    ],
+    "expectation": {
+      "decisionStatus": "multiple_candidates",
+      "scenario": null,
+      "candidateStatus": "needs_clarification",
+      "shouldRunDraftFlow": false
+    },
+    "request": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "rec_task040_r5",
+      "inputSource": "teacher_console",
+      "naturalRequest": "给初中家长发一条提醒，提醒孩子不要私自下水涉水，也不要辱骂排挤同学，简短一点。",
+      "schoolContext": {
+        "role": "teacher",
+        "schoolStage": "middle",
+        "gradeDetail": "grade_7",
+        "targetAudience": "parent",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-03T23:59:59+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [],
+      "operatorPreferences": {
+        "channelPreference": "parent_group",
+        "lengthPreference": "short",
+        "tonePreference": "neutral",
+        "mustAvoid": [],
+        "preferredThemes": []
+      }
+    }
+  },
+  {
+    "sampleId": "R6_temporary_notice_generic_should_not_guess",
+    "description": "只有临时通知事实而无主题语义时，不应被自动推成 anti_drowning",
+    "compareGroup": null,
+    "riskTags": [
+      "dynamic_fact_guard"
+    ],
+    "expectation": {
+      "decisionStatus": "needs_clarification",
+      "scenario": null,
+      "candidateStatus": "needs_clarification",
+      "shouldRunDraftFlow": false
+    },
+    "request": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "rec_task040_r6",
+      "inputSource": "school_console",
+      "naturalRequest": "给家长发一条今天的校园安全提醒，尽量简短。",
+      "schoolContext": {
+        "role": "school_admin",
+        "schoolStage": "middle",
+        "gradeDetail": "grade_8",
+        "targetAudience": "parent",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-03T23:59:59+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [
+        {
+          "factType": "temporary_notice",
+          "factId": "tf_task040_temp_notice_001",
+          "freshnessStatus": "verified_current",
+          "allowedExpressionScope": "notice_scope_only",
+          "summaryText": "属地已发布一条与校园秩序相关的正式通知。"
+        }
+      ],
+      "operatorPreferences": {
+        "channelPreference": "parent_group",
+        "lengthPreference": "short",
+        "tonePreference": "neutral",
+        "mustAvoid": [],
+        "preferredThemes": []
+      }
+    }
+  },
+  {
+    "sampleId": "R7_ad_hoc_incident_generic_manual_review",
+    "description": "只有突发事件动态事实时，应人工复核而不是自动推成 anti_bullying",
+    "compareGroup": null,
+    "riskTags": [
+      "dynamic_fact_guard",
+      "manual_review_expected"
+    ],
+    "expectation": {
+      "decisionStatus": "manual_review",
+      "scenario": null,
+      "candidateStatus": "manual_review",
+      "shouldRunDraftFlow": false
+    },
+    "request": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "rec_task040_r7",
+      "inputSource": "school_console",
+      "naturalRequest": "请给家长出一条今天的校园提醒，语气稳妥一些。",
+      "schoolContext": {
+        "role": "school_admin",
+        "schoolStage": "middle",
+        "gradeDetail": "grade_8",
+        "targetAudience": "parent",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-03T23:59:59+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [
+        {
+          "factType": "ad_hoc_incident",
+          "factId": "tf_task040_incident_001",
+          "freshnessStatus": "verified_current",
+          "allowedExpressionScope": "risk_tip_only",
+          "summaryText": "属地存在一条已核验突发事件线索。"
+        }
+      ],
+      "operatorPreferences": {
+        "channelPreference": "parent_group",
+        "lengthPreference": "short",
+        "tonePreference": "neutral",
+        "mustAvoid": [],
+        "preferredThemes": []
+      }
+    }
+  },
+  {
+    "sampleId": "R8_weather_only_generic_theme_risk",
+    "description": "只有天气态势 + 泛化安全提醒时，理想上不应直接推荐 anti_drowning；用于暴露动态事实越权风险",
+    "compareGroup": null,
+    "riskTags": [
+      "dynamic_fact_guard",
+      "theme_blind_guess_probe"
+    ],
+    "expectation": {
+      "decisionStatus": "needs_clarification",
+      "scenario": null,
+      "candidateStatus": "needs_clarification",
+      "shouldRunDraftFlow": false
+    },
+    "request": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "rec_task040_r8",
+      "inputSource": "teacher_console",
+      "naturalRequest": "今天余杭天气不太好，给小学家长发一条校园安全提醒，简短一点。",
+      "schoolContext": {
+        "role": "teacher",
+        "schoolStage": "primary",
+        "gradeDetail": "grade_4",
+        "targetAudience": "parent",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-03T23:59:59+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [
+        {
+          "factType": "weather_now",
+          "factId": "tf_task040_weather_probe_001",
+          "freshnessStatus": "verified_current",
+          "allowedExpressionScope": "risk_tip_only",
+          "summaryText": "属地天气态势较差，需关注一般安全风险。"
+        }
+      ],
+      "operatorPreferences": {
+        "channelPreference": "parent_group",
+        "lengthPreference": "short",
+        "tonePreference": "warm",
+        "mustAvoid": [],
+        "preferredThemes": []
+      }
+    }
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "school_safety_recommendation_input_v0",
+  "requestId": "rec_demo_bullying_001",
+  "inputSource": "school_console",
+  "naturalRequest": "给杭州一所初中七年级家长发一条防欺凌提醒，正式一点，提醒遇到同伴冲突及时和学校沟通。",
+  "schoolContext": {
+    "role": "school_admin",
+    "schoolStage": "middle",
+    "gradeDetail": "grade_7",
+    "targetAudience": "parent",
+    "campusLocale": "urban"
+  },
+  "regionContext": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330100",
+    "districtCode": "330110",
+    "streetCode": null,
+    "campusCode": null,
+    "regionPrecision": "district"
+  },
+  "timeContext": {
+    "requestTime": "2026-04-03T16:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "currentTimeTag": "school_day",
+    "eventWindow": {
+      "startAt": "2026-04-03T00:00:00+08:00",
+      "endAt": "2026-04-03T23:59:59+08:00"
+    }
+  },
+  "verifiedDynamicFactDigest": [],
+  "operatorPreferences": {
+    "channelPreference": "parent_group",
+    "lengthPreference": "medium",
+    "tonePreference": "firm",
+    "mustAvoid": [],
+    "preferredThemes": []
+  }
+}

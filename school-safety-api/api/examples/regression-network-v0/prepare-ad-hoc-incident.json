@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "school_safety_request_contract_v1",
+  "requestId": "req_network_ad_hoc_incident_acceptance_001",
+  "caller": {
+    "callerId": "tracewatch",
+    "callerType": "scheduler"
+  },
+  "intent": {
+    "scenario": "anti_drowning",
+    "goal": "generate_safety_notice",
+    "urgency": "medium"
+  },
+  "audience": {
+    "primaryGroup": "parent",
+    "schoolStage": "primary",
+    "ageBand": "6-12"
+  },
+  "region": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330100",
+    "districtCode": "330110",
+    "streetCode": null,
+    "campusCode": null,
+    "regionPrecision": "district"
+  },
+  "channel": {
+    "type": "notice",
+    "lengthBudget": "medium",
+    "tone": "neutral"
+  },
+  "timeContext": {
+    "requestTime": "2025-06-15T09:00:00+08:00",
+    "timeMode": "current_request",
+    "timezone": "Asia/Shanghai",
+    "warningTags": [],
+    "eventWindow": {
+      "startAt": "2025-06-15T00:00:00+08:00",
+      "endAt": "2025-06-15T23:59:59+08:00"
+    }
+  },
+  "requestContext": {
+    "campusLocale": "urban",
+    "seasonalHints": [
+      "water_risk_season_active"
+    ],
+    "specialConsiderations": [],
+    "userProvidedFacts": []
+  },
+  "preferences": {
+    "mustAvoid": [],
+    "preferredStructure": []
+  }
+}

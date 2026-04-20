@@ -1,0 +1,860 @@
+{
+  "schemaVersion": "school_safety_pde_profile_v1",
+  "packId": "school_safety_default_pack",
+  "domain": "school_safety",
+  "channelTypes": [
+    "broadcast",
+    "parent_group",
+    "sms",
+    "poster_copy",
+    "notice",
+    "unknown"
+  ],
+  "themes": [
+    {
+      "theme": "anti_drowning",
+      "packFamily": "school_safety",
+      "keywords": [
+        "防溺水",
+        "溺水",
+        "涉水",
+        "积水",
+        "河道",
+        "池塘",
+        "玩水",
+        "落水"
+      ],
+      "defaultPackKind": "weekly_5m",
+      "managedRequestHints": {
+        "dynamicSeasonalFactTypes": [
+          "weather_now",
+          "warning_status",
+          "holiday_window",
+          "special_campaign_window"
+        ],
+        "seasonalHintsOnTimeSignals": {
+          "season": [
+            "spring",
+            "summer"
+          ],
+          "memorialDay": [
+            "qingming",
+            "summer_vacation"
+          ],
+          "timeSlot": [
+            "holiday_anchor_window"
+          ]
+        },
+        "seasonalHintsOnDynamicRisk": [
+          "water_risk_season_active"
+        ]
+      }
+    },
+    {
+      "theme": "anti_bullying",
+      "packFamily": "school_safety",
+      "keywords": [
+        "防欺凌",
+        "欺凌",
+        "霸凌",
+        "排挤",
+        "起哄",
+        "辱骂",
+        "孤立",
+        "同伴冲突"
+      ],
+      "defaultPackKind": "weekly_5m"
+    },
+    {
+      "theme": "traffic_safety",
+      "packFamily": "school_safety",
+      "keywords": [
+        "交通",
+        "路口",
+        "过马路",
+        "斑马线",
+        "接送",
+        "电动车",
+        "机动车",
+        "盲区",
+        "校门口",
+        "上下学路上",
+        "放学路上",
+        "骑行",
+        "乘车"
+      ],
+      "defaultPackKind": "dismissal_1m"
+    },
+    {
+      "theme": "extreme_weather_general_safety",
+      "packFamily": "school_safety",
+      "keywords": [
+        "天气",
+        "高温",
+        "雷雨",
+        "雷电",
+        "暴雨",
+        "大风",
+        "强对流",
+        "预警",
+        "积水",
+        "降温",
+        "防暑",
+        "避雷"
+      ],
+      "defaultPackKind": "dismissal_1m",
+      "managedRequestHints": {
+        "dynamicSeasonalFactTypes": [
+          "weather_now",
+          "warning_status"
+        ],
+        "seasonalHintsOnDynamicRisk": [
+          "weather_general_safety_active"
+        ]
+      }
+    },
+    {
+      "theme": "fire_emergency_safety",
+      "packFamily": "school_safety",
+      "keywords": [
+        "消防",
+        "火灾",
+        "火源",
+        "起火",
+        "燃气",
+        "灭火器",
+        "火情",
+        "烟味",
+        "用火",
+        "逃生",
+        "疏散",
+        "演练"
+      ],
+      "defaultPackKind": "dismissal_1m"
+    },
+    {
+      "theme": "food_safety",
+      "packFamily": "school_safety",
+      "keywords": [
+        "食品",
+        "饮食",
+        "三无",
+        "零食",
+        "来源不明",
+        "变质",
+        "饭前洗手",
+        "生冷",
+        "饮食卫生",
+        "食物中毒"
+      ],
+      "defaultPackKind": "dismissal_1m"
+    },
+    {
+      "theme": "home_safety",
+      "packFamily": "school_safety",
+      "keywords": [
+        "居家安全",
+        "在家安全",
+        "家里安全",
+        "居家提醒",
+        "阳台",
+        "窗边",
+        "高处",
+        "刀具",
+        "药品",
+        "清洁剂",
+        "独自在家",
+        "陌生人敲门",
+        "不给陌生人开门",
+        "家用电器"
+      ],
+      "defaultPackKind": "dismissal_1m"
+    },
+    {
+      "theme": "holiday_travel_safety",
+      "packFamily": "school_safety",
+      "keywords": [
+        "假期出行",
+        "假期安全",
+        "假前出行",
+        "出游",
+        "出行",
+        "返程",
+        "景区",
+        "客流",
+        "车站",
+        "旅途",
+        "看护",
+        "集合点",
+        "临水景区"
+      ],
+      "defaultPackKind": "holiday_30m",
+      "managedRequestHints": {
+        "dynamicSeasonalFactTypes": [
+          "holiday_window",
+          "weather_now",
+          "warning_status"
+        ],
+        "seasonalHintsOnTimeSignals": {
+          "timeSlot": [
+            "holiday_anchor_window",
+            "weekly_window"
+          ]
+        }
+      }
+    },
+    {
+      "theme": "activity_sports_safety",
+      "packFamily": "school_safety",
+      "keywords": [
+        "课间安全",
+        "体育课",
+        "体育活动",
+        "课间",
+        "操场",
+        "器材",
+        "集体活动",
+        "跑操",
+        "活动秩序",
+        "推挤",
+        "打闹",
+        "追逐",
+        "运动安全"
+      ],
+      "defaultPackKind": "dismissal_1m"
+    }
+  ],
+  "packKinds": [
+    {
+      "capabilityId": "pack_capability.school_safety.dismissal_1m",
+      "packKind": "dismissal_1m",
+      "packFamily": "school_safety",
+      "domain": "school_safety",
+      "durationMinutes": 1,
+      "requiredKeywords": [
+        "1分钟"
+      ],
+      "supportKeywords": [
+        "放学",
+        "离校",
+        "放学前"
+      ],
+      "defaultChannelType": "broadcast",
+      "preferredStructure": [
+        "title",
+        "action_list"
+      ],
+      "managedRequestHints": {
+        "specialConsiderations": [
+          "regional_or_school_pack:1530",
+          "pack_kind:dismissal_1m"
+        ]
+      },
+      "timeSignalBoosts": [
+        {
+          "field": "timeSlot",
+          "value": "dismissal_window",
+          "scoreBoost": 2
+        }
+      ]
+    },
+    {
+      "capabilityId": "pack_capability.school_safety.weekly_5m",
+      "packKind": "weekly_5m",
+      "packFamily": "school_safety",
+      "domain": "school_safety",
+      "durationMinutes": 5,
+      "requiredKeywords": [
+        "5分钟"
+      ],
+      "supportKeywords": [
+        "每周",
+        "复盘",
+        "前瞻",
+        "周末"
+      ],
+      "defaultChannelType": "broadcast",
+      "preferredStructure": [
+        "title",
+        "weekly_recap",
+        "next_window_preview",
+        "action_list"
+      ],
+      "managedRequestHints": {
+        "specialConsiderations": [
+          "regional_or_school_pack:1530",
+          "pack_kind:weekly_5m"
+        ]
+      },
+      "timeSignalBoosts": [
+        {
+          "field": "timeSlot",
+          "value": "weekly_window",
+          "scoreBoost": 2
+        },
+        {
+          "field": "termWeek",
+          "exists": true,
+          "scoreBoost": 1
+        }
+      ]
+    },
+    {
+      "capabilityId": "pack_capability.school_safety.holiday_30m",
+      "packKind": "holiday_30m",
+      "packFamily": "school_safety",
+      "domain": "school_safety",
+      "durationMinutes": 30,
+      "requiredKeywords": [
+        "30分钟"
+      ],
+      "supportKeywords": [
+        "假前",
+        "假期",
+        "专题课",
+        "课堂"
+      ],
+      "defaultChannelType": "broadcast",
+      "preferredStructure": [
+        "title",
+        "policy_anchor",
+        "topic_explanation",
+        "interaction_block",
+        "family_coordination",
+        "record_requirement"
+      ],
+      "managedRequestHints": {
+        "specialConsiderations": [
+          "regional_or_school_pack:1530",
+          "pack_kind:holiday_30m"
+        ]
+      },
+      "timeSignalBoosts": [
+        {
+          "field": "timeSlot",
+          "value": "holiday_anchor_window",
+          "scoreBoost": 2
+        },
+        {
+          "field": "memorialDay",
+          "exists": true,
+          "scoreBoost": 1
+        }
+      ]
+    }
+  ],
+  "routingConfig": {
+    "clarificationQuestion": "当前更希望先发哪类校园安全提醒？",
+    "explicitThemeIntentPolicies": [
+      {
+        "policyId": "fire_explicit_user_intent",
+        "theme": "fire_emergency_safety",
+        "evidenceTerms": [
+          "消防",
+          "消防安全",
+          "火源",
+          "烟味",
+          "火情",
+          "灭火器",
+          "逃生",
+          "起火",
+          "燃气"
+        ],
+        "minEvidenceCount": 2,
+        "priorityScore": 95,
+        "protectFromLayers": [
+          "P2"
+        ],
+        "p1Override": {
+          "requireVerifiedSource": true,
+          "minimumSignalStrength": "strong"
+        }
+      },
+      {
+        "policyId": "home_explicit_user_intent",
+        "theme": "home_safety",
+        "evidenceTerms": [
+          "居家安全",
+          "在家安全",
+          "家里安全",
+          "家里",
+          "在家",
+          "阳台",
+          "窗边",
+          "高处",
+          "刀具",
+          "药品",
+          "清洁剂",
+          "独自在家",
+          "陌生人敲门",
+          "不给陌生人开门",
+          "家用电器",
+          "插线板",
+          "充电设备",
+          "电器",
+          "插座"
+        ],
+        "minEvidenceCount": 2,
+        "priorityScore": 88,
+        "protectFromLayers": [
+          "P2"
+        ],
+        "p1Override": {
+          "requireVerifiedSource": true,
+          "minimumSignalStrength": "strong"
+        }
+      },
+      {
+        "policyId": "holiday_travel_explicit_user_intent",
+        "theme": "holiday_travel_safety",
+        "evidenceTerms": [
+          "假期出行",
+          "假期安全",
+          "假前出行",
+          "出游",
+          "返程",
+          "景区",
+          "旅途",
+          "看护",
+          "集合点",
+          "临水景区"
+        ],
+        "minEvidenceCount": 2,
+        "priorityScore": 89,
+        "protectFromLayers": [
+          "P2"
+        ],
+        "p1Override": {
+          "requireVerifiedSource": true,
+          "minimumSignalStrength": "strong"
+        }
+      },
+      {
+        "policyId": "activity_sports_explicit_user_intent",
+        "theme": "activity_sports_safety",
+        "evidenceTerms": [
+          "课间",
+          "体育课",
+          "体育活动",
+          "集体活动",
+          "器材",
+          "推挤",
+          "打闹",
+          "追逐",
+          "操场",
+          "活动秩序"
+        ],
+        "minEvidenceCount": 2,
+        "priorityScore": 87,
+        "protectFromLayers": [
+          "P2"
+        ],
+        "p1Override": {
+          "requireVerifiedSource": true,
+          "minimumSignalStrength": "strong"
+        }
+      }
+    ],
+    "weatherSignalStrengthPolicy": {
+      "minimumStrongEvidenceCount": 1,
+      "strongEvidenceTerms": [
+        "红色预警",
+        "橙色预警",
+        "黄色预警",
+        "蓝色预警",
+        "防御指南",
+        "停止户外",
+        "暂停户外",
+        "减少外出",
+        "尽量不外出",
+        "避免户外活动",
+        "避险指引"
+      ]
+    },
+    "weatherSignalTierPolicy": {
+      "minimumStrongEvidenceCount": 1,
+      "minimumMediumEvidenceCount": 1,
+      "strongEvidenceTerms": [
+        "红色预警",
+        "橙色预警",
+        "黄色预警",
+        "蓝色预警",
+        "防御指南",
+        "停止户外",
+        "暂停户外",
+        "尽量不外出",
+        "避险指引"
+      ],
+      "mediumEvidenceTerms": [
+        "天气变化",
+        "出门前先看天气",
+        "上学前先看天气",
+        "接送调整",
+        "减少户外活动",
+        "避开积水",
+        "注意防暑",
+        "注意补水",
+        "路上慢一点"
+      ],
+      "verifiedGenericTier": "weak",
+      "verifiedCategorizedDefaultTier": "medium",
+      "unverifiedTextHintTier": "weak",
+      "categoryTierByCategory": {
+        "thunderstorm": "strong",
+        "heavy_rain": "strong",
+        "strong_wind": "medium",
+        "high_temperature": "medium"
+      }
+    },
+    "localityPortraits": [
+      {
+        "portraitId": "urban_pickup_order_school",
+        "label": "城区接送聚集型学校",
+        "match": {
+          "campusLocale": [
+            "urban",
+            "suburban"
+          ],
+          "trafficExposure": [
+            "high",
+            "medium_high"
+          ]
+        },
+        "factorTags": [
+          "urban_order",
+          "pickup_congestion",
+          "road_crossing"
+        ],
+        "watchlist": [
+          "traffic_order",
+          "activity_order"
+        ]
+      },
+      {
+        "portraitId": "waterside_exposure_school",
+        "label": "临水亲水活动暴露型学校",
+        "match": {
+          "waterExposure": [
+            "high",
+            "medium_high"
+          ]
+        },
+        "factorTags": [
+          "waterside_activity",
+          "seasonal_water_risk",
+          "guardian_attention"
+        ],
+        "watchlist": [
+          "waterside_activity",
+          "seasonal_water_risk"
+        ]
+      },
+      {
+        "portraitId": "tourism_crowd_weekend_school",
+        "label": "周末出游和景区客流暴露型学校",
+        "match": {
+          "tourismOrCrowdExposure": [
+            "high",
+            "medium_high"
+          ]
+        },
+        "factorTags": [
+          "weekend_outing",
+          "crowd_flow",
+          "tourism_waterfront"
+        ],
+        "watchlist": [
+          "weekend_outing",
+          "crowd_flow"
+        ]
+      },
+      {
+        "portraitId": "rural_edge_guardianship_school",
+        "label": "农村和城乡结合部出行看护暴露型学校",
+        "match": {
+          "urbanicity": [
+            "rural",
+            "mixed",
+            "urban_rural_edge"
+          ]
+        },
+        "factorTags": [
+          "rural_commute",
+          "guardian_gap",
+          "after_school_route"
+        ],
+        "watchlist": [
+          "rural_commute",
+          "guardian_gap"
+        ]
+      }
+    ],
+    "localityBaselines": [
+      {
+        "baselineId": "hz_yuhang_water_risk_first",
+        "regionSelector": {
+          "districtCode": "330110"
+        },
+        "schoolStages": [
+          "primary"
+        ],
+        "priorityTheme": "anti_drowning",
+        "reasonCode": "district_water_risk_first",
+        "decisionMode": "primary_when_no_upper_signal",
+        "priorityScore": 92,
+        "localityProfileOverlay": {
+          "waterExposure": "high",
+          "seasonalRiskBias": "spring_summer_water_risk"
+        },
+        "factorTags": [
+          "district_waterfront_density",
+          "guardian_attention"
+        ],
+        "urgencyFloor": "medium_high",
+        "watchlist": [
+          "waterside_activity",
+          "seasonal_water_risk"
+        ],
+        "packKindByTimeSlot": {
+          "dismissal_window": "dismissal_1m",
+          "weekly_window": "weekly_5m",
+          "holiday_anchor_window": "holiday_30m",
+          "default": "weekly_5m"
+        }
+      },
+      {
+        "baselineId": "hz_linping_urban_order_baseline",
+        "regionSelector": {
+          "districtCode": "330113"
+        },
+        "schoolStages": [
+          "primary"
+        ],
+        "portraitRefs": [
+          "urban_pickup_order_school"
+        ],
+        "reasonCode": "urban_order_risk_baseline",
+        "decisionMode": "watchlist_only",
+        "priorityScore": 90,
+        "themeCandidates": [
+          "traffic_safety",
+          "home_safety",
+          "anti_bullying"
+        ],
+        "regionalExpression": {
+          "guidanceTags": [
+            "urban_order",
+            "pickup_congestion",
+            "campus_gate_order"
+          ]
+        },
+        "policyFocus": [
+          "traffic_order",
+          "activity_order"
+        ],
+        "timeWindowBias": {
+          "dismissal_window": [
+            "traffic_safety",
+            "activity_sports_safety"
+          ],
+          "weekly_window": [
+            "traffic_safety",
+            "home_safety"
+          ],
+          "holiday_anchor_window": [
+            "traffic_safety",
+            "home_safety"
+          ]
+        },
+        "localityProfileOverlay": {
+          "urbanicity": "urban",
+          "trafficExposure": "high"
+        },
+        "factorTags": [
+          "pickup_congestion",
+          "campus_gate_order"
+        ],
+        "urgencyFloor": "medium",
+        "watchlist": [
+          "traffic_order",
+          "activity_order"
+        ],
+        "packKindByTimeSlot": {
+          "dismissal_window": "dismissal_1m",
+          "weekly_window": "weekly_5m",
+          "holiday_anchor_window": "holiday_30m",
+          "default": "weekly_5m"
+        }
+      },
+      {
+        "baselineId": "generic_urban_order_baseline",
+        "schoolStages": [
+          "primary"
+        ],
+        "portraitRefs": [
+          "urban_pickup_order_school"
+        ],
+        "reasonCode": "portrait_urban_order_default",
+        "decisionMode": "watchlist_only",
+        "priorityScore": 54,
+        "themeCandidates": [
+          "traffic_safety",
+          "home_safety",
+          "anti_bullying"
+        ],
+        "regionalExpression": {
+          "guidanceTags": [
+            "urban_order",
+            "pickup_congestion"
+          ]
+        },
+        "policyFocus": [
+          "traffic_order",
+          "activity_order"
+        ],
+        "timeWindowBias": {
+          "dismissal_window": [
+            "traffic_safety",
+            "activity_sports_safety"
+          ],
+          "weekly_window": [
+            "traffic_safety",
+            "home_safety"
+          ]
+        },
+        "urgencyFloor": "medium",
+        "watchlist": [
+          "traffic_order",
+          "activity_order"
+        ],
+        "packKindByTimeSlot": {
+          "dismissal_window": "dismissal_1m",
+          "weekly_window": "weekly_5m",
+          "default": "weekly_5m"
+        }
+      },
+      {
+        "baselineId": "generic_waterside_exposure_baseline",
+        "schoolStages": [
+          "primary"
+        ],
+        "portraitRefs": [
+          "waterside_exposure_school"
+        ],
+        "priorityTheme": "anti_drowning",
+        "reasonCode": "portrait_waterside_risk_default",
+        "decisionMode": "primary_when_no_upper_signal",
+        "priorityScore": 60,
+        "urgencyFloor": "medium_high",
+        "watchlist": [
+          "waterside_activity",
+          "seasonal_water_risk",
+          "guardian_attention"
+        ],
+        "packKindByTimeSlot": {
+          "dismissal_window": "dismissal_1m",
+          "weekly_window": "weekly_5m",
+          "holiday_anchor_window": "holiday_30m",
+          "default": "weekly_5m"
+        }
+      },
+      {
+        "baselineId": "generic_tourism_weekend_baseline",
+        "schoolStages": [
+          "primary"
+        ],
+        "portraitRefs": [
+          "tourism_crowd_weekend_school"
+        ],
+        "priorityTheme": "anti_drowning",
+        "reasonCode": "portrait_tourism_weekend_risk_default",
+        "decisionMode": "primary_when_no_upper_signal",
+        "priorityScore": 58,
+        "urgencyFloor": "medium_high",
+        "watchlist": [
+          "weekend_outing",
+          "crowd_flow",
+          "guardian_attention"
+        ],
+        "packKindByTimeSlot": {
+          "weekly_window": "weekly_5m",
+          "holiday_anchor_window": "holiday_30m",
+          "default": "weekly_5m"
+        }
+      },
+      {
+        "baselineId": "generic_rural_guardianship_baseline",
+        "schoolStages": [
+          "primary"
+        ],
+        "portraitRefs": [
+          "rural_edge_guardianship_school"
+        ],
+        "priorityTheme": "anti_drowning",
+        "reasonCode": "portrait_rural_guardianship_default",
+        "decisionMode": "primary_when_no_upper_signal",
+        "priorityScore": 55,
+        "urgencyFloor": "medium",
+        "watchlist": [
+          "rural_commute",
+          "guardian_gap",
+          "after_school_route"
+        ],
+        "packKindByTimeSlot": {
+          "dismissal_window": "dismissal_1m",
+          "weekly_window": "weekly_5m",
+          "default": "weekly_5m"
+        }
+      }
+    ],
+    "weatherThemeByCategory": {
+      "high_temperature": {
+        "theme": "extreme_weather_general_safety",
+        "urgency": "medium_high"
+      },
+      "thunderstorm": {
+        "theme": "extreme_weather_general_safety",
+        "urgency": "high"
+      },
+      "heavy_rain": {
+        "theme": "extreme_weather_general_safety",
+        "urgency": "high"
+      },
+      "strong_wind": {
+        "theme": "extreme_weather_general_safety",
+        "urgency": "medium_high"
+      }
+    }
+  },
+  "expressionPlanner": {
+    "audiencePostureRules": [
+      {
+        "gradeDetails": [
+          "grade_1",
+          "grade_2"
+        ],
+        "posture": "primary_lower"
+      },
+      {
+        "gradeDetails": [
+          "grade_3",
+          "grade_4"
+        ],
+        "posture": "primary_middle"
+      },
+      {
+        "gradeDetails": [
+          "grade_5",
+          "grade_6"
+        ],
+        "posture": "primary_upper"
+      },
+      {
+        "schoolStages": [
+          "middle"
+        ],
+        "posture": "junior_secondary"
+      }
+    ]
+  }
+}

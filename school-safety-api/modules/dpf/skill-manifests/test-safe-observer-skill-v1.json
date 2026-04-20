@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "skill_manifest_v1",
+  "skillId": "test_safe_observer",
+  "version": "1.0.0",
+  "owner": "Ampere",
+  "entry": "skills/test-safe-observer/index.js",
+  "authorityScope": "pack",
+  "hookBindings": {
+    "tr.first_draft": {
+      "mode": "observe",
+      "priority": 10,
+      "hookRole": "observe",
+      "exclusive": false,
+      "status": "active"
+    },
+    "tr.repair": {
+      "mode": "observe",
+      "priority": 10,
+      "hookRole": "observe",
+      "exclusive": false,
+      "status": "active"
+    }
+  },
+  "capabilities": [
+    "skill.test_safe_observer"
+  ],
+  "permissions": {
+    "readContexts": [
+      "llm_node_payload"
+    ],
+    "writeSlots": [
+      "advisory_notes"
+    ]
+  },
+  "failurePolicy": {
+    "timeoutMs": 120,
+    "maxConsecutiveTimeouts": 2,
+    "onException": "isolate",
+    "onOverreach": "isolate",
+    "onInvalidStructure": "degrade",
+    "recoverPolicy": "manual"
+  },
+  "status": "active"
+}

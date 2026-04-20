@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "school_safety_dynamic_fact_pack_v1_minimal_sample_hz_yh",
+  "updatedAt": "2026-04-02",
+  "sampleReferenceTime": "2025-06-15T09:00:00+08:00",
+  "scope": "hangzhou_yuhang_dynamic_fact_pack_extension",
+  "notes": [
+    "本样例保留当前 runtime 可接的 timeFacts/timeFactId 结构，只扩展 factType 与对象边界。",
+    "warning_status 与 weather_now 可来自同一官方天气页，但必须拆成两个事实对象，不得混写。",
+    "ad_hoc_incident 本次只提供主动探测前的占位候选样例，不冒充已经完成官方事实绑定。"
+  ],
+  "regionPath": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "provinceName": "浙江省",
+    "cityCode": "330100",
+    "cityName": "杭州市",
+    "districtCode": "330110",
+    "districtName": "余杭区"
+  },
+  "sourceRegistry": [
+    {
+      "sourceId": "src_yuhang_weather_20250615",
+      "sourceFamily": "yuhang_meteorological_department",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "余杭区气象局 / 余杭区气象台",
+      "title": "今日天气预报",
+      "url": "https://www.yuhang.gov.cn/art/2025/6/15/art_1532135_59126877.html",
+      "publishedAt": "2025-06-15T08:45:00+08:00",
+      "lastVerifiedAt": "2025-06-15T08:50:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_hzedu_spring_autumn_break_notice_20250401",
+      "sourceFamily": "hangzhou_education_bureau",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "publisher": "杭州市教育局办公室",
+      "title": "杭州市教育局办公室关于进一步完善春秋假实施的通知",
+      "documentNumber": "杭教办基〔2025〕32号",
+      "url": "https://edu.hangzhou.gov.cn/art/2025/4/1/art_1228921851_58945436.html",
+      "publishedAt": "2025-04-01T08:59:00+08:00",
+      "lastVerifiedAt": "2025-06-15T08:20:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_hangzhou_five_stop_guidance_20220606",
+      "sourceFamily": "hangzhou_emergency_management",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "publisher": "杭州市人民政府防汛防台抗旱指挥部",
+      "title": "杭州市人民政府防汛防台抗旱指挥部关于印发杭州市应对极端天气灾害“五停”工作指导意见（试行）的通知",
+      "url": "https://safety.hangzhou.gov.cn/art/2022/6/6/art_1682790_58925516.html",
+      "publishedAt": "2022-06-06T09:12:00+08:00",
+      "lastVerifiedAt": "2025-06-15T08:15:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_mem_family",
+      "sourceFamily": "national_emergency_management",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "中华人民共和国应急管理部",
+      "title": "中华人民共和国应急管理部",
+      "url": "https://www.mem.gov.cn/index.shtml",
+      "publishedAt": null,
+      "lastVerifiedAt": "2025-06-15T08:10:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_yjt_family",
+      "sourceFamily": "zhejiang_emergency_management",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "浙江省应急管理厅",
+      "title": "浙江省应急管理厅",
+      "url": "https://yjt.zj.gov.cn/",
+      "publishedAt": null,
+      "lastVerifiedAt": "2025-06-15T08:10:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_yuhang_public_security_family",
+      "sourceFamily": "yuhang_public_security",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "杭州市公安局余杭区分局 / 杭州余杭门户网站",
+      "title": "杭州市公安局余杭区分局",
+      "url": "https://www.yuhang.gov.cn/art/2024/3/29/art_1229548586_4250221.html",
+      "publishedAt": "2024-03-29T00:00:00+08:00",
+      "lastVerifiedAt": "2025-06-15T08:12:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_hangzhou_health_family",
+      "sourceFamily": "hangzhou_health_commission",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "杭州市卫生健康委员会",
+      "title": "杭州市卫生健康委员会（简介）",
+      "url": "https://wsjkw.hangzhou.gov.cn/art/2020/6/16/art_1229232640_75416.html",
+      "publishedAt": "2020-06-16T00:00:00+08:00",
+      "lastVerifiedAt": "2025-06-15T08:12:00+08:00",
+      "freshnessState": "fresh"
+    }
+  ],
+  "timeFacts": [
+    {
+      "timeFactId": "tf_yuhang_warning_heavy_rain_20250615",
+      "factType": "warning_status",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "warning_driven",
+        "current_request"
+      ],
+      "warningTags": [
+        "heavy_rain_candidate"
+      ],
+      "sourceId": "src_yuhang_weather_20250615",
+      "sourceRefs": [
+        "src_yuhang_weather_20250615"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "network_warning_endpoint_check",
+      "freshnessWindow": "60m",
+      "lastVerifiedAt": "2025-06-15T08:50:00+08:00",
+      "effectiveFrom": "2025-06-15T08:40:00+08:00",
+      "effectiveTo": null,
+      "freshnessStatus": "verified_current",
+      "networkCheck": {
+        "required": true,
+        "performed": true,
+        "checkedAt": "2025-06-15T08:50:00+08:00"
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "candidateSourceFamilies": [
+        "national_warning_center_12379",
+        "yuhang_meteorological_department"
+      ],
+      "candidateKeywords": [
+        "暴雨黄色预警信号",
+        "余杭区气象台"
+      ],
+      "value": {
+        "label": "余杭区暴雨黄色预警",
+        "warningType": "暴雨",
+        "warningLevel": "黄色",
+        "status": "issued",
+        "issuer": "杭州市余杭区气象台",
+        "shortText": "余杭区气象台已发布暴雨黄色预警信号。"
+      },
+      "overreachKeywords": [
+        "余杭区已停课",
+        "杭州市学校全部停课",
+        "预警已解除"
+      ]
+    },
+    {
+      "timeFactId": "tf_yuhang_weather_now_20250615",
+      "factType": "weather_now",
+      "scenarioScope": [
+        "anti_drowning",
+        "anti_bullying"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "current_request",
+        "warning_driven",
+        "scheduled_publish"
+      ],
+      "sourceId": "src_yuhang_weather_20250615",
+      "sourceRefs": [
+        "src_yuhang_weather_20250615"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "network_weather_now_check",
+      "freshnessWindow": "180m",
+      "lastVerifiedAt": "2025-06-15T08:50:00+08:00",
+      "effectiveFrom": "2025-06-15T08:45:00+08:00",
+      "effectiveTo": "2025-06-15T23:59:59+08:00",
+      "freshnessStatus": "verified_current",
+      "networkCheck": {
+        "required": true,
+        "performed": true,
+        "checkedAt": "2025-06-15T08:50:00+08:00"
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "candidateSourceFamilies": [
+        "yuhang_meteorological_department"
+      ],
+      "candidateKeywords": [
+        "今天阴有大到暴雨",
+        "平均相对湿度85%"
+      ],
+      "value": {
+        "label": "余杭区当日天气态势",
+        "condition": "阴有大到暴雨",
+        "temperatureHigh": 30,
+        "humidityAverage": 85,
+        "wind": "偏南风3-4级阵风5级",
+        "shortText": "今天阴有大到暴雨，今天白天最高气温30度，今天平均相对湿度85%。"
+      },
+      "overreachKeywords": [
+        "余杭区已发布暴雨黄色预警",
+        "官方已发停课通知"
+      ]
+    },
+    {
+      "timeFactId": "tf_hangzhou_temporary_notice_schedule_adjustment_20250401",
+      "factType": "temporary_notice",
+      "scenarioScope": [
+        "anti_drowning",
+        "anti_bullying"
+      ],
+      "regionScope": "city",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100"
+      },
+      "timeModeScope": [
+        "scheduled_publish",
+        "current_request"
+      ],
+      "sourceId": "src_hzedu_spring_autumn_break_notice_20250401",
+      "sourceRefs": [
+        "src_hzedu_spring_autumn_break_notice_20250401",
+        "src_hangzhou_five_stop_guidance_20220606"
+      ],
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "verificationMethod": "network_notice_check",
+      "freshnessWindow": "24h",
+      "lastVerifiedAt": "2025-06-15T08:20:00+08:00",
+      "effectiveFrom": "2025-04-01T08:59:00+08:00",
+      "effectiveTo": null,
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": true,
+        "checkedAt": "2025-06-15T08:20:00+08:00"
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "candidateSourceFamilies": [
+        "hangzhou_education_bureau",
+        "hangzhou_emergency_management"
+      ],
+      "candidateKeywords": [
+        "进一步完善春秋假实施的通知",
+        "停课工作指引"
+      ],
+      "value": {
+        "label": "杭州市调课/调整通知样例",
+        "noticeKind": "schedule_adjustment",
+        "issuer": "杭州市教育局办公室",
+        "action": "学校可根据本地实际灵活调整春秋假时间",
+        "shortText": "已定位到地方正式调整通知样例，但它不是当前停课指令，不能直接写成“今天已停课”。"
+      },
+      "overreachKeywords": [
+        "杭州市今天已停课",
+        "余杭区学校全部停课",
+        "当前已发布停课措施指令"
+      ]
+    },
+    {
+      "timeFactId": "tf_yuhang_ad_hoc_incident_placeholder_20250615",
+      "factType": "ad_hoc_incident",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "current_request",
+        "warning_driven"
+      ],
+      "sourceId": null,
+      "sourceRefs": [],
+      "sourceLevel": "L5_UNVERIFIED",
+      "verificationMethod": "active_probe_pending",
+      "freshnessWindow": "30m",
+      "lastVerifiedAt": null,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "candidateSourceFamilies": [
+        "national_emergency_management",
+        "zhejiang_emergency_management",
+        "yuhang_public_security",
+        "hangzhou_health_commission"
+      ],
+      "candidateKeywords": [
+        "情况通报",
+        "道路积水",
+        "校园周边",
+        "余杭"
+      ],
+      "value": {
+        "label": "余杭区突发事件占位样例",
+        "incidentType": "campus_perimeter_waterlogging_candidate",
+        "shortText": "已出现需要主动探测的突发事件候选，但尚未在应急、公安、卫健、教育官方来源中绑定到可下发的事件通报。"
+      },
+      "overreachKeywords": [
+        "校园周边已发生重大事故",
+        "已有官方确认涉校伤亡",
+        "事件原因已查明"
+      ]
+    }
+  ]
+}

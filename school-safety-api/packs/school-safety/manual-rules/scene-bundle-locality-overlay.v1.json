@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "school_scene_bundle_locality_overlay_v1",
+  "packId": "school-safety",
+  "assetLayer": "scene-bundle-locality-overlay",
+  "trustedForRuntime": false,
+  "overlays": [
+    {
+      "overlayId": "overlay_dense_traffic_context",
+      "appliesToBundleIds": ["core_t01_traffic_general_v1"],
+      "localityRoles": ["dense_traffic_city", "school_gate_congestion_zone"],
+      "weatherRoles": ["ordinary_cloudy", "ordinary_rain"],
+      "dateRoles": ["weekday_school_day"],
+      "enhancementType": "scene_focus_hint",
+      "contentHints": [
+        "可加强校门口接送秩序、路口观察和护学岗协同表达",
+        "可提示高峰拥堵时不抢行、不穿插"
+      ],
+      "forbiddenFixedLocalityTerms": ["杭州", "浙江", "钱塘江", "苕溪"],
+      "citySpecificPlaceholderPolicy": {
+        "mode": "placeholder_only",
+        "allowedPlaceholders": ["属地城市", "省级区域", "属地区县", "校园周边主干道"],
+        "forbiddenDirectBinding": true
+      },
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "overlayId": "overlay_rainy_commute_context",
+      "appliesToBundleIds": ["core_t01_traffic_general_v1"],
+      "localityRoles": ["rainy_humid_region"],
+      "weatherRoles": ["ordinary_rain", "heavy_rain_warning"],
+      "dateRoles": ["weekday_school_day", "weekend_home_window"],
+      "enhancementType": "weather_locality_joint_hint",
+      "contentHints": [
+        "可增强雨天路滑、视线受阻、积水绕行等表达",
+        "只在当前交通主题内增强，不切换主题和 packKind"
+      ],
+      "forbiddenFixedLocalityTerms": ["杭州", "浙江", "钱塘江", "苕溪"],
+      "citySpecificPlaceholderPolicy": {
+        "mode": "placeholder_only",
+        "allowedPlaceholders": ["属地城市", "重点积水路段", "属地低洼区域"],
+        "forbiddenDirectBinding": true
+      },
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "overlayId": "overlay_waterside_activity_context",
+      "appliesToBundleIds": ["core_t03_anti_drowning_v1"],
+      "localityRoles": ["waterside_region", "coastal_or_riverine_area"],
+      "weatherRoles": ["ordinary_hot", "heavy_rain_warning"],
+      "dateRoles": ["weekend_home_window", "legal_holiday_window"],
+      "enhancementType": "risk_exposure_hint",
+      "contentHints": [
+        "可增强近水活动暴露和假期结伴外出的提醒",
+        "只能补充当前防溺水主题，不得把属地增强变成新主题"
+      ],
+      "forbiddenFixedLocalityTerms": ["杭州", "浙江", "钱塘江", "苕溪"],
+      "citySpecificPlaceholderPolicy": {
+        "mode": "placeholder_only",
+        "allowedPlaceholders": ["重点水域", "近水活动区域", "属地水网环境"],
+        "forbiddenDirectBinding": true
+      },
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "overlayId": "overlay_food_purchase_context",
+      "appliesToBundleIds": ["core_t05_food_safety_v1"],
+      "localityRoles": ["campus_perimeter_food_sales", "dense_residential_service_area"],
+      "weatherRoles": ["ordinary_hot"],
+      "dateRoles": ["weekday_school_day", "pre_holiday_window"],
+      "enhancementType": "purchase_scene_hint",
+      "contentHints": [
+        "可强调校门周边食品选择、冷链保存和高温季变质风险",
+        "只增强当前食品主题，不改变 deliveryMode"
+      ],
+      "forbiddenFixedLocalityTerms": ["杭州", "浙江", "钱塘江", "苕溪"],
+      "citySpecificPlaceholderPolicy": {
+        "mode": "placeholder_only",
+        "allowedPlaceholders": ["校园周边摊点", "属地商圈", "周边便利店场景"],
+        "forbiddenDirectBinding": true
+      },
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "overlayId": "overlay_residential_home_context",
+      "appliesToBundleIds": ["core_t10_home_safety_v1", "core_t02_fire_emergency_v1"],
+      "localityRoles": ["residential_highrise_area", "mixed_old_new_community"],
+      "weatherRoles": ["ordinary_cloudy", "high_temperature", "heavy_rain_warning"],
+      "dateRoles": ["weekend_home_window", "legal_holiday_window"],
+      "enhancementType": "home_environment_hint",
+      "contentHints": [
+        "可增强高层窗台、厨房火源、电动车充电和独自居家边界表达",
+        "属地增强只能补充居住环境暴露，不改写当前 packKind"
+      ],
+      "forbiddenFixedLocalityTerms": ["杭州", "浙江", "钱塘江", "苕溪"],
+      "citySpecificPlaceholderPolicy": {
+        "mode": "placeholder_only",
+        "allowedPlaceholders": ["居住小区", "高层住宅", "老旧楼道", "社区公共空间"],
+        "forbiddenDirectBinding": true
+      },
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    }
+  ],
+  "runtimeGuardrails": [
+    "locality overlay 只能增强当前主题，不得切换主题。",
+    "locality overlay 不得改写 packKind。",
+    "locality overlay 不得改写 deliveryMode。",
+    "locality overlay 不得绑定固定城市词。"
+  ]
+}

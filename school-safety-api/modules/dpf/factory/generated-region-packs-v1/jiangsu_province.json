@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "school_safety_region_pack_compiled_v1",
+  "generatedAt": "2026-04-06T18:18:31.237Z",
+  "packId": "school-safety-jiangsu-province-overlay-v1",
+  "regionId": "jiangsu_province",
+  "identity": {
+    "schemaVersion": "school_safety_region_identity_v1",
+    "canonicalRegionKey": "province:320000",
+    "canonicalPackKey": "province:320000:school-safety-jiangsu-province-overlay-v1",
+    "legacyRegionId": "jiangsu_province",
+    "displaySlug": "jiangsu_province",
+    "scopeCodes": {
+      "countryCode": "CN",
+      "provinceCode": "320000",
+      "cityCode": null,
+      "districtCode": null,
+      "schoolStage": null
+    }
+  },
+  "displayName": "江苏省 Overlay Pack",
+  "layer": "province",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "320000",
+    "provinceName": "江苏省"
+  },
+  "status": "verified",
+  "routing": {},
+  "inheritanceChain": [
+    {
+      "regionId": "cn_base",
+      "layer": "national",
+      "packId": "school-safety-cn-base-pack-v1",
+      "displayName": "全国底座 Pack",
+      "status": "verified"
+    },
+    {
+      "regionId": "jiangsu_province",
+      "layer": "province",
+      "packId": "school-safety-jiangsu-province-overlay-v1",
+      "displayName": "江苏省 Overlay Pack",
+      "status": "planned"
+    }
+  ],
+  "consumptionOrder": [
+    "national_base_pack",
+    "province_overlay_pack"
+  ],
+  "inheritedRefs": {
+    "nationalBasePack": "school-safety-cn-base-pack-v1",
+    "provinceOverlayPack": "school-safety-jiangsu-province-overlay-v1",
+    "cityPack": null,
+    "districtDeltaPack": null
+  },
+  "inheritedAssets": {
+    "metaRuleRefs": [
+      "cn.official_meta_rules.school_safety",
+      "cn.official_meta_rules.public_safety_education",
+      "packs/school-safety/knowledge/rule-library/school-safety-jiangsu-province-pack-assets-v1-sample.json#provincePriorityProfile"
+    ],
+    "guardrailRefs": [
+      "cn.platform_guardrails.common",
+      "cn.dynamic_fact_expression_boundaries"
+    ],
+    "templateFrameRefs": [
+      "cn.1530.dismissal_1m.frame",
+      "cn.1530.weekly_5m.frame",
+      "cn.1530.holiday_30m.frame",
+      "packs/school-safety/knowledge/rule-library/school-safety-jiangsu-province-pack-assets-v1-sample.json#provinceTemplateDelta"
+    ],
+    "dynamicFactWhitelistRefs": [
+      "cn.warning_status.whitelist",
+      "cn.weather_now.whitelist",
+      "packs/school-safety/knowledge/fact-source/school-safety-jiangsu-province-fact-bundle-v1-sample.json#provinceDynamicFactWhitelistRefs"
+    ]
+  },
+  "cityAssets": {},
+  "districtAssets": {},
+  "verificationPlan": {
+    "priorityTier": "P1",
+    "trafficTier": "high",
+    "rolloutMode": "general_availability",
+    "evidenceStatus": "verified",
+    "nextTask": null,
+    "blockers": [],
+    "upgradeGate": "江苏省级父层已由首条 verified 省级扩面链回写为正式 verified 省级 Overlay。",
+    "demandSignals": {
+      "province": {
+        "provinceName": "江苏省",
+        "combinedCompletedStudents": 2212609,
+        "events": {
+          "2024_119消防活动": 1310139,
+          "2025_开学第一课": 902470
+        }
+      },
+      "city": null
+    },
+    "demandScore": 2212609
+  },
+  "productionTemplates": {
+    "layerTemplatesRef": "modules/dpf/factory/region-pack-layer-templates-v1.json",
+    "bootstrapTemplatesRef": "modules/dpf/factory/region-pack-bootstrap-templates-v1.json",
+    "acceptanceWritebackRef": null,
+    "recommendedWorkflow": "province_to_first_city_and_first_district_v1"
+  },
+  "hardRules": [
+    "School Safety 只是 Pack，不能反向定义 TR。",
+    "区域 Pack 的差异必须优先落在全国/省/市/区层级资产，不得写进 TR 主体。",
+    "official_meta_rules 与 platform_guardrails 不允许被下层放宽。",
+    "没有官方依据支撑的地区差异，不允许被批量生成器固化成正式 Pack 资产。",
+    "全国区域对象必须同时具备行政区代码 canonical key 与全拼 slug；行政区代码 key 作为无歧义主键，全拼 slug 仅作为展示与文件命名兼容位。"
+  ],
+  "notes": [
+    "江苏来自 DKB 组合省级第四位，当前进入首批 planned 省级 Overlay 队列。",
+    "该省层已承接节前校园安全检查、交通秩序、重点场所隐患与家校协同导向。"
+  ],
+  "acceptanceWriteback": {
+    "taskId": "task_094",
+    "chainLabel": "江苏 -> 苏州 -> 姑苏",
+    "basisDocs": [
+      "docs/project-documents/SchoolSafety-江苏首条链复制验证验收基线-v1-task_094-TraceWatch.md"
+    ]
+  }
+}

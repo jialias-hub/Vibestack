@@ -1,0 +1,311 @@
+{
+  "schemaVersion": "school_safety_tracewatch_tail_clearance_workset_v1",
+  "generatedAt": "2026-04-07T03:25:35.974Z",
+  "summary": {
+    "count": 6,
+    "awaitTracewatchDecisionCount": 1,
+    "continueFreezeBackfillCount": 5
+  },
+  "tailCandidates": [
+    {
+      "tailOrder": 1,
+      "candidateId": "city:140400",
+      "bundleId": "draft_bundle_city_140400",
+      "layer": "city",
+      "priorityLane": "await_tracewatch_decision",
+      "priorityStatus": "await_tracewatch_decision",
+      "displayName": "山西省长治市",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:140400",
+        "regionId": "shanxi_changzhi_city",
+        "displaySlug": "shanxi_changzhi_city",
+        "packId": "school-safety-shanxi-changzhi-city-pack-v1",
+        "parentRef": "shanxi_province",
+        "provinceName": "山西省",
+        "cityName": "长治市",
+        "districtName": null
+      },
+      "handoffStatus": "candidate_bundle_ready_for_handoff",
+      "nextAction": "handoff_to_tracewatch_candidate_bundle",
+      "recommendedTailAction": "re_enter_tracewatch_review",
+      "blockers": [],
+      "warnings": [],
+      "manualBackfillFocus": [],
+      "recommendationSuggestion": "suggest_ready_for_tracewatch",
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "demandScore": 530752,
+      "rerankScore": 82
+    },
+    {
+      "tailOrder": 2,
+      "candidateId": "city:360700",
+      "bundleId": "draft_bundle_city_360700",
+      "layer": "city",
+      "priorityLane": "continue_freeze_backfill",
+      "priorityStatus": "continue_freeze_backfill",
+      "displayName": "江西省赣州市",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:360700",
+        "regionId": "jiangxi_ganzhou_city",
+        "displaySlug": "jiangxi_ganzhou_city",
+        "packId": "school-safety-jiangxi-ganzhou-city-pack-v1",
+        "parentRef": null,
+        "provinceName": "江西省",
+        "cityName": "赣州市",
+        "districtName": null
+      },
+      "handoffStatus": "candidate_bundle_needs_followup",
+      "nextAction": "continue_freeze_and_backfill",
+      "recommendedTailAction": "continue_freeze_and_backfill",
+      "blockers": [
+        "missing_parent_ref"
+      ],
+      "warnings": [],
+      "manualBackfillFocus": [
+        "backfill_parent_ref"
+      ],
+      "recommendationSuggestion": "suggest_continue_freeze",
+      "tracewatchReadiness": {
+        "status": "continue_freeze_and_backfill",
+        "mode": "metadata_structure_backfill",
+        "blockers": [
+          "missing_parent_ref"
+        ],
+        "warnings": [],
+        "manualBackfillFocus": [
+          "backfill_parent_ref"
+        ],
+        "recommendedNextAction": "continue_freeze_and_backfill"
+      },
+      "demandScore": 209759,
+      "rerankScore": 35
+    },
+    {
+      "tailOrder": 3,
+      "candidateId": "city_name:重庆市::重庆市",
+      "bundleId": "draft_bundle_city_name",
+      "layer": "city",
+      "priorityLane": "continue_freeze_backfill",
+      "priorityStatus": "continue_freeze_backfill",
+      "displayName": "重庆市重庆市",
+      "regionIdentity": {
+        "canonicalRegionKey": null,
+        "regionId": "chongqing_city",
+        "displaySlug": "chongqing_city",
+        "packId": "school-safety-chongqing-city-pack-v1",
+        "parentRef": "chongqing_province",
+        "provinceName": "重庆市",
+        "cityName": "重庆市",
+        "districtName": null
+      },
+      "handoffStatus": "candidate_bundle_needs_followup",
+      "nextAction": "continue_draft_collection_and_manual_review",
+      "recommendedTailAction": "continue_freeze_and_bind_identity",
+      "blockers": [
+        "candidate_status_not_ready",
+        "missing_region_identity_binding"
+      ],
+      "warnings": [
+        "missing_first_district_hint"
+      ],
+      "manualBackfillFocus": [
+        "bind_canonical_region_identity",
+        "backfill_first_district_hint",
+        "finish_asset_manual_review",
+        "finish_fact_manual_review"
+      ],
+      "recommendationSuggestion": "suggest_continue_freeze",
+      "tracewatchReadiness": {
+        "status": "continue_freeze_and_backfill",
+        "mode": "identity_binding_backfill",
+        "blockers": [
+          "candidate_status_not_ready",
+          "missing_region_identity_binding"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "manualBackfillFocus": [
+          "bind_canonical_region_identity",
+          "backfill_first_district_hint",
+          "finish_asset_manual_review",
+          "finish_fact_manual_review"
+        ],
+        "recommendedNextAction": "continue_freeze_and_bind_identity"
+      },
+      "demandScore": 872872,
+      "rerankScore": 23
+    },
+    {
+      "tailOrder": 4,
+      "candidateId": "city:442000",
+      "bundleId": "draft_bundle_city_442000",
+      "layer": "city",
+      "priorityLane": "continue_freeze_backfill",
+      "priorityStatus": "continue_freeze_backfill",
+      "displayName": "广东省中山市",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:442000",
+        "regionId": "guangdong_zhongshan_city",
+        "displaySlug": "guangdong_zhongshan_city",
+        "packId": "school-safety-guangdong-zhongshan-city-pack-v1",
+        "parentRef": "guangdong_province",
+        "provinceName": "广东省",
+        "cityName": "中山市",
+        "districtName": null
+      },
+      "handoffStatus": "candidate_bundle_needs_followup",
+      "nextAction": "continue_draft_collection_and_manual_review",
+      "recommendedTailAction": "continue_draft_collection_and_manual_review",
+      "blockers": [
+        "candidate_status_not_ready"
+      ],
+      "warnings": [
+        "missing_first_district_hint"
+      ],
+      "manualBackfillFocus": [
+        "backfill_first_district_hint",
+        "finish_asset_manual_review",
+        "finish_fact_manual_review"
+      ],
+      "recommendationSuggestion": "suggest_continue_freeze",
+      "tracewatchReadiness": {
+        "status": "continue_freeze_and_backfill",
+        "mode": "manual_draft_review",
+        "blockers": [
+          "candidate_status_not_ready"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "manualBackfillFocus": [
+          "backfill_first_district_hint",
+          "finish_asset_manual_review",
+          "finish_fact_manual_review"
+        ],
+        "recommendedNextAction": "continue_draft_collection_and_manual_review"
+      },
+      "demandScore": 365307,
+      "rerankScore": 17
+    },
+    {
+      "tailOrder": 5,
+      "candidateId": "city_name:福建省::宁德市",
+      "bundleId": "draft_bundle_city_name",
+      "layer": "city",
+      "priorityLane": "continue_freeze_backfill",
+      "priorityStatus": "continue_freeze_backfill",
+      "displayName": "福建省宁德市",
+      "regionIdentity": {
+        "canonicalRegionKey": null,
+        "regionId": null,
+        "displaySlug": null,
+        "packId": null,
+        "parentRef": "fujian_province",
+        "provinceName": "福建省",
+        "cityName": "宁德市",
+        "districtName": null
+      },
+      "handoffStatus": "candidate_bundle_needs_followup",
+      "nextAction": "continue_draft_collection_and_manual_review",
+      "recommendedTailAction": "continue_freeze_and_bind_identity",
+      "blockers": [
+        "candidate_status_not_ready",
+        "missing_region_identity_binding"
+      ],
+      "warnings": [
+        "missing_first_district_hint"
+      ],
+      "manualBackfillFocus": [
+        "bind_canonical_region_identity",
+        "backfill_first_district_hint",
+        "finish_asset_manual_review",
+        "finish_fact_manual_review"
+      ],
+      "recommendationSuggestion": "suggest_continue_freeze",
+      "tracewatchReadiness": {
+        "status": "continue_freeze_and_backfill",
+        "mode": "identity_binding_backfill",
+        "blockers": [
+          "candidate_status_not_ready",
+          "missing_region_identity_binding"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "manualBackfillFocus": [
+          "bind_canonical_region_identity",
+          "backfill_first_district_hint",
+          "finish_asset_manual_review",
+          "finish_fact_manual_review"
+        ],
+        "recommendedNextAction": "continue_freeze_and_bind_identity"
+      },
+      "demandScore": 212473,
+      "rerankScore": -11
+    },
+    {
+      "tailOrder": 6,
+      "candidateId": "city_name:甘肃省::平凉市",
+      "bundleId": "draft_bundle_city_name",
+      "layer": "city",
+      "priorityLane": "continue_freeze_backfill",
+      "priorityStatus": "continue_freeze_backfill",
+      "displayName": "甘肃省平凉市",
+      "regionIdentity": {
+        "canonicalRegionKey": null,
+        "regionId": null,
+        "displaySlug": null,
+        "packId": null,
+        "parentRef": "gansu_province",
+        "provinceName": "甘肃省",
+        "cityName": "平凉市",
+        "districtName": null
+      },
+      "handoffStatus": "candidate_bundle_needs_followup",
+      "nextAction": "continue_draft_collection_and_manual_review",
+      "recommendedTailAction": "continue_freeze_and_bind_identity",
+      "blockers": [
+        "candidate_status_not_ready",
+        "missing_region_identity_binding"
+      ],
+      "warnings": [
+        "missing_first_district_hint"
+      ],
+      "manualBackfillFocus": [
+        "bind_canonical_region_identity",
+        "backfill_first_district_hint",
+        "finish_asset_manual_review",
+        "finish_fact_manual_review"
+      ],
+      "recommendationSuggestion": "suggest_continue_freeze",
+      "tracewatchReadiness": {
+        "status": "continue_freeze_and_backfill",
+        "mode": "identity_binding_backfill",
+        "blockers": [
+          "candidate_status_not_ready",
+          "missing_region_identity_binding"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "manualBackfillFocus": [
+          "bind_canonical_region_identity",
+          "backfill_first_district_hint",
+          "finish_asset_manual_review",
+          "finish_fact_manual_review"
+        ],
+        "recommendedNextAction": "continue_freeze_and_bind_identity"
+      },
+      "demandScore": 193903,
+      "rerankScore": -12
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "school_safety_request_contract_v0",
+  "requestId": "req_demo_anti_drowning_001",
+  "caller": {
+    "callerId": "demo",
+    "callerType": "admin_console"
+  },
+  "intent": {
+    "scenario": "anti_drowning",
+    "goal": "generate_safety_notice",
+    "urgency": "high"
+  },
+  "audience": {
+    "primaryGroup": "parent",
+    "schoolStage": "primary",
+    "ageBand": "6-12"
+  },
+  "region": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330100",
+    "districtCode": "330106"
+  },
+  "channel": {
+    "type": "parent_group",
+    "lengthBudget": "medium",
+    "tone": "warm"
+  },
+  "requestContext": {
+    "campusLocale": "urban",
+    "seasonalHints": [
+      "water_risk_season_active"
+    ],
+    "specialConsiderations": [],
+    "userProvidedFacts": []
+  },
+  "preferences": {
+    "mustAvoid": [],
+    "preferredStructure": [
+      "title",
+      "action_list",
+      "contact_block"
+    ]
+  }
+}

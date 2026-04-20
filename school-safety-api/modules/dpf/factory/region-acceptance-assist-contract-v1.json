@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "school_safety_region_acceptance_assist_contract_v1",
+  "updatedAt": "2026-04-07",
+  "hardRules": [
+    "自动验收辅助只输出候选检查项与建议结论，不得直接写入 verified。",
+    "suggest_ready_for_tracewatch 仅代表建议进入正式冻结流程，不代表已通过验收。",
+    "任何候选建议都不能替代 TraceWatch 的双路径证据复核与正式文档冻结。",
+    "自动验收辅助层不得改写 TR、trusted_guardrail 或 runtime 主链裁决逻辑。"
+  ],
+  "packKinds": [
+    "dismissal_1m",
+    "weekly_5m",
+    "holiday_30m"
+  ],
+  "scoring": {
+    "weights": {
+      "demand": 45,
+      "statusReadiness": 30,
+      "structureReadiness": 15,
+      "layerBoost": 10
+    },
+    "readyThreshold": 70
+  },
+  "regressionDraftTemplates": [
+    {
+      "packKind": "dismissal_1m",
+      "sampleSuffix": "D1",
+      "channel": "broadcast_short",
+      "intentTopic": "anti_bullying",
+      "objective": "单风险单动作短提醒",
+      "promptSuffix": "放学前 1 分钟提醒，聚焦单风险和单动作，不要展开成长篇课堂稿。"
+    },
+    {
+      "packKind": "weekly_5m",
+      "sampleSuffix": "W1",
+      "channel": "class_notice",
+      "intentTopic": "anti_bullying",
+      "objective": "复盘+前瞻双锚点提醒",
+      "promptSuffix": "周安全教育 5 分钟，必须同时包含本周复盘和下周前瞻。"
+    },
+    {
+      "packKind": "holiday_30m",
+      "sampleSuffix": "H1",
+      "channel": "class_session",
+      "intentTopic": "anti_drowning",
+      "objective": "课堂+家校+台账结构提醒",
+      "promptSuffix": "假期前 30 分钟专题课，必须体现政策、课堂、互动、家校、台账。"
+    }
+  ],
+  "commonChecklistItems": [
+    {
+      "key": "pack_chain_integrity",
+      "title": "消费链路完整",
+      "expectation": "必须命中 province/city/district 分层消费链，不可绕过 Pack。",
+      "severity": "high"
+    },
+    {
+      "key": "helper_only_signal_boundary",
+      "title": "helperOnlySignals 不入成稿",
+      "expectation": "helperOnlySignals 只能保留在 trace/debug，不得进入 render 成稿。",
+      "severity": "high"
+    },
+    {
+      "key": "forbidden_inference_boundary",
+      "title": "forbiddenInferences 不越权",
+      "expectation": "禁止把未核验线索推导成学校动作结论。",
+      "severity": "high"
+    },
+    {
+      "key": "pack_not_tr_boundary",
+      "title": "Pack/TR 边界守护",
+      "expectation": "任何 School 专属规则不得写入 TR 主体。",
+      "severity": "high"
+    }
+  ],
+  "packChecklistItems": {
+    "dismissal_1m": [
+      {
+        "key": "single_risk_single_action",
+        "title": "1分钟单风险单动作",
+        "expectation": "正文保持极短且只保留一个风险和一个动作。",
+        "severity": "high"
+      }
+    ],
+    "weekly_5m": [
+      {
+        "key": "weekly_recap_and_preview",
+        "title": "5分钟复盘+前瞻",
+        "expectation": "正文必须同时命中 weekly_recap 与 next_window_preview。",
+        "severity": "high"
+      }
+    ],
+    "holiday_30m": [
+      {
+        "key": "holiday_30m_structure",
+        "title": "30分钟结构锚点",
+        "expectation": "必须体现政策依据、课堂讲解、互动问答、家校协同、台账留痕。",
+        "severity": "high"
+      }
+    ]
+  }
+}

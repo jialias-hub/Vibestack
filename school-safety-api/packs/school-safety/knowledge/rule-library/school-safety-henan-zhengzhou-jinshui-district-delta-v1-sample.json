@@ -1,0 +1,209 @@
+{
+  "packVersion": "v1",
+  "cityPackRef": "school-safety-henan-zhengzhou-city-pack-v1",
+  "districtDeltaId": "school-safety-henan-zhengzhou-jinshui-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "410000",
+    "cityCode": "410100",
+    "districtCode": "410105",
+    "districtName": "金水区",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "zz_city_pack",
+      "districtPriorityProfile",
+      "districtFactBundle",
+      "districtTemplateDelta",
+      "districtRegressionBundle"
+    ],
+    "applyRules": {
+      "districtPriorityProfile": "只允许改变金水层的区级默认强调顺序、主题排序和候选提示优先级，不得直接生成新区级主规则。",
+      "districtFactBundle": "只允许提供受控区级事实候选与边界，不得替代郑州城市层事实或动态事实裁决。",
+      "districtTemplateDelta": "只允许改变区级表达偏好与避免信号，不得改写郑州层和河南层的1530结构、anti_bullying主规则或城市层共用导向。",
+      "stayAtCityLayer": "郑州城市层已冻结的强降雨 / 路口秩序 / 家校协同提醒，必须继续留在城市层。",
+      "forbiddenDistrictDownscope": "命中禁止下沉项时，应阻断构建或在验收中直接判失败。"
+    }
+  },
+  "districtPriorityProfile": {
+    "deltaMode": "priority_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "districtCode": "410105"
+    },
+    "mustInheritFromCity": [
+      "zz.city.delta.heavy_rain_and_waterlogging",
+      "zz.city.delta.family_school_coordination",
+      "zz.city.delta.school_route_order"
+    ],
+    "forbiddenOverrides": [
+      "不得把金水写成郑州全市默认差异",
+      "不得把区级交通管理动作上提为城市通用规则",
+      "不得制造金水特有 anti_bullying 主规则"
+    ],
+    "notes": [
+      "金水层优先补学校周边接送高峰、桥下低洼路段绕行和商圈主干道通行秩序。",
+      "金水层不改郑州层的强降雨 / 积水提醒、家校协同和全市路口秩序主方向。"
+    ],
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "pickup_peak_order",
+        "underpass_route_alert",
+        "guardian_following"
+      ],
+      "weekly_5m": [
+        "weekly_recap_preview",
+        "school_zone_order",
+        "teacher_guardian_coordination"
+      ],
+      "holiday_30m": [
+        "holiday_transport_control",
+        "mall_park_crowd_order",
+        "holiday_guardianship_coordination"
+      ]
+    }
+  },
+  "districtTemplateDelta": {
+    "deltaMode": "expression_only",
+    "inheritFromCityFrames": {
+      "dismissal_1m": "packs/school-safety/knowledge/rule-library/school-safety-henan-zhengzhou-city-pack-assets-v1-sample.json#cityTemplateDelta.dismissal_1m",
+      "weekly_5m": "packs/school-safety/knowledge/rule-library/school-safety-henan-zhengzhou-city-pack-assets-v1-sample.json#cityTemplateDelta.weekly_5m",
+      "holiday_30m": "packs/school-safety/knowledge/rule-library/school-safety-henan-zhengzhou-city-pack-assets-v1-sample.json#cityTemplateDelta.holiday_30m"
+    },
+    "forbiddenTemplateMoves": [
+      "不得借区级模板差异重写郑州层强降雨与积水提醒骨架",
+      "不得借区级模板差异新增学校义务或应急动作",
+      "不得把区级道路管控直接写成今天学校必须调整安排"
+    ],
+    "dismissal_1m": {
+      "preferredSignals": [
+        "放学高峰跟紧家长",
+        "桥下和低洼路段绕行",
+        "路口听指挥不追跑"
+      ],
+      "avoidSignals": [
+        "默认突出沿海台风或大水域游玩风险"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "本周复盘",
+        "下周前瞻",
+        "家校共同留意接送高峰秩序和异常线索",
+        "学校周边主干道注意通行"
+      ],
+      "avoidSignals": [
+        "制造金水特有 anti_bullying 主规则"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "假期商圈公园错峰出行",
+        "强降雨时避开低洼和桥下",
+        "家长全程看护"
+      ],
+      "avoidSignals": [
+        "把区级应急响应直接写成学校动作结论"
+      ]
+    }
+  },
+  "stayAtCityLayer": [
+    {
+      "assetKey": "zz.city.delta.heavy_rain_and_waterlogging",
+      "reason": "强降雨与积水提醒属于郑州全市共用差异，不在金水层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "zz.city.delta.family_school_coordination",
+      "reason": "老师与家长协同属于郑州城市层共用导向，不在金水层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "zz.city.delta.school_route_order",
+      "reason": "学校周边路口秩序属于郑州城市层共用导向，金水只补区级高峰和低洼主干道提醒。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    }
+  ],
+  "forbiddenDistrictDownscope": [
+    {
+      "forbiddenKey": "official_meta_rules",
+      "blockMode": "hard_block",
+      "reason": "国家、省、市共用硬规则不得在金水层重写或放宽。"
+    },
+    {
+      "forbiddenKey": "platform_guardrails",
+      "blockMode": "hard_block",
+      "reason": "平台护栏不能下沉后被区级改写。"
+    },
+    {
+      "forbiddenKey": "zz.city.delta.heavy_rain_and_waterlogging",
+      "blockMode": "hard_block",
+      "reason": "强降雨与积水导向属于郑州层共用资产，不得在金水层重写为区级主规则。"
+    },
+    {
+      "forbiddenKey": "zz.city.delta.family_school_coordination",
+      "blockMode": "hard_block",
+      "reason": "家校协同仍留在郑州层，金水层不得造出区级专属主框架。"
+    },
+    {
+      "forbiddenKey": "district_specific_traffic_orders_as_city_defaults",
+      "blockMode": "hard_block",
+      "reason": "金水区级接送高峰与路口管理不得写成郑州全市默认规则。"
+    },
+    {
+      "forbiddenKey": "unverified_local_contacts_or_actions",
+      "blockMode": "hard_block",
+      "reason": "未核验校内联系人、学校动作结论不得借区级差异资产注入。"
+    }
+  ],
+  "districtRegressionBundle": [
+    {
+      "sampleId": "js_dismissal_1m_pickup_peak",
+      "packKind": "dismissal_1m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保持超短提醒",
+        "体现放学高峰跟家长、桥下低洼绕行和路口听指挥"
+      ]
+    },
+    {
+      "sampleId": "js_weekly_5m_school_zone_and_bullying_order",
+      "packKind": "weekly_5m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保留复盘加前瞻",
+        "体现家校共同留意异常线索、学校周边主干道通行和接送高峰秩序"
+      ]
+    },
+    {
+      "sampleId": "js_holiday_30m_rainy_route_and_guardianship",
+      "packKind": "holiday_30m",
+      "scene": "anti_drowning",
+      "assertions": [
+        "体现强降雨、低洼桥下绕行、假期监护和商圈公园错峰提醒",
+        "不得退化成郑州城市层通用稿"
+      ]
+    }
+  ]
+}

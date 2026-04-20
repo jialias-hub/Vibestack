@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "school_safety_dkb_automation_contract_v1",
+  "updatedAt": "2026-04-07",
+  "hardRules": [
+    "DKB 只提供需求信号、候选对象和证据提示，不直接产出正式 Pack。",
+    "区域候选对象自动生成只生成 candidate queue，不自动写入 verified 结论。",
+    "没有行政区代码绑定或首区 hint 的对象，只能进入人工复核候选，不得直接入正式批量编译输入。",
+    "直辖市、自治区、计划单列或特殊行政对象必须保留 specialRegionType 标记，不得强行按普通省市链路处理。"
+  ],
+  "normalization": {
+    "provinceAliases": {
+      "广西": "广西壮族自治区",
+      "宁夏": "宁夏回族自治区",
+      "新疆": "新疆维吾尔自治区",
+      "西藏": "西藏自治区",
+      "内蒙古": "内蒙古自治区"
+    },
+    "excludedProvinceNames": [
+      "兵团"
+    ]
+  },
+  "candidateRules": {
+    "provinceTopN": 8,
+    "cityTopN": 18,
+    "maxCitiesPerProvince": 3,
+    "minProvinceDemandScore": 90000,
+    "minCityDemandScore": 180000
+  },
+  "officialSourceHints": {
+    "province": [
+      "省教育厅",
+      "省应急管理厅",
+      "省气象局"
+    ],
+    "city": [
+      "市教育局",
+      "市应急管理局",
+      "市气象局 / 市消防救援支队 / 市公安交管"
+    ],
+    "district": [
+      "区教育局",
+      "区政府公开页",
+      "学校公开通知"
+    ]
+  },
+  "provinceBindings": {
+    "甘肃省": {
+      "provinceCode": "620000",
+      "regionId": "gansu_province",
+      "displaySlug": "gansu_province",
+      "packId": "school-safety-gansu-province-overlay-v1"
+    },
+    "山东省": {
+      "provinceCode": "370000",
+      "regionId": "shandong_province",
+      "displaySlug": "shandong_province",
+      "packId": "school-safety-shandong-province-overlay-v1"
+    },
+    "广西壮族自治区": {
+      "provinceCode": "450000",
+      "regionId": "guangxi_province",
+      "displaySlug": "guangxi_province",
+      "packId": "school-safety-guangxi-province-overlay-v1",
+      "specialRegionType": "autonomous_region"
+    },
+    "重庆市": {
+      "provinceCode": "500000",
+      "regionId": "chongqing_province",
+      "displaySlug": "chongqing_province",
+      "packId": "school-safety-chongqing-province-overlay-v1",
+      "specialRegionType": "direct_admin_municipality"
+    },
+    "四川省": {
+      "provinceCode": "510000",
+      "regionId": "sichuan_province",
+      "displaySlug": "sichuan_province",
+      "packId": "school-safety-sichuan-province-overlay-v1"
+    },
+    "安徽省": {
+      "provinceCode": "340000",
+      "regionId": "anhui_province",
+      "displaySlug": "anhui_province",
+      "packId": "school-safety-anhui-province-overlay-v1"
+    },
+    "福建省": {
+      "provinceCode": "350000",
+      "regionId": "fujian_province",
+      "displaySlug": "fujian_province",
+      "packId": "school-safety-fujian-province-overlay-v1"
+    },
+    "河北省": {
+      "provinceCode": "130000",
+      "regionId": "hebei_province",
+      "displaySlug": "hebei_province",
+      "packId": "school-safety-hebei-province-overlay-v1"
+    },
+    "江西省": {
+      "provinceCode": "360000",
+      "regionId": "jiangxi_province",
+      "displaySlug": "jiangxi_province",
+      "packId": "school-safety-jiangxi-province-overlay-v1"
+    },
+    "湖南省": {
+      "provinceCode": "430000",
+      "regionId": "hunan_province",
+      "displaySlug": "hunan_province",
+      "packId": "school-safety-hunan-province-overlay-v1"
+    }
+  },
+  "cityBindings": {
+    "重庆市::重庆市": {
+      "regionId": "chongqing_city",
+      "displaySlug": "chongqing_city",
+      "packId": "school-safety-chongqing-city-pack-v1",
+      "specialRegionType": "direct_admin_municipality",
+      "bindingStatus": "needs_manual_city_code"
+    },
+    "山西省::长治市": {
+      "cityCode": "140400",
+      "regionId": "shanxi_changzhi_city",
+      "displaySlug": "shanxi_changzhi_city",
+      "packId": "school-safety-shanxi-changzhi-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "潞州区",
+        "districtCode": "140403",
+        "regionId": "shanxi_changzhi_luzhou_primary",
+        "displaySlug": "shanxi_changzhi_luzhou_primary",
+        "packId": "school-safety-shanxi-changzhi-luzhou-district-delta-v1"
+      }
+    },
+    "广西壮族自治区::梧州市": {
+      "cityCode": "450400",
+      "regionId": "guangxi_wuzhou_city",
+      "displaySlug": "guangxi_wuzhou_city",
+      "packId": "school-safety-guangxi-wuzhou-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "长洲区",
+        "districtCode": "450405",
+        "regionId": "guangxi_wuzhou_changzhou_primary",
+        "displaySlug": "guangxi_wuzhou_changzhou_primary",
+        "packId": "school-safety-guangxi-wuzhou-changzhou-district-delta-v1"
+      }
+    },
+    "江苏省::南通市": {
+      "cityCode": "320600",
+      "regionId": "jiangsu_nantong_city",
+      "displaySlug": "jiangsu_nantong_city",
+      "packId": "school-safety-jiangsu-nantong-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "崇川区",
+        "districtCode": "320602",
+        "regionId": "jiangsu_nantong_chongchuan_primary",
+        "displaySlug": "jiangsu_nantong_chongchuan_primary",
+        "packId": "school-safety-jiangsu-nantong-chongchuan-district-delta-v1"
+      }
+    },
+    "河南省::周口市": {
+      "cityCode": "411600",
+      "regionId": "henan_zhoukou_city",
+      "displaySlug": "henan_zhoukou_city",
+      "packId": "school-safety-henan-zhoukou-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "川汇区",
+        "districtCode": "411602",
+        "regionId": "henan_zhoukou_chuanhui_primary",
+        "displaySlug": "henan_zhoukou_chuanhui_primary",
+        "packId": "school-safety-henan-zhoukou-chuanhui-district-delta-v1"
+      }
+    },
+    "广东省::广州市": {
+      "cityCode": "440100",
+      "regionId": "guangdong_guangzhou_city",
+      "displaySlug": "guangdong_guangzhou_city",
+      "packId": "school-safety-guangdong-guangzhou-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "天河区",
+        "districtCode": "440106",
+        "regionId": "guangdong_guangzhou_tianhe_primary",
+        "displaySlug": "guangdong_guangzhou_tianhe_primary",
+        "packId": "school-safety-guangdong-guangzhou-tianhe-district-delta-v1"
+      }
+    },
+    "山西省::晋中市": {
+      "cityCode": "140700",
+      "regionId": "shanxi_jinzhong_city",
+      "displaySlug": "shanxi_jinzhong_city",
+      "packId": "school-safety-shanxi-jinzhong-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "榆次区",
+        "districtCode": "140702",
+        "regionId": "shanxi_jinzhong_yuci_primary",
+        "displaySlug": "shanxi_jinzhong_yuci_primary",
+        "packId": "school-safety-shanxi-jinzhong-yuci-district-delta-v1"
+      }
+    },
+    "山西省::临汾市": {
+      "cityCode": "141000",
+      "regionId": "shanxi_linfen_city",
+      "displaySlug": "shanxi_linfen_city",
+      "packId": "school-safety-shanxi-linfen-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "尧都区",
+        "districtCode": "141002",
+        "regionId": "shanxi_linfen_yaodu_primary",
+        "displaySlug": "shanxi_linfen_yaodu_primary",
+        "packId": "school-safety-shanxi-linfen-yaodu-district-delta-v1"
+      }
+    },
+    "广东省::中山市": {
+      "cityCode": "442000",
+      "regionId": "guangdong_zhongshan_city",
+      "displaySlug": "guangdong_zhongshan_city",
+      "packId": "school-safety-guangdong-zhongshan-city-pack-v1",
+      "bindingStatus": "needs_district_strategy_review"
+    },
+    "江苏省::无锡市": {
+      "cityCode": "320200",
+      "regionId": "jiangsu_wuxi_city",
+      "displaySlug": "jiangsu_wuxi_city",
+      "packId": "school-safety-jiangsu-wuxi-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "梁溪区",
+        "districtCode": "320213",
+        "regionId": "jiangsu_wuxi_liangxi_primary",
+        "displaySlug": "jiangsu_wuxi_liangxi_primary",
+        "packId": "school-safety-jiangsu-wuxi-liangxi-district-delta-v1"
+      }
+    },
+    "河南省::商丘市": {
+      "cityCode": "411400",
+      "regionId": "henan_shangqiu_city",
+      "displaySlug": "henan_shangqiu_city",
+      "packId": "school-safety-henan-shangqiu-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "梁园区",
+        "districtCode": "411402",
+        "regionId": "henan_shangqiu_liangyuan_primary",
+        "displaySlug": "henan_shangqiu_liangyuan_primary",
+        "packId": "school-safety-henan-shangqiu-liangyuan-district-delta-v1"
+      }
+    },
+    "河南省::南阳市": {
+      "cityCode": "411300",
+      "regionId": "henan_nanyang_city",
+      "displaySlug": "henan_nanyang_city",
+      "packId": "school-safety-henan-nanyang-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "宛城区",
+        "districtCode": "411302",
+        "regionId": "henan_nanyang_wancheng_primary",
+        "displaySlug": "henan_nanyang_wancheng_primary",
+        "packId": "school-safety-henan-nanyang-wancheng-district-delta-v1"
+      }
+    },
+    "山西省::忻州市": {
+      "cityCode": "140900",
+      "regionId": "shanxi_xinzhou_city",
+      "displaySlug": "shanxi_xinzhou_city",
+      "packId": "school-safety-shanxi-xinzhou-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "忻府区",
+        "districtCode": "140902",
+        "regionId": "shanxi_xinzhou_xinfu_primary",
+        "displaySlug": "shanxi_xinzhou_xinfu_primary",
+        "packId": "school-safety-shanxi-xinzhou-xinfu-district-delta-v1"
+      }
+    },
+    "山西省::晋城市": {
+      "cityCode": "140500",
+      "regionId": "shanxi_jincheng_city",
+      "displaySlug": "shanxi_jincheng_city",
+      "packId": "school-safety-shanxi-jincheng-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "城区",
+        "districtCode": "140502",
+        "regionId": "shanxi_jincheng_chengqu_primary",
+        "displaySlug": "shanxi_jincheng_chengqu_primary",
+        "packId": "school-safety-shanxi-jincheng-chengqu-district-delta-v1"
+      }
+    },
+    "山西省::太原市": {
+      "cityCode": "140100",
+      "regionId": "shanxi_taiyuan_city",
+      "displaySlug": "shanxi_taiyuan_city",
+      "packId": "school-safety-shanxi-taiyuan-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "小店区",
+        "districtCode": "140105",
+        "regionId": "shanxi_taiyuan_xiaodian_primary",
+        "displaySlug": "shanxi_taiyuan_xiaodian_primary",
+        "packId": "school-safety-shanxi-taiyuan-xiaodian-district-delta-v1"
+      }
+    },
+    "山东省::聊城市": {
+      "cityCode": "371500",
+      "regionId": "shandong_liaocheng_city",
+      "displaySlug": "shandong_liaocheng_city",
+      "packId": "school-safety-shandong-liaocheng-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "东昌府区",
+        "districtCode": "371502",
+        "regionId": "shandong_liaocheng_dongchangfu_primary",
+        "displaySlug": "shandong_liaocheng_dongchangfu_primary",
+        "packId": "school-safety-shandong-liaocheng-dongchangfu-district-delta-v1"
+      }
+    },
+    "山西省::吕梁市": {
+      "cityCode": "141100",
+      "regionId": "shanxi_lvliang_city",
+      "displaySlug": "shanxi_lvliang_city",
+      "packId": "school-safety-shanxi-lvliang-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "离石区",
+        "districtCode": "141102",
+        "regionId": "shanxi_lvliang_lishi_primary",
+        "displaySlug": "shanxi_lvliang_lishi_primary",
+        "packId": "school-safety-shanxi-lvliang-lishi-district-delta-v1"
+      }
+    },
+    "河南省::平顶山市": {
+      "cityCode": "410400",
+      "regionId": "henan_pingdingshan_city",
+      "displaySlug": "henan_pingdingshan_city",
+      "packId": "school-safety-henan-pingdingshan-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "新华区",
+        "districtCode": "410402",
+        "regionId": "henan_pingdingshan_xinhua_primary",
+        "displaySlug": "henan_pingdingshan_xinhua_primary",
+        "packId": "school-safety-henan-pingdingshan-xinhua-district-delta-v1"
+      }
+    },
+    "江苏省::盐城市": {
+      "cityCode": "320900",
+      "regionId": "jiangsu_yancheng_city",
+      "displaySlug": "jiangsu_yancheng_city",
+      "packId": "school-safety-jiangsu-yancheng-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "亭湖区",
+        "districtCode": "320902",
+        "regionId": "jiangsu_yancheng_tinghu_primary",
+        "displaySlug": "jiangsu_yancheng_tinghu_primary",
+        "packId": "school-safety-jiangsu-yancheng-tinghu-district-delta-v1"
+      }
+    },
+    "山东省::济宁市": {
+      "cityCode": "370800",
+      "regionId": "shandong_jining_city",
+      "displaySlug": "shandong_jining_city",
+      "packId": "school-safety-shandong-jining-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "任城区",
+        "districtCode": "370811",
+        "regionId": "shandong_jining_rencheng_primary",
+        "displaySlug": "shandong_jining_rencheng_primary",
+        "packId": "school-safety-shandong-jining-rencheng-district-delta-v1"
+      }
+    },
+    "河南省::许昌市": {
+      "cityCode": "411000",
+      "regionId": "henan_xuchang_city",
+      "displaySlug": "henan_xuchang_city",
+      "packId": "school-safety-henan-xuchang-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "魏都区",
+        "districtCode": "411002",
+        "regionId": "henan_xuchang_weidu_primary",
+        "displaySlug": "henan_xuchang_weidu_primary",
+        "packId": "school-safety-henan-xuchang-weidu-district-delta-v1"
+      }
+    },
+    "江西省::赣州市": {
+      "cityCode": "360700",
+      "regionId": "jiangxi_ganzhou_city",
+      "displaySlug": "jiangxi_ganzhou_city",
+      "packId": "school-safety-jiangxi-ganzhou-city-pack-v1",
+      "firstDistrictHint": {
+        "districtName": "章贡区",
+        "districtCode": "360702",
+        "regionId": "jiangxi_ganzhou_zhanggong_primary",
+        "displaySlug": "jiangxi_ganzhou_zhanggong_primary",
+        "packId": "school-safety-jiangxi-ganzhou-zhanggong-district-delta-v1"
+      }
+    }
+  }
+}

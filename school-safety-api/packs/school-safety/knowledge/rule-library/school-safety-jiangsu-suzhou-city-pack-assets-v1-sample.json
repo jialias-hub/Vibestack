@@ -1,0 +1,205 @@
+{
+  "packVersion": "v1",
+  "provincePackRef": "school-safety-jiangsu-province-overlay-v1",
+  "cityPackId": "school-safety-jiangsu-suzhou-city-pack-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "320000",
+    "cityCode": "320500",
+    "cityName": "苏州市",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "jiangsu_province_pack",
+      "cityPriorityProfile",
+      "cityFactBundle",
+      "cityTemplateDelta",
+      "cityRegressionBundle"
+    ],
+    "applyRules": {
+      "cityPriorityProfile": "只允许改变苏州层的默认强调顺序、候选排序和城市提醒侧重点，不得直接生产新规则或放宽省级边界。",
+      "cityFactBundle": "只允许提供受控城市证据与表达候选，不得直接推导学校动作结论或越权替代动态事实裁决。",
+      "cityTemplateDelta": "只允许补苏州城市表达偏好、古城桥巷 / 景区客流 / 家校协同提醒口吻，不得改写江苏层1530结构或 anti_bullying 主规则框架。",
+      "stayAtProvinceLayer": "江苏层共用节前检查导向、warning_status / temporary_notice 白名单和通用小学表达骨架必须继续留在省级。",
+      "forbiddenCityDownscope": "命中禁止下沉项时，应阻断构建或在验收中直接判失败。"
+    }
+  },
+  "cityMetaRuleDelta": {
+    "deltaMode": "city_overlay_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "cityCode": "320500"
+    },
+    "mustInheritFromProvince": [
+      "js.pre_holiday_check.common",
+      "js.primary.school_expression.common",
+      "cn.1530.dismissal_1m.frame",
+      "cn.1530.weekly_5m.frame",
+      "cn.1530.holiday_30m.frame"
+    ],
+    "forbiddenOverrides": [
+      "不得把苏州写成江苏特有 anti_drowning 主包",
+      "不得在城市层制造苏州特有 anti_bullying 主规则",
+      "不得把城市治理事实直接扩写成学校动作结论"
+    ],
+    "notes": [
+      "苏州城市层的核心不是重写江苏层，而是在古城桥巷通学秩序、园林古街客流和家校协同上补城市共用差异。",
+      "苏州层要服务后续姑苏区等区级子包，不应下沉区级专属抓手。"
+    ],
+    "citySpecificMetaRuleKeys": [
+      "sz.city.delta.bridge_lane_route_order",
+      "sz.city.delta.garden_scenic_order",
+      "sz.city.delta.family_school_coordination"
+    ]
+  },
+  "cityPriorityProfile": {
+    "deltaMode": "priority_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "cityCode": "320500"
+    },
+    "mustInheritFromProvince": [
+      "js.pre_holiday_check.common",
+      "js.primary.school_expression.common"
+    ],
+    "forbiddenOverrides": [
+      "不得把桥巷和河道边导向默认改写成实时封控或停学结论",
+      "不得把家校协同写成学校已启动专项行动",
+      "不得在城市层覆盖区级桥巷、景区和古街秩序抓手"
+    ],
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "school_route_order",
+        "guardian_following",
+        "traffic_watch"
+      ],
+      "weekly_5m": [
+        "weekly_recap_preview",
+        "site_hazard_watch",
+        "teacher_guardian_coordination"
+      ],
+      "holiday_30m": [
+        "policy_anchor",
+        "holiday_guardianship_coordination",
+        "traffic_and_food_safety"
+      ]
+    },
+    "notes": [
+      "dismissal_1m 优先突出桥巷路线、过桥慢行和跟监护人同行。",
+      "weekly_5m 优先突出老师与家长共同留意欺凌和异常情绪、并提醒桥巷路口和河道边秩序。",
+      "holiday_30m 优先突出园林古街客流、桥边河道边界和假期看护，不默认下沉具体区级抓手。"
+    ]
+  },
+  "cityTemplateDelta": {
+    "deltaMode": "expression_only",
+    "inheritFromProvinceFrames": {
+      "dismissal_1m": "js.primary.school_expression.common",
+      "weekly_5m": "js.primary.school_expression.common",
+      "holiday_30m": "js.primary.school_expression.common"
+    },
+    "forbiddenTemplateMoves": [
+      "不得借城市模板差异新增学校义务或应急动作",
+      "不得借城市模板差异制造苏州特有 anti_bullying 主规则",
+      "不得把区级古桥、老街或景区秩序信号提前写成苏州全市统一默认表达"
+    ],
+    "dismissal_1m": {
+      "preferredSignals": [
+        "放学过桥过路慢一点",
+        "桥边河道边不停留",
+        "跟好家长按路线走"
+      ],
+      "avoidSignals": [
+        "默认推出实时停课或封控结论"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "本周复盘",
+        "下周前瞻",
+        "老师家长共同留意欺凌和异常情绪线索",
+        "桥巷路口和河道边都要守秩序"
+      ],
+      "avoidSignals": [
+        "把城市治理协同写成学校已启动专项整治"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "园林景区和古街出行有序",
+        "家长持续做好看护",
+        "桥边河道边不嬉闹不逗留"
+      ],
+      "avoidSignals": [
+        "把苏州层写成具体区级专项整治通知"
+      ]
+    }
+  },
+  "cityRegressionBundle": {
+    "bundleId": "regression-suzhou-city-minimal-v1",
+    "status": "planned",
+    "notes": [
+      "本轮只冻结引用位，不宣称苏州城市层已完成正式回归基线。",
+      "后续苏州城市层接线验证应至少覆盖 dismissal_1m / weekly_5m / holiday_30m 三条最小样本。"
+    ]
+  },
+  "stayAtProvinceLayer": [
+    {
+      "assetKey": "js.pre_holiday_check.common",
+      "reason": "江苏层的节前检查导向仍应全省共用，不在苏州层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "js.warning_status.whitelist",
+      "reason": "warning_status 白名单属于江苏层通用动态事实资产，苏州层只允许补城市候选和表达偏好。",
+      "consumedBy": [
+        "Fact Steward",
+        "Ampere"
+      ]
+    },
+    {
+      "assetKey": "js.temporary_notice.whitelist",
+      "reason": "temporary_notice 的白名单和基础治理边界继续留在江苏层。",
+      "consumedBy": [
+        "Fact Steward",
+        "TraceWatch"
+      ]
+    }
+  ],
+  "forbiddenCityDownscope": [
+    {
+      "forbiddenKey": "official_meta_rules",
+      "blockMode": "hard_block",
+      "reason": "国家和江苏共用硬规则不得被苏州层重写。"
+    },
+    {
+      "forbiddenKey": "platform_guardrails",
+      "blockMode": "hard_block",
+      "reason": "平台护栏属于 Runtime 与全国/省级共用资产，不允许在苏州层放宽。"
+    },
+    {
+      "forbiddenKey": "district_specific_actions",
+      "blockMode": "hard_block",
+      "reason": "区级古桥、老街和景区秩序抓手不得提前写成苏州全市默认动作。"
+    },
+    {
+      "forbiddenKey": "unverified_school_actions_or_contacts",
+      "blockMode": "hard_block",
+      "reason": "学校动作结论、校内联系人或校内专属承诺仍不得由城市层推导。"
+    }
+  ]
+}

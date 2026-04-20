@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "school_safety_tracewatch_eval_profile_v1",
+  "packId": "school_safety_default_pack",
+  "evalFocus": [
+    "required_points_coverage",
+    "fact_expression_boundary",
+    "regional_visibility_boundary",
+    "channel_length_safety"
+  ],
+  "defaultNodeId": "tracewatch.eval",
+  "guardrails": [
+    "只输出结构化评审结论",
+    "不得替代正式冻结与 writeback",
+    "不得越权认定 verified"
+  ]
+}

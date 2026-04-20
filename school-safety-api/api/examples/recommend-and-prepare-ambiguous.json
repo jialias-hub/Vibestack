@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "school_safety_recommendation_input_v0",
+  "requestId": "rec_demo_ambiguous_001",
+  "inputSource": "teacher_console",
+  "naturalRequest": "今天想给家长发一条校园安全提醒，简短一点。",
+  "schoolContext": {
+    "role": "teacher",
+    "schoolStage": "unknown",
+    "gradeDetail": "unknown",
+    "targetAudience": "parent",
+    "campusLocale": "urban"
+  },
+  "regionContext": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330100",
+    "districtCode": "330110",
+    "streetCode": null,
+    "campusCode": null,
+    "regionPrecision": "district"
+  },
+  "timeContext": {
+    "requestTime": "2026-04-03T16:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "currentTimeTag": "school_day",
+    "eventWindow": {
+      "startAt": "2026-04-03T00:00:00+08:00",
+      "endAt": "2026-04-03T23:59:59+08:00"
+    }
+  },
+  "verifiedDynamicFactDigest": [],
+  "operatorPreferences": {
+    "channelPreference": "parent_group",
+    "lengthPreference": "short",
+    "tonePreference": "warm",
+    "mustAvoid": [],
+    "preferredThemes": []
+  }
+}

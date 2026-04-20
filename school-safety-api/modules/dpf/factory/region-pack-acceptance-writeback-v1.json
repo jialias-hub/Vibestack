@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "school_safety_region_pack_acceptance_writeback_v1",
+  "updatedAt": "2026-04-07",
+  "purpose": "把已冻结的验收结论回写到区域 Pack 编译产物、升级队列与看板状态，避免 verified 链仍停留在 planned。",
+  "verifiedOverrides": [
+    {
+      "regionId": "henan_province",
+      "status": "verified",
+      "verificationPlan": {
+        "evidenceStatus": "verified",
+        "rolloutMode": "general_availability",
+        "nextTask": null,
+        "blockers": [],
+        "upgradeGate": "河南省级父层已由首条 verified 省级扩面链回写为正式 verified 省级 Overlay。"
+      },
+      "acceptance": {
+        "taskId": "task_087",
+        "chainLabel": "河南 -> 郑州 -> 金水",
+        "basisDocs": [
+          "docs/project-documents/SchoolSafety-河南首条链复制验证验收基线-v1-task_087-TraceWatch.md"
+        ]
+      }
+    },
+    {
+      "regionId": "henan_zhengzhou_city",
+      "status": "verified",
+      "verificationPlan": {
+        "evidenceStatus": "verified",
+        "rolloutMode": "general_availability",
+        "nextTask": null,
+        "blockers": [],
+        "upgradeGate": "郑州市级 Pack 已由河南首条 verified 省级扩面链回写为正式 verified 城市层资产。"
+      },
+      "acceptance": {
+        "taskId": "task_087",
+        "chainLabel": "河南 -> 郑州 -> 金水",
+        "basisDocs": [
+          "docs/project-documents/SchoolSafety-河南首条链复制验证验收基线-v1-task_087-TraceWatch.md"
+        ]
+      }
+    },
+    {
+      "regionId": "shanxi_province",
+      "status": "verified",
+      "verificationPlan": {
+        "evidenceStatus": "verified",
+        "rolloutMode": "general_availability",
+        "nextTask": null,
+        "blockers": [],
+        "upgradeGate": "山西省级父层已由首条 verified 省级扩面链回写为正式 verified 省级 Overlay。"
+      },
+      "acceptance": {
+        "taskId": "task_090",
+        "chainLabel": "山西 -> 运城 -> 盐湖",
+        "basisDocs": [
+          "docs/project-documents/SchoolSafety-山西首条链复制验证验收基线-v1-task_090-TraceWatch.md"
+        ]
+      }
+    },
+    {
+      "regionId": "shanxi_yuncheng_city",
+      "status": "verified",
+      "verificationPlan": {
+        "evidenceStatus": "verified",
+        "rolloutMode": "general_availability",
+        "nextTask": null,
+        "blockers": [],
+        "upgradeGate": "运城市级 Pack 已由山西首条 verified 省级扩面链回写为正式 verified 城市层资产。"
+      },
+      "acceptance": {
+        "taskId": "task_090",
+        "chainLabel": "山西 -> 运城 -> 盐湖",
+        "basisDocs": [
+          "docs/project-documents/SchoolSafety-山西首条链复制验证验收基线-v1-task_090-TraceWatch.md"
+        ]
+      }
+    },
+    {
+      "regionId": "guangdong_province",
+      "status": "verified",
+      "verificationPlan": {
+        "evidenceStatus": "verified",
+        "rolloutMode": "general_availability",
+        "nextTask": null,
+        "blockers": [],
+        "upgradeGate": "广东省级父层已由首条 verified 省级扩面链回写为正式 verified 省级 Overlay。"
+      },
+      "acceptance": {
+        "taskId": "task_092",
+        "chainLabel": "广东 -> 茂名 -> 电白",
+        "basisDocs": [
+          "docs/project-documents/SchoolSafety-广东首条链复制验证验收基线-v1-task_092-TraceWatch.md"
+        ]
+      }
+    },
+    {
+      "regionId": "guangdong_maoming_city",
+      "status": "verified",
+      "verificationPlan": {
+        "evidenceStatus": "verified",
+        "rolloutMode": "general_availability",
+        "nextTask": null,
+        "blockers": [],
+        "upgradeGate": "茂名市级 Pack 已由广东首条 verified 省级扩面链回写为正式 verified 城市层资产。"
+      },
+      "acceptance": {
+        "taskId": "task_092",
+        "chainLabel": "广东 -> 茂名 -> 电白",
+        "basisDocs": [
+          "docs/project-documents/SchoolSafety-广东首条链复制验证验收基线-v1-task_092-TraceWatch.md"
+        ]
+      }
+    },
+    {
+      "regionId": "jiangsu_province",
+      "status": "verified",
+      "verificationPlan": {
+        "evidenceStatus": "verified",
+        "rolloutMode": "general_availability",
+        "nextTask": null,
+        "blockers": [],
+        "upgradeGate": "江苏省级父层已由首条 verified 省级扩面链回写为正式 verified 省级 Overlay。"
+      },
+      "acceptance": {
+        "taskId": "task_094",
+        "chainLabel": "江苏 -> 苏州 -> 姑苏",
+        "basisDocs": [
+          "docs/project-documents/SchoolSafety-江苏首条链复制验证验收基线-v1-task_094-TraceWatch.md"
+        ]
+      }
+    },
+    {
+      "regionId": "jiangsu_suzhou_city",
+      "status": "verified",
+      "verificationPlan": {
+        "evidenceStatus": "verified",
+        "rolloutMode": "general_availability",
+        "nextTask": null,
+        "blockers": [],
+        "upgradeGate": "苏州市级 Pack 已由江苏首条 verified 省级扩面链回写为正式 verified 城市层资产。"
+      },
+      "acceptance": {
+        "taskId": "task_094",
+        "chainLabel": "江苏 -> 苏州 -> 姑苏",
+        "basisDocs": [
+          "docs/project-documents/SchoolSafety-江苏首条链复制验证验收基线-v1-task_094-TraceWatch.md"
+        ]
+      }
+    }
+  ]
+}

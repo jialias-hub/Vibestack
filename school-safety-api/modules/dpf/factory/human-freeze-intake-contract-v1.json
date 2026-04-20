@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "school_safety_human_freeze_intake_contract_v1",
+  "updatedAt": "2026-04-07",
+  "hardRules": [
+    "human freeze intake 只做人工冻结入口，不得直接写入 verified。",
+    "intake builder 只汇总 draft bundle 候选信息，不得改动 TR 或 runtime 主链。",
+    "acceptance assist 仅为辅助建议，不能替代 TraceWatch 正式冻结结论。",
+    "任何 intake item 都必须保留边界标记 verifiedLocked=true 与 trRuntimeTouched=false。"
+  ],
+  "lanePolicy": {
+    "readyHandoffStatuses": [
+      "candidate_bundle_ready_for_handoff"
+    ],
+    "readyAcceptanceSuggestions": [
+      "suggest_ready_for_tracewatch"
+    ],
+    "readyLane": "tracewatch_candidate_review",
+    "followupLane": "manual_followup_review"
+  },
+  "riskPolicy": {
+    "manualReviewAssetStatuses": [
+      "pending_manual_review"
+    ],
+    "manualReviewFactStatuses": [
+      "draft_needs_manual_review"
+    ]
+  },
+  "checklistTemplates": {
+    "common": [
+      "核对候选对象主键与行政区代码映射",
+      "核对规则草案、事实草案、验收辅助是否齐全",
+      "核对边界声明：仅候选草案、不可直写 verified"
+    ],
+    "readyLane": [
+      "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+      "核对 requiredPoints 与禁止项是否具备可审计证据"
+    ],
+    "followupLane": [
+      "标记缺失项并回退到草案补齐队列",
+      "补齐官方依据与事实来源提示后再进入 TraceWatch"
+    ]
+  },
+  "boundary": {
+    "intakeType": "draft_bundle_to_tracewatch_human_review",
+    "verifiedLocked": true,
+    "trRuntimeTouched": false,
+    "tracewatchDecisionRequired": true
+  },
+  "actionPolicy": {
+    "readyAction": "open_tracewatch_freeze_review",
+    "followupAction": "continue_freeze_and_backfill"
+  }
+}

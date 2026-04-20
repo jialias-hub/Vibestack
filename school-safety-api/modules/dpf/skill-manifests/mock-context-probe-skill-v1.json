@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "skill_manifest_v1",
+  "skillId": "mock_context_probe",
+  "version": "1.0.0",
+  "owner": "Ampere",
+  "entry": "skills/mock-context-probe/index.js",
+  "authorityScope": "pack",
+  "hookBindings": {
+    "pde.intent_normalizer": {
+      "mode": "observe",
+      "priority": 10,
+      "hookRole": "observe",
+      "exclusive": false,
+      "status": "active"
+    },
+    "pde.theme_arbiter": {
+      "mode": "observe",
+      "priority": 10,
+      "hookRole": "observe",
+      "exclusive": false,
+      "status": "active"
+    },
+    "pde.expression_planner": {
+      "mode": "observe",
+      "priority": 10,
+      "hookRole": "observe",
+      "exclusive": false,
+      "status": "active"
+    },
+    "tr.first_draft": {
+      "mode": "observe",
+      "priority": 10,
+      "hookRole": "observe",
+      "exclusive": false,
+      "status": "active"
+    },
+    "tr.repair": {
+      "mode": "observe",
+      "priority": 10,
+      "hookRole": "observe",
+      "exclusive": false,
+      "status": "active"
+    },
+    "tracewatch.eval": {
+      "mode": "observe",
+      "priority": 10,
+      "hookRole": "observe",
+      "exclusive": false,
+      "status": "active"
+    }
+  },
+  "capabilities": [
+    "skill.mock_context_probe"
+  ],
+  "permissions": {
+    "readContexts": [
+      "pack_manifest",
+      "pack_profile",
+      "llm_node_payload",
+      "llm_node_config",
+      "trace_context"
+    ],
+    "writeSlots": [
+      "advisory_notes"
+    ]
+  },
+  "failurePolicy": {
+    "timeoutMs": 250,
+    "maxConsecutiveTimeouts": 2,
+    "onException": "isolate",
+    "onOverreach": "isolate",
+    "onInvalidStructure": "degrade",
+    "recoverPolicy": "manual"
+  },
+  "status": "active"
+}

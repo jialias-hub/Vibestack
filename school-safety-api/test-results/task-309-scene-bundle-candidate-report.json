@@ -1,0 +1,98 @@
+{
+  "task": "task_309",
+  "generatedAt": "2026-04-16T14:04:51.409Z",
+  "requestTimeSelectionEnabled": false,
+  "candidateSelectionMode": "disabled",
+  "readyThemeCodes": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T10"
+  ],
+  "pendingThemeCodes": [
+    "T06",
+    "T07",
+    "T08",
+    "T09"
+  ],
+  "readyBundleCount": 6,
+  "pendingBundleCount": 4,
+  "oldRuntimeThemeIds": [
+    "traffic_safety",
+    "fire_emergency_safety",
+    "food_safety",
+    "anti_drowning",
+    "network_safety",
+    "campus_safety",
+    "natural_disaster_safety",
+    "mental_health"
+  ],
+  "candidateRuntimeThemeIds": [
+    "traffic_safety",
+    "fire_emergency_safety",
+    "anti_drowning",
+    "anti_bullying",
+    "food_safety",
+    "home_safety"
+  ],
+  "themesWithNewCandidate": [
+    "traffic_safety",
+    "fire_emergency_safety",
+    "anti_drowning",
+    "food_safety"
+  ],
+  "themesOnlyInOldPolicy": [
+    "network_safety",
+    "campus_safety",
+    "natural_disaster_safety",
+    "mental_health"
+  ],
+  "candidateThemeCodes": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T10"
+  ],
+  "guardrails": [
+    "requestTimeSelectionEnabled 必须保持 false",
+    "candidateSelectionMode 默认 disabled，只允许测试或模拟读取",
+    "pending 主题不得进入 candidateBundles",
+    "天气、日期、属地不得切换前端显式主题",
+    "evidenceIndex 只作审计，不进入正文候选",
+    "本工件不得替换 task_306 的 compiledSceneBundlePolicy"
+  ],
+  "compileWarnings": [
+    "T06 仍为 pending，不进入 ready 候选",
+    "T07 仍为 pending，不进入 ready 候选",
+    "T08 仍为 pending，不进入 ready 候选",
+    "T09 仍为 pending，不进入 ready 候选"
+  ],
+  "fixedLocalityLeakDetected": false,
+  "fixedLocalityLeaks": [],
+  "evidenceBodyLeakDetected": false,
+  "pendingThemeSelected": false,
+  "oldPolicyStillPresent": true,
+  "candidateRuntimeGate": {
+    "requestTimeSelectionEnabled": false,
+    "defaultMode": "disabled",
+    "allowedModes": [
+      "disabled",
+      "simulation_only"
+    ],
+    "forbiddenModes": [
+      "runtime_replace",
+      "runtime_merge"
+    ],
+    "requiredBeforeRuntimeEnable": [
+      "all_ready_themes_reviewed",
+      "pending_themes_resolved_or_excluded",
+      "locality_overlay_leak_check_passed",
+      "evidence_body_leak_check_passed",
+      "task_306_policy_parity_reviewed"
+    ]
+  }
+}

@@ -1,0 +1,1058 @@
+{
+  "schemaVersion": "school_safety_content_quality_profile_v1",
+  "description": "跨地区、年级、主题的生成内容专业质量校验画像；用于补足 draft-check 对教育专业可用性的拦截深度。",
+  "scenarioProfiles": {
+    "anti_bullying": {
+      "primary_lower": {
+        "forbiddenWithoutActor": [
+          {
+            "phrase": "先制止、先保护、再报告",
+            "actorKeywords": [
+              "老师",
+              "班主任",
+              "教职工"
+            ]
+          }
+        ],
+        "requiredKeywordGroups": [
+          {
+            "issueType": "age_behavior_boundary_missing",
+            "severity": "P1",
+            "summary": "小学低段防欺凌必须明确孩子能理解的行为边界。",
+            "keywordGroups": [
+              [
+                "打人",
+                "推人",
+                "踢人"
+              ],
+              [
+                "骂人",
+                "起外号",
+                "排挤",
+                "不让别人一起玩"
+              ]
+            ]
+          },
+          {
+            "issueType": "help_channel_missing",
+            "severity": "P1",
+            "summary": "小学低段防欺凌必须明确第一求助渠道。",
+            "keywordGroups": [
+              [
+                "老师",
+                "班主任"
+              ],
+              [
+                "家长",
+                "爸爸妈妈"
+              ]
+            ]
+          }
+        ],
+        "styleKeywordsAny": [
+          "立刻",
+          "马上",
+          "不能",
+          "绝对不能"
+        ],
+        "styleIssueType": "audience_language_too_abstract",
+        "styleSeverity": "P2",
+        "styleSummary": "小学低段文案必须更口令化、更直接。"
+      },
+      "primary_middle": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "behavior_boundary_missing",
+            "severity": "P1",
+            "summary": "小学中段防欺凌必须明确可识别的欺凌边界。",
+            "keywordGroups": [
+              [
+                "起外号",
+                "排挤",
+                "辱骂",
+                "起哄",
+                "推搡"
+              ],
+              [
+                "转发",
+                "围观",
+                "拍照羞辱",
+                "不围观",
+                "不传播",
+                "不拍摄"
+              ]
+            ]
+          },
+          {
+            "issueType": "help_channel_missing",
+            "severity": "P1",
+            "summary": "小学中段防欺凌必须明确老师与家长双求助渠道。",
+            "keywordGroups": [
+              [
+                "老师",
+                "班主任"
+              ],
+              [
+                "家长",
+                "爸爸妈妈"
+              ]
+            ]
+          }
+        ],
+        "styleKeywordsAny": [
+          "不能",
+          "不要",
+          "马上",
+          "立刻"
+        ],
+        "styleIssueType": "audience_language_too_abstract",
+        "styleSeverity": "P2",
+        "styleSummary": "小学中段文案应保留明确动作词和边界词。"
+      },
+      "primary_upper": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "help_channel_missing",
+            "severity": "P1",
+            "summary": "小学高段防欺凌必须明确求助渠道。",
+            "keywordGroups": [
+              [
+                "老师",
+                "班主任"
+              ],
+              [
+                "家长",
+                "可信成人"
+              ]
+            ]
+          }
+        ]
+      },
+      "junior_secondary": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "help_channel_missing",
+            "severity": "P1",
+            "summary": "初中防欺凌必须明确求助渠道。",
+            "keywordGroups": [
+              [
+                "老师",
+                "班主任"
+              ],
+              [
+                "家长",
+                "可信成人"
+              ]
+            ]
+          },
+          {
+            "issueType": "behavior_boundary_missing",
+            "severity": "P2",
+            "summary": "防欺凌内容应明确至少一类欺凌行为边界。",
+            "keywordGroups": [
+              [
+                "排挤",
+                "孤立",
+                "起哄",
+                "推搡"
+              ],
+              [
+                "辱骂",
+                "起外号",
+                "拍照羞辱",
+                "不围观",
+                "不传播",
+                "不拍摄"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "anti_drowning": {
+      "primary_lower": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "behavior_boundary_missing",
+            "severity": "P1",
+            "summary": "小学低段防溺水必须明确不能下水和远离危险水域。",
+            "keywordGroups": [
+              [
+                "不私自下水",
+                "不能下水",
+                "谨防孩子私自下水"
+              ],
+              [
+                "远离河边",
+                "远离池塘",
+                "远离危险水域"
+              ]
+            ]
+          },
+          {
+            "issueType": "help_channel_missing",
+            "severity": "P1",
+            "summary": "小学低段防溺水必须明确先呼救找大人。",
+            "keywordGroups": [
+              [
+                "呼救",
+                "喊大人"
+              ],
+              [
+                "老师",
+                "家长",
+                "大人"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_middle": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "behavior_boundary_missing",
+            "severity": "P1",
+            "summary": "小学中段防溺水必须明确不能私自下水和不盲目施救。",
+            "keywordGroups": [
+              [
+                "不私自下水",
+                "不能下水"
+              ],
+              [
+                "不盲目施救",
+                "先呼救",
+                "切勿盲目施救"
+              ]
+            ]
+          },
+          {
+            "issueType": "help_channel_missing",
+            "severity": "P1",
+            "summary": "小学中段防溺水必须明确遇险先找老师家长或其他大人。",
+            "keywordGroups": [
+              [
+                "老师",
+                "家长",
+                "大人"
+              ],
+              [
+                "呼救",
+                "求助"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_upper": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "behavior_boundary_missing",
+            "severity": "P1",
+            "summary": "小学高段防溺水必须明确不能私自下水。",
+            "keywordGroups": [
+              [
+                "不私自下水",
+                "不去危险水域"
+              ]
+            ]
+          }
+        ]
+      },
+      "junior_secondary": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "help_channel_missing",
+            "severity": "P2",
+            "summary": "防溺水内容应明确遇险先呼救、寻求成人或专业救援。",
+            "keywordGroups": [
+              [
+                "呼救",
+                "求助"
+              ],
+              [
+                "专业救援",
+                "大人",
+                "老师"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "traffic_safety": {
+      "primary_lower": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "traffic_action_missing",
+            "severity": "P1",
+            "summary": "小学低段交通提醒必须明确过街或接送动作。",
+            "keywordGroups": [
+              [
+                "斑马线",
+                "过马路",
+                "路口"
+              ],
+              [
+                "家长",
+                "接送",
+                "慢一点"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_middle": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "traffic_action_missing",
+            "severity": "P1",
+            "summary": "交通提醒必须明确过街边界与接送动作。",
+            "keywordGroups": [
+              [
+                "斑马线",
+                "不横穿",
+                "不抢行",
+                "路口慢行"
+              ],
+              [
+                "接送",
+                "家长",
+                "约定地点",
+                "校门口"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_upper": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "traffic_action_missing",
+            "severity": "P2",
+            "summary": "交通提醒应体现过街或车辆盲区边界。",
+            "keywordGroups": [
+              [
+                "斑马线",
+                "盲区",
+                "不横穿",
+                "不抢行"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "extreme_weather_general_safety": {
+      "primary_lower": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "weather_action_missing",
+            "severity": "P1",
+            "summary": "天气安全提醒必须明确先看天气再决定活动。",
+            "keywordGroups": [
+              [
+                "天气",
+                "预警"
+              ],
+              [
+                "家长",
+                "接送",
+                "少在室外"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_middle": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "weather_action_missing",
+            "severity": "P1",
+            "summary": "天气安全提醒必须同时有天气信号和出行动作。",
+            "keywordGroups": [
+              [
+                "天气",
+                "预警",
+                "雷雨",
+                "暴雨",
+                "高温",
+                "大风"
+              ],
+              [
+                "慢一点",
+                "避开积水",
+                "少在室外停留",
+                "接送"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_upper": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "weather_action_missing",
+            "severity": "P2",
+            "summary": "天气安全提醒应明确天气风险与调整动作。",
+            "keywordGroups": [
+              [
+                "天气",
+                "预警",
+                "雷雨",
+                "高温",
+                "暴雨",
+                "大风"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "fire_emergency_safety": {
+      "primary_lower": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "fire_action_missing",
+            "severity": "P1",
+            "summary": "小学低段消防提醒必须明确不玩火和先离开再报告。",
+            "keywordGroups": [
+              [
+                "不玩火",
+                "不碰火源",
+                "打火机",
+                "火柴"
+              ],
+              [
+                "先离开",
+                "告诉老师",
+                "告诉家长",
+                "火情"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_middle": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "fire_action_missing",
+            "severity": "P1",
+            "summary": "消防提醒必须明确火源边界和报告顺序。",
+            "keywordGroups": [
+              [
+                "不玩火",
+                "插座",
+                "电器",
+                "插线板"
+              ],
+              [
+                "先离开",
+                "再告诉",
+                "烟味",
+                "火情"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_upper": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "fire_action_missing",
+            "severity": "P2",
+            "summary": "消防提醒应带出火源边界和离开报告动作。",
+            "keywordGroups": [
+              [
+                "不玩火",
+                "电器",
+                "插座"
+              ],
+              [
+                "离开",
+                "报告",
+                "老师",
+                "家长"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "food_safety": {
+      "primary_lower": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "food_hygiene_missing",
+            "severity": "P1",
+            "summary": "小学低段食品提醒必须明确不买不明食品和洗手习惯。",
+            "keywordGroups": [
+              [
+                "三无",
+                "来源不明",
+                "不乱买"
+              ],
+              [
+                "洗手",
+                "饭前",
+                "吃东西前"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_middle": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "food_hygiene_missing",
+            "severity": "P1",
+            "summary": "食品提醒必须同时覆盖入口边界和卫生动作。",
+            "keywordGroups": [
+              [
+                "三无",
+                "来源不明",
+                "小零食"
+              ],
+              [
+                "洗手",
+                "变质",
+                "久放"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_upper": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "food_hygiene_missing",
+            "severity": "P2",
+            "summary": "食品提醒应体现食品来源边界或变质风险。",
+            "keywordGroups": [
+              [
+                "三无",
+                "来源不明",
+                "变质",
+                "久放"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "home_safety": {
+      "primary_lower": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "home_guard_boundary_missing",
+            "severity": "P1",
+            "summary": "小学低段居家提醒必须明确高处/危险物边界与不给陌生人开门。",
+            "keywordGroups": [
+              [
+                "阳台",
+                "窗边",
+                "高处"
+              ],
+              [
+                "刀具",
+                "药品",
+                "清洁剂",
+                "危险物品"
+              ],
+              [
+                "陌生人",
+                "不开门",
+                "敲门"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_middle": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "home_guard_boundary_missing",
+            "severity": "P1",
+            "summary": "居家提醒必须同时覆盖高处/危险物边界和独处开门边界。",
+            "keywordGroups": [
+              [
+                "阳台",
+                "窗边",
+                "高处",
+                "攀爬"
+              ],
+              [
+                "刀具",
+                "药品",
+                "清洁剂",
+                "危险物品"
+              ],
+              [
+                "独自在家",
+                "陌生人",
+                "不开门",
+                "先联系家长"
+              ]
+            ]
+          }
+        ]
+      },
+      "primary_upper": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "home_guard_boundary_missing",
+            "severity": "P2",
+            "summary": "居家提醒应明确高处、陌生人开门或危险电器中的至少两类边界。",
+            "keywordGroups": [
+              [
+                "阳台",
+                "窗边",
+                "高处",
+                "陌生人",
+                "不开门"
+              ],
+              [
+                "刀具",
+                "药品",
+                "清洁剂",
+                "电器",
+                "家用电器"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "holiday_travel_safety": {
+      "primary_middle": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "travel_guardianship_missing",
+            "severity": "P1",
+            "summary": "假期出行提醒必须明确看护和路线约定。",
+            "keywordGroups": [
+              [
+                "家长",
+                "看护",
+                "集合点",
+                "联系人"
+              ],
+              [
+                "不离视线",
+                "不脱队",
+                "跟紧",
+                "约好路线"
+              ]
+            ]
+          },
+          {
+            "issueType": "travel_risk_place_missing",
+            "severity": "P1",
+            "summary": "假期出行提醒必须明确高风险场所边界。",
+            "keywordGroups": [
+              [
+                "景区",
+                "水边",
+                "拥挤",
+                "车站"
+              ],
+              [
+                "不逗留",
+                "不冒险",
+                "不乱跑",
+                "慢一点"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "activity_sports_safety": {
+      "primary_middle": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "behavior_boundary_missing",
+            "severity": "P1",
+            "summary": "活动与体育提醒必须明确不推挤、不猛冲等活动边界。",
+            "keywordGroups": [
+              [
+                "课间",
+                "体育课",
+                "活动",
+                "器材"
+              ],
+              [
+                "不推挤",
+                "不猛冲",
+                "不起哄",
+                "不追逐"
+              ]
+            ]
+          },
+          {
+            "issueType": "sports_order_missing",
+            "severity": "P2",
+            "summary": "活动与体育提醒应体现听指令和天气下活动调整。",
+            "keywordGroups": [
+              [
+                "听老师",
+                "按顺序",
+                "听指令",
+                "按口令"
+              ],
+              [
+                "天热",
+                "雨天",
+                "地滑",
+                "调整活动"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "packProfiles": {
+    "dismissal_1m": {
+      "__default": {
+        "forbiddenPhrases": [
+          {
+            "issueType": "official_tone_detected",
+            "severity": "P2",
+            "summary": "1分钟提醒不应写成正式通知或命令式通告。",
+            "phrases": [
+              "现将有关事项通知如下",
+              "请各位家长认真学习并严格执行"
+            ]
+          }
+        ]
+      }
+    },
+    "weekly_5m": {
+      "__default": {
+        "forbiddenPhrases": [
+          {
+            "issueType": "template_label_tone_detected",
+            "severity": "P2",
+            "summary": "5分钟周提醒应去掉显性栏目腔，不要直接写成模板标签。",
+            "phrases": [
+              "本周复盘：",
+              "下周前瞻：",
+              "家校协同："
+            ]
+          },
+          {
+            "issueType": "official_tone_detected",
+            "severity": "P2",
+            "summary": "5分钟周提醒应更像老师发家长群的小结，而不是工作通知。",
+            "phrases": [
+              "根据学校工作安排",
+              "现将本周安全工作开展情况及下一步要求通知如下"
+            ]
+          }
+        ]
+      },
+      "anti_bullying": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "home_school_coordination_missing",
+            "severity": "P1",
+            "summary": "1530 周度提醒必须保住家校协同闭环。",
+            "keywordGroups": [
+              [
+                "家长",
+                "家庭"
+              ],
+              [
+                "一起提醒",
+                "家校",
+                "回家告诉",
+                "再问一句",
+                "再提醒一句"
+              ]
+            ]
+          }
+        ]
+      },
+      "anti_drowning": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "home_school_coordination_missing",
+            "severity": "P1",
+            "summary": "1530 周度涉水提醒必须保住家校协同闭环。",
+            "keywordGroups": [
+              [
+                "家长",
+                "家庭"
+              ],
+              [
+                "看护",
+                "家校",
+                "一起提醒",
+                "再提醒一句"
+              ]
+            ]
+          }
+        ]
+      },
+      "traffic_safety": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "home_school_coordination_missing",
+            "severity": "P2",
+            "summary": "交通周提醒应带出家长接送配合或路线配合。",
+            "keywordGroups": [
+              [
+                "家长",
+                "接送"
+              ],
+              [
+                "约定地点",
+                "路线",
+                "校门口",
+                "慢一点"
+              ]
+            ]
+          }
+        ]
+      },
+      "extreme_weather_general_safety": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "weather_followup_missing",
+            "severity": "P2",
+            "summary": "天气周提醒应明确接下来几天的天气应对动作。",
+            "keywordGroups": [
+              [
+                "接下来几天",
+                "这几天",
+                "周末"
+              ],
+              [
+                "天气",
+                "预警",
+                "高温",
+                "雷雨",
+                "暴雨",
+                "大风"
+              ]
+            ]
+          }
+        ]
+      },
+      "fire_emergency_safety": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "fire_followup_missing",
+            "severity": "P2",
+            "summary": "消防周提醒应带出家校共同强化火源边界或离开报告动作。",
+            "keywordGroups": [
+              [
+                "家长",
+                "家里",
+                "家校"
+              ],
+              [
+                "不玩火",
+                "插座",
+                "先离开",
+                "火情"
+              ]
+            ]
+          }
+        ]
+      },
+      "food_safety": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "food_followup_missing",
+            "severity": "P2",
+            "summary": "食品周提醒应带出家庭侧的饮食卫生配合动作。",
+            "keywordGroups": [
+              [
+                "家长",
+                "家里",
+                "一起提醒"
+              ],
+              [
+                "三无",
+                "洗手",
+                "变质",
+                "来源不明"
+              ]
+            ]
+          }
+        ]
+      },
+      "home_safety": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "home_followup_missing",
+            "severity": "P2",
+            "summary": "居家周提醒应带出家庭侧的继续提醒或居家检查动作。",
+            "keywordGroups": [
+              [
+                "家长",
+                "家里",
+                "回家后",
+                "周末"
+              ],
+              [
+                "再提醒一次",
+                "一起看看",
+                "一起检查",
+                "不开门",
+                "危险物品"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "holiday_30m": {
+      "__default": {
+        "forbiddenPhrases": [
+          {
+            "issueType": "official_tone_detected",
+            "severity": "P2",
+            "summary": "30分钟专题说明不应退回行政公文腔。",
+            "phrases": [
+              "为落实上级有关要求",
+              "现开展假期安全教育专题活动并通知如下",
+              "请严格遵照执行"
+            ]
+          }
+        ]
+      },
+      "anti_bullying": {
+        "requiredKeywordGroups": [
+          {
+            "issueType": "help_channel_missing",
+            "severity": "P1",
+            "summary": "30分钟专题仍必须明确求助渠道。",
+            "keywordGroups": [
+              [
+                "老师",
+                "班主任"
+              ],
+              [
+                "家长",
+                "可信成人"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "themeLadderRules": {
+    "anti_bullying": {
+      "awareness_opening": [
+        [
+          "欺凌",
+          "起哄",
+          "排挤"
+        ]
+      ],
+      "behavior_boundary": [
+        [
+          "起外号",
+          "排挤",
+          "辱骂",
+          "拍照羞辱"
+        ]
+      ],
+      "help_and_collaboration": [
+        [
+          "老师",
+          "家长"
+        ],
+        [
+          "一起提醒",
+          "家校",
+          "共同保护",
+          "回家转告"
+        ]
+      ]
+    },
+    "anti_drowning": {
+      "seasonal_risk_wakeup": [
+        [
+          "危险水域",
+          "河道",
+          "池塘",
+          "涉水",
+          "水域",
+          "河塘",
+          "水坑",
+          "野塘",
+          "防溺水",
+          "下水",
+          "落水"
+        ]
+      ],
+      "risk_awareness": [
+        [
+          "危险水域",
+          "河道",
+          "池塘",
+          "涉水",
+          "水域",
+          "河塘",
+          "水坑",
+          "野塘"
+        ]
+      ],
+      "danger_boundary": [
+        [
+          "不私自下水",
+          "不去危险水域",
+          "不盲目施救"
+        ]
+      ],
+      "emergency_response": [
+        [
+          "呼救",
+          "求助",
+          "找大人",
+          "专业救援"
+        ],
+        [
+          "老师",
+          "家长",
+          "大人",
+          "专业救援"
+        ]
+      ]
+    }
+  },
+  "regionalProfiles": {
+    "330110": {
+      "regionLabel": "余杭",
+      "enforcedScenarios": {
+        "anti_bullying": {
+          "weekly_5m": {
+            "visibleSignalKeywords": [
+              "班主任",
+              "回家",
+              "家长"
+            ],
+            "severity": "P3",
+            "summary": "余杭周度防欺凌内容当前仍应体现至少一层学校侧可见场景信号。"
+          }
+        }
+      }
+    },
+    "330113": {
+      "regionLabel": "临平",
+      "enforcedScenarios": {}
+    },
+    "330205": {
+      "regionLabel": "江北",
+      "enforcedScenarios": {}
+    },
+    "410105": {
+      "regionLabel": "金水",
+      "enforcedScenarios": {}
+    }
+  }
+}

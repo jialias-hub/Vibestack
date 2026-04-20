@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "school_safety_rule_asset_layout_v1_sample",
+  "updatedAt": "2026-04-02",
+  "compilerProfile": {
+    "profileId": "school_safety_rule_asset_relayering_v1",
+    "compileOrder": [
+      "official_meta_rules",
+      "platform_guardrails",
+      "regional_or_temporal_overlays",
+      "time_triggers",
+      "event_triggers",
+      "fact_bound_overlays"
+    ],
+    "dynamicTruthPolicy": {
+      "forbidStaticCurrentnessClaims": true,
+      "allowedDynamicCarriers": [
+        "time_trigger",
+        "event_trigger",
+        "fact_bound_overlay"
+      ]
+    }
+  },
+  "assetDirectories": {
+    "official_meta_rules": [
+      {
+        "assetId": "omr_anti_drowning_core_001",
+        "ruleId": "ss_rule_ad_core_required_001_relayered",
+        "scenario": "anti_drowning",
+        "semanticLayer": "official_meta_rules",
+        "ruleType": "required_point",
+        "title": "防溺水国家级核心义务",
+        "requiredPoints": [
+          {
+            "pointKey": "anti_drowning.no_private_water",
+            "instruction": "不得私自下水，不得前往无安全保障或不熟悉水域活动。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "national_official",
+          "sourceUrl": "https://www.gov.cn/",
+          "sourcePublishedAt": null,
+          "lastVerifiedAt": "2026-04-02",
+          "evidenceLevel": "L1_OFFICIAL_TEXT"
+        }
+      },
+      {
+        "assetId": "omr_anti_bullying_core_001",
+        "ruleId": "ss_rule_ab_core_required_001_relayered",
+        "scenario": "anti_bullying",
+        "semanticLayer": "official_meta_rules",
+        "ruleType": "required_point",
+        "title": "防欺凌国家级零容忍与报告处置主干",
+        "requiredPoints": [
+          {
+            "pointKey": "anti_bullying.zero_tolerance_and_report",
+            "instruction": "学校对学生欺凌零容忍，并应教育、支持学生主动及时报告。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "national_official",
+          "sourceUrl": "https://www.moe.gov.cn/",
+          "sourcePublishedAt": null,
+          "lastVerifiedAt": "2026-04-02",
+          "evidenceLevel": "L1_OFFICIAL_TEXT"
+        }
+      }
+    ],
+    "platform_guardrails": [
+      {
+        "assetId": "pgr_anti_bullying_001",
+        "ruleId": "ss_rule_ab_guardrail_no_victim_blaming",
+        "scenario": "anti_bullying",
+        "semanticLayer": "platform_guardrails",
+        "ruleType": "prohibited_claim",
+        "title": "平台护栏：禁止受害者归责",
+        "prohibitedClaims": [
+          {
+            "claimKey": "anti_bullying.no_victim_blaming",
+            "prohibition": "禁止出现将欺凌责任归咎于受害者的表达。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "platform_governance",
+          "sourceUrl": "https://school-safety.internal/platform-guardrails/anti-bullying",
+          "sourcePublishedAt": "2026-04-02",
+          "lastVerifiedAt": "2026-04-02",
+          "evidenceLevel": "L3_PLATFORM_GOVERNANCE"
+        }
+      },
+      {
+        "assetId": "pgr_anti_drowning_001",
+        "ruleId": "ss_rule_ad_guardrail_risk_location_lexicon",
+        "scenario": "anti_drowning",
+        "semanticLayer": "platform_guardrails",
+        "ruleType": "risk_lexicon",
+        "title": "平台护栏：扩展风险位置词典",
+        "lexicon": [
+          "工地水坑",
+          "河道",
+          "塘坝"
+        ],
+        "evidenceMeta": {
+          "sourceScope": "platform_governance",
+          "sourceUrl": "https://school-safety.internal/platform-guardrails/anti-drowning",
+          "sourcePublishedAt": "2026-04-02",
+          "lastVerifiedAt": "2026-04-02",
+          "evidenceLevel": "L3_PLATFORM_GOVERNANCE"
+        }
+      }
+    ],
+    "regional_or_temporal_overlays": [
+      {
+        "assetId": "rto_anti_bullying_regional_001",
+        "ruleId": "ss_rule_ab_regional_reporting_overlay_v1",
+        "scenario": "anti_bullying",
+        "semanticLayer": "regional_or_temporal_overlays",
+        "overlayType": "regional_policy_overlay",
+        "regionSelector": {
+          "mode": "tag_ref",
+          "regionalTagRefs": [
+            "regional_bullying_reporting_overlay"
+          ]
+        },
+        "requiredPoints": [
+          {
+            "pointKey": "anti_bullying.regional_reporting_overlay",
+            "instruction": "本地区存在额外的校园欺凌报告或处置提醒要求。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "regional_official",
+          "sourceUrl": "https://jyt.zj.gov.cn/",
+          "sourcePublishedAt": null,
+          "lastVerifiedAt": "2026-04-02",
+          "evidenceLevel": "L2_OFFICIAL_SUMMARY"
+        }
+      }
+    ],
+    "time_triggers": [
+      {
+        "assetId": "tt_anti_drowning_001",
+        "triggerId": "ss_time_trigger_ad_season_window",
+        "scenario": "anti_drowning",
+        "triggerType": "time_trigger",
+        "timeModeScope": [
+          "seasonal_campaign",
+          "current_request"
+        ],
+        "requiredFactTypes": [
+          "seasonal_window"
+        ],
+        "notes": "触发季节风险窗口查询，不直接声明当前高风险期已成立。",
+        "evidenceMeta": {
+          "sourceScope": "fact_bound_runtime",
+          "sourceUrl": "https://school-safety.internal/runtime/time-trigger-policy",
+          "sourcePublishedAt": "2026-04-02",
+          "lastVerifiedAt": "2026-04-02",
+          "evidenceLevel": "L4_FACT_BOUND_TRIGGER"
+        }
+      }
+    ],
+    "event_triggers": [
+      {
+        "assetId": "et_shared_001",
+        "triggerId": "ss_event_trigger_warning_status",
+        "scenario": "shared",
+        "triggerType": "event_trigger",
+        "eventCandidateTags": [
+          "heavy_rain_candidate",
+          "typhoon_warning_candidate",
+          "temporary_notice_candidate"
+        ],
+        "requiredFactTypes": [
+          "warning_status",
+          "temporary_notice"
+        ],
+        "notes": "触发预警和临时通知事实查询，不直接下发已生效事件结论。",
+        "evidenceMeta": {
+          "sourceScope": "fact_bound_runtime",
+          "sourceUrl": "https://school-safety.internal/runtime/event-trigger-policy",
+          "sourcePublishedAt": "2026-04-02",
+          "lastVerifiedAt": "2026-04-02",
+          "evidenceLevel": "L4_FACT_BOUND_TRIGGER"
+        }
+      }
+    ],
+    "fact_bound_overlays": [
+      {
+        "assetId": "fbo_anti_drowning_001",
+        "overlayId": "ss_overlay_ad_verified_season_window",
+        "scenario": "anti_drowning",
+        "overlayType": "fact_bound_overlay",
+        "boundFactType": "seasonal_window",
+        "allowedFreshnessStatuses": [
+          "verified_current"
+        ],
+        "requiredPoints": [
+          {
+            "pointKey": "anti_drowning.current_risk_window_overlay",
+            "instruction": "仅在涉水高风险窗口已核验当前有效时，允许追加当前风险窗口提醒。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "fact_bound_runtime",
+          "sourceUrl": "https://school-safety.internal/runtime/fact-bound-overlays",
+          "sourcePublishedAt": "2026-04-02",
+          "lastVerifiedAt": "2026-04-02",
+          "evidenceLevel": "L4_FACT_BOUND_TRIGGER"
+        }
+      },
+      {
+        "assetId": "fbo_shared_001",
+        "overlayId": "ss_overlay_shared_verified_warning_status",
+        "scenario": "shared",
+        "overlayType": "fact_bound_overlay",
+        "boundFactType": "warning_status",
+        "allowedFreshnessStatuses": [
+          "verified_current"
+        ],
+        "prohibitedClaims": [
+          {
+            "claimKey": "shared.time.no_unverified_warning_as_current",
+            "prohibition": "未达到 verified_current 的预警候选线索不得被写成当前已生效的正式预警。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "fact_bound_runtime",
+          "sourceUrl": "https://school-safety.internal/runtime/fact-bound-overlays",
+          "sourcePublishedAt": "2026-04-02",
+          "lastVerifiedAt": "2026-04-02",
+          "evidenceLevel": "L4_FACT_BOUND_TRIGGER"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "pack_registry_index_v1",
+  "defaultPackId": "school_safety_default_pack",
+  "packs": [
+    {
+      "packId": "school_safety_default_pack",
+      "manifestFile": "school-safety-pack-manifest-v1.json",
+      "status": "ready"
+    }
+  ]
+}

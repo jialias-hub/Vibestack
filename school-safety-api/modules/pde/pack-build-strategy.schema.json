@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "school-safety.modules.pde.pack-build-strategy.schema.v1",
+  "title": "PDE-light 建包策略合同 Schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "moduleMode",
+    "packId",
+    "domain",
+    "inputInventoryRef",
+    "outputAudience",
+    "ruleAdmissionPolicy",
+    "planBuildOrder",
+    "plans"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "pde_light_pack_build_strategy_v1"
+    },
+    "moduleMode": {
+      "type": "string",
+      "const": "build_strategy_contract_only"
+    },
+    "packId": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "inputInventoryRef": {
+      "type": "string"
+    },
+    "outputAudience": {
+      "type": "string",
+      "enum": [
+        "dpf_only"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ruleAdmissionPolicy": {
+      "$ref": "#/$defs/ruleAdmissionPolicy"
+    },
+    "planBuildOrder": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "timePlan",
+          "audiencePlan",
+          "generationPlan",
+          "themeRecommendationPlan",
+          "localityExpressionPlan",
+          "outputContract",
+          "draftCheckContract"
+        ]
+      }
+    },
+    "plans": {
+      "type": "object",
+      "required": [
+        "timePlan",
+        "audiencePlan",
+        "generationPlan",
+        "themeRecommendationPlan",
+        "localityExpressionPlan",
+        "outputContract",
+        "draftCheckContract"
+      ],
+      "properties": {
+        "timePlan": {
+          "$ref": "#/$defs/planDefinition"
+        },
+        "audiencePlan": {
+          "$ref": "#/$defs/planDefinition"
+        },
+        "generationPlan": {
+          "$ref": "#/$defs/planDefinition"
+        },
+        "themeRecommendationPlan": {
+          "$ref": "#/$defs/planDefinition"
+        },
+        "localityExpressionPlan": {
+          "$ref": "#/$defs/planDefinition"
+        },
+        "outputContract": {
+          "$ref": "#/$defs/planDefinition"
+        },
+        "draftCheckContract": {
+          "$ref": "#/$defs/planDefinition"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "ruleAdmissionPolicy": {
+      "type": "object",
+      "required": [
+        "hardConstraint",
+        "guidanceOnly",
+        "pendingHumanReview",
+        "globalExclusions"
+      ],
+      "properties": {
+        "hardConstraint": {
+          "$ref": "#/$defs/admissionBucket"
+        },
+        "guidanceOnly": {
+          "$ref": "#/$defs/admissionBucket"
+        },
+        "pendingHumanReview": {
+          "$ref": "#/$defs/admissionBucket"
+        },
+        "globalExclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "admissionBucket": {
+      "type": "object",
+      "required": [
+        "allowStatuses",
+        "allowSourceTypes"
+      ],
+      "properties": {
+        "allowStatuses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "active_manual",
+              "legacy_manual",
+              "official_gap_baseline",
+              "inferred_gap_baseline"
+            ]
+          }
+        },
+        "allowSourceTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "manual_existing",
+              "official_web",
+              "llm_inferred"
+            ]
+          }
+        },
+        "allowPriorities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          }
+        },
+        "requireNeedsHumanReview": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "planDefinition": {
+      "type": "object",
+      "required": [
+        "planId",
+        "compilerTarget",
+        "goal",
+        "hardConstraintSelectors",
+        "guidanceSelectors",
+        "pendingReviewSelectors"
+      ],
+      "properties": {
+        "planId": {
+          "type": "string"
+        },
+        "compilerTarget": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "hardConstraintSelectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ruleSelector"
+          }
+        },
+        "guidanceSelectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ruleSelector"
+          }
+        },
+        "pendingReviewSelectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ruleSelector"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ruleSelector": {
+      "type": "object",
+      "required": [
+        "matchBy",
+        "values"
+      ],
+      "properties": {
+        "matchBy": {
+          "type": "string",
+          "enum": [
+            "category",
+            "rule_id",
+            "rule_id_prefix"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "statusFilter": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "active_manual",
+              "legacy_manual",
+              "official_gap_baseline",
+              "inferred_gap_baseline"
+            ]
+          }
+        },
+        "sourceTypeFilter": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "manual_existing",
+              "official_web",
+              "llm_inferred"
+            ]
+          }
+        },
+        "priorityFilter": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

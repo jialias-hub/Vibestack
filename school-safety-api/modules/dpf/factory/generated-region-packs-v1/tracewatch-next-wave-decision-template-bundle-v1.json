@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "school_safety_tracewatch_decision_bundle_v1",
+  "generatedAt": "2026-04-07T03:34:46.785Z",
+  "templateMode": true,
+  "sourceRefs": {
+    "reviewBatchSchemaVersion": "school_safety_tracewatch_review_batch_v1",
+    "templateContractSchemaVersion": "school_safety_tracewatch_decision_template_contract_v1",
+    "writebackContractSchemaVersion": "school_safety_tracewatch_freeze_writeback_contract_v1"
+  },
+  "hardRules": [
+    "DKB 只提供需求信号、候选对象和证据提示，不直接产出正式 Pack。",
+    "区域候选对象自动生成只生成 candidate queue，不自动写入 verified 结论。",
+    "没有行政区代码绑定或首区 hint 的对象，只能进入人工复核候选，不得直接入正式批量编译输入。",
+    "直辖市、自治区、计划单列或特殊行政对象必须保留 specialRegionType 标记，不得强行按普通省市链路处理。",
+    "本文件只用于候选草案生成，不得直接写入 verified 资产。",
+    "草案只能落在 Pack 资产层，不得改动 modules/tr。",
+    "候选状态非 candidate_ready 的对象，只能输出待人工复核记录。",
+    "rule/template 草案只给出最小骨架，不包含属地事实的最终裁决。",
+    "Fact Draft Factory 只产候选草案，不产正式事实结论。",
+    "所有候选事实都必须标记 draft_status，禁止标记 verified_current。",
+    "source hints 只作为采集建议，不得推导学校已执行动作结论。",
+    "district 草案只能做补丁层，不得复制或覆盖 province/city 主体语义。",
+    "自动验收辅助只输出候选检查项与建议结论，不得直接写入 verified。",
+    "suggest_ready_for_tracewatch 仅代表建议进入正式冻结流程，不代表已通过验收。",
+    "任何候选建议都不能替代 TraceWatch 的双路径证据复核与正式文档冻结。",
+    "自动验收辅助层不得改写 TR、trusted_guardrail 或 runtime 主链裁决逻辑。",
+    "全自动前半链路只输出候选草案，不得直接写入 verified。",
+    "Region Draft Bundle 只用于候选交接，不得写入 verified。",
+    "Bundle 编译器只汇总 asset/fact/acceptance 草案，不得改动 TR 或 fact-resolver 主链。",
+    "任何缺失 section 的对象只能继续冻结或补齐，不得标记 ready_for_runtime。",
+    "acceptance assist 仅为辅助建议，不能替代 TraceWatch 正式冻结。",
+    "下一批 Draft Bundle 只用于候选批量交接，不得直接写入 verified。",
+    "ready/review 分层只作为 TraceWatch 人工冻结前的排程视图，不替代最终裁决。",
+    "优先级重排只基于 next-batch 草案与 TraceWatch 冻结结果，不得直接写入 verified。",
+    "advance_next_wave 仅表示下一轮推进优先，不等同于最终冻结通过。",
+    "continue_freeze_backfill 对象必须补齐后再进入 TraceWatch。",
+    "human freeze intake 只做人工冻结入口，不得直接写入 verified。",
+    "intake builder 只汇总 draft bundle 候选信息，不得改动 TR 或 runtime 主链。",
+    "acceptance assist 仅为辅助建议，不能替代 TraceWatch 正式冻结结论。",
+    "任何 intake item 都必须保留边界标记 verifiedLocked=true 与 trRuntimeTouched=false。",
+    "continue-freeze 自动回补工作集只做分流与回补聚焦，不得直接写入 verified。",
+    "post_bundle_promotable 仅表示可进入 TraceWatch 候选冻结评审，不等同于最终 verified。",
+    "TraceWatch review batch 只组织待评审候选，不得直接写入 verified。",
+    "batch builder 只消费 intake / rerank / workset 产物，不得改动 TR 或 runtime 主链。",
+    "post_bundle_promoted 只表示后置提升进入 TraceWatch 候选冻结评审，不等同最终通过。",
+    "任何 review batch item 都必须保留 verifiedLocked=true 与 trRuntimeTouched=false。",
+    "decision template 只生成待填写模板，不得直接写入 verified。",
+    "template builder 必须输出与 tracewatch writeback 兼容的 tracewatchDecisions 结构。",
+    "TraceWatch 仍是正式冻结口，suggestedDecision 只作辅助，不替代人工裁决。",
+    "任何 decision template item 都必须保留 verifiedLocked=true 与 trRuntimeTouched=false。",
+    "TraceWatch writeback 仅回写冻结结论，不得直接写入 verified。",
+    "writeback 只作用于 draft bundle 与 next-batch 结构，不得改动 TR/runtime 主链。",
+    "ready / continue_freeze 仅表示冻结分流结论，不替代最终 verified 锁定。",
+    "任何回写记录必须保留 verifiedLocked=true 与 trRuntimeTouched=false。"
+  ],
+  "summary": {
+    "totalTemplateCount": 1,
+    "postBundlePromotedTemplateCount": 0,
+    "nativeReadyTemplateCount": 1
+  },
+  "fillGuide": {
+    "requiredFields": [
+      "candidateId",
+      "decision",
+      "reviewTaskId",
+      "decisionAt"
+    ],
+    "suggestedDecisionIsAdvisoryOnly": true,
+    "writebackCompatible": true
+  },
+  "tracewatchDecisions": [
+    {
+      "templateId": "tracewatch_decision_city_140400",
+      "candidateId": "city:140400",
+      "decision": null,
+      "decisionStatus": "pending_tracewatch_review_fill",
+      "reviewTaskId": null,
+      "baselineId": null,
+      "notes": null,
+      "decisionAt": null,
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "sourceType": "native_ready",
+      "layer": "city",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:140400",
+        "regionId": "shanxi_changzhi_city",
+        "displaySlug": "shanxi_changzhi_city",
+        "packId": "school-safety-shanxi-changzhi-city-pack-v1",
+        "parentRef": "shanxi_province",
+        "provinceName": "山西省",
+        "cityName": "长治市",
+        "districtName": null
+      },
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true,
+          "writebackStatus": "ready_for_baseline_freeze",
+          "draftBundleAction": "ready_for_tracewatch_baseline_freeze",
+          "nextBatchLane": "tracewatch_candidate_review"
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false,
+          "writebackStatus": "continue_freeze_and_backfill",
+          "draftBundleAction": "continue_freeze_and_backfill",
+          "nextBatchLane": "manual_followup_review"
+        }
+      ],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      }
+    }
+  ]
+}

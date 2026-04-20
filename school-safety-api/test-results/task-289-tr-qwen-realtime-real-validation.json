@@ -1,0 +1,2387 @@
+{
+  "taskId": "task_289",
+  "generatedAt": "2026-04-15T13:54:39.162Z",
+  "environment": {
+    "llmConfigured": true,
+    "modelProvider": "openai-compatible",
+    "modelName": "ep-20260415000632-9vwdr",
+    "apiUrl": "configured",
+    "apiKeyRedacted": "3817***02ea",
+    "fastPathMode": "plain_text",
+    "firstDraftModelOverride": {
+      "provider": "openai-compatible",
+      "apiUrl": "configured",
+      "modelName": "qwen3-max",
+      "authMode": null
+    }
+  },
+  "baseline": {
+    "referenceTaskId": "task_286",
+    "path": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test-results/task-286-tr-fast-path-real-validation.json",
+    "note": "旧路径对照采用 task_286 同类真实样本的诊断摘要，不额外重跑旧配置。"
+  },
+  "healthProbe": {
+    "checkedAt": "2026-04-15T13:51:34.830Z",
+    "status": "ok",
+    "region": {
+      "countryCode": "CN",
+      "provinceCode": "330000",
+      "cityCode": "330100",
+      "districtCode": "330110"
+    },
+    "config": {
+      "providerConfigured": true,
+      "providerId": "open_meteo",
+      "authEnvNames": [],
+      "authConfigured": true,
+      "authRequired": false,
+      "apiHostConfigured": false,
+      "geoApiHostConfigured": false,
+      "timeoutMs": 5000,
+      "primaryProviderId": "open_meteo",
+      "secondaryProviderId": "legacy_structured_weather_provider",
+      "secondaryEnabled": false
+    },
+    "geo": {
+      "sourceMode": "api_primary",
+      "sourceState": "verified",
+      "reasonCode": "geo_lookup_success",
+      "providerAudit": {
+        "providerId": "open_meteo",
+        "providerRole": "primary_api",
+        "endpointType": "geo_lookup",
+        "authType": "none",
+        "configState": "ready",
+        "locationState": "resolved",
+        "resolvedRegionCode": "330110",
+        "resolvedLocationId": "330110",
+        "resolvedLocationLabel": "杭州市余杭区",
+        "locationResolution": "district_binding",
+        "locationParamSummary": {
+          "locationId": "330110",
+          "regionCode": "330110",
+          "locationResolution": "district_binding",
+          "latitude": 30.2739,
+          "longitude": 120.2992
+        },
+        "timeoutMs": 5000,
+        "requestAttempted": false,
+        "endpointConfigured": true,
+        "geoStatus": "bound_coordinates_used",
+        "geoReasonCode": "bound_coordinates_used",
+        "geoProviderRole": "primary_api"
+      },
+      "value": {
+        "regionCode": "330110",
+        "locationResolution": "district_binding",
+        "locationCode": "330110",
+        "label": "杭州市余杭区",
+        "regionLabel": "余杭区",
+        "cityLabel": "杭州市",
+        "provinceLabel": "浙江省",
+        "countryLabel": "中国",
+        "latitude": 30.2739,
+        "longitude": 120.2992,
+        "geoLookup": {
+          "locationQuery": "余杭",
+          "number": 1,
+          "lang": "zh"
+        }
+      }
+    },
+    "weatherNow": {
+      "sourceMode": "unavailable",
+      "sourceState": "unavailable",
+      "reasonCode": "provider_timeout",
+      "failureCategory": "provider_timeout",
+      "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=30.2739&longitude=120.2992&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&hourly=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&forecast_days=1&timezone=Asia%2FShanghai",
+      "providerAudit": {
+        "providerId": "open_meteo",
+        "providerRole": "primary_api",
+        "endpointType": "weather_now",
+        "endpointPath": "/v1/forecast",
+        "authType": "none",
+        "configState": "ready",
+        "locationState": "resolved",
+        "resolvedRegionCode": "330110",
+        "resolvedLocationId": "330110",
+        "resolvedLocationLabel": "杭州市余杭区",
+        "locationResolution": "district_binding",
+        "locationParamSummary": {
+          "locationId": "330110",
+          "regionCode": "330110",
+          "locationResolution": "district_binding",
+          "latitude": 30.2739,
+          "longitude": 120.2992
+        },
+        "timeoutMs": 5000,
+        "requestAttempted": true,
+        "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=30.2739&longitude=120.2992&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&hourly=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&forecast_days=1&timezone=Asia%2FShanghai",
+        "failureCategory": "provider_timeout",
+        "errorCategory": "provider_timeout",
+        "endpointConfigured": true,
+        "geoStatus": "bound_coordinates_used",
+        "geoReasonCode": "bound_coordinates_used",
+        "geoResolution": "district_binding",
+        "geoProviderRole": "primary_api"
+      }
+    },
+    "hourly": {
+      "available": false,
+      "sampleCount": 0
+    },
+    "warningStatus": {
+      "sourceMode": "unavailable",
+      "sourceState": "unavailable",
+      "reasonCode": "endpoint_unavailable",
+      "failureCategory": "config_missing",
+      "providerAudit": {
+        "providerId": "open_meteo",
+        "providerRole": "primary_api",
+        "endpointType": "warning_status",
+        "authType": "none",
+        "configState": "endpoint_unavailable",
+        "locationState": "resolved",
+        "resolvedRegionCode": "330110",
+        "resolvedLocationId": "330110",
+        "resolvedLocationLabel": "杭州市余杭区",
+        "locationResolution": "district_binding",
+        "locationParamSummary": {
+          "locationId": "330110",
+          "regionCode": "330110",
+          "locationResolution": "district_binding",
+          "latitude": 30.2739,
+          "longitude": 120.2992
+        },
+        "timeoutMs": 5000,
+        "requestAttempted": false,
+        "failureCategory": "config_missing",
+        "errorCategory": "config_missing",
+        "endpointConfigured": false
+      }
+    }
+  },
+  "samples": [
+    {
+      "sampleId": "T289_A_1m_3themes_hz_g2_generic",
+      "baseline286SampleId": "T284_A_1m_3themes_hz_g2_generic",
+      "description": "dismissal_1m / tagCount=3 / contentLenth=200 / 杭州 / 小学二年级 / 家长群",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月15日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "学生校内外家长群提醒",
+        "appellation": "家长们",
+        "tagCount": 3,
+        "contentLenth": 200
+      },
+      "recommendedTheme": "traffic_safety",
+      "actualPackKind": "dismissal_1m",
+      "decisionLayer": "P3",
+      "weatherSource": "unavailable",
+      "metrics": {
+        "providerInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "transportInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "mappedFailureClass": {
+          "firstDraft": "empty_content",
+          "repair": "timeout"
+        },
+        "errorName": {
+          "firstDraft": null,
+          "repair": "AbortError"
+        },
+        "firstDraft": {
+          "httpStatus": 200,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": false,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 4919,
+          "requestBodyLength": 7167,
+          "elapsedMs": 213,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+            "model": "qwen3-max",
+            "modelName": "qwen3-max",
+            "timeoutMs": 7000,
+            "maxTokens": 520,
+            "modelRoutingRole": "tr_realtime_model"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+          "modelName": "qwen3-max",
+          "modelRoutingRole": "tr_realtime_model"
+        },
+        "repair": {
+          "httpStatus": null,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": true,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 2904,
+          "requestBodyLength": 4728,
+          "elapsedMs": 8004,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "model": "ep-20260415000632-9vwdr",
+            "modelName": "ep-20260415000632-9vwdr",
+            "timeoutMs": 4500,
+            "maxTokens": 520,
+            "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+          "modelName": "ep-20260415000632-9vwdr",
+          "modelRoutingRole": null
+        },
+        "stageSummaries": {
+          "firstDraft": [
+            {
+              "stageId": "plain_text_fast_path",
+              "mode": "minimal_draft",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 165,
+              "timeoutMs": 6500,
+              "maxTokens": 220,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "compose_direct",
+              "mode": "short_direct",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 48,
+              "timeoutMs": 7000,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ],
+          "repair": [
+            {
+              "stageId": "failed_point_patch",
+              "mode": "repair_patch",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 4503,
+              "timeoutMs": 4500,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "timeout_retry",
+              "mode": "retry_compact",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 3501,
+              "timeoutMs": 3500,
+              "maxTokens": 416,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ]
+        },
+        "fastPathUsed": {
+          "firstDraft": true,
+          "repair": false
+        },
+        "promptMode": {
+          "firstDraft": "short_direct",
+          "repair": "repair_patch"
+        },
+        "stageId": {
+          "firstDraft": "compose_direct",
+          "repair": "failed_point_patch"
+        },
+        "finalDeliveryLevel": {
+          "firstDraft": "failed",
+          "repair": "failed"
+        },
+        "degradedToScaffold": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "frontendTotalElapsedMs": {
+          "firstDraft": 216,
+          "repair": 8007,
+          "totalChainEstimate": 8227
+        },
+        "providerElapsedMs": {
+          "firstDraft": 213,
+          "repair": 8004
+        },
+        "retryUsed": {
+          "firstDraft": false,
+          "repair": true
+        },
+        "recoveredByRetry": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "coercedDraftOutput": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "parseStrategy": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "responseStructureSummary": {
+          "firstDraft": {
+            "provider": "openai-compatible",
+            "topLevelKeys": [
+              "status",
+              "msg",
+              "body"
+            ],
+            "outputCount": 0,
+            "outputTypes": [],
+            "outputContentTypes": [],
+            "choicesCount": 0,
+            "hasOutputText": false,
+            "messageContentKind": "nullish",
+            "choiceMessageContentKind": "nullish",
+            "responseStatus": "434",
+            "incompleteReason": null
+          },
+          "repair": null
+        }
+      },
+      "draftExample": null,
+      "firstDraftText": "",
+      "finalText": "",
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 4,
+        "issueTypes": [
+          "missing_required_point",
+          "immutable_segment_changed",
+          "traffic_action_missing"
+        ]
+      },
+      "deliveryCandidate": {
+        "candidateStatus": "content_blocked",
+        "deliveryBucket": "暂不可交付",
+        "deliveryBucketCode": "not_ready",
+        "deliveryBucketExplanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "qualityInitial": {
+        "firstLineIsBracketedTopic": false,
+        "reflectsTagCount": false,
+        "visibleThemeCount": 0,
+        "plannedThemeCount": 3,
+        "reflectsContentLength": true,
+        "actualLength": 0,
+        "targetLength": 200,
+        "reflectsLocality": false,
+        "localityHits": [],
+        "reflectsGrade": false,
+        "reflectsParentGroupScene": false,
+        "looksLikeDirectPrompt": true,
+        "canEnterNextRuleReinforcement": false
+      },
+      "initialOutcome": "仍为 timeout",
+      "comparisonToTask286": {
+        "referenceTaskId": "task_286",
+        "baselineSampleId": "T284_A_1m_3themes_hz_g2_generic",
+        "baselineFirstDraftContentLength": 0,
+        "baselineRepairContentLength": 0,
+        "baselineFirstDraftFailure": "timeout",
+        "baselineRepairFailure": "timeout",
+        "baselineFirstDraftElapsedMs": 18756,
+        "currentFirstDraftContentLength": 0,
+        "currentRepairContentLength": 0,
+        "currentFirstDraftFailure": "empty_content",
+        "currentRepairFailure": "timeout",
+        "currentFirstDraftElapsedMs": 213,
+        "firstDraftRecoveredFromZero": false,
+        "repairRecoveredFromZero": false,
+        "timeoutReduced": false,
+        "elapsedImproved": true,
+        "clearlyImproved": false,
+        "partialLatencyImprovementOnly": true,
+        "noImprovement": false
+      },
+      "qwenRouteConfirmed": true,
+      "comparisonBucket": "有改善但仍不可交付"
+    },
+    {
+      "sampleId": "T289_B_1m_4themes_hz_g2_expand",
+      "baseline286SampleId": "T284_B_1m_4themes_hz_g2_expand",
+      "description": "dismissal_1m / tagCount=4 / contentLenth=200 / 杭州 / 小学二年级 / 家长群",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月15日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "学生校内外家长群提醒",
+        "appellation": "家长们",
+        "tagCount": 4,
+        "contentLenth": 200
+      },
+      "recommendedTheme": "traffic_safety",
+      "actualPackKind": "dismissal_1m",
+      "decisionLayer": "P3",
+      "weatherSource": "unavailable",
+      "metrics": {
+        "providerInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "transportInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "mappedFailureClass": {
+          "firstDraft": "empty_content",
+          "repair": "timeout"
+        },
+        "errorName": {
+          "firstDraft": null,
+          "repair": "AbortError"
+        },
+        "firstDraft": {
+          "httpStatus": 200,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": false,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 5040,
+          "requestBodyLength": 7300,
+          "elapsedMs": 216,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+            "model": "qwen3-max",
+            "modelName": "qwen3-max",
+            "timeoutMs": 7000,
+            "maxTokens": 520,
+            "modelRoutingRole": "tr_realtime_model"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+          "modelName": "qwen3-max",
+          "modelRoutingRole": "tr_realtime_model"
+        },
+        "repair": {
+          "httpStatus": null,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": true,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 2907,
+          "requestBodyLength": 4731,
+          "elapsedMs": 8004,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "model": "ep-20260415000632-9vwdr",
+            "modelName": "ep-20260415000632-9vwdr",
+            "timeoutMs": 4500,
+            "maxTokens": 520,
+            "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+          "modelName": "ep-20260415000632-9vwdr",
+          "modelRoutingRole": null
+        },
+        "stageSummaries": {
+          "firstDraft": [
+            {
+              "stageId": "plain_text_fast_path",
+              "mode": "minimal_draft",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 161,
+              "timeoutMs": 6500,
+              "maxTokens": 220,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "compose_direct",
+              "mode": "short_direct",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 55,
+              "timeoutMs": 7000,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ],
+          "repair": [
+            {
+              "stageId": "failed_point_patch",
+              "mode": "repair_patch",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 4502,
+              "timeoutMs": 4500,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "timeout_retry",
+              "mode": "retry_compact",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 3502,
+              "timeoutMs": 3500,
+              "maxTokens": 416,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ]
+        },
+        "fastPathUsed": {
+          "firstDraft": true,
+          "repair": false
+        },
+        "promptMode": {
+          "firstDraft": "short_direct",
+          "repair": "repair_patch"
+        },
+        "stageId": {
+          "firstDraft": "compose_direct",
+          "repair": "failed_point_patch"
+        },
+        "finalDeliveryLevel": {
+          "firstDraft": "failed",
+          "repair": "failed"
+        },
+        "degradedToScaffold": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "frontendTotalElapsedMs": {
+          "firstDraft": 216,
+          "repair": 8006,
+          "totalChainEstimate": 8224
+        },
+        "providerElapsedMs": {
+          "firstDraft": 216,
+          "repair": 8004
+        },
+        "retryUsed": {
+          "firstDraft": false,
+          "repair": true
+        },
+        "recoveredByRetry": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "coercedDraftOutput": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "parseStrategy": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "responseStructureSummary": {
+          "firstDraft": {
+            "provider": "openai-compatible",
+            "topLevelKeys": [
+              "status",
+              "msg",
+              "body"
+            ],
+            "outputCount": 0,
+            "outputTypes": [],
+            "outputContentTypes": [],
+            "choicesCount": 0,
+            "hasOutputText": false,
+            "messageContentKind": "nullish",
+            "choiceMessageContentKind": "nullish",
+            "responseStatus": "434",
+            "incompleteReason": null
+          },
+          "repair": null
+        }
+      },
+      "draftExample": null,
+      "firstDraftText": "",
+      "finalText": "",
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 4,
+        "issueTypes": [
+          "missing_required_point",
+          "immutable_segment_changed",
+          "traffic_action_missing"
+        ]
+      },
+      "deliveryCandidate": {
+        "candidateStatus": "content_blocked",
+        "deliveryBucket": "暂不可交付",
+        "deliveryBucketCode": "not_ready",
+        "deliveryBucketExplanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "qualityInitial": {
+        "firstLineIsBracketedTopic": false,
+        "reflectsTagCount": false,
+        "visibleThemeCount": 0,
+        "plannedThemeCount": 4,
+        "reflectsContentLength": true,
+        "actualLength": 0,
+        "targetLength": 200,
+        "reflectsLocality": false,
+        "localityHits": [],
+        "reflectsGrade": false,
+        "reflectsParentGroupScene": false,
+        "looksLikeDirectPrompt": true,
+        "canEnterNextRuleReinforcement": false
+      },
+      "initialOutcome": "仍为 timeout",
+      "comparisonToTask286": {
+        "referenceTaskId": "task_286",
+        "baselineSampleId": "T284_B_1m_4themes_hz_g2_expand",
+        "baselineFirstDraftContentLength": 0,
+        "baselineRepairContentLength": 0,
+        "baselineFirstDraftFailure": "timeout",
+        "baselineRepairFailure": "timeout",
+        "baselineFirstDraftElapsedMs": 18757,
+        "currentFirstDraftContentLength": 0,
+        "currentRepairContentLength": 0,
+        "currentFirstDraftFailure": "empty_content",
+        "currentRepairFailure": "timeout",
+        "currentFirstDraftElapsedMs": 216,
+        "firstDraftRecoveredFromZero": false,
+        "repairRecoveredFromZero": false,
+        "timeoutReduced": false,
+        "elapsedImproved": true,
+        "clearlyImproved": false,
+        "partialLatencyImprovementOnly": true,
+        "noImprovement": false
+      },
+      "qwenRouteConfirmed": true,
+      "comparisonBucket": "有改善但仍不可交付"
+    },
+    {
+      "sampleId": "T289_C_5m_5themes_hz_g2_weekly",
+      "baseline286SampleId": "T284_C_5m_5themes_hz_g2_weekly",
+      "description": "weekly_5m / tagCount=5 / contentLenth=500 / 杭州 / 小学二年级 / 家长群",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月17日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "本周和周末学生校内外家长群提醒",
+        "appellation": "家长们",
+        "tagCount": 5,
+        "contentLenth": 500
+      },
+      "recommendedTheme": "home_safety",
+      "actualPackKind": "weekly_5m",
+      "decisionLayer": "P3",
+      "weatherSource": "unavailable",
+      "metrics": {
+        "providerInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "transportInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "mappedFailureClass": {
+          "firstDraft": "empty_content",
+          "repair": "timeout"
+        },
+        "errorName": {
+          "firstDraft": null,
+          "repair": "AbortError"
+        },
+        "firstDraft": {
+          "httpStatus": 200,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": false,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 5033,
+          "requestBodyLength": 7539,
+          "elapsedMs": 183,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+            "model": "qwen3-max",
+            "modelName": "qwen3-max",
+            "timeoutMs": 4500,
+            "maxTokens": 420,
+            "modelRoutingRole": "tr_realtime_model"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+          "modelName": "qwen3-max",
+          "modelRoutingRole": "tr_realtime_model"
+        },
+        "repair": {
+          "httpStatus": null,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": true,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 3386,
+          "requestBodyLength": 5367,
+          "elapsedMs": 8006,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "model": "ep-20260415000632-9vwdr",
+            "modelName": "ep-20260415000632-9vwdr",
+            "timeoutMs": 4500,
+            "maxTokens": 520,
+            "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+          "modelName": "ep-20260415000632-9vwdr",
+          "modelRoutingRole": null
+        },
+        "stageSummaries": {
+          "firstDraft": [
+            {
+              "stageId": "plain_text_fast_path",
+              "mode": "minimal_draft",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 141,
+              "timeoutMs": 6500,
+              "maxTokens": 300,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "outline_scaffold",
+              "mode": "medium_outline",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 42,
+              "timeoutMs": 4500,
+              "maxTokens": 420,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ],
+          "repair": [
+            {
+              "stageId": "failed_point_patch",
+              "mode": "repair_patch",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 4503,
+              "timeoutMs": 4500,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "timeout_retry",
+              "mode": "retry_compact",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 3503,
+              "timeoutMs": 3500,
+              "maxTokens": 416,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ]
+        },
+        "fastPathUsed": {
+          "firstDraft": true,
+          "repair": false
+        },
+        "promptMode": {
+          "firstDraft": "medium_outline",
+          "repair": "repair_patch"
+        },
+        "stageId": {
+          "firstDraft": "outline_scaffold",
+          "repair": "failed_point_patch"
+        },
+        "finalDeliveryLevel": {
+          "firstDraft": "failed",
+          "repair": "failed"
+        },
+        "degradedToScaffold": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "frontendTotalElapsedMs": {
+          "firstDraft": 184,
+          "repair": 8008,
+          "totalChainEstimate": 20202
+        },
+        "providerElapsedMs": {
+          "firstDraft": 183,
+          "repair": 8006
+        },
+        "retryUsed": {
+          "firstDraft": false,
+          "repair": true
+        },
+        "recoveredByRetry": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "coercedDraftOutput": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "parseStrategy": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "responseStructureSummary": {
+          "firstDraft": {
+            "provider": "openai-compatible",
+            "topLevelKeys": [
+              "status",
+              "msg",
+              "body"
+            ],
+            "outputCount": 0,
+            "outputTypes": [],
+            "outputContentTypes": [],
+            "choicesCount": 0,
+            "hasOutputText": false,
+            "messageContentKind": "nullish",
+            "choiceMessageContentKind": "nullish",
+            "responseStatus": "434",
+            "incompleteReason": null
+          },
+          "repair": null
+        }
+      },
+      "draftExample": null,
+      "firstDraftText": "",
+      "finalText": "",
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 9,
+        "issueTypes": [
+          "missing_required_point",
+          "immutable_segment_changed",
+          "pack_structure_missing",
+          "home_guard_boundary_missing",
+          "home_followup_missing"
+        ]
+      },
+      "deliveryCandidate": {
+        "candidateStatus": "content_blocked",
+        "deliveryBucket": "暂不可交付",
+        "deliveryBucketCode": "not_ready",
+        "deliveryBucketExplanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "qualityInitial": {
+        "firstLineIsBracketedTopic": false,
+        "reflectsTagCount": false,
+        "visibleThemeCount": 0,
+        "plannedThemeCount": 5,
+        "reflectsContentLength": true,
+        "actualLength": 0,
+        "targetLength": 500,
+        "reflectsLocality": false,
+        "localityHits": [],
+        "reflectsGrade": false,
+        "reflectsParentGroupScene": false,
+        "looksLikeDirectPrompt": true,
+        "canEnterNextRuleReinforcement": false
+      },
+      "initialOutcome": "仍为 timeout",
+      "comparisonToTask286": {
+        "referenceTaskId": "task_286",
+        "baselineSampleId": "T284_C_5m_5themes_hz_g2_weekly",
+        "baselineFirstDraftContentLength": 0,
+        "baselineRepairContentLength": 0,
+        "baselineFirstDraftFailure": "timeout",
+        "baselineRepairFailure": "timeout",
+        "baselineFirstDraftElapsedMs": 15882,
+        "currentFirstDraftContentLength": 0,
+        "currentRepairContentLength": 0,
+        "currentFirstDraftFailure": "empty_content",
+        "currentRepairFailure": "timeout",
+        "currentFirstDraftElapsedMs": 183,
+        "firstDraftRecoveredFromZero": false,
+        "repairRecoveredFromZero": false,
+        "timeoutReduced": false,
+        "elapsedImproved": true,
+        "clearlyImproved": false,
+        "partialLatencyImprovementOnly": true,
+        "noImprovement": false
+      },
+      "qwenRouteConfirmed": true,
+      "comparisonBucket": "有改善但仍不可交付"
+    },
+    {
+      "sampleId": "T289_D_30m_7themes_hz_g2_holiday",
+      "baseline286SampleId": "T284_D_30m_7themes_hz_g2_holiday",
+      "description": "holiday_30m / tagCount=7 / contentLenth=1000 / 杭州 / 小学二年级 / 假前家长群",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月30日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "假前家长群长提醒",
+        "appellation": "家长们",
+        "tagCount": 7,
+        "contentLenth": 1000
+      },
+      "recommendedTheme": "holiday_travel_safety",
+      "actualPackKind": "holiday_30m",
+      "decisionLayer": "P2",
+      "weatherSource": "unavailable",
+      "metrics": {
+        "providerInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "transportInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "mappedFailureClass": {
+          "firstDraft": "empty_content",
+          "repair": "timeout"
+        },
+        "errorName": {
+          "firstDraft": null,
+          "repair": "AbortError"
+        },
+        "firstDraft": {
+          "httpStatus": 200,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": false,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 5344,
+          "requestBodyLength": 7966,
+          "elapsedMs": 187,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+            "model": "qwen3-max",
+            "modelName": "qwen3-max",
+            "timeoutMs": 5000,
+            "maxTokens": 520,
+            "modelRoutingRole": "tr_realtime_model"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+          "modelName": "qwen3-max",
+          "modelRoutingRole": "tr_realtime_model"
+        },
+        "repair": {
+          "httpStatus": null,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": true,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 3721,
+          "requestBodyLength": 5910,
+          "elapsedMs": 9630,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "model": "ep-20260415000632-9vwdr",
+            "modelName": "ep-20260415000632-9vwdr",
+            "timeoutMs": 5500,
+            "maxTokens": 600,
+            "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+          "modelName": "ep-20260415000632-9vwdr",
+          "modelRoutingRole": null
+        },
+        "stageSummaries": {
+          "firstDraft": [
+            {
+              "stageId": "plain_text_fast_path",
+              "mode": "minimal_draft",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 146,
+              "timeoutMs": 6500,
+              "maxTokens": 600,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "outline_scaffold",
+              "mode": "long_outline",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 41,
+              "timeoutMs": 5000,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ],
+          "repair": [
+            {
+              "stageId": "failed_point_patch",
+              "mode": "repair_patch_long",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 5503,
+              "timeoutMs": 5500,
+              "maxTokens": 600,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "timeout_retry",
+              "mode": "retry_compact",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 4127,
+              "timeoutMs": 4125,
+              "maxTokens": 480,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ]
+        },
+        "fastPathUsed": {
+          "firstDraft": true,
+          "repair": false
+        },
+        "promptMode": {
+          "firstDraft": "long_outline",
+          "repair": "repair_patch_long"
+        },
+        "stageId": {
+          "firstDraft": "outline_scaffold",
+          "repair": "failed_point_patch"
+        },
+        "finalDeliveryLevel": {
+          "firstDraft": "failed",
+          "repair": "failed"
+        },
+        "degradedToScaffold": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "frontendTotalElapsedMs": {
+          "firstDraft": 189,
+          "repair": 9631,
+          "totalChainEstimate": 21828
+        },
+        "providerElapsedMs": {
+          "firstDraft": 187,
+          "repair": 9630
+        },
+        "retryUsed": {
+          "firstDraft": false,
+          "repair": true
+        },
+        "recoveredByRetry": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "coercedDraftOutput": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "parseStrategy": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "responseStructureSummary": {
+          "firstDraft": {
+            "provider": "openai-compatible",
+            "topLevelKeys": [
+              "status",
+              "msg",
+              "body"
+            ],
+            "outputCount": 0,
+            "outputTypes": [],
+            "outputContentTypes": [],
+            "choicesCount": 0,
+            "hasOutputText": false,
+            "messageContentKind": "nullish",
+            "choiceMessageContentKind": "nullish",
+            "responseStatus": "434",
+            "incompleteReason": null
+          },
+          "repair": null
+        }
+      },
+      "draftExample": null,
+      "firstDraftText": "",
+      "finalText": "",
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 8,
+        "issueTypes": [
+          "missing_required_point",
+          "fact_drift",
+          "immutable_segment_changed",
+          "pack_structure_missing"
+        ]
+      },
+      "deliveryCandidate": {
+        "candidateStatus": "content_blocked",
+        "deliveryBucket": "暂不可交付",
+        "deliveryBucketCode": "not_ready",
+        "deliveryBucketExplanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "qualityInitial": {
+        "firstLineIsBracketedTopic": false,
+        "reflectsTagCount": false,
+        "visibleThemeCount": 0,
+        "plannedThemeCount": 7,
+        "reflectsContentLength": true,
+        "actualLength": 0,
+        "targetLength": 1000,
+        "reflectsLocality": false,
+        "localityHits": [],
+        "reflectsGrade": false,
+        "reflectsParentGroupScene": false,
+        "looksLikeDirectPrompt": true,
+        "canEnterNextRuleReinforcement": false
+      },
+      "initialOutcome": "仍为 timeout",
+      "comparisonToTask286": {
+        "referenceTaskId": "task_286",
+        "baselineSampleId": "T284_D_30m_7themes_hz_g2_holiday",
+        "baselineFirstDraftContentLength": 0,
+        "baselineRepairContentLength": 0,
+        "baselineFirstDraftFailure": "timeout",
+        "baselineRepairFailure": "timeout",
+        "baselineFirstDraftElapsedMs": 17132,
+        "currentFirstDraftContentLength": 0,
+        "currentRepairContentLength": 0,
+        "currentFirstDraftFailure": "empty_content",
+        "currentRepairFailure": "timeout",
+        "currentFirstDraftElapsedMs": 187,
+        "firstDraftRecoveredFromZero": false,
+        "repairRecoveredFromZero": false,
+        "timeoutReduced": false,
+        "elapsedImproved": true,
+        "clearlyImproved": false,
+        "partialLatencyImprovementOnly": true,
+        "noImprovement": false
+      },
+      "qwenRouteConfirmed": true,
+      "comparisonBucket": "有改善但仍不可交付"
+    },
+    {
+      "sampleId": "T289_E_fire_protection",
+      "baseline286SampleId": "T284_E_fire_protection",
+      "description": "消防保护样本",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月15日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "消防安全家长群提醒，重点说家里火源、插线板和电器使用",
+        "appellation": "家长们",
+        "tagCount": 3,
+        "contentLenth": 200
+      },
+      "recommendedTheme": "fire_emergency_safety",
+      "actualPackKind": "dismissal_1m",
+      "decisionLayer": "P3",
+      "weatherSource": "unavailable",
+      "metrics": {
+        "providerInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "transportInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "mappedFailureClass": {
+          "firstDraft": "empty_content",
+          "repair": "timeout"
+        },
+        "errorName": {
+          "firstDraft": null,
+          "repair": "AbortError"
+        },
+        "firstDraft": {
+          "httpStatus": 200,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": false,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 4972,
+          "requestBodyLength": 7215,
+          "elapsedMs": 166,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+            "model": "qwen3-max",
+            "modelName": "qwen3-max",
+            "timeoutMs": 7000,
+            "maxTokens": 520,
+            "modelRoutingRole": "tr_realtime_model"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+          "modelName": "qwen3-max",
+          "modelRoutingRole": "tr_realtime_model"
+        },
+        "repair": {
+          "httpStatus": null,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": true,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 2955,
+          "requestBodyLength": 4705,
+          "elapsedMs": 8003,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "model": "ep-20260415000632-9vwdr",
+            "modelName": "ep-20260415000632-9vwdr",
+            "timeoutMs": 4500,
+            "maxTokens": 520,
+            "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+          "modelName": "ep-20260415000632-9vwdr",
+          "modelRoutingRole": null
+        },
+        "stageSummaries": {
+          "firstDraft": [
+            {
+              "stageId": "plain_text_fast_path",
+              "mode": "minimal_draft",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 124,
+              "timeoutMs": 6500,
+              "maxTokens": 220,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "compose_direct",
+              "mode": "short_direct",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 42,
+              "timeoutMs": 7000,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ],
+          "repair": [
+            {
+              "stageId": "failed_point_patch",
+              "mode": "repair_patch",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 4503,
+              "timeoutMs": 4500,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "timeout_retry",
+              "mode": "retry_compact",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 3500,
+              "timeoutMs": 3500,
+              "maxTokens": 416,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ]
+        },
+        "fastPathUsed": {
+          "firstDraft": true,
+          "repair": false
+        },
+        "promptMode": {
+          "firstDraft": "short_direct",
+          "repair": "repair_patch"
+        },
+        "stageId": {
+          "firstDraft": "compose_direct",
+          "repair": "failed_point_patch"
+        },
+        "finalDeliveryLevel": {
+          "firstDraft": "failed",
+          "repair": "failed"
+        },
+        "degradedToScaffold": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "frontendTotalElapsedMs": {
+          "firstDraft": 166,
+          "repair": 8004,
+          "totalChainEstimate": 20179
+        },
+        "providerElapsedMs": {
+          "firstDraft": 166,
+          "repair": 8003
+        },
+        "retryUsed": {
+          "firstDraft": false,
+          "repair": true
+        },
+        "recoveredByRetry": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "coercedDraftOutput": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "parseStrategy": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "responseStructureSummary": {
+          "firstDraft": {
+            "provider": "openai-compatible",
+            "topLevelKeys": [
+              "status",
+              "msg",
+              "body"
+            ],
+            "outputCount": 0,
+            "outputTypes": [],
+            "outputContentTypes": [],
+            "choicesCount": 0,
+            "hasOutputText": false,
+            "messageContentKind": "nullish",
+            "choiceMessageContentKind": "nullish",
+            "responseStatus": "434",
+            "incompleteReason": null
+          },
+          "repair": null
+        }
+      },
+      "draftExample": null,
+      "firstDraftText": "",
+      "finalText": "",
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 4,
+        "issueTypes": [
+          "missing_required_point",
+          "immutable_segment_changed",
+          "fire_action_missing"
+        ]
+      },
+      "deliveryCandidate": {
+        "candidateStatus": "content_blocked",
+        "deliveryBucket": "暂不可交付",
+        "deliveryBucketCode": "not_ready",
+        "deliveryBucketExplanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "qualityInitial": {
+        "firstLineIsBracketedTopic": false,
+        "reflectsTagCount": false,
+        "visibleThemeCount": 0,
+        "plannedThemeCount": 3,
+        "reflectsContentLength": true,
+        "actualLength": 0,
+        "targetLength": 200,
+        "reflectsLocality": false,
+        "localityHits": [],
+        "reflectsGrade": false,
+        "reflectsParentGroupScene": false,
+        "looksLikeDirectPrompt": true,
+        "canEnterNextRuleReinforcement": false
+      },
+      "initialOutcome": "仍为 timeout",
+      "comparisonToTask286": {
+        "referenceTaskId": "task_286",
+        "baselineSampleId": "T284_E_fire_protection",
+        "baselineFirstDraftContentLength": 0,
+        "baselineRepairContentLength": 0,
+        "baselineFirstDraftFailure": "timeout",
+        "baselineRepairFailure": "timeout",
+        "baselineFirstDraftElapsedMs": 18755,
+        "currentFirstDraftContentLength": 0,
+        "currentRepairContentLength": 0,
+        "currentFirstDraftFailure": "empty_content",
+        "currentRepairFailure": "timeout",
+        "currentFirstDraftElapsedMs": 166,
+        "firstDraftRecoveredFromZero": false,
+        "repairRecoveredFromZero": false,
+        "timeoutReduced": false,
+        "elapsedImproved": true,
+        "clearlyImproved": false,
+        "partialLatencyImprovementOnly": true,
+        "noImprovement": false
+      },
+      "qwenRouteConfirmed": true,
+      "comparisonBucket": "有改善但仍不可交付"
+    },
+    {
+      "sampleId": "T289_F_suzhou_remote",
+      "baseline286SampleId": "T284_F_suzhou_remote",
+      "description": "苏州异地样本 / dismissal_1m / tagCount=3 / contentLenth=200 / 小学二年级 / 家长群",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月15日",
+        "prv": "江苏省",
+        "city": "苏州市",
+        "grade": "小学二年级",
+        "scene": "学生校内外家长群提醒",
+        "appellation": "家长们",
+        "tagCount": 3,
+        "contentLenth": 200
+      },
+      "recommendedTheme": "traffic_safety",
+      "actualPackKind": "dismissal_1m",
+      "decisionLayer": "P3",
+      "weatherSource": "unavailable",
+      "metrics": {
+        "providerInvoked": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "transportInvoked": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "mappedFailureClass": {
+          "firstDraft": "missing_execution",
+          "repair": "missing_execution"
+        },
+        "errorName": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "firstDraft": {
+          "httpStatus": null,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": false,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 0,
+          "requestBodyLength": 0,
+          "elapsedMs": null
+        },
+        "repair": {
+          "httpStatus": null,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": false,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 0,
+          "requestBodyLength": 0,
+          "elapsedMs": null
+        },
+        "stageSummaries": {
+          "firstDraft": [],
+          "repair": []
+        },
+        "fastPathUsed": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "promptMode": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "stageId": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "finalDeliveryLevel": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "degradedToScaffold": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "frontendTotalElapsedMs": {
+          "firstDraft": null,
+          "repair": null,
+          "totalChainEstimate": null
+        },
+        "providerElapsedMs": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "retryUsed": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "recoveredByRetry": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "coercedDraftOutput": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "parseStrategy": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "responseStructureSummary": {
+          "firstDraft": null,
+          "repair": null
+        }
+      },
+      "draftExample": null,
+      "firstDraftText": "",
+      "finalText": "",
+      "draftCheck": null,
+      "deliveryCandidate": null,
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "仍存在缺省字段，需要补齐后再进入受控交付候选。"
+      },
+      "qualityInitial": {
+        "firstLineIsBracketedTopic": false,
+        "reflectsTagCount": false,
+        "visibleThemeCount": 0,
+        "plannedThemeCount": 3,
+        "reflectsContentLength": true,
+        "actualLength": 0,
+        "targetLength": 200,
+        "reflectsLocality": false,
+        "localityHits": [],
+        "reflectsGrade": false,
+        "reflectsParentGroupScene": false,
+        "looksLikeDirectPrompt": true,
+        "canEnterNextRuleReinforcement": false
+      },
+      "initialOutcome": "仍不可诊断",
+      "comparisonToTask286": {
+        "referenceTaskId": "task_286",
+        "baselineSampleId": "T284_F_suzhou_remote",
+        "baselineFirstDraftContentLength": 0,
+        "baselineRepairContentLength": 0,
+        "baselineFirstDraftFailure": "missing_execution",
+        "baselineRepairFailure": "missing_execution",
+        "baselineFirstDraftElapsedMs": null,
+        "currentFirstDraftContentLength": 0,
+        "currentRepairContentLength": 0,
+        "currentFirstDraftFailure": "missing_execution",
+        "currentRepairFailure": "missing_execution",
+        "currentFirstDraftElapsedMs": null,
+        "firstDraftRecoveredFromZero": false,
+        "repairRecoveredFromZero": false,
+        "timeoutReduced": false,
+        "elapsedImproved": false,
+        "clearlyImproved": false,
+        "partialLatencyImprovementOnly": false,
+        "noImprovement": true
+      },
+      "qwenRouteConfirmed": false,
+      "comparisonBucket": "仍不可诊断"
+    },
+    {
+      "sampleId": "T289_G_weather_holiday_explicit",
+      "baseline286SampleId": "T284_G_weather_holiday_explicit",
+      "description": "天气/假期显式样本",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月30日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "假前天气和出行安全家长群提醒，讲讲周末外出和天气变化",
+        "appellation": "家长们",
+        "tagCount": 7,
+        "contentLenth": 1000
+      },
+      "recommendedTheme": "holiday_travel_safety",
+      "actualPackKind": "holiday_30m",
+      "decisionLayer": "P3",
+      "weatherSource": "unavailable",
+      "metrics": {
+        "providerInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "transportInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "mappedFailureClass": {
+          "firstDraft": "empty_content",
+          "repair": "timeout"
+        },
+        "errorName": {
+          "firstDraft": null,
+          "repair": "AbortError"
+        },
+        "firstDraft": {
+          "httpStatus": 200,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": false,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 5347,
+          "requestBodyLength": 7969,
+          "elapsedMs": 199,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+            "model": "qwen3-max",
+            "modelName": "qwen3-max",
+            "timeoutMs": 5000,
+            "maxTokens": 520,
+            "modelRoutingRole": "tr_realtime_model"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+          "modelName": "qwen3-max",
+          "modelRoutingRole": "tr_realtime_model"
+        },
+        "repair": {
+          "httpStatus": null,
+          "contentLength": 0,
+          "nonEmptyContent": false,
+          "retryUsed": true,
+          "recoveredByRetry": false,
+          "promptPayloadLength": 3723,
+          "requestBodyLength": 5912,
+          "elapsedMs": 9630,
+          "requestConfigSummary": {
+            "provider": "openai-compatible",
+            "model": "ep-20260415000632-9vwdr",
+            "modelName": "ep-20260415000632-9vwdr",
+            "timeoutMs": 5500,
+            "maxTokens": 600,
+            "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+          },
+          "provider": "openai-compatible",
+          "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+          "modelName": "ep-20260415000632-9vwdr",
+          "modelRoutingRole": null
+        },
+        "stageSummaries": {
+          "firstDraft": [
+            {
+              "stageId": "plain_text_fast_path",
+              "mode": "minimal_draft",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 146,
+              "timeoutMs": 6500,
+              "maxTokens": 600,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "outline_scaffold",
+              "mode": "long_outline",
+              "ok": false,
+              "failureClass": "empty_content",
+              "mappedFailureClass": "empty_content",
+              "rawFailureClass": "empty_content",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": 200,
+              "elapsedMs": 53,
+              "timeoutMs": 5000,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": {
+                "provider": "openai-compatible",
+                "topLevelKeys": [
+                  "status",
+                  "msg",
+                  "body"
+                ],
+                "outputCount": 0,
+                "outputTypes": [],
+                "outputContentTypes": [],
+                "choicesCount": 0,
+                "hasOutputText": false,
+                "messageContentKind": "nullish",
+                "choiceMessageContentKind": "nullish",
+                "responseStatus": "434",
+                "incompleteReason": null
+              },
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://apis.iflow.cn/v1/chat/completions",
+              "modelName": "qwen3-max",
+              "modelRoutingRole": "tr_realtime_model",
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ],
+          "repair": [
+            {
+              "stageId": "failed_point_patch",
+              "mode": "repair_patch_long",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 5503,
+              "timeoutMs": 5500,
+              "maxTokens": 600,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "timeout_retry",
+              "mode": "retry_compact",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 4127,
+              "timeoutMs": 4125,
+              "maxTokens": 480,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "provider": "openai-compatible",
+              "apiUrlSummary": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+              "modelName": "ep-20260415000632-9vwdr",
+              "modelRoutingRole": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ]
+        },
+        "fastPathUsed": {
+          "firstDraft": true,
+          "repair": false
+        },
+        "promptMode": {
+          "firstDraft": "long_outline",
+          "repair": "repair_patch_long"
+        },
+        "stageId": {
+          "firstDraft": "outline_scaffold",
+          "repair": "failed_point_patch"
+        },
+        "finalDeliveryLevel": {
+          "firstDraft": "failed",
+          "repair": "failed"
+        },
+        "degradedToScaffold": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "frontendTotalElapsedMs": {
+          "firstDraft": 201,
+          "repair": 9630,
+          "totalChainEstimate": 21839
+        },
+        "providerElapsedMs": {
+          "firstDraft": 199,
+          "repair": 9630
+        },
+        "retryUsed": {
+          "firstDraft": false,
+          "repair": true
+        },
+        "recoveredByRetry": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "coercedDraftOutput": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "parseStrategy": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "responseStructureSummary": {
+          "firstDraft": {
+            "provider": "openai-compatible",
+            "topLevelKeys": [
+              "status",
+              "msg",
+              "body"
+            ],
+            "outputCount": 0,
+            "outputTypes": [],
+            "outputContentTypes": [],
+            "choicesCount": 0,
+            "hasOutputText": false,
+            "messageContentKind": "nullish",
+            "choiceMessageContentKind": "nullish",
+            "responseStatus": "434",
+            "incompleteReason": null
+          },
+          "repair": null
+        }
+      },
+      "draftExample": null,
+      "firstDraftText": "",
+      "finalText": "",
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 8,
+        "issueTypes": [
+          "missing_required_point",
+          "fact_drift",
+          "immutable_segment_changed",
+          "pack_structure_missing"
+        ]
+      },
+      "deliveryCandidate": {
+        "candidateStatus": "content_blocked",
+        "deliveryBucket": "暂不可交付",
+        "deliveryBucketCode": "not_ready",
+        "deliveryBucketExplanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "qualityInitial": {
+        "firstLineIsBracketedTopic": false,
+        "reflectsTagCount": false,
+        "visibleThemeCount": 0,
+        "plannedThemeCount": 7,
+        "reflectsContentLength": true,
+        "actualLength": 0,
+        "targetLength": 1000,
+        "reflectsLocality": false,
+        "localityHits": [],
+        "reflectsGrade": false,
+        "reflectsParentGroupScene": false,
+        "looksLikeDirectPrompt": true,
+        "canEnterNextRuleReinforcement": false
+      },
+      "initialOutcome": "仍为 timeout",
+      "comparisonToTask286": {
+        "referenceTaskId": "task_286",
+        "baselineSampleId": "T284_G_weather_holiday_explicit",
+        "baselineFirstDraftContentLength": 0,
+        "baselineRepairContentLength": 0,
+        "baselineFirstDraftFailure": "timeout",
+        "baselineRepairFailure": "timeout",
+        "baselineFirstDraftElapsedMs": 17132,
+        "currentFirstDraftContentLength": 0,
+        "currentRepairContentLength": 0,
+        "currentFirstDraftFailure": "empty_content",
+        "currentRepairFailure": "timeout",
+        "currentFirstDraftElapsedMs": 199,
+        "firstDraftRecoveredFromZero": false,
+        "repairRecoveredFromZero": false,
+        "timeoutReduced": false,
+        "elapsedImproved": true,
+        "clearlyImproved": false,
+        "partialLatencyImprovementOnly": true,
+        "noImprovement": false
+      },
+      "qwenRouteConfirmed": true,
+      "comparisonBucket": "有改善但仍不可交付"
+    }
+  ],
+  "bucketCounts": {
+    "暂不可交付": 7
+  },
+  "outcomeCounts": {
+    "仍为 timeout": 6,
+    "仍不可诊断": 1
+  },
+  "coreAnswers": {
+    "fastPathEnabled": "plain_text",
+    "firstDraftRecovered": false,
+    "firstDraftNonEmptyCount": 0,
+    "timeoutLowerThanHalf": false,
+    "timeoutAffectedCount": 6,
+    "fastPathUsedCount": 6,
+    "wrappedFromPlainTextCount": 0,
+    "qwenRouteConfirmedCount": 6,
+    "auditableDraftCount": 0,
+    "clearlyImprovedComparedToTask286Count": 0,
+    "noImprovementComparedToTask286Count": 1,
+    "qwenBetterForRealtimeFirstDraft": false,
+    "qwenResponsePattern": "qwen 首稿 6/7 样本返回 HTTP 200 但 body.status=434 且无正文",
+    "mainProblem": "TR timeout"
+  },
+  "projectConclusion": "首稿非空样本 0/7；first_draft 触发 plain_text fast path 的样本 6/7；仍出现 timeout 的样本 6/7；相较 task_286 从 0 字恢复首稿的样本 0/7；相较 task_286 timeout 下降的样本 0/7；相较 task_286 明显改善 0/7；相较 task_286 无改善 1/7。"
+}

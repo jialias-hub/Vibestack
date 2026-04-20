@@ -1,0 +1,1287 @@
+{
+  "taskId": "task_282",
+  "generatedAt": "2026-04-15T11:00:52.388Z",
+  "environment": {
+    "llmConfigured": true,
+    "modelProvider": "openai-compatible",
+    "modelName": "ep-20260415000632-9vwdr",
+    "apiUrl": "configured",
+    "apiKeyRedacted": "3817***02ea"
+  },
+  "baseline": {
+    "referenceTaskId": "task_279",
+    "path": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test-results/task-279-tr-realtime-latency-real-validation.json"
+  },
+  "healthProbe": {
+    "checkedAt": "2026-04-15T10:59:35.816Z",
+    "status": "ok",
+    "region": {
+      "countryCode": "CN",
+      "provinceCode": "330000",
+      "cityCode": "330100",
+      "districtCode": "330110"
+    },
+    "config": {
+      "providerConfigured": true,
+      "providerId": "open_meteo",
+      "authEnvNames": [],
+      "authConfigured": true,
+      "authRequired": false,
+      "apiHostConfigured": false,
+      "geoApiHostConfigured": false,
+      "timeoutMs": 5000,
+      "primaryProviderId": "open_meteo",
+      "secondaryProviderId": "legacy_structured_weather_provider",
+      "secondaryEnabled": false
+    },
+    "geo": {
+      "sourceMode": "api_primary",
+      "sourceState": "verified",
+      "reasonCode": "geo_lookup_success",
+      "providerAudit": {
+        "providerId": "open_meteo",
+        "providerRole": "primary_api",
+        "endpointType": "geo_lookup",
+        "authType": "none",
+        "configState": "ready",
+        "locationState": "resolved",
+        "resolvedRegionCode": "330110",
+        "resolvedLocationId": "330110",
+        "resolvedLocationLabel": "杭州市余杭区",
+        "locationResolution": "district_binding",
+        "locationParamSummary": {
+          "locationId": "330110",
+          "regionCode": "330110",
+          "locationResolution": "district_binding",
+          "latitude": 30.2739,
+          "longitude": 120.2992
+        },
+        "timeoutMs": 5000,
+        "requestAttempted": false,
+        "endpointConfigured": true,
+        "geoStatus": "bound_coordinates_used",
+        "geoReasonCode": "bound_coordinates_used",
+        "geoProviderRole": "primary_api"
+      },
+      "value": {
+        "regionCode": "330110",
+        "locationResolution": "district_binding",
+        "locationCode": "330110",
+        "label": "杭州市余杭区",
+        "regionLabel": "余杭区",
+        "cityLabel": "杭州市",
+        "provinceLabel": "浙江省",
+        "countryLabel": "中国",
+        "latitude": 30.2739,
+        "longitude": 120.2992,
+        "geoLookup": {
+          "locationQuery": "余杭",
+          "number": 1,
+          "lang": "zh"
+        }
+      }
+    },
+    "weatherNow": {
+      "sourceMode": "api_primary",
+      "sourceState": "verified",
+      "reasonCode": "matched_structured_weather_now",
+      "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=30.2739&longitude=120.2992&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&hourly=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&forecast_days=1&timezone=Asia%2FShanghai",
+      "providerAudit": {
+        "providerId": "open_meteo",
+        "providerRole": "primary_api",
+        "endpointType": "weather_now",
+        "endpointPath": "/v1/forecast",
+        "authType": "none",
+        "configState": "ready",
+        "locationState": "resolved",
+        "resolvedRegionCode": "330110",
+        "resolvedLocationId": "330110",
+        "resolvedLocationLabel": "杭州市余杭区",
+        "locationResolution": "district_binding",
+        "locationParamSummary": {
+          "locationId": "330110",
+          "regionCode": "330110",
+          "locationResolution": "district_binding",
+          "latitude": 30.2739,
+          "longitude": 120.2992
+        },
+        "timeoutMs": 5000,
+        "requestAttempted": true,
+        "httpStatus": 200,
+        "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=30.2739&longitude=120.2992&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&hourly=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&forecast_days=1&timezone=Asia%2FShanghai",
+        "endpointConfigured": true,
+        "geoStatus": "bound_coordinates_used",
+        "geoReasonCode": "bound_coordinates_used",
+        "geoResolution": "district_binding",
+        "geoProviderRole": "primary_api"
+      },
+      "value": {
+        "label": "余杭区当前天气",
+        "condition": "阴",
+        "temperatureHigh": 19.1,
+        "humidityAverage": 74,
+        "wind": "109度风，风速约7公里/小时",
+        "phenomena": [
+          "阴"
+        ],
+        "shortText": "当前阴，气温约19.1度，相对湿度约74%，109度风，风速约7公里/小时",
+        "regionScope": "余杭区",
+        "hourlyPreview": [
+          {
+            "time": "2026-04-15T00:00",
+            "temperature": 16.8,
+            "condition": "阵雨"
+          },
+          {
+            "time": "2026-04-15T01:00",
+            "temperature": 16.8,
+            "condition": "阴"
+          },
+          {
+            "time": "2026-04-15T02:00",
+            "temperature": 16.5,
+            "condition": "阴"
+          }
+        ],
+        "sourceProvider": "open_meteo"
+      }
+    },
+    "hourly": {
+      "available": true,
+      "sampleCount": 3,
+      "firstSample": {
+        "time": "2026-04-15T00:00",
+        "temperature": 16.8,
+        "condition": "阵雨"
+      }
+    },
+    "warningStatus": {
+      "sourceMode": "unavailable",
+      "sourceState": "unavailable",
+      "reasonCode": "endpoint_unavailable",
+      "failureCategory": "config_missing",
+      "providerAudit": {
+        "providerId": "open_meteo",
+        "providerRole": "primary_api",
+        "endpointType": "warning_status",
+        "authType": "none",
+        "configState": "endpoint_unavailable",
+        "locationState": "resolved",
+        "resolvedRegionCode": "330110",
+        "resolvedLocationId": "330110",
+        "resolvedLocationLabel": "杭州市余杭区",
+        "locationResolution": "district_binding",
+        "locationParamSummary": {
+          "locationId": "330110",
+          "regionCode": "330110",
+          "locationResolution": "district_binding",
+          "latitude": 30.2739,
+          "longitude": 120.2992
+        },
+        "timeoutMs": 5000,
+        "requestAttempted": false,
+        "failureCategory": "config_missing",
+        "errorCategory": "config_missing",
+        "endpointConfigured": false
+      }
+    }
+  },
+  "samples": [
+    {
+      "sampleId": "T282_A_1m_3themes_hz_g2_generic",
+      "baseline279SampleId": "T279_A_1m_3themes_hz_g2_generic",
+      "description": "dismissal_1m / tagCount=3 / contentLenth=200 / 杭州 / 小学二年级 / 家长群提醒",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月15日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "学生校内外家长群提醒",
+        "appellation": "家长们",
+        "tagCount": 3,
+        "contentLenth": 200
+      },
+      "recommendedTheme": "traffic_safety",
+      "actualPackKind": "dismissal_1m",
+      "decisionLayer": "P3",
+      "packAuthoringPrompt": {
+        "businessPromptAsset": {
+          "assetId": "school_safety_business_prompt_dismissal_1m_v1",
+          "assetPath": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/prompts/dismissal_1m.business-prompt.json",
+          "packKind": "dismissal_1m",
+          "sourceOfTruth": "task_267",
+          "sourceDocument": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/docs/project-documents/SchoolSafety-业务原Prompt融合生产版-v3-task_267-Codex.md",
+          "dynamicFields": [
+            "[datetime]",
+            "[prv]",
+            "[city]",
+            "[grade]",
+            "[scene]",
+            "[appellation]",
+            "[tagCount]",
+            "[contentLength]"
+          ],
+          "slotValues": {
+            "datetime": "2026-04-15，当前时点",
+            "prv": "",
+            "city": "",
+            "grade": "二年级",
+            "scene": "默认安全提醒",
+            "appellation": "各位家长",
+            "tagCount": 3,
+            "contentLength": 200
+          },
+          "promptText": "你是一位学校班主任，请给二年级学生生成一条可直接口头宣讲的1分钟重点安全提醒。\n\n今日是2026-04-15，当前时点，提醒地区为，适用场景严格限定为默认安全提醒。\n正文全程统一使用“各位家长”作为称呼。\n\n生成硬要求：\n1. 第一行必须用{}包住主题，主题不超过15个字，贴合当日放学或离校场景。\n2. 第二行开始写正文，正文总字数严格控制在200字以内。\n3. 正文必须自然覆盖3个左右的独立安全主题，不得合并成单主题长句；1分钟版本最多不超过3个主题。\n4. 每个主题都要落到学生当下就能执行的具体动作，或绝对不能触碰的明确行为边界，不得讲空泛道理。\n5. 内容只能适用于二年级学生，不得混入其他年龄段内容。\n6. 语言必须像班主任放学前的口头提醒，短、直接、自然，不用通知、公文、口号或播报稿口吻。\n7. 结尾必须用1句话做整体安全收束，贴合离校回家场景。\n\n严格禁止：\n1. 不得出现具体新闻、具体事故、具体案例细节。\n2. 不得出现字数统计、备注、解释或额外说明。\n3. 不得堆砌地名，属地风险要自然融入内容。\n4. 不得出现不适合学生的违规内容。",
+          "promptLines": [
+            "你是一位学校班主任，请给二年级学生生成一条可直接口头宣讲的1分钟重点安全提醒。",
+            "",
+            "今日是2026-04-15，当前时点，提醒地区为，适用场景严格限定为默认安全提醒。",
+            "正文全程统一使用“各位家长”作为称呼。",
+            "",
+            "生成硬要求：",
+            "1. 第一行必须用{}包住主题，主题不超过15个字，贴合当日放学或离校场景。",
+            "2. 第二行开始写正文，正文总字数严格控制在200字以内。",
+            "3. 正文必须自然覆盖3个左右的独立安全主题，不得合并成单主题长句；1分钟版本最多不超过3个主题。",
+            "4. 每个主题都要落到学生当下就能执行的具体动作，或绝对不能触碰的明确行为边界，不得讲空泛道理。",
+            "5. 内容只能适用于二年级学生，不得混入其他年龄段内容。",
+            "6. 语言必须像班主任放学前的口头提醒，短、直接、自然，不用通知、公文、口号或播报稿口吻。",
+            "7. 结尾必须用1句话做整体安全收束，贴合离校回家场景。",
+            "",
+            "严格禁止：",
+            "1. 不得出现具体新闻、具体事故、具体案例细节。",
+            "2. 不得出现字数统计、备注、解释或额外说明。",
+            "3. 不得堆砌地名，属地风险要自然融入内容。",
+            "4. 不得出现不适合学生的违规内容。"
+          ]
+        },
+        "selectedTemplate": {
+          "promptLines": [
+            "业务原 Prompt 主干（资产：school_safety_business_prompt_dismissal_1m_v1）：",
+            "你是一位学校班主任，请给二年级学生生成一条可直接口头宣讲的1分钟重点安全提醒。",
+            "",
+            "今日是2026-04-15，当前时点，提醒地区为，适用场景严格限定为默认安全提醒。",
+            "正文全程统一使用“各位家长”作为称呼。",
+            "",
+            "生成硬要求：",
+            "1. 第一行必须用{}包住主题，主题不超过15个字，贴合当日放学或离校场景。",
+            "2. 第二行开始写正文，正文总字数严格控制在200字以内。",
+            "3. 正文必须自然覆盖3个左右的独立安全主题，不得合并成单主题长句；1分钟版本最多不超过3个主题。",
+            "4. 每个主题都要落到学生当下就能执行的具体动作，或绝对不能触碰的明确行为边界，不得讲空泛道理。",
+            "5. 内容只能适用于二年级学生，不得混入其他年龄段内容。",
+            "6. 语言必须像班主任放学前的口头提醒，短、直接、自然，不用通知、公文、口号或播报稿口吻。",
+            "7. 结尾必须用1句话做整体安全收束，贴合离校回家场景。",
+            "",
+            "严格禁止：",
+            "1. 不得出现具体新闻、具体事故、具体案例细节。",
+            "2. 不得出现字数统计、备注、解释或额外说明。",
+            "3. 不得堆砌地名，属地风险要自然融入内容。",
+            "4. 不得出现不适合学生的违规内容。",
+            "以下系统增强只允许填槽、补强和编排，不能改写上面的业务原 Prompt 主干。",
+            "称呼：各位家长；对象：二年级家长群。",
+            "学段表达：更偏短句和具体动作，先说怎么做，优先写不打人、不推人、不骂人、不起外号，再给一句家长提醒；动作粒度：一个风险 + 一个动作 + 一句家长提醒；语气强度：短、直、轻提醒。",
+            "学段正文骨架：先点主风险，再给1句孩子一听就懂的行为边界，最后补1句家长看护或陪同承接；动作句数量：1句直接动作；解释深度：少抽象原因，只保留1个轻量提醒理由；家长承接：必须明确家长看护/陪同承接；自我约束：不单列自我约束句，优先由家长承接带住。",
+            "低年级优先把行为边界写成孩子一听就懂的短句，可直接用“不打人、不推人、不骂人、不起外号”这类表达，不要只写抽象态度词。",
+            "属地 guidance：正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。；边界：属地 guidance 只写校门口、路口、临水、人多处、放学路上这类可感知场景，不编造具体河流、道路、景区或小区名。。",
+            "时段：当前时点；原因：默认安全提醒；日期：2026-04-15。",
+            "业务主干：这次先按 dismissal_1m 的业务 Prompt 主干组织请求，再把推荐主题、属地、天气和学段作为增强槽位补进去。；模板选择依据：前端原始请求更像一句简短提醒，优先按 dismissal_1m 的业务主干编译。。",
+            "主题计划：本次正文必须显式覆盖3个主题：1.校门口交通与步行骑行安全；2.消防与应急疏散；3.居家日常安全提醒。",
+            "编排要求：正文必须显式覆盖3个独立主题，body 用3个短分句顺排，每个主题至少写出一个可执行动作；句间可用分号连接，不得只展开主主题，不得输出两版备选稿。",
+            "主主题优先级：traffic_safety；紧迫度：medium。",
+            "天气角色：无显式天气角色时，按主主题自然写作；边界：天气只按当前角色写，不抢主主题。",
+            "长度预算：正文目标约200字；默认基线200字；默认位形：dismissal_1m。",
+            "家长群口吻：像老师在群里临时提醒一句，先说现在最该做的动作；避免：不要铺背景，不要写成正式通知或制度话。",
+            "写作口吻：像老师在家长群发的口头提醒，不像正式通知。",
+            "输出格式：字段仅限title/body/sections；结构：1个风险 -> 1个动作 -> 1个家长提醒；必显信号：称呼、时段、主主题；正文只保留：一句轻量时间锚点、一个主风险、1到3个立即动作、一句家校协同提醒；仅进metadata/slots/audit：secondaryWatchlist、recommendationBoundaryAudit、公开求助电话、长政策依据、动态事实证据描述；禁区：正式通知腔、栏目名、公文式套话；最多1个sections；当前sectionKinds：title、action_list；默认位形：dismissal_1m。",
+            "禁止：现将有关事项通知如下、请各位家长认真学习并严格执行、根据学校工作安排。"
+          ]
+        }
+      },
+      "themeRecommendationPlan": {
+        "desiredThemeCount": 3,
+        "themes": [
+          "traffic_safety",
+          "fire_emergency_safety",
+          "home_safety"
+        ]
+      },
+      "generationPlan": {
+        "schemaVersion": "school_safety_generation_plan_v1",
+        "packKind": "dismissal_1m",
+        "requestedThemeCount": 3,
+        "defaultThemeCount": 3,
+        "extraThemeCount": 0,
+        "defaultContentLength": 200,
+        "providedContentLength": 200,
+        "derivedMinimumContentLength": 200,
+        "effectiveContentLength": 200,
+        "contentLengthStepPerExtraTheme": 100,
+        "perThemeContentLength": 52,
+        "displayMode": "compact_sequence",
+        "minSentencesPerTheme": 1,
+        "maxSentencesPerTheme": 1,
+        "endingSummarySentenceCount": 1,
+        "evidenceTerms": [
+          "pack_kind:dismissal_1m",
+          "requested_theme_count:3",
+          "effective_content_length:200"
+        ]
+      },
+      "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+      "weatherSource": "api_primary",
+      "metrics": {
+        "providerInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "mappedFailureClass": {
+          "firstDraft": "timeout",
+          "repair": "timeout"
+        },
+        "errorName": {
+          "firstDraft": "AbortError",
+          "repair": "AbortError"
+        },
+        "firstDraft": {
+          "contentLength": 0,
+          "httpStatus": null,
+          "nonEmptyContent": false,
+          "rawFailureClass": "timeout",
+          "mappedFailureClass": "timeout",
+          "providerInvoked": true,
+          "finalDeliveryLevel": "failed"
+        },
+        "repair": {
+          "contentLength": 0,
+          "httpStatus": null,
+          "nonEmptyContent": false,
+          "rawFailureClass": "timeout",
+          "mappedFailureClass": "timeout",
+          "providerInvoked": true,
+          "finalDeliveryLevel": "failed"
+        },
+        "stageSummaries": {
+          "firstDraft": [
+            {
+              "stageId": "compose_direct",
+              "mode": "short_direct",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 7001,
+              "timeoutMs": 7000,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "timeout_retry",
+              "mode": "retry_compact",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 5251,
+              "timeoutMs": 5250,
+              "maxTokens": 426,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ],
+          "repair": [
+            {
+              "stageId": "failed_point_patch",
+              "mode": "repair_patch",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 4501,
+              "timeoutMs": 4500,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "timeout_retry",
+              "mode": "retry_compact",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 3501,
+              "timeoutMs": 3500,
+              "maxTokens": 416,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ]
+        },
+        "degradedToScaffold": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "finalDeliveryLevel": {
+          "firstDraft": "failed",
+          "repair": "failed"
+        },
+        "frontendTotalElapsedMs": {
+          "firstDraft": 12256,
+          "repair": 8004,
+          "totalChainEstimate": 20263
+        },
+        "providerElapsedMs": {
+          "firstDraft": 12252,
+          "repair": 8002
+        },
+        "retryUsed": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "recoveredByRetry": {
+          "firstDraft": false,
+          "repair": false
+        }
+      },
+      "quality": {
+        "formatCompliance": {
+          "firstLineIsBracketedTopic": false,
+          "topicLengthWithin15": true,
+          "noExtraExplanation": true
+        },
+        "businessPromptExecution": {
+          "usesDatetime": false,
+          "usesAppellation": false,
+          "reflectsGrade": false,
+          "reflectsScene": false,
+          "nearOrWithinContentLength": true,
+          "hasSafetyClosure": false,
+          "actualLength": 0,
+          "targetLength": 200
+        },
+        "multiTheme": {
+          "plannedThemeCount": 3,
+          "visibleThemeCount": 0,
+          "missingThemes": [
+            "traffic_safety",
+            "fire_emergency_safety",
+            "home_safety"
+          ],
+          "suckedByRecommendedThemeSingleTheme": true
+        },
+        "localityPackage": {
+          "basicLocalityAnchorVisible": false,
+          "anchorHits": [],
+          "localityRiskExpressionVisible": false,
+          "regionThemeTimeWindowDifferenceVisible": false,
+          "nationallyGenericOnly": false
+        },
+        "gradeAdaptation": {
+          "explicitlyFitsGrade2": false,
+          "hasLowerGradeBehaviorBoundary": false,
+          "avoidsAdultLikeAbstractness": true
+        },
+        "parentGroupFit": {
+          "speaksToParents": false,
+          "includesGuardianResponsibility": false,
+          "notDirectlyTalkingOnlyToStudents": true
+        }
+      },
+      "firstDraftText": "",
+      "finalText": "",
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 4,
+        "issueTypes": [
+          "missing_required_point",
+          "immutable_segment_changed",
+          "traffic_action_missing"
+        ]
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "visibleThemes": [],
+      "localityVisible": false,
+      "localityHits": [],
+      "doubleReminder": false,
+      "checkpoints": {
+        "recommendedTheme": {
+          "scenario": "traffic_safety",
+          "confidence": 0.66,
+          "reasonCodes": [
+            "compiled_theme_plan_fallback"
+          ],
+          "reasonSummary": "当前更适合先按当前激活 Pack 提供的 traffic_safety 主题执行，后续仍需由 TR 继续做规则与事实裁决。"
+        },
+        "primaryRecommendation": {
+          "theme": "traffic_safety",
+          "packKind": "dismissal_1m",
+          "urgency": "medium",
+          "signalType": "general_scene_theme_plan",
+          "decisionLayer": "P3",
+          "summary": "一般场景层按 Pack 编译主题计划选择首个候选主题",
+          "sourceMeta": {
+            "fallbackMode": "compiled_theme_plan",
+            "candidateThemePool": [
+              "traffic_safety",
+              "fire_emergency_safety",
+              "home_safety",
+              "activity_sports_safety",
+              "anti_bullying",
+              "food_safety",
+              "anti_drowning"
+            ]
+          }
+        },
+        "secondaryWatchlist": [
+          {
+            "scenario": "fire_emergency_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "home_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          }
+        ],
+        "compiledRequestArtifacts": {
+          "businessPromptTemplateSelection": null,
+          "generationPlan": null
+        }
+      },
+      "comparisonToTask279": {
+        "baselineSampleId": "T279_A_1m_3themes_hz_g2_generic",
+        "baselineFirstDraftFailure": "timeout",
+        "baselineRepairFailure": "timeout",
+        "baselineFirstDraftNonEmpty": false,
+        "baselineRepairNonEmpty": false,
+        "baselineFrontendTotalElapsedMs": 40020,
+        "currentFrontendTotalElapsedMs": 20260,
+        "timeoutDecreased": false
+      },
+      "valueJudgment": {
+        "label": "不可交付",
+        "reason": "没有稳定拿到可审正文，当前还不能谈正文层价值。"
+      },
+      "sampleConclusion": "TR timeout 仍有明显影响"
+    },
+    {
+      "sampleId": "T282_B_1m_4themes_hz_g2_expand",
+      "baseline279SampleId": "T279_B_1m_4themes_hz_g2_expand",
+      "description": "dismissal_1m / tagCount=4 / contentLenth=200 / 杭州 / 小学二年级 / 家长群提醒",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月15日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "学生校内外家长群提醒",
+        "appellation": "家长们",
+        "tagCount": 4,
+        "contentLenth": 200
+      },
+      "recommendedTheme": "traffic_safety",
+      "actualPackKind": "dismissal_1m",
+      "decisionLayer": "P3",
+      "packAuthoringPrompt": {
+        "businessPromptAsset": {
+          "assetId": "school_safety_business_prompt_dismissal_1m_v1",
+          "assetPath": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/prompts/dismissal_1m.business-prompt.json",
+          "packKind": "dismissal_1m",
+          "sourceOfTruth": "task_267",
+          "sourceDocument": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/docs/project-documents/SchoolSafety-业务原Prompt融合生产版-v3-task_267-Codex.md",
+          "dynamicFields": [
+            "[datetime]",
+            "[prv]",
+            "[city]",
+            "[grade]",
+            "[scene]",
+            "[appellation]",
+            "[tagCount]",
+            "[contentLength]"
+          ],
+          "slotValues": {
+            "datetime": "2026-04-15，当前时点",
+            "prv": "",
+            "city": "",
+            "grade": "二年级",
+            "scene": "默认安全提醒",
+            "appellation": "各位家长",
+            "tagCount": 4,
+            "contentLength": 300
+          },
+          "promptText": "你是一位学校班主任，请给二年级学生生成一条可直接口头宣讲的1分钟重点安全提醒。\n\n今日是2026-04-15，当前时点，提醒地区为，适用场景严格限定为默认安全提醒。\n正文全程统一使用“各位家长”作为称呼。\n\n生成硬要求：\n1. 第一行必须用{}包住主题，主题不超过15个字，贴合当日放学或离校场景。\n2. 第二行开始写正文，正文总字数严格控制在300字以内。\n3. 正文必须自然覆盖4个左右的独立安全主题，不得合并成单主题长句；1分钟版本最多不超过3个主题。\n4. 每个主题都要落到学生当下就能执行的具体动作，或绝对不能触碰的明确行为边界，不得讲空泛道理。\n5. 内容只能适用于二年级学生，不得混入其他年龄段内容。\n6. 语言必须像班主任放学前的口头提醒，短、直接、自然，不用通知、公文、口号或播报稿口吻。\n7. 结尾必须用1句话做整体安全收束，贴合离校回家场景。\n\n严格禁止：\n1. 不得出现具体新闻、具体事故、具体案例细节。\n2. 不得出现字数统计、备注、解释或额外说明。\n3. 不得堆砌地名，属地风险要自然融入内容。\n4. 不得出现不适合学生的违规内容。",
+          "promptLines": [
+            "你是一位学校班主任，请给二年级学生生成一条可直接口头宣讲的1分钟重点安全提醒。",
+            "",
+            "今日是2026-04-15，当前时点，提醒地区为，适用场景严格限定为默认安全提醒。",
+            "正文全程统一使用“各位家长”作为称呼。",
+            "",
+            "生成硬要求：",
+            "1. 第一行必须用{}包住主题，主题不超过15个字，贴合当日放学或离校场景。",
+            "2. 第二行开始写正文，正文总字数严格控制在300字以内。",
+            "3. 正文必须自然覆盖4个左右的独立安全主题，不得合并成单主题长句；1分钟版本最多不超过3个主题。",
+            "4. 每个主题都要落到学生当下就能执行的具体动作，或绝对不能触碰的明确行为边界，不得讲空泛道理。",
+            "5. 内容只能适用于二年级学生，不得混入其他年龄段内容。",
+            "6. 语言必须像班主任放学前的口头提醒，短、直接、自然，不用通知、公文、口号或播报稿口吻。",
+            "7. 结尾必须用1句话做整体安全收束，贴合离校回家场景。",
+            "",
+            "严格禁止：",
+            "1. 不得出现具体新闻、具体事故、具体案例细节。",
+            "2. 不得出现字数统计、备注、解释或额外说明。",
+            "3. 不得堆砌地名，属地风险要自然融入内容。",
+            "4. 不得出现不适合学生的违规内容。"
+          ]
+        },
+        "selectedTemplate": {
+          "promptLines": [
+            "业务原 Prompt 主干（资产：school_safety_business_prompt_dismissal_1m_v1）：",
+            "你是一位学校班主任，请给二年级学生生成一条可直接口头宣讲的1分钟重点安全提醒。",
+            "",
+            "今日是2026-04-15，当前时点，提醒地区为，适用场景严格限定为默认安全提醒。",
+            "正文全程统一使用“各位家长”作为称呼。",
+            "",
+            "生成硬要求：",
+            "1. 第一行必须用{}包住主题，主题不超过15个字，贴合当日放学或离校场景。",
+            "2. 第二行开始写正文，正文总字数严格控制在300字以内。",
+            "3. 正文必须自然覆盖4个左右的独立安全主题，不得合并成单主题长句；1分钟版本最多不超过3个主题。",
+            "4. 每个主题都要落到学生当下就能执行的具体动作，或绝对不能触碰的明确行为边界，不得讲空泛道理。",
+            "5. 内容只能适用于二年级学生，不得混入其他年龄段内容。",
+            "6. 语言必须像班主任放学前的口头提醒，短、直接、自然，不用通知、公文、口号或播报稿口吻。",
+            "7. 结尾必须用1句话做整体安全收束，贴合离校回家场景。",
+            "",
+            "严格禁止：",
+            "1. 不得出现具体新闻、具体事故、具体案例细节。",
+            "2. 不得出现字数统计、备注、解释或额外说明。",
+            "3. 不得堆砌地名，属地风险要自然融入内容。",
+            "4. 不得出现不适合学生的违规内容。",
+            "以下系统增强只允许填槽、补强和编排，不能改写上面的业务原 Prompt 主干。",
+            "称呼：各位家长；对象：二年级家长群。",
+            "学段表达：更偏短句和具体动作，先说怎么做，优先写不打人、不推人、不骂人、不起外号，再给一句家长提醒；动作粒度：一个风险 + 一个动作 + 一句家长提醒；语气强度：短、直、轻提醒。",
+            "学段正文骨架：先点主风险，再给1句孩子一听就懂的行为边界，最后补1句家长看护或陪同承接；动作句数量：1句直接动作；解释深度：少抽象原因，只保留1个轻量提醒理由；家长承接：必须明确家长看护/陪同承接；自我约束：不单列自我约束句，优先由家长承接带住。",
+            "低年级优先把行为边界写成孩子一听就懂的短句，可直接用“不打人、不推人、不骂人、不起外号”这类表达，不要只写抽象态度词。",
+            "属地 guidance：正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。；边界：属地 guidance 只写校门口、路口、临水、人多处、放学路上这类可感知场景，不编造具体河流、道路、景区或小区名。。",
+            "时段：当前时点；原因：默认安全提醒；日期：2026-04-15。",
+            "业务主干：这次先按 dismissal_1m 的业务 Prompt 主干组织请求，再把推荐主题、属地、天气和学段作为增强槽位补进去。；模板选择依据：前端原始请求更像一句简短提醒，优先按 dismissal_1m 的业务主干编译。。",
+            "主题计划：本次正文必须显式覆盖4个主题：1.校门口交通与步行骑行安全；2.消防与应急疏散；3.居家日常安全提醒；4.课间体育与集体活动安全。",
+            "编排要求：正文必须显式覆盖4个独立主题，body 用4个短分句顺排，每个主题至少写出一个可执行动作；句间可用分号连接，不得只展开主主题，不得输出两版备选稿。",
+            "主主题优先级：traffic_safety；紧迫度：medium。",
+            "天气角色：无显式天气角色时，按主主题自然写作；边界：天气只按当前角色写，不抢主主题。",
+            "长度预算：正文目标约300字；默认基线200字；因多出1个主题增加100字预算；默认位形：dismissal_1m。",
+            "家长群口吻：像老师在群里临时提醒一句，先说现在最该做的动作；避免：不要铺背景，不要写成正式通知或制度话。",
+            "写作口吻：像老师在家长群发的口头提醒，不像正式通知。",
+            "输出格式：字段仅限title/body/sections；结构：1个风险 -> 1个动作 -> 1个家长提醒；必显信号：称呼、时段、主主题；正文只保留：一句轻量时间锚点、一个主风险、1到3个立即动作、一句家校协同提醒；仅进metadata/slots/audit：secondaryWatchlist、recommendationBoundaryAudit、公开求助电话、长政策依据、动态事实证据描述；禁区：正式通知腔、栏目名、公文式套话；最多1个sections；当前sectionKinds：title、action_list；默认位形：dismissal_1m。",
+            "禁止：现将有关事项通知如下、请各位家长认真学习并严格执行、根据学校工作安排。"
+          ]
+        }
+      },
+      "themeRecommendationPlan": {
+        "desiredThemeCount": 4,
+        "themes": [
+          "traffic_safety",
+          "fire_emergency_safety",
+          "home_safety",
+          "activity_sports_safety"
+        ]
+      },
+      "generationPlan": {
+        "schemaVersion": "school_safety_generation_plan_v1",
+        "packKind": "dismissal_1m",
+        "requestedThemeCount": 4,
+        "defaultThemeCount": 3,
+        "extraThemeCount": 1,
+        "defaultContentLength": 200,
+        "providedContentLength": 200,
+        "derivedMinimumContentLength": 300,
+        "effectiveContentLength": 300,
+        "contentLengthStepPerExtraTheme": 100,
+        "perThemeContentLength": 64,
+        "displayMode": "compact_sequence",
+        "minSentencesPerTheme": 1,
+        "maxSentencesPerTheme": 1,
+        "endingSummarySentenceCount": 1,
+        "evidenceTerms": [
+          "pack_kind:dismissal_1m",
+          "requested_theme_count:4",
+          "effective_content_length:300",
+          "extra_theme_count:1"
+        ]
+      },
+      "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+      "weatherSource": "api_primary",
+      "metrics": {
+        "providerInvoked": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "mappedFailureClass": {
+          "firstDraft": "timeout",
+          "repair": "timeout"
+        },
+        "errorName": {
+          "firstDraft": "AbortError",
+          "repair": "AbortError"
+        },
+        "firstDraft": {
+          "contentLength": 0,
+          "httpStatus": null,
+          "nonEmptyContent": false,
+          "rawFailureClass": "timeout",
+          "mappedFailureClass": "timeout",
+          "providerInvoked": true,
+          "finalDeliveryLevel": "failed"
+        },
+        "repair": {
+          "contentLength": 0,
+          "httpStatus": null,
+          "nonEmptyContent": false,
+          "rawFailureClass": "timeout",
+          "mappedFailureClass": "timeout",
+          "providerInvoked": true,
+          "finalDeliveryLevel": "failed"
+        },
+        "stageSummaries": {
+          "firstDraft": [
+            {
+              "stageId": "compose_direct",
+              "mode": "short_direct",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 7002,
+              "timeoutMs": 7000,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "timeout_retry",
+              "mode": "retry_compact",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 5252,
+              "timeoutMs": 5250,
+              "maxTokens": 426,
+              "promptPayloadSizeLevel": "small",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ],
+          "repair": [
+            {
+              "stageId": "failed_point_patch",
+              "mode": "repair_patch",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 4503,
+              "timeoutMs": 4500,
+              "maxTokens": 520,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            },
+            {
+              "stageId": "timeout_retry",
+              "mode": "retry_compact",
+              "ok": false,
+              "failureClass": "timeout",
+              "mappedFailureClass": "timeout",
+              "rawFailureClass": "timeout",
+              "providerInvoked": true,
+              "transportInvoked": true,
+              "httpStatus": null,
+              "elapsedMs": 3502,
+              "timeoutMs": 3500,
+              "maxTokens": 416,
+              "promptPayloadSizeLevel": "tiny",
+              "contentLength": 0,
+              "responseStructureSummary": null,
+              "degradedToScaffold": false,
+              "finalDeliveryLevel": null
+            }
+          ]
+        },
+        "degradedToScaffold": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "finalDeliveryLevel": {
+          "firstDraft": "failed",
+          "repair": "failed"
+        },
+        "frontendTotalElapsedMs": {
+          "firstDraft": 12256,
+          "repair": 8007,
+          "totalChainEstimate": 20265
+        },
+        "providerElapsedMs": {
+          "firstDraft": 12254,
+          "repair": 8005
+        },
+        "retryUsed": {
+          "firstDraft": true,
+          "repair": true
+        },
+        "recoveredByRetry": {
+          "firstDraft": false,
+          "repair": false
+        }
+      },
+      "quality": {
+        "formatCompliance": {
+          "firstLineIsBracketedTopic": false,
+          "topicLengthWithin15": true,
+          "noExtraExplanation": true
+        },
+        "businessPromptExecution": {
+          "usesDatetime": false,
+          "usesAppellation": false,
+          "reflectsGrade": false,
+          "reflectsScene": false,
+          "nearOrWithinContentLength": true,
+          "hasSafetyClosure": false,
+          "actualLength": 0,
+          "targetLength": 200
+        },
+        "multiTheme": {
+          "plannedThemeCount": 4,
+          "visibleThemeCount": 0,
+          "missingThemes": [
+            "traffic_safety",
+            "fire_emergency_safety",
+            "home_safety",
+            "activity_sports_safety"
+          ],
+          "suckedByRecommendedThemeSingleTheme": true
+        },
+        "localityPackage": {
+          "basicLocalityAnchorVisible": false,
+          "anchorHits": [],
+          "localityRiskExpressionVisible": false,
+          "regionThemeTimeWindowDifferenceVisible": false,
+          "nationallyGenericOnly": false
+        },
+        "gradeAdaptation": {
+          "explicitlyFitsGrade2": false,
+          "hasLowerGradeBehaviorBoundary": false,
+          "avoidsAdultLikeAbstractness": true
+        },
+        "parentGroupFit": {
+          "speaksToParents": false,
+          "includesGuardianResponsibility": false,
+          "notDirectlyTalkingOnlyToStudents": true
+        }
+      },
+      "firstDraftText": "",
+      "finalText": "",
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 4,
+        "issueTypes": [
+          "missing_required_point",
+          "immutable_segment_changed",
+          "traffic_action_missing"
+        ]
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "visibleThemes": [],
+      "localityVisible": false,
+      "localityHits": [],
+      "doubleReminder": false,
+      "checkpoints": {
+        "recommendedTheme": {
+          "scenario": "traffic_safety",
+          "confidence": 0.66,
+          "reasonCodes": [
+            "compiled_theme_plan_fallback"
+          ],
+          "reasonSummary": "当前更适合先按当前激活 Pack 提供的 traffic_safety 主题执行，后续仍需由 TR 继续做规则与事实裁决。"
+        },
+        "primaryRecommendation": {
+          "theme": "traffic_safety",
+          "packKind": "dismissal_1m",
+          "urgency": "medium",
+          "signalType": "general_scene_theme_plan",
+          "decisionLayer": "P3",
+          "summary": "一般场景层按 Pack 编译主题计划选择首个候选主题",
+          "sourceMeta": {
+            "fallbackMode": "compiled_theme_plan",
+            "candidateThemePool": [
+              "traffic_safety",
+              "fire_emergency_safety",
+              "home_safety",
+              "activity_sports_safety",
+              "anti_bullying",
+              "food_safety",
+              "anti_drowning"
+            ]
+          }
+        },
+        "secondaryWatchlist": [
+          {
+            "scenario": "fire_emergency_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "home_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "activity_sports_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          }
+        ],
+        "compiledRequestArtifacts": {
+          "businessPromptTemplateSelection": null,
+          "generationPlan": null
+        }
+      },
+      "comparisonToTask279": {
+        "baselineSampleId": "T279_B_1m_4themes_hz_g2_expand",
+        "baselineFirstDraftFailure": "timeout",
+        "baselineRepairFailure": "timeout",
+        "baselineFirstDraftNonEmpty": false,
+        "baselineRepairNonEmpty": false,
+        "baselineFrontendTotalElapsedMs": 40019,
+        "currentFrontendTotalElapsedMs": 20263,
+        "timeoutDecreased": false
+      },
+      "valueJudgment": {
+        "label": "不可交付",
+        "reason": "没有稳定拿到可审正文，当前还不能谈正文层价值。"
+      },
+      "sampleConclusion": "TR timeout 仍有明显影响"
+    },
+    {
+      "sampleId": "T282_G_1m_3themes_bijie_g2_generic",
+      "baseline279SampleId": null,
+      "description": "异地样本 / dismissal_1m / tagCount=3 / contentLenth=200 / 毕节 / 小学二年级 / 家长群提醒",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月15日",
+        "prv": "贵州省",
+        "city": "毕节市",
+        "grade": "小学二年级",
+        "scene": "学生校内外家长群提醒",
+        "appellation": "家长们",
+        "tagCount": 3,
+        "contentLenth": 200
+      },
+      "recommendedTheme": "traffic_safety",
+      "actualPackKind": "dismissal_1m",
+      "decisionLayer": "P3",
+      "packAuthoringPrompt": {
+        "businessPromptAsset": null,
+        "selectedTemplate": null
+      },
+      "themeRecommendationPlan": {
+        "desiredThemeCount": 3,
+        "themes": [
+          "traffic_safety",
+          "fire_emergency_safety",
+          "home_safety"
+        ]
+      },
+      "generationPlan": {
+        "schemaVersion": "school_safety_generation_plan_v1",
+        "packKind": "dismissal_1m",
+        "requestedThemeCount": 3,
+        "defaultThemeCount": 3,
+        "extraThemeCount": 0,
+        "defaultContentLength": 200,
+        "providedContentLength": 200,
+        "derivedMinimumContentLength": 200,
+        "effectiveContentLength": 200,
+        "contentLengthStepPerExtraTheme": 100,
+        "perThemeContentLength": 52,
+        "displayMode": "compact_sequence",
+        "minSentencesPerTheme": 1,
+        "maxSentencesPerTheme": 1,
+        "endingSummarySentenceCount": 1,
+        "evidenceTerms": [
+          "pack_kind:dismissal_1m",
+          "requested_theme_count:3",
+          "effective_content_length:200"
+        ]
+      },
+      "localityGuidanceSummary": null,
+      "weatherSource": "api_primary",
+      "metrics": {
+        "providerInvoked": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "mappedFailureClass": {
+          "firstDraft": "missing_execution",
+          "repair": "missing_execution"
+        },
+        "errorName": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "firstDraft": {
+          "contentLength": 0,
+          "httpStatus": null,
+          "nonEmptyContent": false,
+          "rawFailureClass": "missing_execution",
+          "mappedFailureClass": "missing_execution",
+          "providerInvoked": false,
+          "finalDeliveryLevel": null
+        },
+        "repair": {
+          "contentLength": 0,
+          "httpStatus": null,
+          "nonEmptyContent": false,
+          "rawFailureClass": "missing_execution",
+          "mappedFailureClass": "missing_execution",
+          "providerInvoked": false,
+          "finalDeliveryLevel": null
+        },
+        "stageSummaries": {
+          "firstDraft": [],
+          "repair": []
+        },
+        "degradedToScaffold": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "finalDeliveryLevel": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "frontendTotalElapsedMs": {
+          "firstDraft": null,
+          "repair": null,
+          "totalChainEstimate": null
+        },
+        "providerElapsedMs": {
+          "firstDraft": null,
+          "repair": null
+        },
+        "retryUsed": {
+          "firstDraft": false,
+          "repair": false
+        },
+        "recoveredByRetry": {
+          "firstDraft": false,
+          "repair": false
+        }
+      },
+      "quality": {
+        "formatCompliance": {
+          "firstLineIsBracketedTopic": false,
+          "topicLengthWithin15": true,
+          "noExtraExplanation": true
+        },
+        "businessPromptExecution": {
+          "usesDatetime": false,
+          "usesAppellation": false,
+          "reflectsGrade": false,
+          "reflectsScene": false,
+          "nearOrWithinContentLength": true,
+          "hasSafetyClosure": false,
+          "actualLength": 0,
+          "targetLength": 200
+        },
+        "multiTheme": {
+          "plannedThemeCount": 3,
+          "visibleThemeCount": 0,
+          "missingThemes": [
+            "traffic_safety",
+            "fire_emergency_safety",
+            "home_safety"
+          ],
+          "suckedByRecommendedThemeSingleTheme": true
+        },
+        "localityPackage": {
+          "basicLocalityAnchorVisible": false,
+          "anchorHits": [],
+          "localityRiskExpressionVisible": false,
+          "regionThemeTimeWindowDifferenceVisible": false,
+          "nationallyGenericOnly": true
+        },
+        "gradeAdaptation": {
+          "explicitlyFitsGrade2": false,
+          "hasLowerGradeBehaviorBoundary": false,
+          "avoidsAdultLikeAbstractness": true
+        },
+        "parentGroupFit": {
+          "speaksToParents": false,
+          "includesGuardianResponsibility": false,
+          "notDirectlyTalkingOnlyToStudents": true
+        }
+      },
+      "firstDraftText": "",
+      "finalText": "",
+      "draftCheck": null,
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "仍存在缺省字段，需要补齐后再进入受控交付候选。"
+      },
+      "visibleThemes": [],
+      "localityVisible": false,
+      "localityHits": [],
+      "doubleReminder": false,
+      "checkpoints": {
+        "recommendedTheme": {
+          "scenario": "traffic_safety",
+          "confidence": 0.66,
+          "reasonCodes": [
+            "compiled_theme_plan_fallback"
+          ],
+          "reasonSummary": "当前更适合先按当前激活 Pack 提供的 traffic_safety 主题执行，后续仍需由 TR 继续做规则与事实裁决。"
+        },
+        "primaryRecommendation": {
+          "theme": "traffic_safety",
+          "packKind": "dismissal_1m",
+          "urgency": "medium",
+          "signalType": "general_scene_theme_plan",
+          "decisionLayer": "P3",
+          "summary": "一般场景层按 Pack 编译主题计划选择首个候选主题",
+          "sourceMeta": {
+            "fallbackMode": "compiled_theme_plan",
+            "candidateThemePool": [
+              "traffic_safety",
+              "fire_emergency_safety",
+              "home_safety",
+              "activity_sports_safety",
+              "anti_bullying",
+              "food_safety",
+              "anti_drowning"
+            ]
+          }
+        },
+        "secondaryWatchlist": [
+          {
+            "scenario": "fire_emergency_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "home_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          }
+        ],
+        "compiledRequestArtifacts": {
+          "businessPromptTemplateSelection": null,
+          "generationPlan": null
+        }
+      },
+      "comparisonToTask279": null,
+      "valueJudgment": {
+        "label": "不可交付",
+        "reason": "没有稳定拿到可审正文，当前还不能谈正文层价值。"
+      },
+      "sampleConclusion": "推荐计划已生成，但正文仍被 recommendedTheme 单主题吸走"
+    }
+  ],
+  "bucketCounts": {
+    "暂不可交付": 3
+  },
+  "primaryProblem": "multiThemeNotVisible",
+  "coreAnswers": {
+    "timeoutDecreased": false,
+    "firstDraftStableNonEmpty": false,
+    "tadOsClearlyBetterThanDirectPrompt": "否"
+  },
+  "projectConclusion": "相较 task_279，0/2 个对照样本的 timeout 形态有所下降或发生分化；首稿非空样本为 0/3；至少拿到可审正文或骨架层级的样本为 0/3；价值判断分布为 {\"不可交付\":3}。",
+  "nextStepSuggestion": "当前更需要重做 Pack -> TR 的成稿约束，把多主题计划真正压进正文。"
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "school_safety_region_asset_draft_templates_v1",
+  "updatedAt": "2026-04-07",
+  "hardRules": [
+    "本文件只用于候选草案生成，不得直接写入 verified 资产。",
+    "草案只能落在 Pack 资产层，不得改动 modules/tr。",
+    "候选状态非 candidate_ready 的对象，只能输出待人工复核记录。",
+    "rule/template 草案只给出最小骨架，不包含属地事实的最终裁决。"
+  ],
+  "layerTemplates": {
+    "province": {
+      "ruleDraft": {
+        "assetKind": "province_rule_bundle_candidate_v1",
+        "metaRuleDelta": [
+          "{{provinceName}}全省共用安全教育导向",
+          "1530治理单元保持全国底座一致，不新增TR语义"
+        ],
+        "guardrailDelta": [
+          "地方表达仅做候选提示，不得越权生成学校动作结论",
+          "未核验事实只允许进入trace候选，不进强结论"
+        ],
+        "requiredPointsDraft": [
+          "省级政策依据提示位",
+          "省级季节风险提示位",
+          "家校协同提示位"
+        ]
+      },
+      "templateDraft": {
+        "assetKind": "province_template_bundle_candidate_v1",
+        "expressionPreferences": {
+          "tone": "formal_safe",
+          "lengthPolicy": "channel_adaptive",
+          "audienceAdjustTag": [
+            "grade_band:primary_upper"
+          ]
+        },
+        "frameAnchors": [
+          "policy_anchor",
+          "risk_anchor",
+          "school_family_anchor"
+        ],
+        "sampleOpening": "面向{{provinceName}}学校场景，保持全国底座安全口径并补充省级导向。"
+      }
+    },
+    "city": {
+      "ruleDraft": {
+        "assetKind": "city_rule_bundle_candidate_v1",
+        "priorityProfileDraft": [
+          "围绕{{cityName}}通学秩序与周边路段风险做默认强调",
+          "保持 anti_bullying 主规则复用，不新增城市专属主规则"
+        ],
+        "ruleBoundaryDraft": [
+          "city层只做排序与表达补丁，不重写全国/省级硬规则",
+          "helperOnlySignals 只能留在trace，不进成稿"
+        ],
+        "requiredPointsDraft": [
+          "weekly_5m 必须保留复盘+前瞻双锚点",
+          "holiday_30m 必须保留政策/课堂/互动/家校/台账结构"
+        ]
+      },
+      "templateDraft": {
+        "assetKind": "city_template_bundle_candidate_v1",
+        "renderFrameDraft": {
+          "dismissal_1m": [
+            "单风险",
+            "单动作"
+          ],
+          "weekly_5m": [
+            "本周复盘",
+            "下周前瞻"
+          ],
+          "holiday_30m": [
+            "政策依据",
+            "课堂讲解",
+            "互动问答",
+            "家校协同",
+            "台账留痕"
+          ]
+        },
+        "sampleOpening": "在{{cityName}}候选包中延续全国/省级主链，仅补充城市层表达差异。"
+      }
+    },
+    "district": {
+      "ruleDraft": {
+        "assetKind": "district_rule_bundle_candidate_v1",
+        "deltaPolicyDraft": [
+          "区县层仅允许 priority_profile 与 template_delta 轻量补丁",
+          "禁止下沉 official_meta_rules 与 platform_guardrails"
+        ],
+        "requiredPointsDraft": [
+          "接送秩序提醒",
+          "通学路线提醒",
+          "家校沟通提醒"
+        ],
+        "forbiddenInferencesDraft": [
+          "不得由区县候选事实直接推导停课/停学等学校动作结论"
+        ]
+      },
+      "templateDraft": {
+        "assetKind": "district_template_bundle_candidate_v1",
+        "renderFrameDraft": {
+          "dismissal_1m": "保持极短并强调{{districtName}}可见差异",
+          "weekly_5m": "保留复盘+前瞻结构并补充区县表达",
+          "holiday_30m": "保留课堂/家校/台账结构并补充区县提示"
+        },
+        "sampleOpening": "在{{districtName}}候选子包中，只做区县补丁，不生成第二套主规则。"
+      }
+    }
+  }
+}

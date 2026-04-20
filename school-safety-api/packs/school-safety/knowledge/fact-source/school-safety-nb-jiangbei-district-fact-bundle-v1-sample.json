@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "school_safety_nb_jiangbei_district_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-04",
+  "districtDeltaRef": "school-safety-nb-jiangbei-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330200",
+    "districtCode": "330205",
+    "districtName": "江北区",
+    "schoolStage": "primary"
+  },
+  "notes": [
+    "本样例只收宁波江北区复制验证所需的最小区级差异事实，不是江北完整事实库。",
+    "本样例继续复用宁波城市层，不改 TR，不补江北特有动态推断。"
+  ],
+  "ampereWiringContract": {
+    "loadOrderPosition": 4,
+    "consumeAs": "bounded_district_fact_bundle",
+    "mustLoadAfter": [
+      "cityPriorityProfile",
+      "cityFactBundle",
+      "cityTemplateDelta",
+      "districtPriorityProfile"
+    ],
+    "mustLoadBefore": [
+      "districtTemplateDelta"
+    ],
+    "hardRules": [
+      "expressionCandidateSignals 只做区级表达候选，不得直接下推成学校动作结论。",
+      "helperOnlySignals 只允许进入排序、偏好或 trace，不直接进入成稿。",
+      "命中 forbiddenInferences 时必须阻断越权推断。"
+    ]
+  },
+  "districtFactBundle": [
+    {
+      "factId": "jb.qingming.fire_patrol.2025",
+      "factGroup": "qingming_fire_order_basis",
+      "factType": "temporary_notice",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "source": {
+        "publisher": "宁波市自然资源和规划局江北分局",
+        "title": "江北分局清明防火新模式：无人机三语“喊话员”来巡山",
+        "url": "https://zgj.ningbo.gov.cn/art/2025/4/8/art_1229036865_58982018.html",
+        "publishedAt": "2025-04-08"
+      },
+      "supports": [
+        "qingming_fire_awareness",
+        "forest_edge_order",
+        "holiday_ordering"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "dismissal_1m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "holiday_fire_awareness",
+            "qingming_fire_and_order"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "dismissal_1m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "不在山边林边玩火",
+            "清明祭扫不拥挤不扎堆",
+            "服从现场秩序引导"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "nb.city.delta.typhoon_and_flood_coordination",
+          "unverified_local_contacts_or_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "无人机巡山的执行方式",
+          "分局具体人员和巡查安排",
+          "防火巡查路线细节"
+        ],
+        "expressionCandidateSignals": [
+          "清明祭扫不玩火不拥挤",
+          "远离山边林边火源",
+          "服从现场秩序引导"
+        ],
+        "helperOnlySignals": [
+          "江北 holiday_30m 可显式强化清明防火与祭扫秩序"
+        ],
+        "forbiddenInferences": [
+          "学校统一组织祭扫",
+          "学校今天必须开展巡山活动",
+          "学校已启动消防演练"
+        ]
+      }
+    },
+    {
+      "factId": "jb.flood.monitoring.grid.2025",
+      "factGroup": "flood_monitoring_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "source": {
+        "publisher": "宁波市科学技术局",
+        "title": "科技赋能智慧水利，江北跑出防汛监测“天机速度”",
+        "url": "https://kjj.ningbo.gov.cn/art/2025/4/21/art_1229589472_58962842.html",
+        "publishedAt": "2025-04-21"
+      },
+      "supports": [
+        "urban_flood_monitoring",
+        "district_flood_coordination",
+        "rainy_route_alert"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "urban_route_safety",
+            "typhoon_traffic_and_geological_alert"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "天气变化时及时调整路线",
+            "积水路段不围观不停留",
+            "服从现场交通引导"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "nb.city.delta.typhoon_and_flood_coordination",
+          "district_specific_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "监测平台细节",
+          "监测点位和设备清单",
+          "应急联动机制细节"
+        ],
+        "expressionCandidateSignals": [
+          "雨天路面积水处不围观不停留",
+          "天气变化及时调整外出路线",
+          "出行服从现场引导"
+        ],
+        "helperOnlySignals": [
+          "江北可在宁波层基础上补数字化监测带来的秩序提醒"
+        ],
+        "forbiddenInferences": [
+          "当前已发布暴雨预警",
+          "学校必须停课",
+          "学校必须转移学生"
+        ]
+      }
+    },
+    {
+      "factId": "jb.geological_hazard_response.2025",
+      "factGroup": "geological_hazard_transport_basis",
+      "factType": "temporary_notice",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "source": {
+        "publisher": "宁波市江北区住房和城乡建设局（交通运输局）",
+        "title": "江北区住建局（交通运输局）持续做好突发地质灾害防范应对工作",
+        "url": "https://jtj.ningbo.gov.cn/art/2025/6/30/art_1229849753_59039529.html",
+        "publishedAt": "2025-06-30"
+      },
+      "supports": [
+        "district_transport_order",
+        "geological_hazard_awareness",
+        "holiday_route_safety"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "typhoon_traffic_and_geological_alert",
+            "city_transport_order"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "山区和边坡附近不逗留",
+            "出行关注道路安全提示",
+            "异常天气尽量少去风险路段"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "地灾隐患点名单",
+          "巡查处置细节",
+          "部门联动细节"
+        ],
+        "expressionCandidateSignals": [
+          "山区和边坡附近不逗留",
+          "出行关注道路安全提示",
+          "异常天气少去风险路段"
+        ],
+        "helperOnlySignals": [
+          "江北 holiday_30m 可补地灾和道路安全提醒"
+        ],
+        "forbiddenInferences": [
+          "当前所有道路封闭",
+          "学校统一取消出行安排",
+          "学校必须发布停课通知"
+        ]
+      }
+    },
+    {
+      "factId": "jb.typhoon.traffic_response.2025",
+      "factGroup": "typhoon_traffic_response_basis",
+      "factType": "temporary_notice",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "source": {
+        "publisher": "宁波市江北区住房和城乡建设局（交通运输局）",
+        "title": "江北公路部门多措并举有效应对台风“竹节草”",
+        "url": "https://jtj.ningbo.gov.cn/art/2025/7/28/art_1229849753_59039816.html",
+        "publishedAt": "2025-07-28"
+      },
+      "supports": [
+        "typhoon_transport_response",
+        "district_route_guidance",
+        "holiday_route_safety"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "urban_route_safety",
+            "typhoon_traffic_and_geological_alert"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "遇风雨天气减少不必要外出",
+            "注意道路通行提示",
+            "服从现场交通引导"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "nb.city.delta.typhoon_and_flood_coordination"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "台风期间具体公路保畅处置细节",
+          "养护和应急队伍部署细节"
+        ],
+        "expressionCandidateSignals": [
+          "遇风雨天气减少不必要外出",
+          "注意道路通行提示",
+          "服从现场交通引导"
+        ],
+        "helperOnlySignals": [
+          "江北 weekly_5m 和 holiday_30m 可补更强的道路通行安全信号"
+        ],
+        "forbiddenInferences": [
+          "当前宁波已发布台风预警",
+          "学校统一停课",
+          "学校统一调整放学时间"
+        ]
+      }
+    }
+  ]
+}

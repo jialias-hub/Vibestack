@@ -1,0 +1,15 @@
+{
+  "name": "school-safety-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "School Safety API 最小后端骨架",
+  "main": "api/server.js",
+  "scripts": {
+    "start": "node api/server.js",
+    "test": "node --test",
+    "generate:region-packs": "node scripts/generate-region-packs.js",
+    "generate:dkb-candidates": "node scripts/generate-region-packs.js",
+    "import:demand-signals": "node scripts/import-activity-demand-signals.js",
+    "generate:tracewatch-next-wave": "node scripts/run-tracewatch-next-wave.js"
+  }
+}

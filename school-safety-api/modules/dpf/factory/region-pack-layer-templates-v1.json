@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "school_safety_region_pack_layer_templates_v1",
+  "updatedAt": "2026-04-07",
+  "purpose": "统一省 / 市 / 区三层 Pack 资产模板，作为区域 Pack 生产内核 v1 的共用母版。",
+  "hardRules": [
+    "省级层只承接全省共用治理导向、白名单与表达骨架，不得下沉城市动作。",
+    "城市层只承接城市共用差异，不得制造第二套主规则，不得提前下沉区级抓手。",
+    "区级层只允许做补丁式差异，不得改写城市层主方向，不得长成第二套主包。",
+    "任何层都不得放宽 official_meta_rules 与 platform_guardrails。",
+    "任何层都不得把 helperOnlySignals 或 forbiddenInferences 越权推成学校动作结论。"
+  ],
+  "provinceOverlayTemplate": {
+    "requiredKeys": [
+      "provincePackId",
+      "scope",
+      "routing",
+      "consumptionContract",
+      "provinceMetaRuleDelta",
+      "provincePriorityProfile",
+      "provinceTemplateDelta",
+      "provinceRegressionBundle",
+      "stayAtNationalLayer",
+      "forbiddenProvinceDownscope"
+    ],
+    "designIntent": [
+      "全省共用治理导向",
+      "全省共用动态事实白名单",
+      "全省共用 1530 表达骨架"
+    ],
+    "forbiddenIntents": [
+      "城市专属动作",
+      "区县专属抓手",
+      "学校具体承诺"
+    ]
+  },
+  "cityPackTemplate": {
+    "requiredKeys": [
+      "cityPackId",
+      "scope",
+      "routing",
+      "consumptionContract",
+      "cityMetaRuleDelta",
+      "cityPriorityProfile",
+      "cityTemplateDelta",
+      "cityRegressionBundle",
+      "stayAtProvinceLayer",
+      "forbiddenCityDownscope"
+    ],
+    "designIntent": [
+      "城市共用风险画像",
+      "城市共用通学与假期秩序提醒",
+      "城市共用家校协同提醒"
+    ],
+    "forbiddenIntents": [
+      "区级专项整治默认化",
+      "城市特有 anti_bullying 主规则",
+      "未核验学校动作结论"
+    ]
+  },
+  "districtDeltaTemplate": {
+    "requiredKeys": [
+      "districtDeltaId",
+      "scope",
+      "routing",
+      "consumptionContract",
+      "districtPriorityProfile",
+      "districtTemplateDelta",
+      "stayAtCityLayer",
+      "forbiddenDistrictDownscope",
+      "districtRegressionBundle"
+    ],
+    "designIntent": [
+      "区级接送高峰、路线、地段和节假日秩序补点",
+      "区级表达偏好微调",
+      "在城市层之上的轻量补丁"
+    ],
+    "forbiddenIntents": [
+      "第二套区级主包",
+      "区级特有 anti_bullying 主规则",
+      "把区级应急与交通管理直接写成学校动作结论"
+    ]
+  },
+  "factBundleTemplate": {
+    "province": {
+      "requiredSections": [
+        "provinceDynamicFactWhitelistRefs",
+        "provinceFactBundle"
+      ],
+      "factIntent": [
+        "治理导向",
+        "季节与节假日风险导向",
+        "1530 实践导向"
+      ]
+    },
+    "city": {
+      "requiredSections": [
+        "cityDynamicFactWhitelistRefs",
+        "cityFactBundle"
+      ],
+      "factIntent": [
+        "城市通学秩序",
+        "城市天气与路线安全",
+        "城市家校协同"
+      ]
+    },
+    "district": {
+      "requiredSections": [
+        "districtFactBundle"
+      ],
+      "factIntent": [
+        "区级接送高峰",
+        "局部路线和地段补点",
+        "区级节假日秩序与风险补点"
+      ]
+    }
+  },
+  "regressionTemplate": {
+    "minimumPackKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "minimumAssertions": {
+      "dismissal_1m": [
+        "超短提醒",
+        "城市层信号可见",
+        "区层补点可见"
+      ],
+      "weekly_5m": [
+        "保留 weekly_recap",
+        "保留 next_window_preview",
+        "不长出区级主规则"
+      ],
+      "holiday_30m": [
+        "保留 policyAnchor 或同等结构锚点",
+        "不退化为城市通用稿",
+        "forbiddenInferences 不越权"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "school_safety_tracewatch_post_execution_contract_v1",
+  "updatedAt": "2026-04-07",
+  "hardRules": [
+    "post execution rollup 只整理首轮真实执行后的推进对象与尾项对象，不得自动写入 verified。",
+    "baseline freeze prep 只表示已具备 baseline freeze 准备条件，不替代最终 verified 锁定。",
+    "tail clearance workset 只做剩余 await/continue 对象的收口分流，不得越权改动 TR/runtime 主链。",
+    "任何 rollup 产物都必须保留 Pack 与 TR 边界，School Safety 不得反向定义 Trusted Runtime。"
+  ],
+  "lanePolicy": {
+    "baselineFreezeSourceLane": "advanceNextWave",
+    "awaitDecisionSourceLane": "awaitTracewatchDecision",
+    "continueFreezeSourceLane": "continueFreezeBackfill"
+  }
+}

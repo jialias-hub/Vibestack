@@ -1,0 +1,196 @@
+{
+  "packVersion": "v1",
+  "cityPackRef": "school-safety-shanxi-yuncheng-city-pack-v1",
+  "districtDeltaId": "school-safety-shanxi-yuncheng-yanhu-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "140000",
+    "cityCode": "140800",
+    "districtCode": "140802",
+    "districtName": "盐湖区",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "yc_city_pack",
+      "districtPriorityProfile",
+      "districtFactBundle",
+      "districtTemplateDelta",
+      "districtRegressionBundle"
+    ],
+    "applyRules": {
+      "districtPriorityProfile": "只允许改变盐湖层的区级默认强调顺序、主题排序和候选提示优先级，不得直接生成新区级主规则。",
+      "districtFactBundle": "只允许提供受控区级事实候选与边界，不得替代运城城市层事实或动态事实裁决。",
+      "districtTemplateDelta": "只允许改变区级表达偏好与避免信号，不得改写运城层和山西层的1530结构、anti_bullying主规则或城市层共用导向。",
+      "stayAtCityLayer": "运城市级已冻结的路口秩序、消防食品与家校协同提醒，必须继续留在城市层。",
+      "forbiddenDistrictDownscope": "命中禁止下沉项时，应阻断构建或在验收中直接判失败。"
+    }
+  },
+  "districtPriorityProfile": {
+    "deltaMode": "priority_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "districtCode": "140802"
+    },
+    "mustInheritFromCity": [
+      "yc.city.delta.route_and_crossing_order",
+      "yc.city.delta.fire_food_guardianship",
+      "yc.city.delta.holiday_public_order"
+    ],
+    "forbiddenOverrides": [
+      "不得把盐湖写成运城全市默认差异",
+      "不得把区级校园周边专项治理动作上提为城市通用规则",
+      "不得制造盐湖特有 anti_bullying 主规则"
+    ],
+    "notes": [
+      "盐湖层优先补学校周边接送高峰、广场公园人流秩序和假期公共活动错峰提醒。",
+      "盐湖层不改运城层的主路口秩序、消防食品和家校协同主方向。"
+    ],
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "pickup_peak_order",
+        "school_zone_order",
+        "guardian_following"
+      ],
+      "weekly_5m": [
+        "weekly_recap_preview",
+        "public_square_order",
+        "teacher_guardian_coordination"
+      ],
+      "holiday_30m": [
+        "holiday_public_order",
+        "park_square_crowd_watch",
+        "holiday_guardianship_coordination"
+      ]
+    }
+  },
+  "districtTemplateDelta": {
+    "deltaMode": "expression_only",
+    "inheritFromCityFrames": {
+      "dismissal_1m": "packs/school-safety/knowledge/rule-library/school-safety-shanxi-yuncheng-city-pack-assets-v1-sample.json#cityTemplateDelta.dismissal_1m",
+      "weekly_5m": "packs/school-safety/knowledge/rule-library/school-safety-shanxi-yuncheng-city-pack-assets-v1-sample.json#cityTemplateDelta.weekly_5m",
+      "holiday_30m": "packs/school-safety/knowledge/rule-library/school-safety-shanxi-yuncheng-city-pack-assets-v1-sample.json#cityTemplateDelta.holiday_30m"
+    },
+    "forbiddenTemplateMoves": [
+      "不得借区级模板差异重写运城层路口秩序和家校协同骨架",
+      "不得借区级模板差异新增学校义务或应急动作",
+      "不得把区级活动管理直接写成今天学校必须调整安排"
+    ],
+    "dismissal_1m": {
+      "preferredSignals": [
+        "放学高峰跟紧家长",
+        "校门口和主路口不扎堆",
+        "遇到车多人多听指挥"
+      ],
+      "avoidSignals": [
+        "默认突出沿海台风或大水域游玩风险"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "本周复盘",
+        "下周前瞻",
+        "家校共同留意接送高峰秩序和异常线索",
+        "广场公园和学校周边注意秩序"
+      ],
+      "avoidSignals": [
+        "制造盐湖特有 anti_bullying 主规则"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "假期广场公园错峰出行",
+        "人多车多时不围观不逗留",
+        "家长全程看护"
+      ],
+      "avoidSignals": [
+        "把区级应急响应直接写成学校动作结论"
+      ]
+    }
+  },
+  "stayAtCityLayer": [
+    {
+      "assetKey": "yc.city.delta.route_and_crossing_order",
+      "reason": "校门口和主路口秩序属于运城全市共用差异，不在盐湖层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "yc.city.delta.fire_food_guardianship",
+      "reason": "消防食品与家校协同属于运城市级共用导向，不在盐湖层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    }
+  ],
+  "forbiddenDistrictDownscope": [
+    {
+      "forbiddenKey": "official_meta_rules",
+      "blockMode": "hard_block",
+      "reason": "国家、省、市共用硬规则不得在盐湖层重写或放宽。"
+    },
+    {
+      "forbiddenKey": "platform_guardrails",
+      "blockMode": "hard_block",
+      "reason": "平台护栏不能下沉后被区级改写。"
+    },
+    {
+      "forbiddenKey": "yc.city.delta.route_and_crossing_order",
+      "blockMode": "hard_block",
+      "reason": "路口秩序导向属于运城层共用资产，不得在盐湖层重写为区级主规则。"
+    },
+    {
+      "forbiddenKey": "district_specific_actions_as_city_defaults",
+      "blockMode": "hard_block",
+      "reason": "盐湖区级校园周边专项治理不得写成运城全市默认规则。"
+    },
+    {
+      "forbiddenKey": "unverified_local_contacts_or_actions",
+      "blockMode": "hard_block",
+      "reason": "未核验校内联系人、学校动作结论不得借区级差异资产注入。"
+    }
+  ],
+  "districtRegressionBundle": [
+    {
+      "sampleId": "yh_dismissal_1m_pickup_peak",
+      "packKind": "dismissal_1m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保持超短提醒",
+        "体现放学高峰跟家长、校门口不扎堆和听从现场引导"
+      ]
+    },
+    {
+      "sampleId": "yh_weekly_5m_square_order_and_bullying_watch",
+      "packKind": "weekly_5m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保留复盘加前瞻",
+        "体现家校共同留意异常线索、接送高峰秩序和公共空间秩序"
+      ]
+    },
+    {
+      "sampleId": "yh_holiday_30m_public_order_and_guardianship",
+      "packKind": "holiday_30m",
+      "scene": "anti_drowning",
+      "assertions": [
+        "体现假期广场公园秩序、错峰出行和家长看护",
+        "不得退化成运城城市层通用稿"
+      ]
+    }
+  ]
+}

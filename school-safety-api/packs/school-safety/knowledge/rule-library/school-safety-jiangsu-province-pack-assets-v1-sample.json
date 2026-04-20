@@ -1,0 +1,110 @@
+{
+  "packVersion": "v1",
+  "nationalPackRef": "school-safety-cn-base-pack-v1",
+  "provincePackId": "school-safety-jiangsu-province-overlay-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "320000",
+    "provinceName": "江苏省",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "cn_base_pack",
+      "provincePriorityProfile",
+      "provinceFactBundle",
+      "provinceTemplateDelta",
+      "provinceRegressionBundle"
+    ],
+    "applyRules": {
+      "provincePriorityProfile": "只允许调整江苏省层的默认强调顺序和节前检查导向，不得直接生产学校动作结论。",
+      "provinceFactBundle": "只允许提供江苏层治理依据与表达候选，不得越权替代动态事实裁决。",
+      "provinceTemplateDelta": "只允许补江苏层的节前安全检查、交通秩序和场所隐患表达偏好，不得改写全国1530结构。",
+      "stayAtNationalLayer": "国家硬规则、平台护栏与通用动态事实白名单继续留在全国层。",
+      "forbiddenProvinceDownscope": "命中禁止下沉项时，应阻断构建或在验收中直接判失败。"
+    }
+  },
+  "provincePriorityProfile": {
+    "deltaMode": "priority_only",
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "school_route_order",
+        "guardian_following",
+        "traffic_watch"
+      ],
+      "weekly_5m": [
+        "weekly_recap_preview",
+        "site_hazard_watch",
+        "teacher_guardian_coordination"
+      ],
+      "holiday_30m": [
+        "policy_anchor",
+        "holiday_guardianship_coordination",
+        "traffic_and_food_safety"
+      ]
+    },
+    "notes": [
+      "江苏层优先强调节前校园安全检查、重点场所隐患排查和交通、食品协同提醒。"
+    ]
+  },
+  "provinceTemplateDelta": {
+    "deltaMode": "expression_only",
+    "dismissal_1m": {
+      "preferredSignals": [
+        "放学按路线走",
+        "路口不追跑",
+        "跟好家长"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "本周复盘",
+        "下周前瞻",
+        "留意场所隐患、交通和情绪异常线索"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "节前专题安全教育",
+        "家长持续做好看护",
+        "交通、食品和场所安全一起提醒"
+      ]
+    }
+  },
+  "provinceRegressionBundle": {
+    "bundleId": "regression-jiangsu-province-minimal-v1",
+    "status": "planned",
+    "notes": [
+      "本轮只冻结江苏省级最小共用资产。"
+    ]
+  },
+  "stayAtNationalLayer": [
+    {
+      "assetKey": "cn.official_meta_rules.school_safety",
+      "reason": "国家硬规则继续留在全国层。"
+    }
+  ],
+  "forbiddenProvinceDownscope": [
+    {
+      "forbiddenKey": "city_specific_actions",
+      "blockMode": "hard_block",
+      "reason": "苏州或其他城市专属动作不得提前写入江苏省级层。"
+    },
+    {
+      "forbiddenKey": "district_specific_actions",
+      "blockMode": "hard_block",
+      "reason": "区县层差异不得提前写入江苏省级层。"
+    }
+  ]
+}

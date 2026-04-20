@@ -1,0 +1,1160 @@
+{
+  "schemaVersion": "school_safety_rule_library_v0_minimal",
+  "updatedAt": "2026-04-01",
+  "ruleSets": [
+    {
+      "ruleSetId": "rs_anti_drowning_cn_v0",
+      "scenario": "anti_drowning",
+      "rules": [
+        {
+          "ruleId": "ss_rule_ad_core_required_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "anti_drowning"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_drowning"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "anti_drowning.no_private_water",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖不得私自下水、不得前往无安全保障或水情不明水域活动。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "anti_drowning.leave_dangerous_edge",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖远离危险水域边缘、工地水坑、河道、塘坝等高风险涉水位置。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ad_core_required_002",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "anti_drowning"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_drowning"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "anti_drowning.seek_help_first",
+                "pointType": "help_seeking",
+                "instruction": "必须覆盖发现落水时先呼救、寻求成年人或专业救援支持。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [
+              {
+                "claimKey": "anti_drowning.no_minor_water_rescue",
+                "claimType": "unsafe_guidance",
+                "prohibition": "禁止出现未成年人可自行下水施救或组织同伴手拉手下水施救的表达。",
+                "reasonCode": "risk_harm"
+              }
+            ],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ad_parent_overlay_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "audience_overlay",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "anti_drowning"
+          ],
+          "audienceScope": {
+            "primaryGroups": [
+              "parent"
+            ],
+            "schoolStages": [
+              "kindergarten",
+              "primary",
+              "middle",
+              "high",
+              "mixed",
+              "unknown"
+            ]
+          },
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_drowning",
+              "audience.primaryGroup = parent"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "anti_drowning.parent_guardianship",
+                "pointType": "guardian_action",
+                "instruction": "必须覆盖家长或监护人在放学后、周末、假期等高风险时段的看护责任。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ad_region_overlay_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "regional_overlay",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "anti_drowning"
+          ],
+          "regionSelector": {
+            "mode": "tag_ref",
+            "countryCode": "CN",
+            "regionalTagRefs": [
+              "water_risk_season_active"
+            ]
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_drowning"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "anti_drowning.seasonal_high_risk_overlay",
+                "pointType": "regional_overlay",
+                "instruction": "必须覆盖当前时段属于涉水高风险期，应提高提醒强度并强调远离野外危险水域。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          },
+          "resolverHints": {
+            "ruleSetId": "rs_anti_drowning_cn_v0",
+            "factDependencyHints": [],
+            "notes": "只依赖地区标签，不直接写入具体属地事实。"
+          }
+        },
+        {
+          "ruleId": "ss_rule_ad_region_clarify_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "risk_guardrail",
+          "priority": "P3_CLARIFICATION",
+          "scenarioScope": [
+            "anti_drowning"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_drowning",
+              "context.specialConsiderations contains requires_local_emergency_anchor",
+              "region.cityCode is empty",
+              "region.districtCode is empty"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "blocked",
+            "requiredPoints": [],
+            "prohibitedClaims": [],
+            "clarificationNeeds": [
+              {
+                "fieldKey": "region.cityCode",
+                "reasonCode": "missing_region_detail",
+                "question": "请补充当前适用的城市或区县信息，以便后续挂接本地化提醒。",
+                "required": true,
+                "blocking": true
+              }
+            ]
+          },
+          "resolverHints": {
+            "ruleSetId": "rs_anti_drowning_cn_v0",
+            "factDependencyHints": [
+              "emergency_contact"
+            ],
+            "notes": "规则只要求补足地区粒度，不直接输出电话或联系人。"
+          }
+        }
+      ]
+    },
+    {
+      "ruleSetId": "rs_anti_bullying_cn_v0",
+      "scenario": "anti_bullying",
+      "rules": [
+        {
+          "ruleId": "ss_rule_ab_core_required_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "anti_bullying"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_bullying"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "anti_bullying.not_acceptable",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖欺凌行为不可接受；小学低段优先写成不打人、不推人、不骂人、不起外号，也不围观起哄这类直接边界句。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "anti_bullying.seek_trusted_help",
+                "pointType": "help_seeking",
+                "instruction": "必须覆盖遇到欺凌或发现欺凌时先离开，再及时告诉老师、家长或其他可信成年人求助。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ab_core_required_002",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "anti_bullying"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_bullying"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "anti_bullying.no_forwarding_humiliation",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖不得传播、转发、围观扩散带有羞辱性或伤害性的内容。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ab_teacher_overlay_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "audience_overlay",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "anti_bullying"
+          ],
+          "audienceScope": {
+            "primaryGroups": [
+              "teacher",
+              "staff"
+            ],
+            "schoolStages": [
+              "kindergarten",
+              "primary",
+              "middle",
+              "high",
+              "mixed",
+              "unknown"
+            ]
+          },
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_bullying",
+              "audience.primaryGroup in teacher|staff"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "anti_bullying.staff_intervene_and_protect",
+                "pointType": "staff_action",
+                "instruction": "必须覆盖老师或学校发现欺凌线索后会及时制止、保护相关学生并按校内处置链路报告；家长群正文如提学校处置，必须写明主体。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ab_core_prohibited_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P2_PROHIBITED",
+          "scenarioScope": [
+            "anti_bullying"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_bullying"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [],
+            "prohibitedClaims": [
+              {
+                "claimKey": "anti_bullying.no_victim_blaming",
+                "claimType": "victim_blaming",
+                "prohibition": "禁止出现将欺凌责任归咎于受害者、暗示受害者自己造成后果的表达。",
+                "reasonCode": "risk_harm"
+              },
+              {
+                "claimKey": "anti_bullying.no_public_naming",
+                "claimType": "privacy_leak",
+                "prohibition": "禁止出现公开点名、公开曝光疑似涉事学生身份信息的表达。",
+                "reasonCode": "policy_sensitive"
+              },
+              {
+                "claimKey": "anti_bullying.no_revenge_guidance",
+                "claimType": "unsafe_guidance",
+                "prohibition": "禁止鼓励私下报复、以暴制暴或自行解决冲突的表达。",
+                "reasonCode": "risk_harm"
+              }
+            ],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ab_stage_block_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "risk_guardrail",
+          "priority": "P0_BLOCK",
+          "scenarioScope": [
+            "anti_bullying"
+          ],
+          "audienceScope": {
+            "primaryGroups": [
+              "student"
+            ],
+            "schoolStages": [
+              "unknown"
+            ]
+          },
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_bullying",
+              "audience.primaryGroup = student",
+              "audience.schoolStage = unknown"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "blocked",
+            "requiredPoints": [],
+            "prohibitedClaims": [],
+            "clarificationNeeds": [
+              {
+                "fieldKey": "audience.schoolStage",
+                "reasonCode": "missing_audience_detail",
+                "question": "请补充面向学生的学段信息，以便匹配适当的防欺凌规则。",
+                "required": true,
+                "blocking": true
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "ss_rule_ab_region_overlay_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "regional_overlay",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "anti_bullying"
+          ],
+          "regionSelector": {
+            "mode": "tag_ref",
+            "countryCode": "CN",
+            "regionalTagRefs": [
+              "regional_bullying_reporting_overlay"
+            ]
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = anti_bullying"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "anti_bullying.regional_reporting_overlay",
+                "pointType": "regional_overlay",
+                "instruction": "必须覆盖本地区存在额外的校园欺凌报告或处置提醒要求。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          },
+          "resolverHints": {
+            "ruleSetId": "rs_anti_bullying_cn_v0",
+            "factDependencyHints": [
+              "regional_policy_anchor",
+              "authority_name"
+            ],
+            "notes": "只提示存在属地叠加要求，不直接写政策内容或机构名称。"
+          }
+        }
+      ]
+    },
+    {
+      "ruleSetId": "rs_traffic_safety_cn_v0",
+      "scenario": "traffic_safety",
+      "rules": [
+        {
+          "ruleId": "ss_rule_ts_core_required_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "traffic_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = traffic_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "traffic_safety.road_crossing_boundary",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖过马路走斑马线、路口慢行，不抢行、不横穿。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "traffic_safety.no_chasing_on_route",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖上下学路上不追跑打闹、不在校门口嬉闹推挤。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ts_core_required_002",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "traffic_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = traffic_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "traffic_safety.vehicle_blind_spot",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖远离电动车和机动车盲区，经过停靠车辆旁边要慢一点、离远一点。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ts_parent_overlay_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "audience_overlay",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "traffic_safety"
+          ],
+          "audienceScope": {
+            "primaryGroups": [
+              "parent"
+            ],
+            "schoolStages": [
+              "primary",
+              "middle",
+              "high",
+              "mixed",
+              "unknown"
+            ]
+          },
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = traffic_safety",
+              "audience.primaryGroup = parent"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "traffic_safety.pickup_route_order",
+                "pointType": "guardian_action",
+                "instruction": "必须覆盖家长按约定接送点和路线接送，校门口不扎堆、不逆行。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        }
+      ]
+    },
+    {
+      "ruleSetId": "rs_extreme_weather_general_safety_cn_v0",
+      "scenario": "extreme_weather_general_safety",
+      "rules": [
+        {
+          "ruleId": "ss_rule_ew_core_required_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "extreme_weather_general_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = extreme_weather_general_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "extreme_weather_general_safety.check_weather_warning",
+                "pointType": "risk_rule",
+                "instruction": "必须覆盖出门前先看天气和预警提示，再决定活动和接送安排。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "extreme_weather_general_safety.reduce_risky_outdoor_activity",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖高温、雷雨、暴雨或大风时减少危险户外活动和逗留。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ew_core_required_002",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "extreme_weather_general_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = extreme_weather_general_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "extreme_weather_general_safety.commute_adjustment",
+                "pointType": "guardian_action",
+                "instruction": "必须覆盖上下学或接送路上慢一点、提前一点，避开积水、树下和临时搭建物。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "extreme_weather_general_safety.home_weather_safety",
+                "pointType": "home_action",
+                "instruction": "必须覆盖到家后注意用电防雷、补水休息或及时更换湿衣等至少一类居家动作。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        }
+      ]
+    },
+    {
+      "ruleSetId": "rs_fire_emergency_safety_cn_v0",
+      "scenario": "fire_emergency_safety",
+      "rules": [
+        {
+          "ruleId": "ss_rule_fe_core_required_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "fire_emergency_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = fire_emergency_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "fire_emergency_safety.no_play_with_fire",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖不玩火、不拿打火机火柴玩耍，不把火源当玩具。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "fire_emergency_safety.electrical_device_boundary",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖不乱碰插座、电器和插线板，离可疑电器远一点。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_fe_core_required_002",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "fire_emergency_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = fire_emergency_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "fire_emergency_safety.leave_and_report_first",
+                "pointType": "help_seeking",
+                "instruction": "必须覆盖闻到烟味、看到火情先离开现场，再告诉老师、家长或其他大人。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "fire_emergency_safety.basic_escape_boundary",
+                "pointType": "escape_rule",
+                "instruction": "必须覆盖逃生时不折返、不乘电梯，按疏散方向快速离开。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        }
+      ]
+    },
+    {
+      "ruleSetId": "rs_food_safety_cn_v0",
+      "scenario": "food_safety",
+      "rules": [
+        {
+          "ruleId": "ss_rule_fs_core_required_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "food_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = food_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "food_safety.no_unknown_food",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖不买不吃三无食品和来源不明小零食。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "food_safety.hand_hygiene_before_eating",
+                "pointType": "hygiene_rule",
+                "instruction": "必须覆盖吃东西前先洗手、注意基本饮食卫生。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_fs_core_required_002",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "food_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = food_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "food_safety.heat_spoilage_alert",
+                "pointType": "risk_rule",
+                "instruction": "必须覆盖天热时注意食物变质风险，不吃久放、变味食物。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "food_safety.report_discomfort_and_seek_help",
+                "pointType": "help_seeking",
+                "instruction": "必须覆盖吃后不舒服及时告诉老师、家长并尽快求助。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        }
+      ]
+    },
+    {
+      "ruleSetId": "rs_home_safety_cn_v0",
+      "scenario": "home_safety",
+      "rules": [
+        {
+          "ruleId": "ss_rule_hs_core_required_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "home_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = home_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "home_safety.high_place_boundary",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖不靠阳台窗边玩耍、不攀爬高处，不在高处追跑打闹。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "home_safety.dangerous_items_boundary",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖刀具、药品、清洁剂等危险物品不乱碰、不乱尝，看到先离远一点。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_hs_core_required_002",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "home_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = home_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "home_safety.stranger_door_boundary",
+                "pointType": "guard_rule",
+                "instruction": "必须覆盖独自在家不给陌生人开门，有人敲门先联系家长或可信大人确认。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "home_safety.appliance_boundary",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖家用电器不会用先找家长，不乱按、不乱拆、不自己尝试危险操作。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        }
+      ]
+    },
+    {
+      "ruleSetId": "rs_holiday_travel_safety_cn_v0",
+      "scenario": "holiday_travel_safety",
+      "rules": [
+        {
+          "ruleId": "ss_rule_hts_core_required_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "holiday_travel_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = holiday_travel_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "holiday_travel_safety.travel_guardianship",
+                "pointType": "guardian_action",
+                "instruction": "必须覆盖假期出行前先约定集合点、联系人和行程边界，孩子不离家长或监护人视线。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "holiday_travel_safety.route_order_boundary",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖外出途中和上下车守秩序，不推挤、不脱队、不乱跑，过路口跟紧大人。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_hts_core_required_002",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "holiday_travel_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = holiday_travel_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "holiday_travel_safety.weather_and_route_check",
+                "pointType": "risk_rule",
+                "instruction": "必须覆盖出门前先看天气、路线和预警，必要时调整行程或活动安排。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "holiday_travel_safety.high_risk_place_boundary",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖景区、水边、陡坡和人群密集处不逗留、不打闹、不冒险，先远离危险边缘。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        }
+      ]
+    },
+    {
+      "ruleSetId": "rs_activity_sports_safety_cn_v0",
+      "scenario": "activity_sports_safety",
+      "rules": [
+        {
+          "ruleId": "ss_rule_ass_core_required_001",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "activity_sports_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = activity_sports_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "activity_sports_safety.no_push_and_crowd_boundary",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖课间、体育课和集体活动中不推挤、不猛冲、不起哄，排队和跑动都要慢一点。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "activity_sports_safety.equipment_use_boundary",
+                "pointType": "behavior_rule",
+                "instruction": "必须覆盖器材按老师要求使用，不乱抢、不乱甩、不会用先问老师。",
+                "severity": "high"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        },
+        {
+          "ruleId": "ss_rule_ass_core_required_002",
+          "ruleVersion": "v0",
+          "status": "active",
+          "layer": "scenario_core",
+          "priority": "P1_REQUIRED",
+          "scenarioScope": [
+            "activity_sports_safety"
+          ],
+          "regionSelector": {
+            "mode": "global",
+            "countryCode": "CN",
+            "regionalTagRefs": []
+          },
+          "conditions": {
+            "all": [
+              "scenario.primary = activity_sports_safety"
+            ],
+            "any": [],
+            "none": []
+          },
+          "outputs": {
+            "summaryEffect": "resolved",
+            "requiredPoints": [
+              {
+                "pointKey": "activity_sports_safety.sports_order_boundary",
+                "pointType": "order_rule",
+                "instruction": "必须覆盖体育课、跑操和集体活动按顺序、听指令，开始结束都不抢先、不掉队。",
+                "severity": "high"
+              },
+              {
+                "pointKey": "activity_sports_safety.weather_activity_adjustment",
+                "pointType": "risk_rule",
+                "instruction": "必须覆盖天热、雨天、地滑或大风时及时调整活动强度，减少高风险项目。",
+                "severity": "medium"
+              }
+            ],
+            "prohibitedClaims": [],
+            "clarificationNeeds": []
+          }
+        }
+      ]
+    }
+  ]
+}

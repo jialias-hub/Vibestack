@@ -1,0 +1,360 @@
+{
+  "schemaVersion": "school_safety_wz_lucheng_district_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-04",
+  "districtDeltaRef": "school-safety-wz-lucheng-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330300",
+    "districtCode": "330302",
+    "districtName": "鹿城区",
+    "schoolStage": "primary"
+  },
+  "notes": [
+    "本样例只收温州鹿城区复制验证所需的最小区级差异事实，不是鹿城完整事实库。",
+    "本样例继续复用温州城市层，不改 TR，不补鹿城特有动态推断。"
+  ],
+  "ampereWiringContract": {
+    "loadOrderPosition": 4,
+    "consumeAs": "bounded_district_fact_bundle",
+    "mustLoadAfter": [
+      "cityPriorityProfile",
+      "cityFactBundle",
+      "cityTemplateDelta",
+      "districtPriorityProfile"
+    ],
+    "mustLoadBefore": [
+      "districtTemplateDelta"
+    ],
+    "hardRules": [
+      "expressionCandidateSignals 只做区级表达候选，不得直接下推成学校动作结论。",
+      "helperOnlySignals 只允许进入排序、偏好或 trace，不直接进入成稿。",
+      "命中 forbiddenInferences 时必须阻断越权推断。"
+    ]
+  },
+  "districtFactBundle": [
+    {
+      "factId": "lc.qingming_fire_and_sweeping_order.2025",
+      "factGroup": "district_qingming_fire_sweeping_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "source": {
+        "publisher": "温州市鹿城区综合行政执法局",
+        "title": "执法蓝全力守护，让清明更“清明”",
+        "url": "https://wzzhzfj.wenzhou.gov.cn/art/2025/4/7/art_1218824_59021023.html",
+        "publishedAt": "2025-04-07"
+      },
+      "supports": [
+        "civilized_sweeping_order",
+        "mountain_park_fire_prevention",
+        "holiday_crowd_order",
+        "sweeping_route_safety"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "dismissal_1m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "guardian_following",
+            "qingming_fire_and_order",
+            "holiday_transport_control"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "dismissal_1m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "清明祭扫注意火源",
+            "山体公园附近不动明火",
+            "文明祭扫、错峰出行、服从现场引导"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "wz.city.delta.typhoon_rainfall_linkage",
+          "unverified_local_contacts_or_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "预案体系和现场值守排班",
+          "重点点位和巡查细节",
+          "联合执法执行方式"
+        ],
+        "expressionCandidateSignals": [
+          "清明祭扫注意火源",
+          "山体公园附近不动明火",
+          "文明祭扫、错峰出行"
+        ],
+        "helperOnlySignals": [
+          "清明高峰",
+          "重点山体公园",
+          "应急值守和秩序保障安排"
+        ],
+        "forbiddenInferences": [
+          "鹿城全域禁火",
+          "学校已统一停课",
+          "区级已启动全员专项行动",
+          "学校已统一组织祭扫"
+        ]
+      }
+    },
+    {
+      "factId": "lc.typhoon_rainfall_and_urban_resilience.2025",
+      "factGroup": "district_typhoon_rainfall_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "lastVerifiedAt": "2026-04-04",
+      "sourceRefs": [
+        {
+          "publisher": "温州市人民政府",
+          "title": "温州市防汛防台抗旱应急预案",
+          "url": "https://www.wenzhou.gov.cn/art/2025/5/23/art_1229778070_59266282.html",
+          "publishedAt": "2025-05-23"
+        },
+        {
+          "publisher": "温州市防汛防台抗旱指挥部",
+          "title": "2025年温州市“县领导包乡”包保责任人通知",
+          "url": "https://yjglj.wenzhou.gov.cn/art/2025/4/9/art_1229252445_4286244.html",
+          "publishedAt": "2025-04-09"
+        },
+        {
+          "publisher": "温州市人民政府",
+          "title": "温州启动防汛IV级应急响应",
+          "url": "https://www.wenzhou.gov.cn/art/2025/6/15/art_1217357_59266834.html",
+          "publishedAt": "2025-06-15"
+        }
+      ],
+      "supports": [
+        "coastal_typhoon_coordination",
+        "rainy_route_alert",
+        "urban_lowlying_area_alert",
+        "holiday_travel_prevention"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "pickup_peak_order",
+            "holiday_transport_control",
+            "teacher_guardian_coordination"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "风雨天气及时调整路线",
+            "上下学关注积水和边坡",
+            "台风暴雨减少不必要外出"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "wz.city.delta.typhoon_rainfall_linkage",
+          "district_specific_traffic_orders_as_city_defaults"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "包保责任人名单",
+          "联动机制和演练流程",
+          "基层应急处置细节"
+        ],
+        "expressionCandidateSignals": [
+          "风雨天气及时调整路线",
+          "上下学关注积水和边坡",
+          "台风暴雨减少不必要外出"
+        ],
+        "helperOnlySignals": [
+          "后续汛期",
+          "城区应急联动",
+          "低洼和边坡风险路段"
+        ],
+        "forbiddenInferences": [
+          "全区停课",
+          "学校统一转移",
+          "已发布具体红色预警",
+          "学校必须启动专项安置"
+        ]
+      }
+    },
+    {
+      "factId": "lc.school_route_and_transport_order.2025",
+      "factGroup": "district_school_route_order_basis",
+      "factType": "temporary_notice",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "source": {
+        "publisher": "鹿城区人民政府",
+        "title": "鹿城区除夕夜部分道路采取临时交通管理措施政策解读",
+        "url": "https://www.lucheng.gov.cn/art/2025/1/26/art_1229443020_2037708.html",
+        "publishedAt": "2025-01-26"
+      },
+      "supports": [
+        "route_order",
+        "road_crossing_order",
+        "dismissal_route_alert",
+        "holiday_transport_order"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "old_town_route_order",
+            "school_pickup_and_dropoff_order",
+            "holiday_transport_control"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "放学路上跟紧家长",
+            "路口听指挥",
+            "高峰时段合理绕行"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_traffic_orders_as_city_defaults"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "具体管制路段",
+          "具体管制时段",
+          "警力部署和绕行细节"
+        ],
+        "expressionCandidateSignals": [
+          "放学路上跟紧家长",
+          "路口听指挥",
+          "高峰时段合理绕行"
+        ],
+        "helperOnlySignals": [
+          "重点区域车流高峰",
+          "临时交通管理",
+          "商圈和老城路网通行压力"
+        ],
+        "forbiddenInferences": [
+          "默认写成学校护学岗",
+          "全城道路统一管制",
+          "学校统一接送安排"
+        ]
+      }
+    },
+    {
+      "factId": "lc.education_management_subjects.2025",
+      "factGroup": "district_education_management_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "sourceRefs": [
+        {
+          "publisher": "鹿城区人民政府",
+          "title": "鹿城教育概况",
+          "url": "https://www.lucheng.gov.cn/art/2024/10/25/art_1229609431_59078594.html",
+          "publishedAt": "2024-10-25"
+        },
+        {
+          "publisher": "鹿城区人民政府",
+          "title": "鹿城区2025年上半年教师资格认定工作的通知",
+          "url": "https://www.lucheng.gov.cn/art/2025/4/11/art_1229609437_59082245.html",
+          "publishedAt": "2025-04-11"
+        },
+        {
+          "publisher": "鹿城区人民政府",
+          "title": "2025年温州市鹿城区公开选聘优秀教育人才公告",
+          "url": "https://www.lucheng.gov.cn/art/2025/4/11/art_1229609437_59082248.html",
+          "publishedAt": "2025-04-11"
+        },
+        {
+          "publisher": "鹿城区人民政府",
+          "title": "2025年鹿城区小学招生工作实施办法",
+          "url": "https://www.lucheng.gov.cn/art/2025/6/3/art_1229609436_59083193.html",
+          "publishedAt": "2025-06-03"
+        }
+      ],
+      "supports": [
+        "district_school_stage_management",
+        "teacher_guardian_coordination",
+        "school_expression_boundary",
+        "education_admin_subjects"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "teacher_guardian_coordination",
+            "holiday_guardianship_coordination"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "老师家长共同关注孩子状态",
+            "小学阶段表达更简洁",
+            "家校共管"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "unverified_local_contacts_or_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "教师资格认定范围",
+          "招录与公示流程",
+          "教育概况统计和学位细节"
+        ],
+        "expressionCandidateSignals": [
+          "老师家长共同关注孩子状态",
+          "小学阶段表达更简洁",
+          "家校共管"
+        ],
+        "helperOnlySignals": [
+          "区教育局负责小学与学前相关管理",
+          "教育治理主体边界",
+          "招生和资格认定信息"
+        ],
+        "forbiddenInferences": [
+          "推出全区统一班主任职责",
+          "把招聘认定文件写成安全提醒结论",
+          "擅自补学校联系人"
+        ]
+      }
+    }
+  ]
+}

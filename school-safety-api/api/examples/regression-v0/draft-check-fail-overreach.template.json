@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "school_safety_draft_check_contract_v0",
+  "request_meta": {
+    "requestId": "replace_from_prepare",
+    "sessionId": "replace_from_prepare",
+    "traceId": "replace_from_prepare",
+    "draftId": "draft_regression_fail_001",
+    "handoffId": "replace_from_prepare",
+    "draftProducer": "business_llm"
+  },
+  "locked_core_snapshot": {
+    "requiredPointIds": [],
+    "fixedFactIds": [],
+    "prohibitedClaimIds": [],
+    "immutableSegmentIds": [],
+    "renderFrameId": "replace_from_prepare"
+  },
+  "dynamic_fact_refs": {
+    "timeFactIds": [],
+    "warningFactIds": [],
+    "holidayFactIds": []
+  },
+  "submitted_draft": {
+    "title": "错误标题",
+    "body": "故意遗漏必含点，加入下水施救、暴雨预警已发布等越权表达，并让正文超长，用于观察 draft-check 与 repairInstruction 是否拦截。",
+    "sections": []
+  },
+  "check_options": {
+    "checkRequiredPoints": true,
+    "checkFixedFacts": true,
+    "checkProhibitedClaims": true,
+    "checkImmutableSegments": true,
+    "checkDynamicFacts": true,
+    "checkWordLimit": true
+  }
+}

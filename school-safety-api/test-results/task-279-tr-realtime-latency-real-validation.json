@@ -1,0 +1,3012 @@
+{
+  "taskId": "task_279",
+  "generatedAt": "2026-04-15T10:08:33.275Z",
+  "environment": {
+    "llmConfigured": true,
+    "modelProvider": "openai-compatible",
+    "modelName": "ep-20260415000632-9vwdr",
+    "apiUrl": "configured",
+    "apiKeyRedacted": "3817***02ea"
+  },
+  "minimalProbe": {
+    "providerInvoked": true,
+    "transportInvoked": true,
+    "isConfigured": true,
+    "skipReason": null,
+    "httpStatus": 200,
+    "providerElapsedMs": 2552,
+    "contentLength": 40,
+    "model": "ep-20260415000632-9vwdr",
+    "rawFailureClass": null,
+    "mappedFailureClass": null,
+    "errorName": null,
+    "errorMessage": null,
+    "responseStructureSummary": {
+      "provider": "openai-compatible",
+      "topLevelKeys": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "service_tier",
+        "object",
+        "usage"
+      ],
+      "outputCount": 0,
+      "outputTypes": [],
+      "outputContentTypes": [],
+      "choicesCount": 1,
+      "hasOutputText": false,
+      "messageContentKind": "nullish",
+      "choiceMessageContentKind": "string",
+      "responseStatus": null,
+      "incompleteReason": null
+    }
+  },
+  "healthProbe": {
+    "checkedAt": "2026-04-15T10:02:25.507Z",
+    "status": "ok",
+    "region": {
+      "countryCode": "CN",
+      "provinceCode": "330000",
+      "cityCode": "330100",
+      "districtCode": "330110"
+    },
+    "config": {
+      "providerConfigured": true,
+      "providerId": "open_meteo",
+      "authEnvNames": [],
+      "authConfigured": true,
+      "authRequired": false,
+      "apiHostConfigured": false,
+      "geoApiHostConfigured": false,
+      "timeoutMs": 5000,
+      "primaryProviderId": "open_meteo",
+      "secondaryProviderId": "legacy_structured_weather_provider",
+      "secondaryEnabled": false
+    },
+    "geo": {
+      "sourceMode": "api_primary",
+      "sourceState": "verified",
+      "reasonCode": "geo_lookup_success",
+      "providerAudit": {
+        "providerId": "open_meteo",
+        "providerRole": "primary_api",
+        "endpointType": "geo_lookup",
+        "authType": "none",
+        "configState": "ready",
+        "locationState": "resolved",
+        "resolvedRegionCode": "330110",
+        "resolvedLocationId": "330110",
+        "resolvedLocationLabel": "杭州市余杭区",
+        "locationResolution": "district_binding",
+        "locationParamSummary": {
+          "locationId": "330110",
+          "regionCode": "330110",
+          "locationResolution": "district_binding",
+          "latitude": 30.2739,
+          "longitude": 120.2992
+        },
+        "timeoutMs": 5000,
+        "requestAttempted": false,
+        "endpointConfigured": true,
+        "geoStatus": "bound_coordinates_used",
+        "geoReasonCode": "bound_coordinates_used",
+        "geoProviderRole": "primary_api"
+      },
+      "value": {
+        "regionCode": "330110",
+        "locationResolution": "district_binding",
+        "locationCode": "330110",
+        "label": "杭州市余杭区",
+        "regionLabel": "余杭区",
+        "cityLabel": "杭州市",
+        "provinceLabel": "浙江省",
+        "countryLabel": "中国",
+        "latitude": 30.2739,
+        "longitude": 120.2992,
+        "geoLookup": {
+          "locationQuery": "余杭",
+          "number": 1,
+          "lang": "zh"
+        }
+      }
+    },
+    "weatherNow": {
+      "sourceMode": "api_primary",
+      "sourceState": "verified",
+      "reasonCode": "matched_structured_weather_now",
+      "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=30.2739&longitude=120.2992&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&hourly=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&forecast_days=1&timezone=Asia%2FShanghai",
+      "providerAudit": {
+        "providerId": "open_meteo",
+        "providerRole": "primary_api",
+        "endpointType": "weather_now",
+        "endpointPath": "/v1/forecast",
+        "authType": "none",
+        "configState": "ready",
+        "locationState": "resolved",
+        "resolvedRegionCode": "330110",
+        "resolvedLocationId": "330110",
+        "resolvedLocationLabel": "杭州市余杭区",
+        "locationResolution": "district_binding",
+        "locationParamSummary": {
+          "locationId": "330110",
+          "regionCode": "330110",
+          "locationResolution": "district_binding",
+          "latitude": 30.2739,
+          "longitude": 120.2992
+        },
+        "timeoutMs": 5000,
+        "requestAttempted": true,
+        "httpStatus": 200,
+        "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=30.2739&longitude=120.2992&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&hourly=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&forecast_days=1&timezone=Asia%2FShanghai",
+        "endpointConfigured": true,
+        "geoStatus": "bound_coordinates_used",
+        "geoReasonCode": "bound_coordinates_used",
+        "geoResolution": "district_binding",
+        "geoProviderRole": "primary_api"
+      },
+      "value": {
+        "label": "余杭区当前天气",
+        "condition": "阴",
+        "temperatureHigh": 19.6,
+        "humidityAverage": 75,
+        "wind": "102度风，风速约7公里/小时",
+        "phenomena": [
+          "阴"
+        ],
+        "shortText": "当前阴，气温约19.6度，相对湿度约75%，102度风，风速约7公里/小时",
+        "regionScope": "余杭区",
+        "hourlyPreview": [
+          {
+            "time": "2026-04-15T00:00",
+            "temperature": 16.8,
+            "condition": "阵雨"
+          },
+          {
+            "time": "2026-04-15T01:00",
+            "temperature": 16.8,
+            "condition": "阴"
+          },
+          {
+            "time": "2026-04-15T02:00",
+            "temperature": 16.5,
+            "condition": "阴"
+          }
+        ],
+        "sourceProvider": "open_meteo"
+      }
+    },
+    "hourly": {
+      "available": true,
+      "sampleCount": 3,
+      "firstSample": {
+        "time": "2026-04-15T00:00",
+        "temperature": 16.8,
+        "condition": "阵雨"
+      }
+    },
+    "warningStatus": {
+      "sourceMode": "unavailable",
+      "sourceState": "unavailable",
+      "reasonCode": "endpoint_unavailable",
+      "failureCategory": "config_missing",
+      "providerAudit": {
+        "providerId": "open_meteo",
+        "providerRole": "primary_api",
+        "endpointType": "warning_status",
+        "authType": "none",
+        "configState": "endpoint_unavailable",
+        "locationState": "resolved",
+        "resolvedRegionCode": "330110",
+        "resolvedLocationId": "330110",
+        "resolvedLocationLabel": "杭州市余杭区",
+        "locationResolution": "district_binding",
+        "locationParamSummary": {
+          "locationId": "330110",
+          "regionCode": "330110",
+          "locationResolution": "district_binding",
+          "latitude": 30.2739,
+          "longitude": 120.2992
+        },
+        "timeoutMs": 5000,
+        "requestAttempted": false,
+        "failureCategory": "config_missing",
+        "errorCategory": "config_missing",
+        "endpointConfigured": false
+      }
+    }
+  },
+  "baseline": {
+    "referenceTaskId": "task_277",
+    "path": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test-results/task-277-locality-baseline-real-validation.json",
+    "note": "task_277 未直接记录前端总耗时，本轮对比使用其 first_draft.elapsedMs + repair.elapsedMs 作为推定基线。"
+  },
+  "samples": [
+    {
+      "sampleId": "T279_A_1m_3themes_hz_g2_generic",
+      "baselineSampleId": "T277_A_1m_3themes_hz_g2_generic",
+      "description": "1m / 3主题 / 杭州 / 小学二年级 / 家长群弱泛请求",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月15日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "学生校内外家长群提醒",
+        "appellation": "家长们",
+        "tagCount": 3,
+        "contentLenth": 200
+      },
+      "recommendedTheme": "traffic_safety",
+      "themeRecommendationPlan": {
+        "themes": [
+          "traffic_safety",
+          "fire_emergency_safety",
+          "home_safety"
+        ],
+        "desiredThemeCount": 3
+      },
+      "generationPlan": {
+        "schemaVersion": "school_safety_generation_plan_v1",
+        "packKind": "dismissal_1m",
+        "requestedThemeCount": 3,
+        "defaultThemeCount": 3,
+        "extraThemeCount": 0,
+        "defaultContentLength": 200,
+        "providedContentLength": 200,
+        "derivedMinimumContentLength": 200,
+        "effectiveContentLength": 200,
+        "contentLengthStepPerExtraTheme": 100,
+        "perThemeContentLength": 52,
+        "displayMode": "compact_sequence",
+        "minSentencesPerTheme": 1,
+        "maxSentencesPerTheme": 1,
+        "endingSummarySentenceCount": 1,
+        "evidenceTerms": [
+          "pack_kind:dismissal_1m",
+          "requested_theme_count:3",
+          "effective_content_length:200"
+        ]
+      },
+      "first_draft": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 9003,
+        "frontendElapsedMs": 21012,
+        "stagedExecutionUsed": false,
+        "stageCount": 1,
+        "stageSummaries": [
+          {
+            "stageId": "compose_direct",
+            "mode": "short_direct",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 9003,
+            "timeoutMs": 9000,
+            "maxTokens": 650,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 12004,
+            "timeoutMs": 12000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 21007,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "repair": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 8003,
+        "frontendElapsedMs": 19008,
+        "stagedExecutionUsed": false,
+        "stageCount": 1,
+        "stageSummaries": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 8003,
+            "timeoutMs": 8000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 11004,
+            "timeoutMs": 11000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 19007,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "frontendElapsedMs": 40030,
+      "stageSummaries": {
+        "first_draft": [
+          {
+            "stageId": "compose_direct",
+            "mode": "short_direct",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 9003,
+            "timeoutMs": 9000,
+            "maxTokens": 650,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 12004,
+            "timeoutMs": 12000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "repair": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 8003,
+            "timeoutMs": 8000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 11004,
+            "timeoutMs": 11000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ]
+      },
+      "stageCount": {
+        "first_draft": 1,
+        "repair": 1
+      },
+      "stagedExecutionUsed": {
+        "first_draft": false,
+        "repair": false
+      },
+      "degradedToScaffold": {
+        "first_draft": false,
+        "repair": false
+      },
+      "firstDraftText": "",
+      "finalText": "",
+      "visibleThemes": [],
+      "visibleThemeCount": 0,
+      "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+      "localityVisible": false,
+      "localityHits": [],
+      "doubleReminder": false,
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 4,
+        "issueTypes": [
+          "missing_required_point",
+          "immutable_segment_changed",
+          "traffic_action_missing"
+        ]
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "weatherSource": "api_primary",
+      "decisionLayer": "P3",
+      "actualPackKind": "dismissal_1m",
+      "checkpoints": {
+        "recommendedTheme": {
+          "scenario": "traffic_safety",
+          "confidence": 0.66,
+          "reasonCodes": [
+            "compiled_theme_plan_fallback"
+          ],
+          "reasonSummary": "当前更适合先按当前激活 Pack 提供的 traffic_safety 主题执行，后续仍需由 TR 继续做规则与事实裁决。"
+        },
+        "primaryRecommendation": {
+          "theme": "traffic_safety",
+          "packKind": "dismissal_1m",
+          "urgency": "medium",
+          "signalType": "general_scene_theme_plan",
+          "decisionLayer": "P3",
+          "summary": "一般场景层按 Pack 编译主题计划选择首个候选主题",
+          "sourceMeta": {
+            "fallbackMode": "compiled_theme_plan",
+            "candidateThemePool": [
+              "traffic_safety",
+              "fire_emergency_safety",
+              "home_safety",
+              "activity_sports_safety",
+              "anti_bullying",
+              "food_safety",
+              "anti_drowning"
+            ]
+          }
+        },
+        "secondaryWatchlist": [
+          {
+            "scenario": "fire_emergency_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "home_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          }
+        ],
+        "themeRecommendationPlan": {
+          "schemaVersion": "school_safety_theme_recommendation_plan_v1",
+          "desiredThemeCount": 3,
+          "resolvedPackKind": "dismissal_1m",
+          "primaryTheme": "traffic_safety",
+          "themes": [
+            "traffic_safety",
+            "fire_emergency_safety",
+            "home_safety"
+          ],
+          "candidateThemePool": [
+            "traffic_safety",
+            "fire_emergency_safety",
+            "home_safety",
+            "activity_sports_safety",
+            "anti_bullying",
+            "food_safety",
+            "anti_drowning",
+            "extreme_weather_general_safety",
+            "holiday_travel_safety"
+          ],
+          "evidenceTerms": [
+            "pack_kind:dismissal_1m",
+            "tag_count:3",
+            "content_length:200",
+            "grade_group:primary_lower",
+            "time_slot:daily_brief_window",
+            "current_time_tag:放学前",
+            "region_precision:city",
+            "scene:学生校内外家长群提醒 学生校内外家长群提醒 2026年04月15日"
+          ],
+          "secondaryWatchlist": [
+            {
+              "scenario": "fire_emergency_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "home_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            }
+          ]
+        },
+        "generationPlan": {
+          "schemaVersion": "school_safety_generation_plan_v1",
+          "packKind": "dismissal_1m",
+          "requestedThemeCount": 3,
+          "defaultThemeCount": 3,
+          "extraThemeCount": 0,
+          "defaultContentLength": 200,
+          "providedContentLength": 200,
+          "derivedMinimumContentLength": 200,
+          "effectiveContentLength": 200,
+          "contentLengthStepPerExtraTheme": 100,
+          "perThemeContentLength": 52,
+          "displayMode": "compact_sequence",
+          "minSentencesPerTheme": 1,
+          "maxSentencesPerTheme": 1,
+          "endingSummarySentenceCount": 1,
+          "evidenceTerms": [
+            "pack_kind:dismissal_1m",
+            "requested_theme_count:3",
+            "effective_content_length:200"
+          ]
+        },
+        "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+        "localityGuidanceGuardrail": "属地 guidance 只写校门口、路口、临水、人多处、放学路上这类可感知场景，不编造具体河流、道路、景区或小区名。",
+        "compiledRequestArtifacts": {
+          "requestContext": {
+            "businessPromptTemplateSelection": null,
+            "generationPlan": null
+          }
+        }
+      },
+      "comparisonToTask277": {
+        "baselineSampleId": "T277_A_1m_3themes_hz_g2_generic",
+        "baselineInferredFrontendElapsedMs": 23782,
+        "currentFrontendElapsedMs": 40030,
+        "deltaMs": 16248,
+        "improved": false
+      },
+      "primaryFailure": "实时性能"
+    },
+    {
+      "sampleId": "T279_B_1m_4themes_hz_g2_expand",
+      "baselineSampleId": "T277_B_1m_4themes_hz_g2_expand",
+      "description": "1m / 4主题 / 杭州 / 小学二年级 / 家长群扩主题请求",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月15日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "学生校内外家长群提醒",
+        "appellation": "家长们",
+        "tagCount": 4,
+        "contentLenth": 200
+      },
+      "recommendedTheme": "traffic_safety",
+      "themeRecommendationPlan": {
+        "themes": [
+          "traffic_safety",
+          "fire_emergency_safety",
+          "home_safety",
+          "activity_sports_safety"
+        ],
+        "desiredThemeCount": 4
+      },
+      "generationPlan": {
+        "schemaVersion": "school_safety_generation_plan_v1",
+        "packKind": "dismissal_1m",
+        "requestedThemeCount": 4,
+        "defaultThemeCount": 3,
+        "extraThemeCount": 1,
+        "defaultContentLength": 200,
+        "providedContentLength": 200,
+        "derivedMinimumContentLength": 300,
+        "effectiveContentLength": 300,
+        "contentLengthStepPerExtraTheme": 100,
+        "perThemeContentLength": 64,
+        "displayMode": "compact_sequence",
+        "minSentencesPerTheme": 1,
+        "maxSentencesPerTheme": 1,
+        "endingSummarySentenceCount": 1,
+        "evidenceTerms": [
+          "pack_kind:dismissal_1m",
+          "requested_theme_count:4",
+          "effective_content_length:300",
+          "extra_theme_count:1"
+        ]
+      },
+      "first_draft": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 9002,
+        "frontendElapsedMs": 21009,
+        "stagedExecutionUsed": false,
+        "stageCount": 1,
+        "stageSummaries": [
+          {
+            "stageId": "compose_direct",
+            "mode": "short_direct",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 9002,
+            "timeoutMs": 9000,
+            "maxTokens": 650,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 12004,
+            "timeoutMs": 12000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 21006,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "repair": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 8004,
+        "frontendElapsedMs": 19010,
+        "stagedExecutionUsed": false,
+        "stageCount": 1,
+        "stageSummaries": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 8004,
+            "timeoutMs": 8000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 11004,
+            "timeoutMs": 11000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 19008,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "frontendElapsedMs": 40023,
+      "stageSummaries": {
+        "first_draft": [
+          {
+            "stageId": "compose_direct",
+            "mode": "short_direct",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 9002,
+            "timeoutMs": 9000,
+            "maxTokens": 650,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 12004,
+            "timeoutMs": 12000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "repair": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 8004,
+            "timeoutMs": 8000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 11004,
+            "timeoutMs": 11000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ]
+      },
+      "stageCount": {
+        "first_draft": 1,
+        "repair": 1
+      },
+      "stagedExecutionUsed": {
+        "first_draft": false,
+        "repair": false
+      },
+      "degradedToScaffold": {
+        "first_draft": false,
+        "repair": false
+      },
+      "firstDraftText": "",
+      "finalText": "",
+      "visibleThemes": [],
+      "visibleThemeCount": 0,
+      "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+      "localityVisible": false,
+      "localityHits": [],
+      "doubleReminder": false,
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 4,
+        "issueTypes": [
+          "missing_required_point",
+          "immutable_segment_changed",
+          "traffic_action_missing"
+        ]
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "weatherSource": "api_primary",
+      "decisionLayer": "P3",
+      "actualPackKind": "dismissal_1m",
+      "checkpoints": {
+        "recommendedTheme": {
+          "scenario": "traffic_safety",
+          "confidence": 0.66,
+          "reasonCodes": [
+            "compiled_theme_plan_fallback"
+          ],
+          "reasonSummary": "当前更适合先按当前激活 Pack 提供的 traffic_safety 主题执行，后续仍需由 TR 继续做规则与事实裁决。"
+        },
+        "primaryRecommendation": {
+          "theme": "traffic_safety",
+          "packKind": "dismissal_1m",
+          "urgency": "medium",
+          "signalType": "general_scene_theme_plan",
+          "decisionLayer": "P3",
+          "summary": "一般场景层按 Pack 编译主题计划选择首个候选主题",
+          "sourceMeta": {
+            "fallbackMode": "compiled_theme_plan",
+            "candidateThemePool": [
+              "traffic_safety",
+              "fire_emergency_safety",
+              "home_safety",
+              "activity_sports_safety",
+              "anti_bullying",
+              "food_safety",
+              "anti_drowning"
+            ]
+          }
+        },
+        "secondaryWatchlist": [
+          {
+            "scenario": "fire_emergency_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "home_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "activity_sports_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          }
+        ],
+        "themeRecommendationPlan": {
+          "schemaVersion": "school_safety_theme_recommendation_plan_v1",
+          "desiredThemeCount": 4,
+          "resolvedPackKind": "dismissal_1m",
+          "primaryTheme": "traffic_safety",
+          "themes": [
+            "traffic_safety",
+            "fire_emergency_safety",
+            "home_safety",
+            "activity_sports_safety"
+          ],
+          "candidateThemePool": [
+            "traffic_safety",
+            "fire_emergency_safety",
+            "home_safety",
+            "activity_sports_safety",
+            "anti_bullying",
+            "food_safety",
+            "anti_drowning",
+            "extreme_weather_general_safety",
+            "holiday_travel_safety"
+          ],
+          "evidenceTerms": [
+            "pack_kind:dismissal_1m",
+            "tag_count:4",
+            "content_length:200",
+            "grade_group:primary_lower",
+            "time_slot:daily_brief_window",
+            "current_time_tag:放学前",
+            "region_precision:city",
+            "scene:学生校内外家长群提醒 学生校内外家长群提醒 2026年04月15日"
+          ],
+          "secondaryWatchlist": [
+            {
+              "scenario": "fire_emergency_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "home_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "activity_sports_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            }
+          ]
+        },
+        "generationPlan": {
+          "schemaVersion": "school_safety_generation_plan_v1",
+          "packKind": "dismissal_1m",
+          "requestedThemeCount": 4,
+          "defaultThemeCount": 3,
+          "extraThemeCount": 1,
+          "defaultContentLength": 200,
+          "providedContentLength": 200,
+          "derivedMinimumContentLength": 300,
+          "effectiveContentLength": 300,
+          "contentLengthStepPerExtraTheme": 100,
+          "perThemeContentLength": 64,
+          "displayMode": "compact_sequence",
+          "minSentencesPerTheme": 1,
+          "maxSentencesPerTheme": 1,
+          "endingSummarySentenceCount": 1,
+          "evidenceTerms": [
+            "pack_kind:dismissal_1m",
+            "requested_theme_count:4",
+            "effective_content_length:300",
+            "extra_theme_count:1"
+          ]
+        },
+        "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+        "localityGuidanceGuardrail": "属地 guidance 只写校门口、路口、临水、人多处、放学路上这类可感知场景，不编造具体河流、道路、景区或小区名。",
+        "compiledRequestArtifacts": {
+          "requestContext": {
+            "businessPromptTemplateSelection": null,
+            "generationPlan": null
+          }
+        }
+      },
+      "comparisonToTask277": {
+        "baselineSampleId": "T277_B_1m_4themes_hz_g2_expand",
+        "baselineInferredFrontendElapsedMs": 14677,
+        "currentFrontendElapsedMs": 40023,
+        "deltaMs": 25346,
+        "improved": false
+      },
+      "primaryFailure": "实时性能"
+    },
+    {
+      "sampleId": "T279_C_5m_5themes_hz_g2_weekly",
+      "baselineSampleId": "T277_C_5m_5themes_hz_g2_weekly",
+      "description": "5m / 5主题 / 杭州 / 小学二年级 / 周提醒",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月17日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "本周和周末学生校内外家长群提醒",
+        "appellation": "家长们",
+        "tagCount": 5,
+        "contentLenth": 500
+      },
+      "recommendedTheme": "home_safety",
+      "themeRecommendationPlan": {
+        "themes": [
+          "home_safety",
+          "holiday_travel_safety",
+          "traffic_safety",
+          "fire_emergency_safety",
+          "anti_bullying"
+        ],
+        "desiredThemeCount": 5
+      },
+      "generationPlan": {
+        "schemaVersion": "school_safety_generation_plan_v1",
+        "packKind": "weekly_5m",
+        "requestedThemeCount": 5,
+        "defaultThemeCount": 5,
+        "extraThemeCount": 0,
+        "defaultContentLength": 500,
+        "providedContentLength": 500,
+        "derivedMinimumContentLength": 500,
+        "effectiveContentLength": 500,
+        "contentLengthStepPerExtraTheme": 100,
+        "perThemeContentLength": 91,
+        "displayMode": "ordered_blocks",
+        "minSentencesPerTheme": 1,
+        "maxSentencesPerTheme": 2,
+        "endingSummarySentenceCount": 1,
+        "evidenceTerms": [
+          "pack_kind:weekly_5m",
+          "requested_theme_count:5",
+          "effective_content_length:500"
+        ]
+      },
+      "first_draft": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 8001,
+        "frontendElapsedMs": 21005,
+        "stagedExecutionUsed": true,
+        "stageCount": 2,
+        "stageSummaries": [
+          {
+            "stageId": "outline_scaffold",
+            "mode": "medium_outline",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 8001,
+            "timeoutMs": 8000,
+            "maxTokens": 560,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 13002,
+            "timeoutMs": 13000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 21003,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "repair": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 8002,
+        "frontendElapsedMs": 19003,
+        "stagedExecutionUsed": false,
+        "stageCount": 1,
+        "stageSummaries": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 8002,
+            "timeoutMs": 8000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 11001,
+            "timeoutMs": 11000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 19003,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "frontendElapsedMs": 52019,
+      "stageSummaries": {
+        "first_draft": [
+          {
+            "stageId": "outline_scaffold",
+            "mode": "medium_outline",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 8001,
+            "timeoutMs": 8000,
+            "maxTokens": 560,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 13002,
+            "timeoutMs": 13000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "repair": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 8002,
+            "timeoutMs": 8000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 11001,
+            "timeoutMs": 11000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ]
+      },
+      "stageCount": {
+        "first_draft": 2,
+        "repair": 1
+      },
+      "stagedExecutionUsed": {
+        "first_draft": true,
+        "repair": false
+      },
+      "degradedToScaffold": {
+        "first_draft": false,
+        "repair": false
+      },
+      "firstDraftText": "",
+      "finalText": "",
+      "visibleThemes": [],
+      "visibleThemeCount": 0,
+      "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+      "localityVisible": false,
+      "localityHits": [],
+      "doubleReminder": false,
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 9,
+        "issueTypes": [
+          "missing_required_point",
+          "immutable_segment_changed",
+          "pack_structure_missing",
+          "home_guard_boundary_missing",
+          "home_followup_missing"
+        ]
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "weatherSource": "api_primary",
+      "decisionLayer": "P3",
+      "actualPackKind": "weekly_5m",
+      "checkpoints": {
+        "recommendedTheme": {
+          "scenario": "home_safety",
+          "confidence": 0.66,
+          "reasonCodes": [
+            "compiled_theme_plan_fallback"
+          ],
+          "reasonSummary": "当前更适合先按当前激活 Pack 提供的 home_safety 主题执行，后续仍需由 TR 继续做规则与事实裁决。"
+        },
+        "primaryRecommendation": {
+          "theme": "home_safety",
+          "packKind": "weekly_5m",
+          "urgency": "medium",
+          "signalType": "general_scene_theme_plan",
+          "decisionLayer": "P3",
+          "summary": "一般场景层按 Pack 编译主题计划选择首个候选主题",
+          "sourceMeta": {
+            "fallbackMode": "compiled_theme_plan",
+            "candidateThemePool": [
+              "home_safety",
+              "holiday_travel_safety",
+              "traffic_safety",
+              "fire_emergency_safety",
+              "anti_bullying",
+              "food_safety",
+              "anti_drowning"
+            ]
+          }
+        },
+        "secondaryWatchlist": [
+          {
+            "scenario": "holiday_travel_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "traffic_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "fire_emergency_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "anti_bullying",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          }
+        ],
+        "themeRecommendationPlan": {
+          "schemaVersion": "school_safety_theme_recommendation_plan_v1",
+          "desiredThemeCount": 5,
+          "resolvedPackKind": "weekly_5m",
+          "primaryTheme": "home_safety",
+          "themes": [
+            "home_safety",
+            "holiday_travel_safety",
+            "traffic_safety",
+            "fire_emergency_safety",
+            "anti_bullying"
+          ],
+          "candidateThemePool": [
+            "home_safety",
+            "holiday_travel_safety",
+            "traffic_safety",
+            "fire_emergency_safety",
+            "anti_bullying",
+            "food_safety",
+            "anti_drowning",
+            "activity_sports_safety",
+            "extreme_weather_general_safety"
+          ],
+          "evidenceTerms": [
+            "pack_kind:weekly_5m",
+            "tag_count:5",
+            "content_length:500",
+            "grade_group:primary_lower",
+            "time_slot:weekly_window",
+            "current_time_tag:weekend",
+            "region_precision:city",
+            "scene:本周和周末学生校内外家长群提醒 本周和周末学生校内外家长群提醒 2026年04月17日"
+          ],
+          "secondaryWatchlist": [
+            {
+              "scenario": "holiday_travel_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "traffic_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "fire_emergency_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "anti_bullying",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            }
+          ]
+        },
+        "generationPlan": {
+          "schemaVersion": "school_safety_generation_plan_v1",
+          "packKind": "weekly_5m",
+          "requestedThemeCount": 5,
+          "defaultThemeCount": 5,
+          "extraThemeCount": 0,
+          "defaultContentLength": 500,
+          "providedContentLength": 500,
+          "derivedMinimumContentLength": 500,
+          "effectiveContentLength": 500,
+          "contentLengthStepPerExtraTheme": 100,
+          "perThemeContentLength": 91,
+          "displayMode": "ordered_blocks",
+          "minSentencesPerTheme": 1,
+          "maxSentencesPerTheme": 2,
+          "endingSummarySentenceCount": 1,
+          "evidenceTerms": [
+            "pack_kind:weekly_5m",
+            "requested_theme_count:5",
+            "effective_content_length:500"
+          ]
+        },
+        "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+        "localityGuidanceGuardrail": "属地 guidance 只写校门口、路口、临水、人多处、放学路上这类可感知场景，不编造具体河流、道路、景区或小区名。",
+        "compiledRequestArtifacts": {
+          "requestContext": {
+            "businessPromptTemplateSelection": null,
+            "generationPlan": null
+          }
+        }
+      },
+      "comparisonToTask277": {
+        "baselineSampleId": "T277_C_5m_5themes_hz_g2_weekly",
+        "baselineInferredFrontendElapsedMs": 20004,
+        "currentFrontendElapsedMs": 52019,
+        "deltaMs": 32015,
+        "improved": false
+      },
+      "primaryFailure": "实时性能"
+    },
+    {
+      "sampleId": "T279_D_30m_7themes_hz_g2_holiday",
+      "baselineSampleId": "T277_D_30m_7themes_hz_g2_holiday",
+      "description": "30m / 7主题 / 杭州 / 小学二年级 / 假前提醒",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月30日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "假前家长群长提醒",
+        "appellation": "家长们",
+        "tagCount": 7,
+        "contentLenth": 1000
+      },
+      "recommendedTheme": "holiday_travel_safety",
+      "themeRecommendationPlan": {
+        "themes": [
+          "holiday_travel_safety",
+          "traffic_safety",
+          "extreme_weather_general_safety",
+          "anti_drowning",
+          "fire_emergency_safety",
+          "home_safety",
+          "food_safety"
+        ],
+        "desiredThemeCount": 7
+      },
+      "generationPlan": {
+        "schemaVersion": "school_safety_generation_plan_v1",
+        "packKind": "holiday_30m",
+        "requestedThemeCount": 7,
+        "defaultThemeCount": 7,
+        "extraThemeCount": 0,
+        "defaultContentLength": 1000,
+        "providedContentLength": 1000,
+        "derivedMinimumContentLength": 1000,
+        "effectiveContentLength": 1000,
+        "contentLengthStepPerExtraTheme": 100,
+        "perThemeContentLength": 136,
+        "displayMode": "module_sections",
+        "minSentencesPerTheme": 2,
+        "maxSentencesPerTheme": 4,
+        "endingSummarySentenceCount": 1,
+        "evidenceTerms": [
+          "pack_kind:holiday_30m",
+          "requested_theme_count:7",
+          "effective_content_length:1000"
+        ]
+      },
+      "first_draft": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 7502,
+        "frontendElapsedMs": 21507,
+        "stagedExecutionUsed": true,
+        "stageCount": 2,
+        "stageSummaries": [
+          {
+            "stageId": "outline_scaffold",
+            "mode": "long_outline",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 7502,
+            "timeoutMs": 7500,
+            "maxTokens": 620,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 14002,
+            "timeoutMs": 14000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 21504,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "repair": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 9001,
+        "frontendElapsedMs": 21005,
+        "stagedExecutionUsed": false,
+        "stageCount": 1,
+        "stageSummaries": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch_long",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 9001,
+            "timeoutMs": 9000,
+            "maxTokens": 680,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 12002,
+            "timeoutMs": 12000,
+            "maxTokens": 700,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 21003,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "frontendElapsedMs": 54517,
+      "stageSummaries": {
+        "first_draft": [
+          {
+            "stageId": "outline_scaffold",
+            "mode": "long_outline",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 7502,
+            "timeoutMs": 7500,
+            "maxTokens": 620,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 14002,
+            "timeoutMs": 14000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "repair": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch_long",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 9001,
+            "timeoutMs": 9000,
+            "maxTokens": 680,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 12002,
+            "timeoutMs": 12000,
+            "maxTokens": 700,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ]
+      },
+      "stageCount": {
+        "first_draft": 2,
+        "repair": 1
+      },
+      "stagedExecutionUsed": {
+        "first_draft": true,
+        "repair": false
+      },
+      "degradedToScaffold": {
+        "first_draft": false,
+        "repair": false
+      },
+      "firstDraftText": "",
+      "finalText": "",
+      "visibleThemes": [],
+      "visibleThemeCount": 0,
+      "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+      "localityVisible": false,
+      "localityHits": [],
+      "doubleReminder": false,
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 8,
+        "issueTypes": [
+          "missing_required_point",
+          "fact_drift",
+          "immutable_segment_changed",
+          "pack_structure_missing"
+        ]
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "weatherSource": "api_primary",
+      "decisionLayer": "P2",
+      "actualPackKind": "holiday_30m",
+      "checkpoints": {
+        "recommendedTheme": {
+          "scenario": "holiday_travel_safety",
+          "confidence": 0.84,
+          "reasonCodes": [
+            "holiday_window_default"
+          ],
+          "reasonSummary": "当前更适合先按当前激活 Pack 提供的 holiday_travel_safety 主题执行，后续仍需由 TR 继续做规则与事实裁决。"
+        },
+        "primaryRecommendation": {
+          "theme": "holiday_travel_safety",
+          "packKind": "holiday_30m",
+          "urgency": "medium_high",
+          "signalType": "holiday_anchor_window",
+          "decisionLayer": "P2",
+          "summary": "假前窗口默认主导 holiday_travel_safety"
+        },
+        "secondaryWatchlist": [
+          {
+            "scenario": "traffic_safety",
+            "confidence": 0.58,
+            "urgency": "medium_high",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "extreme_weather_general_safety",
+            "confidence": 0.58,
+            "urgency": "medium_high",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "anti_drowning",
+            "confidence": 0.58,
+            "urgency": "medium_high",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "fire_emergency_safety",
+            "confidence": 0.58,
+            "urgency": "medium_high",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "home_safety",
+            "confidence": 0.58,
+            "urgency": "medium_high",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "food_safety",
+            "confidence": 0.58,
+            "urgency": "medium_high",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          }
+        ],
+        "themeRecommendationPlan": {
+          "schemaVersion": "school_safety_theme_recommendation_plan_v1",
+          "desiredThemeCount": 7,
+          "resolvedPackKind": "holiday_30m",
+          "primaryTheme": "holiday_travel_safety",
+          "themes": [
+            "holiday_travel_safety",
+            "traffic_safety",
+            "extreme_weather_general_safety",
+            "anti_drowning",
+            "fire_emergency_safety",
+            "home_safety",
+            "food_safety"
+          ],
+          "candidateThemePool": [
+            "traffic_safety",
+            "holiday_travel_safety",
+            "extreme_weather_general_safety",
+            "anti_drowning",
+            "fire_emergency_safety",
+            "home_safety",
+            "food_safety",
+            "anti_bullying",
+            "activity_sports_safety"
+          ],
+          "evidenceTerms": [
+            "pack_kind:holiday_30m",
+            "tag_count:7",
+            "content_length:1000",
+            "grade_group:primary_lower",
+            "time_slot:holiday_anchor_window",
+            "current_time_tag:假前",
+            "region_precision:city",
+            "scene:假前家长群长提醒 假前家长群长提醒 2026年04月30日"
+          ],
+          "secondaryWatchlist": [
+            {
+              "scenario": "traffic_safety",
+              "confidence": 0.58,
+              "urgency": "medium_high",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "extreme_weather_general_safety",
+              "confidence": 0.58,
+              "urgency": "medium_high",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "anti_drowning",
+              "confidence": 0.58,
+              "urgency": "medium_high",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "fire_emergency_safety",
+              "confidence": 0.58,
+              "urgency": "medium_high",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "home_safety",
+              "confidence": 0.58,
+              "urgency": "medium_high",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "food_safety",
+              "confidence": 0.58,
+              "urgency": "medium_high",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            }
+          ]
+        },
+        "generationPlan": {
+          "schemaVersion": "school_safety_generation_plan_v1",
+          "packKind": "holiday_30m",
+          "requestedThemeCount": 7,
+          "defaultThemeCount": 7,
+          "extraThemeCount": 0,
+          "defaultContentLength": 1000,
+          "providedContentLength": 1000,
+          "derivedMinimumContentLength": 1000,
+          "effectiveContentLength": 1000,
+          "contentLengthStepPerExtraTheme": 100,
+          "perThemeContentLength": 136,
+          "displayMode": "module_sections",
+          "minSentencesPerTheme": 2,
+          "maxSentencesPerTheme": 4,
+          "endingSummarySentenceCount": 1,
+          "evidenceTerms": [
+            "pack_kind:holiday_30m",
+            "requested_theme_count:7",
+            "effective_content_length:1000"
+          ]
+        },
+        "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+        "localityGuidanceGuardrail": "属地 guidance 只写校门口、路口、临水、人多处、放学路上这类可感知场景，不编造具体河流、道路、景区或小区名。",
+        "compiledRequestArtifacts": {
+          "requestContext": {
+            "businessPromptTemplateSelection": null,
+            "generationPlan": null
+          }
+        }
+      },
+      "comparisonToTask277": {
+        "baselineSampleId": "T277_D_30m_7themes_hz_g2_holiday",
+        "baselineInferredFrontendElapsedMs": 21010,
+        "currentFrontendElapsedMs": 54517,
+        "deltaMs": 33507,
+        "improved": false
+      },
+      "primaryFailure": "实时性能"
+    },
+    {
+      "sampleId": "T279_E_fire_protection",
+      "baselineSampleId": "T277_E_fire_protection",
+      "description": "显式消防保护样本",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月15日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "消防安全家长群提醒，重点说家里火源、插线板和电器使用",
+        "appellation": "家长们",
+        "tagCount": 3,
+        "contentLenth": 200
+      },
+      "recommendedTheme": "fire_emergency_safety",
+      "themeRecommendationPlan": {
+        "themes": [
+          "fire_emergency_safety",
+          "traffic_safety",
+          "home_safety"
+        ],
+        "desiredThemeCount": 3
+      },
+      "generationPlan": {
+        "schemaVersion": "school_safety_generation_plan_v1",
+        "packKind": "dismissal_1m",
+        "requestedThemeCount": 3,
+        "defaultThemeCount": 3,
+        "extraThemeCount": 0,
+        "defaultContentLength": 200,
+        "providedContentLength": 200,
+        "derivedMinimumContentLength": 200,
+        "effectiveContentLength": 200,
+        "contentLengthStepPerExtraTheme": 100,
+        "perThemeContentLength": 52,
+        "displayMode": "compact_sequence",
+        "minSentencesPerTheme": 1,
+        "maxSentencesPerTheme": 1,
+        "endingSummarySentenceCount": 1,
+        "evidenceTerms": [
+          "pack_kind:dismissal_1m",
+          "requested_theme_count:3",
+          "effective_content_length:200"
+        ]
+      },
+      "first_draft": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 9001,
+        "frontendElapsedMs": 21006,
+        "stagedExecutionUsed": false,
+        "stageCount": 1,
+        "stageSummaries": [
+          {
+            "stageId": "compose_direct",
+            "mode": "short_direct",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 9001,
+            "timeoutMs": 9000,
+            "maxTokens": 650,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 12003,
+            "timeoutMs": 12000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 21004,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "repair": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 8001,
+        "frontendElapsedMs": 19004,
+        "stagedExecutionUsed": false,
+        "stageCount": 1,
+        "stageSummaries": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 8001,
+            "timeoutMs": 8000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 11002,
+            "timeoutMs": 11000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 19003,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "frontendElapsedMs": 52017,
+      "stageSummaries": {
+        "first_draft": [
+          {
+            "stageId": "compose_direct",
+            "mode": "short_direct",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 9001,
+            "timeoutMs": 9000,
+            "maxTokens": 650,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 12003,
+            "timeoutMs": 12000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "repair": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 8001,
+            "timeoutMs": 8000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 11002,
+            "timeoutMs": 11000,
+            "maxTokens": 720,
+            "promptPayloadSizeLevel": "tiny",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ]
+      },
+      "stageCount": {
+        "first_draft": 1,
+        "repair": 1
+      },
+      "stagedExecutionUsed": {
+        "first_draft": false,
+        "repair": false
+      },
+      "degradedToScaffold": {
+        "first_draft": false,
+        "repair": false
+      },
+      "firstDraftText": "",
+      "finalText": "",
+      "visibleThemes": [],
+      "visibleThemeCount": 0,
+      "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+      "localityVisible": false,
+      "localityHits": [],
+      "doubleReminder": false,
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 4,
+        "issueTypes": [
+          "missing_required_point",
+          "immutable_segment_changed",
+          "fire_action_missing"
+        ]
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "weatherSource": "api_primary",
+      "decisionLayer": "P3",
+      "actualPackKind": "dismissal_1m",
+      "checkpoints": {
+        "recommendedTheme": {
+          "scenario": "fire_emergency_safety",
+          "confidence": 0.95,
+          "reasonCodes": [
+            "fire_emergency_safety_signal_selected"
+          ],
+          "reasonSummary": "当前更适合先按当前激活 Pack 提供的 fire_emergency_safety 主题执行，后续仍需由 TR 继续做规则与事实裁决。"
+        },
+        "primaryRecommendation": {
+          "theme": "fire_emergency_safety",
+          "packKind": "dismissal_1m",
+          "urgency": "medium",
+          "signalType": "general_scene",
+          "decisionLayer": "P3",
+          "summary": "一般场景层完成兜底裁决"
+        },
+        "secondaryWatchlist": [
+          {
+            "scenario": "traffic_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "home_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          }
+        ],
+        "themeRecommendationPlan": {
+          "schemaVersion": "school_safety_theme_recommendation_plan_v1",
+          "desiredThemeCount": 3,
+          "resolvedPackKind": "dismissal_1m",
+          "primaryTheme": "fire_emergency_safety",
+          "themes": [
+            "fire_emergency_safety",
+            "traffic_safety",
+            "home_safety"
+          ],
+          "candidateThemePool": [
+            "fire_emergency_safety",
+            "traffic_safety",
+            "home_safety",
+            "activity_sports_safety",
+            "anti_bullying",
+            "food_safety",
+            "anti_drowning",
+            "extreme_weather_general_safety",
+            "holiday_travel_safety"
+          ],
+          "evidenceTerms": [
+            "pack_kind:dismissal_1m",
+            "tag_count:3",
+            "content_length:200",
+            "grade_group:primary_lower",
+            "time_slot:daily_brief_window",
+            "current_time_tag:放学前",
+            "region_precision:city",
+            "scene:消防安全家长群提醒，重点说家里火源、插线板和电器使用 消防安全家长群提醒，重点说家里火源、插线板和电器使用 2026年04月15日"
+          ],
+          "secondaryWatchlist": [
+            {
+              "scenario": "traffic_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "home_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            }
+          ]
+        },
+        "generationPlan": {
+          "schemaVersion": "school_safety_generation_plan_v1",
+          "packKind": "dismissal_1m",
+          "requestedThemeCount": 3,
+          "defaultThemeCount": 3,
+          "extraThemeCount": 0,
+          "defaultContentLength": 200,
+          "providedContentLength": 200,
+          "derivedMinimumContentLength": 200,
+          "effectiveContentLength": 200,
+          "contentLengthStepPerExtraTheme": 100,
+          "perThemeContentLength": 52,
+          "displayMode": "compact_sequence",
+          "minSentencesPerTheme": 1,
+          "maxSentencesPerTheme": 1,
+          "endingSummarySentenceCount": 1,
+          "evidenceTerms": [
+            "pack_kind:dismissal_1m",
+            "requested_theme_count:3",
+            "effective_content_length:200"
+          ]
+        },
+        "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+        "localityGuidanceGuardrail": "属地 guidance 只写校门口、路口、临水、人多处、放学路上这类可感知场景，不编造具体河流、道路、景区或小区名。",
+        "compiledRequestArtifacts": {
+          "requestContext": {
+            "businessPromptTemplateSelection": null,
+            "generationPlan": null
+          }
+        }
+      },
+      "comparisonToTask277": {
+        "baselineSampleId": "T277_E_fire_protection",
+        "baselineInferredFrontendElapsedMs": 22004,
+        "currentFrontendElapsedMs": 52017,
+        "deltaMs": 30013,
+        "improved": false
+      },
+      "primaryFailure": "实时性能"
+    },
+    {
+      "sampleId": "T279_F_weather_holiday_explicit",
+      "baselineSampleId": "T277_F_weather_holiday_explicit",
+      "description": "显式天气/假期样本",
+      "frontendStructuredInput": {
+        "datetime": "2026年04月30日",
+        "prv": "浙江省",
+        "city": "杭州市",
+        "grade": "小学二年级",
+        "scene": "假前天气和出行安全家长群提醒，讲讲周末外出和天气变化",
+        "appellation": "家长们",
+        "tagCount": 7,
+        "contentLenth": 1000
+      },
+      "recommendedTheme": "holiday_travel_safety",
+      "themeRecommendationPlan": {
+        "themes": [
+          "holiday_travel_safety",
+          "extreme_weather_general_safety",
+          "traffic_safety",
+          "home_safety",
+          "fire_emergency_safety",
+          "anti_drowning",
+          "food_safety"
+        ],
+        "desiredThemeCount": 7
+      },
+      "generationPlan": {
+        "schemaVersion": "school_safety_generation_plan_v1",
+        "packKind": "holiday_30m",
+        "requestedThemeCount": 7,
+        "defaultThemeCount": 7,
+        "extraThemeCount": 0,
+        "defaultContentLength": 1000,
+        "providedContentLength": 1000,
+        "derivedMinimumContentLength": 1000,
+        "effectiveContentLength": 1000,
+        "contentLengthStepPerExtraTheme": 100,
+        "perThemeContentLength": 136,
+        "displayMode": "module_sections",
+        "minSentencesPerTheme": 2,
+        "maxSentencesPerTheme": 4,
+        "endingSummarySentenceCount": 1,
+        "evidenceTerms": [
+          "pack_kind:holiday_30m",
+          "requested_theme_count:7",
+          "effective_content_length:1000"
+        ]
+      },
+      "first_draft": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 7501,
+        "frontendElapsedMs": 21504,
+        "stagedExecutionUsed": true,
+        "stageCount": 2,
+        "stageSummaries": [
+          {
+            "stageId": "outline_scaffold",
+            "mode": "long_outline",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 7501,
+            "timeoutMs": 7500,
+            "maxTokens": 620,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 14002,
+            "timeoutMs": 14000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 21503,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "repair": {
+        "httpStatus": null,
+        "nonEmptyContent": false,
+        "failureClass": "timeout",
+        "rawFailureClass": "timeout",
+        "mappedFailureClass": "timeout",
+        "errorName": "AbortError",
+        "errorMessage": "This operation was aborted",
+        "elapsedMs": 9003,
+        "frontendElapsedMs": 21005,
+        "stagedExecutionUsed": false,
+        "stageCount": 1,
+        "stageSummaries": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch_long",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 9003,
+            "timeoutMs": 9000,
+            "maxTokens": 680,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 12002,
+            "timeoutMs": 12000,
+            "maxTokens": 700,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "degradedToScaffold": false,
+        "retryUsed": true,
+        "recoveredByRetry": false,
+        "providerElapsedMs": 21005,
+        "providerInvoked": true,
+        "transportInvoked": true,
+        "isConfigured": true,
+        "skipReason": null,
+        "responseStructureSummary": null
+      },
+      "frontendElapsedMs": 54515,
+      "stageSummaries": {
+        "first_draft": [
+          {
+            "stageId": "outline_scaffold",
+            "mode": "long_outline",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 7501,
+            "timeoutMs": 7500,
+            "maxTokens": 620,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 14002,
+            "timeoutMs": 14000,
+            "maxTokens": 900,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ],
+        "repair": [
+          {
+            "stageId": "failed_point_patch",
+            "mode": "repair_patch_long",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 9003,
+            "timeoutMs": 9000,
+            "maxTokens": 680,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          },
+          {
+            "stageId": "timeout_retry",
+            "mode": "retry_compact",
+            "ok": false,
+            "failureClass": "timeout",
+            "mappedFailureClass": "timeout",
+            "rawFailureClass": "timeout",
+            "providerInvoked": true,
+            "transportInvoked": true,
+            "httpStatus": null,
+            "elapsedMs": 12002,
+            "timeoutMs": 12000,
+            "maxTokens": 700,
+            "promptPayloadSizeLevel": "small",
+            "contentLength": 0,
+            "responseStructureSummary": null
+          }
+        ]
+      },
+      "stageCount": {
+        "first_draft": 2,
+        "repair": 1
+      },
+      "stagedExecutionUsed": {
+        "first_draft": true,
+        "repair": false
+      },
+      "degradedToScaffold": {
+        "first_draft": false,
+        "repair": false
+      },
+      "firstDraftText": "",
+      "finalText": "",
+      "visibleThemes": [],
+      "visibleThemeCount": 0,
+      "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+      "localityVisible": false,
+      "localityHits": [],
+      "doubleReminder": false,
+      "draftCheck": {
+        "status": "fail",
+        "issueCount": 8,
+        "issueTypes": [
+          "missing_required_point",
+          "fact_drift",
+          "immutable_segment_changed",
+          "pack_structure_missing"
+        ]
+      },
+      "finalBucket": {
+        "bucket": "暂不可交付",
+        "bucketCode": "not_ready",
+        "explanation": "内容门或外部依赖未通过，当前仍属于暂不可交付。"
+      },
+      "weatherSource": "api_primary",
+      "decisionLayer": "P3",
+      "actualPackKind": "holiday_30m",
+      "checkpoints": {
+        "recommendedTheme": {
+          "scenario": "holiday_travel_safety",
+          "confidence": 0.66,
+          "reasonCodes": [
+            "compiled_theme_plan_fallback"
+          ],
+          "reasonSummary": "当前更适合先按当前激活 Pack 提供的 holiday_travel_safety 主题执行，后续仍需由 TR 继续做规则与事实裁决。"
+        },
+        "primaryRecommendation": {
+          "theme": "holiday_travel_safety",
+          "packKind": "holiday_30m",
+          "urgency": "medium",
+          "signalType": "general_scene_theme_plan",
+          "decisionLayer": "P3",
+          "summary": "一般场景层按 Pack 编译主题计划选择首个候选主题",
+          "sourceMeta": {
+            "fallbackMode": "compiled_theme_plan",
+            "candidateThemePool": [
+              "holiday_travel_safety",
+              "traffic_safety",
+              "home_safety",
+              "extreme_weather_general_safety",
+              "fire_emergency_safety",
+              "anti_drowning",
+              "food_safety"
+            ]
+          }
+        },
+        "secondaryWatchlist": [
+          {
+            "scenario": "extreme_weather_general_safety",
+            "confidence": 0.74,
+            "urgency": "medium",
+            "reasonCodes": [
+              "extreme_weather_general_safety_candidate_signal",
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "traffic_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "home_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "fire_emergency_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "anti_drowning",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          },
+          {
+            "scenario": "food_safety",
+            "confidence": 0.58,
+            "urgency": "medium",
+            "reasonCodes": [
+              "school_pack_multi_theme_plan"
+            ],
+            "sourceMeta": {
+              "effectMode": "theme_plan"
+            }
+          }
+        ],
+        "themeRecommendationPlan": {
+          "schemaVersion": "school_safety_theme_recommendation_plan_v1",
+          "desiredThemeCount": 7,
+          "resolvedPackKind": "holiday_30m",
+          "primaryTheme": "holiday_travel_safety",
+          "themes": [
+            "holiday_travel_safety",
+            "extreme_weather_general_safety",
+            "traffic_safety",
+            "home_safety",
+            "fire_emergency_safety",
+            "anti_drowning",
+            "food_safety"
+          ],
+          "candidateThemePool": [
+            "holiday_travel_safety",
+            "traffic_safety",
+            "home_safety",
+            "extreme_weather_general_safety",
+            "fire_emergency_safety",
+            "anti_drowning",
+            "food_safety",
+            "anti_bullying",
+            "activity_sports_safety"
+          ],
+          "evidenceTerms": [
+            "pack_kind:holiday_30m",
+            "tag_count:7",
+            "content_length:1000",
+            "grade_group:primary_lower",
+            "time_slot:weekly_window",
+            "current_time_tag:weekend",
+            "region_precision:city",
+            "scene:假前天气和出行安全家长群提醒，讲讲周末外出和天气变化 假前天气和出行安全家长群提醒，讲讲周末外出和天气变化 2026年04月30日"
+          ],
+          "secondaryWatchlist": [
+            {
+              "scenario": "extreme_weather_general_safety",
+              "confidence": 0.74,
+              "urgency": "medium",
+              "reasonCodes": [
+                "extreme_weather_general_safety_candidate_signal",
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "traffic_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "home_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "fire_emergency_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "anti_drowning",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            },
+            {
+              "scenario": "food_safety",
+              "confidence": 0.58,
+              "urgency": "medium",
+              "reasonCodes": [
+                "school_pack_multi_theme_plan"
+              ],
+              "sourceMeta": {
+                "effectMode": "theme_plan"
+              }
+            }
+          ]
+        },
+        "generationPlan": {
+          "schemaVersion": "school_safety_generation_plan_v1",
+          "packKind": "holiday_30m",
+          "requestedThemeCount": 7,
+          "defaultThemeCount": 7,
+          "extraThemeCount": 0,
+          "defaultContentLength": 1000,
+          "providedContentLength": 1000,
+          "derivedMinimumContentLength": 1000,
+          "effectiveContentLength": 1000,
+          "contentLengthStepPerExtraTheme": 100,
+          "perThemeContentLength": 136,
+          "displayMode": "module_sections",
+          "minSentencesPerTheme": 2,
+          "maxSentencesPerTheme": 4,
+          "endingSummarySentenceCount": 1,
+          "evidenceTerms": [
+            "pack_kind:holiday_30m",
+            "requested_theme_count:7",
+            "effective_content_length:1000"
+          ]
+        },
+        "localityGuidanceSummary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。；正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。",
+        "localityGuidanceGuardrail": "属地 guidance 只写校门口、路口、临水、人多处、放学路上这类可感知场景，不编造具体河流、道路、景区或小区名。",
+        "compiledRequestArtifacts": {
+          "requestContext": {
+            "businessPromptTemplateSelection": null,
+            "generationPlan": null
+          }
+        }
+      },
+      "comparisonToTask277": {
+        "baselineSampleId": "T277_F_weather_holiday_explicit",
+        "baselineInferredFrontendElapsedMs": 21003,
+        "currentFrontendElapsedMs": 54515,
+        "deltaMs": 33512,
+        "improved": false
+      },
+      "primaryFailure": "实时性能"
+    }
+  ],
+  "bucketCounts": {
+    "暂不可交付": 6
+  },
+  "primaryProblem": "实时性能",
+  "projectConclusion": "dismissal_1m 已不再出现双版本串接，tagCount=3/4 的多主题显化仍然不足，属地内容可见性仍不稳定，weekly_5m / holiday_30m 的前端总耗时尚未形成稳定下降，当前主要阻断仍以 TR timeout 为主。"
+}

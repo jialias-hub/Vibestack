@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "school_safety_pack_manifest_v1",
+  "packId": "school_safety_default_pack",
+  "domainKey": "school_safety",
+  "version": "1.0.0",
+  "status": "ready",
+  "registryFile": "school-safety-capability-registry-v1.json",
+  "ruleLibrary": {
+    "defaultRef": "asset.rule_library.v0",
+    "versionRefs": {
+      "v1": "asset.rule_library.v1"
+    },
+    "defaultOverlayRefs": [
+      "asset.rule_library.overlay_1530"
+    ]
+  },
+  "assetRefs": {
+    "factSource": "asset.fact_source.v0",
+    "timeFactSource": "asset.time_fact_source.v1",
+    "dynamicFactPack": "asset.dynamic_fact_pack.v1",
+    "qualityProfile": "asset.quality_profile.v1",
+    "packProfile": "asset.pack_profile.v1",
+    "scenarioRegistry": "asset.scenario_registry.v1",
+    "expressionContract": "asset.expression_contract.v1",
+    "policyProfile": "asset.policy_profile.v1",
+    "llmRoutingProfile": "asset.llm_routing_profile.v1",
+    "tracewatchEvalProfile": "asset.tracewatch_eval_profile.v1"
+  },
+  "regionalAssets": {
+    "cityPackRefs": [
+      "asset.city_pack.nb",
+      "asset.city_pack.wz",
+      "asset.city_pack.zz",
+      "asset.city_pack.yc",
+      "asset.city_pack.mm",
+      "asset.city_pack.sz"
+    ],
+    "districtPackRefs": [
+      "asset.district_pack.lp",
+      "asset.district_pack.jb",
+      "asset.district_pack.lc",
+      "asset.district_pack.js",
+      "asset.district_pack.yh",
+      "asset.district_pack.db",
+      "asset.district_pack.gsu"
+    ],
+    "legacyDefaultDistrictRef": "asset.district_pack.lp"
+  },
+  "capabilityRefs": {
+    "templateProvider": "capability.tr.template_provider.school_safety",
+    "runtimeExtensions": [
+      "capability.tr.runtime_plugin.school_safety_1530"
+    ],
+    "pde": {
+      "profileResolver": "capability.pde.profile_resolver.default",
+      "intentNormalizer": "capability.pde.intent_normalizer.default",
+      "themeArbiter": "capability.pde.theme_arbiter.default",
+      "expressionPlanner": "capability.pde.expression_planner.default"
+    },
+    "tr": {
+      "qualityProfile": "capability.tr.quality_profile.school_safety",
+      "shortChannelVariants": "capability.tr.short_channel_variants.school_safety",
+      "templateProvider": "capability.tr.template_provider.school_safety",
+      "runtimePlugins": [
+        "capability.tr.runtime_plugin.school_safety_1530"
+      ]
+    },
+    "tracewatch": {
+      "evalProfile": "capability.tracewatch.eval_profile.school_safety"
+    }
+  },
+  "llmNodeBindings": {
+    "pde.intent_normalizer": {
+      "capabilityRef": "capability.pde.intent_normalizer.default",
+      "routingProfileRef": "asset.llm_routing_profile.v1"
+    },
+    "pde.theme_arbiter": {
+      "capabilityRef": "capability.pde.theme_arbiter.default",
+      "routingProfileRef": "asset.llm_routing_profile.v1"
+    },
+    "pde.expression_planner": {
+      "capabilityRef": "capability.pde.expression_planner.default",
+      "routingProfileRef": "asset.llm_routing_profile.v1"
+    },
+    "tr.first_draft": {
+      "routingProfileRef": "asset.llm_routing_profile.v1"
+    },
+    "tr.repair": {
+      "routingProfileRef": "asset.llm_routing_profile.v1"
+    },
+    "tracewatch.eval": {
+      "routingProfileRef": "asset.llm_routing_profile.v1",
+      "evalProfileRef": "asset.tracewatch_eval_profile.v1"
+    }
+  },
+  "skills": [
+    {
+      "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+      "status": "disabled"
+    },
+    {
+      "skillCapabilityRef": "capability.skill.external_tracewatch_probe.v1",
+      "status": "disabled"
+    }
+  ],
+  "skillHooks": {
+    "pde.intent_normalizer": [
+      {
+        "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+        "mode": "observe",
+        "priority": 10,
+        "authorityScope": "pack",
+        "hookRole": "observe",
+        "exclusive": false,
+        "status": "active"
+      }
+    ],
+    "pde.theme_arbiter": [
+      {
+        "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+        "mode": "observe",
+        "priority": 10,
+        "authorityScope": "pack",
+        "hookRole": "observe",
+        "exclusive": false,
+        "status": "active"
+      }
+    ],
+    "pde.expression_planner": [
+      {
+        "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+        "mode": "observe",
+        "priority": 10,
+        "authorityScope": "pack",
+        "hookRole": "observe",
+        "exclusive": false,
+        "status": "active"
+      }
+    ],
+    "tr.first_draft": [
+      {
+        "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+        "mode": "observe",
+        "priority": 10,
+        "authorityScope": "pack",
+        "hookRole": "observe",
+        "exclusive": false,
+        "status": "active"
+      }
+    ],
+    "tr.repair": [
+      {
+        "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+        "mode": "observe",
+        "priority": 10,
+        "authorityScope": "pack",
+        "hookRole": "observe",
+        "exclusive": false,
+        "status": "active"
+      }
+    ],
+    "tracewatch.eval": [
+      {
+        "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+        "mode": "observe",
+        "priority": 10,
+        "authorityScope": "pack",
+        "hookRole": "observe",
+        "exclusive": false,
+        "status": "active"
+      },
+      {
+        "skillCapabilityRef": "capability.skill.external_tracewatch_probe.v1",
+        "mode": "observe",
+        "priority": 20,
+        "authorityScope": "pack",
+        "hookRole": "observe",
+        "exclusive": false,
+        "status": "active"
+      }
+    ]
+  }
+}

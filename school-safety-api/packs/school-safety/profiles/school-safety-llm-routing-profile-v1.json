@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "llm_routing_profile_v1",
+  "packId": "school_safety_default_pack",
+  "globalDefault": {
+    "provider": "ark-responses",
+    "model": "doubao-seed-2-0-pro-260215",
+    "temperature": 0.1,
+    "maxTokens": 1200,
+    "timeoutMs": 12000,
+    "fallback": "return_null"
+  },
+  "nodes": {
+    "pde.intent_normalizer": {
+      "default": {
+        "temperature": 0.1,
+        "maxTokens": 1200,
+        "timeoutMs": 12000,
+        "fallback": "return_null",
+        "promptFragmentRef": "prompt.pde.intent_normalizer.default"
+      },
+      "packOverride": {
+        "promptFragmentRef": "prompt.pde.intent_normalizer.school_safety"
+      }
+    },
+    "pde.theme_arbiter": {
+      "default": {
+        "temperature": 0.05,
+        "maxTokens": 900,
+        "timeoutMs": 10000,
+        "fallback": "return_null",
+        "promptFragmentRef": "prompt.pde.theme_arbiter.default"
+      },
+      "packOverride": {
+        "promptFragmentRef": "prompt.pde.theme_arbiter.school_safety"
+      }
+    },
+    "pde.expression_planner": {
+      "default": {
+        "temperature": 0.1,
+        "maxTokens": 1000,
+        "timeoutMs": 12000,
+        "fallback": "return_null",
+        "promptFragmentRef": "prompt.pde.expression_planner.default"
+      },
+      "packOverride": {
+        "promptFragmentRef": "prompt.pde.expression_planner.school_safety"
+      }
+    },
+    "tr.first_draft": {
+      "default": {
+        "provider": "openai-compatible",
+        "apiUrl": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+        "model": "doubao-seed-2-0-lite-260215",
+        "authMode": "bearer",
+        "temperature": 0.2,
+        "maxTokens": 1600,
+        "timeoutMs": 15000,
+        "fallback": "disabled",
+        "promptFragmentRef": "prompt.tr.first_draft.default",
+        "modelRoutingRole": "tr_realtime_model"
+      },
+      "packOverride": {
+        "promptFragmentRef": "prompt.tr.first_draft.school_safety"
+      }
+    },
+    "tr.repair": {
+      "default": {
+        "temperature": 0.05,
+        "maxTokens": 1400,
+        "timeoutMs": 15000,
+        "fallback": "return_null",
+        "promptFragmentRef": "prompt.tr.repair.default"
+      },
+      "packOverride": {
+        "promptFragmentRef": "prompt.tr.repair.school_safety"
+      }
+    },
+    "tr.semantic_assist": {
+      "default": {
+        "temperature": 0,
+        "maxTokens": 900,
+        "timeoutMs": 6000,
+        "fallback": "return_null",
+        "promptFragmentRef": "prompt.tr.semantic_assist.default"
+      },
+      "packOverride": {
+        "promptFragmentRef": "prompt.tr.semantic_assist.school_safety"
+      }
+    },
+    "tracewatch.eval": {
+      "default": {
+        "temperature": 0,
+        "maxTokens": 1200,
+        "timeoutMs": 12000,
+        "fallback": "return_null",
+        "promptFragmentRef": "prompt.tracewatch.eval.default"
+      },
+      "packOverride": {
+        "promptFragmentRef": "prompt.tracewatch.eval.school_safety"
+      }
+    }
+  },
+  "promptFragments": {
+    "prompt.pde.intent_normalizer.default": {
+      "goal": "只做结构化候选归一，不做最终业务放行。",
+      "rules": [
+        "只能在 allowedEnums 内返回主题、Pack 与渠道候选。",
+        "不得输出任何 Pack 外新语义。"
+      ]
+    },
+    "prompt.pde.intent_normalizer.school_safety": {
+      "packSubject": "School Safety",
+      "goal": "只在当前 Pack 的主题与 Pack 类型内做自然需求归一。",
+      "rules": [
+        "若需求只体现时长或渠道，不得跳过主题澄清。",
+        "只有命中当前 Pack 提供的主题关键词与时段候选，才允许输出候选主题与 Pack。"
+      ]
+    },
+    "prompt.pde.theme_arbiter.default": {
+      "goal": "只在候选主题内做受控仲裁。",
+      "rules": [
+        "低置信度时优先澄清，不要强推。"
+      ]
+    },
+    "prompt.pde.theme_arbiter.school_safety": {
+      "packSubject": "School Safety",
+      "goal": "只在 School Safety 候选主题与 Pack 内做仲裁。",
+      "rules": [
+        "不得把未核验动态事实写成强结论。"
+      ]
+    },
+    "prompt.pde.expression_planner.default": {
+      "goal": "只做结构化表达规划，不生成最终成稿。",
+      "rules": [
+        "只能输出受控 channelType、preferredStructure 与 Pack 建议。"
+      ]
+    },
+    "prompt.pde.expression_planner.school_safety": {
+      "packSubject": "School Safety",
+      "goal": "只为当前 Pack 输出结构化表达规划，不生成最终成稿。",
+      "rules": [
+        "推荐的 channelType 与 preferredStructure 只能来自当前 Pack 提供的候选。",
+        "不得覆盖 Pack 已声明的固定结构边界。"
+      ]
+    },
+    "prompt.tr.first_draft.default": {
+      "goal": "生成首稿时必须受 handoff 约束。"
+    },
+    "prompt.tr.first_draft.school_safety": {
+      "packSubject": "School Safety",
+      "goal": "学校安全首稿必须同时服从 context_brief 与 pack_authoring_prompt 的业务写作骨架。",
+      "rules": [
+        "pack_authoring_prompt 是首要业务 prompt 资产，必须先读 selectedTemplate、outputFormatRules 与 resolvedContextSlots。",
+        "immutableSegments 必须按原文和原顺序落入正文，不得改写、删减或跳段。",
+        "requiredPointChecklist 中每个 pointId 都必须在正文命中一次，不能把 shared.school_family_coordination 压成抽象口号。",
+        "首稿与修补必须使用同一套 pack_authoring_prompt，不得首稿修一套、修补换一套。",
+        "若 renderFrame.sectionKinds 含 weekly_recap 和 next_window_preview，正文必须保留这两段周度结构信号。",
+        "fixedFacts 与 dynamic_checked_facts 只能原样引用，不得补猜、扩写或换结论。"
+      ]
+    },
+    "prompt.tr.repair.default": {
+      "goal": "修补时只修结构化问题，不扩写新事实。"
+    },
+    "prompt.tr.repair.school_safety": {
+      "packSubject": "School Safety",
+      "goal": "学校安全修补必须仅覆盖 repairInstruction 指定问题，并继续服从 context_brief 与 pack_authoring_prompt 的业务写作骨架。",
+      "rules": [
+        "pack_authoring_prompt.repairStrategies 是修补的首要策略来源，必须优先遵循。",
+        "优先修 missing_required_point、immutable_segment_changed、fact_drift，再处理表达压缩。",
+        "不得重写未出错的周度结构；weekly_recap、next_window_preview 和共享家校协同点必须继续保留。",
+        "fixedFacts、dynamic_checked_facts 和 immutableSegments 只能补回，不得改写。",
+        "若 requiredPoints 含 shared.school_family_coordination，修补后必须明确老师/学校与家长/家庭共同提醒或配合。"
+      ]
+    },
+    "prompt.tr.semantic_assist.default": {
+      "goal": "只做白名单 required point 的语义辅助候选，不做最终业务通过判定。"
+    },
+    "prompt.tr.semantic_assist.school_safety": {
+      "packSubject": "School Safety",
+      "goal": "只为 draft-check 和 repair hint 产出结构化语义候选，不改推荐、不改质检红线。",
+      "rules": [
+        "只能评估 point_requests 中的 requiredPointId，不能新增主题或 required point。",
+        "低置信、原子不全、证据不足或存在冲突时，优先返回 uncertain 或 no_match。",
+        "不得把禁区、主题冲突、事实冲突或危险动作包装成 match。"
+      ]
+    },
+    "prompt.tracewatch.eval.default": {
+      "goal": "只做结构化评审，不做业务裁决写回。"
+    },
+    "prompt.tracewatch.eval.school_safety": {
+      "packSubject": "School Safety",
+      "goal": "TraceWatch 评审只输出结构化结论，不跳过正式冻结流程。"
+    }
+  }
+}

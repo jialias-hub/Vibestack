@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "school_safety_region_draft_bundle_contract_v1",
+  "updatedAt": "2026-04-07",
+  "hardRules": [
+    "Region Draft Bundle 只用于候选交接，不得写入 verified。",
+    "Bundle 编译器只汇总 asset/fact/acceptance 草案，不得改动 TR 或 fact-resolver 主链。",
+    "任何缺失 section 的对象只能继续冻结或补齐，不得标记 ready_for_runtime。",
+    "acceptance assist 仅为辅助建议，不能替代 TraceWatch 正式冻结。"
+  ],
+  "sectionPolicy": {
+    "requiredSections": [
+      "assetDraft",
+      "factDraft",
+      "acceptanceAssist"
+    ],
+    "assetReadyStatuses": [
+      "draft_ready"
+    ],
+    "factReadyStatuses": [
+      "draft_ready_for_collection"
+    ],
+    "acceptanceReadySuggestions": [
+      "suggest_ready_for_tracewatch"
+    ]
+  },
+  "boundary": {
+    "bundleType": "candidate_handoff_only",
+    "verifiedLocked": true,
+    "trRuntimeTouched": false
+  },
+  "actionPolicy": {
+    "readyAction": "handoff_to_tracewatch_candidate_bundle",
+    "missingSectionAction": "backfill_missing_sections",
+    "pendingDraftAction": "continue_draft_collection_and_manual_review",
+    "freezeAction": "continue_freeze_and_iterate"
+  }
+}

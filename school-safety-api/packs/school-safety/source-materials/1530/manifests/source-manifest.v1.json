@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "school_safety_1530_source_manifest_v1",
+  "generatedAt": "2026-04-16",
+  "scope": "school_pack_1530_rule_rebuild",
+  "basePath": "packs/school-safety/source-materials/1530",
+  "sourcePriorityOrder": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "priorityDefinitions": {
+    "A": "正式规则主依据，可直接用于 School Pack 规则重建",
+    "B": "辅助佐证依据，用于补充解释与交叉核对",
+    "C": "分析解释依据，不得直接写成强规则",
+    "D": "历史参考依据，仅作对照，不继续主导当前规则"
+  },
+  "sources": [
+    {
+      "sourceId": "1530_guideline_markdown_v1",
+      "title": "1530安全教育规则包（Rule Pack）指导纲要",
+      "path": "packs/school-safety/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md",
+      "sourceType": "markdown_document",
+      "authorityLevel": "A",
+      "usableFor": [
+        "packKind_policy",
+        "grade_adaptation_policy",
+        "theme_policy",
+        "locality_policy",
+        "weather_policy",
+        "audience_mode_policy",
+        "draft_check_policy"
+      ],
+      "limitations": [
+        "不直接等价于运行时 Prompt",
+        "执行台账、问责、培训等治理规则需与正文生成规则分层使用"
+      ],
+      "sha256": "a91c6dc0fcb1951432098f4e0e41915fa968092275023ad536080dca74ce7e51",
+      "sizeBytes": 30287
+    },
+    {
+      "sourceId": "1530_reference_image_01",
+      "title": "1530安全教育图片资料第1页",
+      "path": "packs/school-safety/source-materials/1530/raw/images/1530-doc-page-01.png",
+      "sourceType": "image_reference",
+      "authorityLevel": "B",
+      "usableFor": [
+        "reference_cross_check",
+        "ocr_reconstruction",
+        "structure_validation"
+      ],
+      "limitations": [
+        "图片内容需要结合正式规则文档解读",
+        "不得单独覆盖 A 级规则"
+      ],
+      "sha256": "f8fe438921f748ace95196eedf6f7243907e9278b7866df73c944c168095bafa",
+      "sizeBytes": 2088781
+    },
+    {
+      "sourceId": "1530_reference_image_02",
+      "title": "1530安全教育图片资料第2页",
+      "path": "packs/school-safety/source-materials/1530/raw/images/1530-doc-page-02.png",
+      "sourceType": "image_reference",
+      "authorityLevel": "B",
+      "usableFor": [
+        "reference_cross_check",
+        "ocr_reconstruction",
+        "structure_validation"
+      ],
+      "limitations": [
+        "图片内容需要结合正式规则文档解读",
+        "不得单独覆盖 A 级规则"
+      ],
+      "sha256": "cae5bb42e041acc54343011584914875a65223786cfcd54f4f87b62fae2fad66",
+      "sizeBytes": 2029433
+    },
+    {
+      "sourceId": "1530_reference_image_03",
+      "title": "1530安全教育图片资料第3页",
+      "path": "packs/school-safety/source-materials/1530/raw/images/1530-doc-page-03.png",
+      "sourceType": "image_reference",
+      "authorityLevel": "B",
+      "usableFor": [
+        "reference_cross_check",
+        "ocr_reconstruction",
+        "structure_validation"
+      ],
+      "limitations": [
+        "图片内容需要结合正式规则文档解读",
+        "不得单独覆盖 A 级规则"
+      ],
+      "sha256": "c2bec61edfbc764d7cb66dd9eb25bb832b20993b84998882b3f723fc91971dac",
+      "sizeBytes": 2118652
+    },
+    {
+      "sourceId": "1530_reference_image_04",
+      "title": "1530安全教育图片资料第4页",
+      "path": "packs/school-safety/source-materials/1530/raw/images/1530-doc-page-04.png",
+      "sourceType": "image_reference",
+      "authorityLevel": "B",
+      "usableFor": [
+        "reference_cross_check",
+        "ocr_reconstruction",
+        "structure_validation"
+      ],
+      "limitations": [
+        "图片内容需要结合正式规则文档解读",
+        "不得单独覆盖 A 级规则"
+      ],
+      "sha256": "4f812a69c8155278c7da1d374a65cea0a8b9271aacda064df88b994a396dc64f",
+      "sizeBytes": 2082390
+    },
+    {
+      "sourceId": "1530_reference_image_05",
+      "title": "1530安全教育图片资料第5页",
+      "path": "packs/school-safety/source-materials/1530/raw/images/1530-doc-page-05.png",
+      "sourceType": "image_reference",
+      "authorityLevel": "B",
+      "usableFor": [
+        "reference_cross_check",
+        "ocr_reconstruction",
+        "structure_validation"
+      ],
+      "limitations": [
+        "图片内容需要结合正式规则文档解读",
+        "不得单独覆盖 A 级规则"
+      ],
+      "sha256": "df319d9ced8c2f7d1eb5f2537b39aaf49e9bc7a4c329a69ec29e0ec59a36e667",
+      "sizeBytes": 2135591
+    },
+    {
+      "sourceId": "1530_reference_image_06",
+      "title": "1530安全教育图片资料第6页",
+      "path": "packs/school-safety/source-materials/1530/raw/images/1530-doc-page-06.png",
+      "sourceType": "image_reference",
+      "authorityLevel": "B",
+      "usableFor": [
+        "reference_cross_check",
+        "ocr_reconstruction",
+        "structure_validation"
+      ],
+      "limitations": [
+        "图片内容需要结合正式规则文档解读",
+        "不得单独覆盖 A 级规则"
+      ],
+      "sha256": "856f1e2406f9dbdc5db5422f5e3a98c29ee5d6d9a92d32c716eb227ff295611f",
+      "sizeBytes": 2076111
+    },
+    {
+      "sourceId": "1530_reference_image_07",
+      "title": "1530安全教育图片资料第7页",
+      "path": "packs/school-safety/source-materials/1530/raw/images/1530-doc-page-07.png",
+      "sourceType": "image_reference",
+      "authorityLevel": "B",
+      "usableFor": [
+        "reference_cross_check",
+        "ocr_reconstruction",
+        "structure_validation"
+      ],
+      "limitations": [
+        "图片内容需要结合正式规则文档解读",
+        "不得单独覆盖 A 级规则"
+      ],
+      "sha256": "c5d1b739bc1dff42c7838869538f504b695f899e479fca33c2102bc98bf3d70a",
+      "sizeBytes": 2145927
+    },
+    {
+      "sourceId": "1530_reference_image_08",
+      "title": "1530安全教育图片资料第8页",
+      "path": "packs/school-safety/source-materials/1530/raw/images/1530-doc-page-08.png",
+      "sourceType": "image_reference",
+      "authorityLevel": "B",
+      "usableFor": [
+        "reference_cross_check",
+        "ocr_reconstruction",
+        "structure_validation"
+      ],
+      "limitations": [
+        "图片内容需要结合正式规则文档解读",
+        "不得单独覆盖 A 级规则"
+      ],
+      "sha256": "a36c87eb88ed495b00823d064b5f97d810d9ecd8c94c1d4dd84edf5bc8beb817",
+      "sizeBytes": 1731256
+    }
+  ]
+}

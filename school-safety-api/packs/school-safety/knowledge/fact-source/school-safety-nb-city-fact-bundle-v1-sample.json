@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "school_safety_nb_city_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-03",
+  "cityPackRef": "school-safety-nb-city-pack-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330200",
+    "cityName": "宁波市",
+    "schoolStage": "primary"
+  },
+  "notes": [
+    "本样例只收宁波城市层复制验证所需的最小事实，不是宁波完整事实库。",
+    "本样例用于支撑城市层共用资产，后续江北等区级子包只能在此基础上补区级差异。"
+  ],
+  "cityDynamicFactWhitelistRefs": {
+    "warning_status": "nb.warning_status.whitelist",
+    "weather_now": "nb.weather_now.whitelist",
+    "temporary_notice": "nb.temporary_notice.whitelist"
+  },
+  "cityFactBundle": [
+    {
+      "factId": "nb.typhoon_and_flood_coordination.2025",
+      "factGroup": "city_typhoon_and_flood_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "lastVerifiedAt": "2026-04-03",
+      "sourceRefs": [
+        {
+          "publisher": "宁波市民政局",
+          "title": "宁波市民政局防汛防台抗旱应急预案",
+          "url": "https://nbmz.ningbo.gov.cn/art/2025/1/24/art_1229084741_1808198.html",
+          "publishedAt": "2025-01-24"
+        },
+        {
+          "publisher": "宁波市民政局",
+          "title": "《宁波市民政局防汛防台抗旱应急预案》政策解读",
+          "url": "https://nbmz.ningbo.gov.cn/art/2025/1/24/art_1229084742_1813184.html",
+          "publishedAt": "2025-01-24"
+        }
+      ],
+      "supports": [
+        "coastal_typhoon_and_flood_city_coordination",
+        "guardian_route_safety",
+        "holiday_guardianship_prevention"
+      ],
+      "alignment": {
+        "cityPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "teacher_guardian_coordination",
+            "typhoon_and_flood_prevention",
+            "city_transport_order"
+          ]
+        },
+        "cityTemplateDelta": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "沿海城市防风防雨提醒",
+            "天气变化时及时调整出行路线",
+            "假期外出听从家长安排"
+          ]
+        },
+        "forbiddenCityDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_actions",
+          "unverified_school_actions_or_contacts"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "市民政系统内部职责分工",
+          "防汛防台抗旱工作机制细节",
+          "救助与值守组织明细"
+        ],
+        "expressionCandidateSignals": [
+          "风雨天气外出跟紧家长",
+          "上下学路上留意路况变化",
+          "假期活动注意防风防雨和通行安全"
+        ],
+        "helperOnlySignals": [
+          "宁波城市层更偏沿海防汛防台协同，不应退回杭州式默认水域优先"
+        ],
+        "forbiddenInferences": [
+          "全市学校停课",
+          "学校统一转移学生",
+          "当前已发布具体台风预警",
+          "学校必须启动应急安置点"
+        ]
+      }
+    },
+    {
+      "factId": "nb.child_care_coordination.2025",
+      "factGroup": "city_child_care_coordination_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-03",
+      "source": {
+        "publisher": "宁波市民政局",
+        "title": "宁波实施“甬有未来·雏雁”关爱行动",
+        "url": "https://nbmz.ningbo.gov.cn/art/2025/6/5/art_1229061600_58909293.html",
+        "publishedAt": "2025-06-05"
+      },
+      "supports": [
+        "child_guardianship_support",
+        "teacher_guardian_coordination",
+        "holiday_guardianship_coordination"
+      ],
+      "alignment": {
+        "cityPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "teacher_guardian_coordination",
+            "holiday_guardianship_coordination"
+          ]
+        },
+        "cityTemplateDelta": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "老师和家长一起盯紧孩子情绪与异常线索",
+            "假期持续做好看护和陪伴"
+          ]
+        },
+        "forbiddenCityDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_actions",
+          "unverified_school_actions_or_contacts"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "关爱行动的部门协同机制",
+          "服务清单与项目名称",
+          "专项行动覆盖群体统计"
+        ],
+        "expressionCandidateSignals": [
+          "老师家长共同留意欺凌和异常情绪线索",
+          "节假日持续做好孩子看护陪伴"
+        ],
+        "helperOnlySignals": [
+          "宁波城市层可默认强化关爱协同语气，但不能推出学校已开展专项行动"
+        ],
+        "forbiddenInferences": [
+          "学校已启动困境儿童专项帮扶",
+          "所有学校必须开展民政协同行动",
+          "学校当前正在上门家访"
+        ]
+      }
+    },
+    {
+      "factId": "nb.school_route_safety.2025",
+      "factGroup": "city_school_route_safety_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-03",
+      "source": {
+        "publisher": "宁波市住房和城乡建设局",
+        "title": "“七彩惠民路”串起“上学放心路”",
+        "url": "https://zjw.ningbo.gov.cn/art/2025/2/20/art_1229126185_58923695.html",
+        "publishedAt": "2025-02-20"
+      },
+      "supports": [
+        "urban_school_route_safety",
+        "road_crossing_order",
+        "dismissal_route_alert"
+      ],
+      "alignment": {
+        "cityPriorityProfile": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m"
+          ],
+          "priorityKeys": [
+            "guardian_following",
+            "school_route_order",
+            "urban_route_safety"
+          ]
+        },
+        "cityTemplateDelta": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m"
+          ],
+          "preferredSignals": [
+            "放学路上跟紧家长",
+            "看信号灯走斑马线",
+            "不在路口追跑打闹"
+          ]
+        },
+        "forbiddenCityDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "工程建设项目细节",
+          "具体路段改造节点",
+          "城市管理部门职责分工"
+        ],
+        "expressionCandidateSignals": [
+          "放学路上跟紧家长",
+          "看信号灯走斑马线",
+          "上下学路上不追跑不围观"
+        ],
+        "helperOnlySignals": [
+          "宁波城市层可默认强化通学路线秩序提醒"
+        ],
+        "forbiddenInferences": [
+          "所有学校周边道路已完成改造",
+          "学校已安排专门护学岗",
+          "当前道路全部安全无风险"
+        ]
+      }
+    },
+    {
+      "factId": "nb.temporary_notice_and_transport_basis.2025",
+      "factGroup": "city_notice_and_transport_basis",
+      "factType": "temporary_notice",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-03",
+      "source": {
+        "publisher": "宁波市民政局",
+        "title": "《宁波市民政局防汛防台抗旱应急预案》政策解读",
+        "url": "https://nbmz.ningbo.gov.cn/art/2025/1/24/art_1229084742_1813184.html",
+        "publishedAt": "2025-01-24"
+      },
+      "supports": [
+        "temporary_notice_governance_basis",
+        "city_notice_boundary",
+        "holiday_order_helper"
+      ],
+      "alignment": {
+        "cityPriorityProfile": {
+          "packKinds": [
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "city_transport_order",
+            "holiday_guardianship_coordination"
+          ]
+        },
+        "cityTemplateDelta": {
+          "packKinds": [
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "假期出行关注通知安排",
+            "不扎堆不拥挤，服从秩序引导"
+          ]
+        },
+        "forbiddenCityDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_actions",
+          "unverified_school_actions_or_contacts"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "临灾开放避灾安置场所等体系细节",
+          "专项队伍和物资配置明细"
+        ],
+        "expressionCandidateSignals": [
+          "假期外出关注官方通知和天气变化",
+          "不扎堆不拥挤，服从秩序引导"
+        ],
+        "helperOnlySignals": [
+          "temporary_notice 在宁波城市层只做候选边界，不得替代学校动作结论"
+        ],
+        "forbiddenInferences": [
+          "全市学校统一停课",
+          "学校统一调整作息",
+          "当前宁波已下发全学段统一行动命令"
+        ]
+      }
+    }
+  ]
+}

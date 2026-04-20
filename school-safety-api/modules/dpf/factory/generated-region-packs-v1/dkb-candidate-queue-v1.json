@@ -1,0 +1,1712 @@
+{
+  "schemaVersion": "school_safety_dkb_region_candidate_queue_v1",
+  "generatedAt": "2026-04-06T18:18:31.245Z",
+  "sourceRefs": {
+    "demandSignalsSchemaVersion": "school_safety_activity_demand_signals_v1",
+    "batchInputSchemaVersion": "school_safety_region_pack_batch_input_v1",
+    "contractSchemaVersion": "school_safety_dkb_automation_contract_v1"
+  },
+  "summary": {
+    "provinceCandidateCount": 8,
+    "cityCandidateCount": 18,
+    "districtBootstrapCandidateCount": 14,
+    "readyCount": 36,
+    "needsManualReviewCount": 4
+  },
+  "hardRules": [
+    "DKB 只提供需求信号、候选对象和证据提示，不直接产出正式 Pack。",
+    "区域候选对象自动生成只生成 candidate queue，不自动写入 verified 结论。",
+    "没有行政区代码绑定或首区 hint 的对象，只能进入人工复核候选，不得直接入正式批量编译输入。",
+    "直辖市、自治区、计划单列或特殊行政对象必须保留 specialRegionType 标记，不得强行按普通省市链路处理。"
+  ],
+  "provinceCandidates": [
+    {
+      "candidateId": "province:620000",
+      "layer": "province",
+      "rank": 1,
+      "provinceName": "甘肃省",
+      "sourceProvinceName": "甘肃省",
+      "canonicalRegionKey": "province:620000",
+      "regionId": "gansu_province",
+      "displaySlug": "gansu_province",
+      "packId": "school-safety-gansu-province-overlay-v1",
+      "specialRegionType": null,
+      "demandScore": 1087812,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 659557,
+        "2025_开学第一课": 428255
+      },
+      "topCityCandidate": {
+        "provinceName": "甘肃省",
+        "cityName": "平凉市",
+        "combinedCompletedStudents": 193903
+      },
+      "officialSourceHints": [
+        "省教育厅",
+        "省应急管理厅",
+        "省气象局"
+      ],
+      "readiness": {
+        "hasCodeBinding": true,
+        "hasTopCityCandidate": true
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 100,
+      "recommendedAction": "create_province_overlay_and_first_city",
+      "draftProfile": {
+        "regionId": "gansu_province",
+        "packId": "school-safety-gansu-province-overlay-v1",
+        "displayName": "甘肃省 Overlay Pack",
+        "layer": "province",
+        "parentRef": "cn_base",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "620000",
+          "provinceName": "甘肃省"
+        }
+      }
+    },
+    {
+      "candidateId": "province:370000",
+      "layer": "province",
+      "rank": 2,
+      "provinceName": "山东省",
+      "sourceProvinceName": "山东省",
+      "canonicalRegionKey": "province:370000",
+      "regionId": "shandong_province",
+      "displaySlug": "shandong_province",
+      "packId": "school-safety-shandong-province-overlay-v1",
+      "specialRegionType": null,
+      "demandScore": 981350,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 632358,
+        "2025_开学第一课": 348992
+      },
+      "topCityCandidate": {
+        "provinceName": "山东省",
+        "cityName": "聊城市",
+        "combinedCompletedStudents": 251572
+      },
+      "officialSourceHints": [
+        "省教育厅",
+        "省应急管理厅",
+        "省气象局"
+      ],
+      "readiness": {
+        "hasCodeBinding": true,
+        "hasTopCityCandidate": true
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 93,
+      "recommendedAction": "create_province_overlay_and_first_city",
+      "draftProfile": {
+        "regionId": "shandong_province",
+        "packId": "school-safety-shandong-province-overlay-v1",
+        "displayName": "山东省 Overlay Pack",
+        "layer": "province",
+        "parentRef": "cn_base",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "370000",
+          "provinceName": "山东省"
+        }
+      }
+    },
+    {
+      "candidateId": "province:450000",
+      "layer": "province",
+      "rank": 3,
+      "provinceName": "广西壮族自治区",
+      "sourceProvinceName": "广西",
+      "canonicalRegionKey": "province:450000",
+      "regionId": "guangxi_province",
+      "displaySlug": "guangxi_province",
+      "packId": "school-safety-guangxi-province-overlay-v1",
+      "specialRegionType": "autonomous_region",
+      "demandScore": 901420,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 544367,
+        "2025_开学第一课": 357053
+      },
+      "topCityCandidate": {
+        "provinceName": "广西壮族自治区",
+        "cityName": "梧州市",
+        "combinedCompletedStudents": 519641
+      },
+      "officialSourceHints": [
+        "省教育厅",
+        "省应急管理厅",
+        "省气象局"
+      ],
+      "readiness": {
+        "hasCodeBinding": true,
+        "hasTopCityCandidate": true
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 88,
+      "recommendedAction": "create_province_overlay_and_first_city",
+      "draftProfile": {
+        "regionId": "guangxi_province",
+        "packId": "school-safety-guangxi-province-overlay-v1",
+        "displayName": "广西壮族自治区 Overlay Pack",
+        "layer": "province",
+        "parentRef": "cn_base",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "450000",
+          "provinceName": "广西壮族自治区"
+        }
+      }
+    },
+    {
+      "candidateId": "province:500000",
+      "layer": "province",
+      "rank": 4,
+      "provinceName": "重庆市",
+      "sourceProvinceName": "重庆市",
+      "canonicalRegionKey": "province:500000",
+      "regionId": "chongqing_province",
+      "displaySlug": "chongqing_province",
+      "packId": "school-safety-chongqing-province-overlay-v1",
+      "specialRegionType": "direct_admin_municipality",
+      "demandScore": 872872,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 487359,
+        "2025_开学第一课": 385513
+      },
+      "topCityCandidate": {
+        "provinceName": "重庆市",
+        "cityName": "重庆市",
+        "combinedCompletedStudents": 872872
+      },
+      "officialSourceHints": [
+        "省教育厅",
+        "省应急管理厅",
+        "省气象局"
+      ],
+      "readiness": {
+        "hasCodeBinding": true,
+        "hasTopCityCandidate": true
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 86,
+      "recommendedAction": "create_province_overlay_and_first_city",
+      "draftProfile": {
+        "regionId": "chongqing_province",
+        "packId": "school-safety-chongqing-province-overlay-v1",
+        "displayName": "重庆市 Overlay Pack",
+        "layer": "province",
+        "parentRef": "cn_base",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "500000",
+          "provinceName": "重庆市"
+        }
+      }
+    },
+    {
+      "candidateId": "province:510000",
+      "layer": "province",
+      "rank": 5,
+      "provinceName": "四川省",
+      "sourceProvinceName": "四川省",
+      "canonicalRegionKey": "province:510000",
+      "regionId": "sichuan_province",
+      "displaySlug": "sichuan_province",
+      "packId": "school-safety-sichuan-province-overlay-v1",
+      "specialRegionType": null,
+      "demandScore": 668697,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 453742,
+        "2025_开学第一课": 214955
+      },
+      "topCityCandidate": {
+        "provinceName": "四川省",
+        "cityName": "内江市",
+        "combinedCompletedStudents": 84475
+      },
+      "officialSourceHints": [
+        "省教育厅",
+        "省应急管理厅",
+        "省气象局"
+      ],
+      "readiness": {
+        "hasCodeBinding": true,
+        "hasTopCityCandidate": true
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 73,
+      "recommendedAction": "create_province_overlay_and_first_city",
+      "draftProfile": {
+        "regionId": "sichuan_province",
+        "packId": "school-safety-sichuan-province-overlay-v1",
+        "displayName": "四川省 Overlay Pack",
+        "layer": "province",
+        "parentRef": "cn_base",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "510000",
+          "provinceName": "四川省"
+        }
+      }
+    },
+    {
+      "candidateId": "province:340000",
+      "layer": "province",
+      "rank": 6,
+      "provinceName": "安徽省",
+      "sourceProvinceName": "安徽省",
+      "canonicalRegionKey": "province:340000",
+      "regionId": "anhui_province",
+      "displaySlug": "anhui_province",
+      "packId": "school-safety-anhui-province-overlay-v1",
+      "specialRegionType": null,
+      "demandScore": 632240,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 368452,
+        "2025_开学第一课": 263788
+      },
+      "topCityCandidate": {
+        "provinceName": "安徽省",
+        "cityName": "六安市",
+        "combinedCompletedStudents": 168918
+      },
+      "officialSourceHints": [
+        "省教育厅",
+        "省应急管理厅",
+        "省气象局"
+      ],
+      "readiness": {
+        "hasCodeBinding": true,
+        "hasTopCityCandidate": true
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 71,
+      "recommendedAction": "create_province_overlay_and_first_city",
+      "draftProfile": {
+        "regionId": "anhui_province",
+        "packId": "school-safety-anhui-province-overlay-v1",
+        "displayName": "安徽省 Overlay Pack",
+        "layer": "province",
+        "parentRef": "cn_base",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "340000",
+          "provinceName": "安徽省"
+        }
+      }
+    },
+    {
+      "candidateId": "province:350000",
+      "layer": "province",
+      "rank": 7,
+      "provinceName": "福建省",
+      "sourceProvinceName": "福建省",
+      "canonicalRegionKey": "province:350000",
+      "regionId": "fujian_province",
+      "displaySlug": "fujian_province",
+      "packId": "school-safety-fujian-province-overlay-v1",
+      "specialRegionType": null,
+      "demandScore": 520052,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 279036,
+        "2025_开学第一课": 241016
+      },
+      "topCityCandidate": {
+        "provinceName": "福建省",
+        "cityName": "宁德市",
+        "combinedCompletedStudents": 212473
+      },
+      "officialSourceHints": [
+        "省教育厅",
+        "省应急管理厅",
+        "省气象局"
+      ],
+      "readiness": {
+        "hasCodeBinding": true,
+        "hasTopCityCandidate": true
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 63,
+      "recommendedAction": "create_province_overlay_and_first_city",
+      "draftProfile": {
+        "regionId": "fujian_province",
+        "packId": "school-safety-fujian-province-overlay-v1",
+        "displayName": "福建省 Overlay Pack",
+        "layer": "province",
+        "parentRef": "cn_base",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "350000",
+          "provinceName": "福建省"
+        }
+      }
+    },
+    {
+      "candidateId": "province:130000",
+      "layer": "province",
+      "rank": 8,
+      "provinceName": "河北省",
+      "sourceProvinceName": "河北省",
+      "canonicalRegionKey": "province:130000",
+      "regionId": "hebei_province",
+      "displaySlug": "hebei_province",
+      "packId": "school-safety-hebei-province-overlay-v1",
+      "specialRegionType": null,
+      "demandScore": 477566,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 281432,
+        "2025_开学第一课": 196134
+      },
+      "topCityCandidate": {
+        "provinceName": "河北省",
+        "cityName": "唐山市",
+        "combinedCompletedStudents": 161677
+      },
+      "officialSourceHints": [
+        "省教育厅",
+        "省应急管理厅",
+        "省气象局"
+      ],
+      "readiness": {
+        "hasCodeBinding": true,
+        "hasTopCityCandidate": true
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 61,
+      "recommendedAction": "create_province_overlay_and_first_city",
+      "draftProfile": {
+        "regionId": "hebei_province",
+        "packId": "school-safety-hebei-province-overlay-v1",
+        "displayName": "河北省 Overlay Pack",
+        "layer": "province",
+        "parentRef": "cn_base",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "130000",
+          "provinceName": "河北省"
+        }
+      }
+    }
+  ],
+  "cityCandidates": [
+    {
+      "candidateId": "city_name:重庆市::重庆市",
+      "layer": "city",
+      "rank": 1,
+      "provinceName": "重庆市",
+      "cityName": "重庆市",
+      "sourceProvinceName": "重庆市",
+      "canonicalRegionKey": null,
+      "regionId": "chongqing_city",
+      "displaySlug": "chongqing_city",
+      "packId": "school-safety-chongqing-city-pack-v1",
+      "specialRegionType": "direct_admin_municipality",
+      "demandScore": 872872,
+      "provinceDemandScore": 872872,
+      "concentrationShare": 1,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 487359,
+        "2025_开学第一课": 385513
+      },
+      "parentRef": "chongqing_province",
+      "parentStatus": "candidate_parent_ready",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": false,
+        "hasFirstDistrictHint": false
+      },
+      "firstDistrictHint": null,
+      "candidateStatus": "needs_manual_city_code",
+      "candidateScore": 90,
+      "recommendedAction": "bind_city_code_then_bootstrap",
+      "draftProfile": {
+        "regionId": "chongqing_city",
+        "packId": "school-safety-chongqing-city-pack-v1",
+        "displayName": "重庆市市级 Pack",
+        "layer": "city",
+        "parentRef": "chongqing_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "500000",
+          "provinceName": "重庆市",
+          "cityCode": null,
+          "cityName": "重庆市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:140400",
+      "layer": "city",
+      "rank": 2,
+      "provinceName": "山西省",
+      "cityName": "长治市",
+      "sourceProvinceName": "山西省",
+      "canonicalRegionKey": "city:140400",
+      "regionId": "shanxi_changzhi_city",
+      "displaySlug": "shanxi_changzhi_city",
+      "packId": "school-safety-shanxi-changzhi-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 530752,
+      "provinceDemandScore": 3384828,
+      "concentrationShare": 0.1568,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 278380,
+        "2025_开学第一课": 252372
+      },
+      "parentRef": "shanxi_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "潞州区",
+        "districtCode": "140403",
+        "regionId": "shanxi_changzhi_luzhou_primary",
+        "displaySlug": "shanxi_changzhi_luzhou_primary",
+        "packId": "school-safety-shanxi-changzhi-luzhou-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 57,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "shanxi_changzhi_city",
+        "packId": "school-safety-shanxi-changzhi-city-pack-v1",
+        "displayName": "长治市市级 Pack",
+        "layer": "city",
+        "parentRef": "shanxi_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "山西省",
+          "cityCode": "140400",
+          "cityName": "长治市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:450400",
+      "layer": "city",
+      "rank": 3,
+      "provinceName": "广西壮族自治区",
+      "cityName": "梧州市",
+      "sourceProvinceName": "广西",
+      "canonicalRegionKey": "city:450400",
+      "regionId": "guangxi_wuzhou_city",
+      "displaySlug": "guangxi_wuzhou_city",
+      "packId": "school-safety-guangxi-wuzhou-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 519641,
+      "provinceDemandScore": 901420,
+      "concentrationShare": 0.5765,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 297612,
+        "2025_开学第一课": 222029
+      },
+      "parentRef": "guangxi_province",
+      "parentStatus": "candidate_parent_ready",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "长洲区",
+        "districtCode": "450405",
+        "regionId": "guangxi_wuzhou_changzhou_primary",
+        "displaySlug": "guangxi_wuzhou_changzhou_primary",
+        "packId": "school-safety-guangxi-wuzhou-changzhou-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 62,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "guangxi_wuzhou_city",
+        "packId": "school-safety-guangxi-wuzhou-city-pack-v1",
+        "displayName": "梧州市市级 Pack",
+        "layer": "city",
+        "parentRef": "guangxi_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "450000",
+          "provinceName": "广西壮族自治区",
+          "cityCode": "450400",
+          "cityName": "梧州市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:320600",
+      "layer": "city",
+      "rank": 4,
+      "provinceName": "江苏省",
+      "cityName": "南通市",
+      "sourceProvinceName": "江苏省",
+      "canonicalRegionKey": "city:320600",
+      "regionId": "jiangsu_nantong_city",
+      "displaySlug": "jiangsu_nantong_city",
+      "packId": "school-safety-jiangsu-nantong-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 497801,
+      "provinceDemandScore": 2212609,
+      "concentrationShare": 0.225,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 305084,
+        "2025_开学第一课": 192717
+      },
+      "parentRef": "jiangsu_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "崇川区",
+        "districtCode": "320602",
+        "regionId": "jiangsu_nantong_chongchuan_primary",
+        "displaySlug": "jiangsu_nantong_chongchuan_primary",
+        "packId": "school-safety-jiangsu-nantong-chongchuan-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 57,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "jiangsu_nantong_city",
+        "packId": "school-safety-jiangsu-nantong-city-pack-v1",
+        "displayName": "南通市市级 Pack",
+        "layer": "city",
+        "parentRef": "jiangsu_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "江苏省",
+          "cityCode": "320600",
+          "cityName": "南通市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:411600",
+      "layer": "city",
+      "rank": 5,
+      "provinceName": "河南省",
+      "cityName": "周口市",
+      "sourceProvinceName": "河南省",
+      "canonicalRegionKey": "city:411600",
+      "regionId": "henan_zhoukou_city",
+      "displaySlug": "henan_zhoukou_city",
+      "packId": "school-safety-henan-zhoukou-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 497158,
+      "provinceDemandScore": 3772834,
+      "concentrationShare": 0.1318,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 297413,
+        "2025_开学第一课": 199745
+      },
+      "parentRef": "henan_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "川汇区",
+        "districtCode": "411602",
+        "regionId": "henan_zhoukou_chuanhui_primary",
+        "displaySlug": "henan_zhoukou_chuanhui_primary",
+        "packId": "school-safety-henan-zhoukou-chuanhui-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 55,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "henan_zhoukou_city",
+        "packId": "school-safety-henan-zhoukou-city-pack-v1",
+        "displayName": "周口市市级 Pack",
+        "layer": "city",
+        "parentRef": "henan_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "河南省",
+          "cityCode": "411600",
+          "cityName": "周口市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:440100",
+      "layer": "city",
+      "rank": 6,
+      "provinceName": "广东省",
+      "cityName": "广州市",
+      "sourceProvinceName": "广东省",
+      "canonicalRegionKey": "city:440100",
+      "regionId": "guangdong_guangzhou_city",
+      "displaySlug": "guangdong_guangzhou_city",
+      "packId": "school-safety-guangdong-guangzhou-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 439299,
+      "provinceDemandScore": 2295349,
+      "concentrationShare": 0.1914,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 269524,
+        "2025_开学第一课": 169775
+      },
+      "parentRef": "guangdong_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "天河区",
+        "districtCode": "440106",
+        "regionId": "guangdong_guangzhou_tianhe_primary",
+        "displaySlug": "guangdong_guangzhou_tianhe_primary",
+        "packId": "school-safety-guangdong-guangzhou-tianhe-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 52,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "guangdong_guangzhou_city",
+        "packId": "school-safety-guangdong-guangzhou-city-pack-v1",
+        "displayName": "广州市市级 Pack",
+        "layer": "city",
+        "parentRef": "guangdong_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "广东省",
+          "cityCode": "440100",
+          "cityName": "广州市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:140700",
+      "layer": "city",
+      "rank": 7,
+      "provinceName": "山西省",
+      "cityName": "晋中市",
+      "sourceProvinceName": "山西省",
+      "canonicalRegionKey": "city:140700",
+      "regionId": "shanxi_jinzhong_city",
+      "displaySlug": "shanxi_jinzhong_city",
+      "packId": "school-safety-shanxi-jinzhong-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 435996,
+      "provinceDemandScore": 3384828,
+      "concentrationShare": 0.1288,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 235640,
+        "2025_开学第一课": 200356
+      },
+      "parentRef": "shanxi_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "榆次区",
+        "districtCode": "140702",
+        "regionId": "shanxi_jinzhong_yuci_primary",
+        "displaySlug": "shanxi_jinzhong_yuci_primary",
+        "packId": "school-safety-shanxi-jinzhong-yuci-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 51,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "shanxi_jinzhong_city",
+        "packId": "school-safety-shanxi-jinzhong-city-pack-v1",
+        "displayName": "晋中市市级 Pack",
+        "layer": "city",
+        "parentRef": "shanxi_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "山西省",
+          "cityCode": "140700",
+          "cityName": "晋中市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:141000",
+      "layer": "city",
+      "rank": 8,
+      "provinceName": "山西省",
+      "cityName": "临汾市",
+      "sourceProvinceName": "山西省",
+      "canonicalRegionKey": "city:141000",
+      "regionId": "shanxi_linfen_city",
+      "displaySlug": "shanxi_linfen_city",
+      "packId": "school-safety-shanxi-linfen-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 373091,
+      "provinceDemandScore": 3384828,
+      "concentrationShare": 0.1102,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 209263,
+        "2025_开学第一课": 163828
+      },
+      "parentRef": "shanxi_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "尧都区",
+        "districtCode": "141002",
+        "regionId": "shanxi_linfen_yaodu_primary",
+        "displaySlug": "shanxi_linfen_yaodu_primary",
+        "packId": "school-safety-shanxi-linfen-yaodu-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 46,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "shanxi_linfen_city",
+        "packId": "school-safety-shanxi-linfen-city-pack-v1",
+        "displayName": "临汾市市级 Pack",
+        "layer": "city",
+        "parentRef": "shanxi_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "山西省",
+          "cityCode": "141000",
+          "cityName": "临汾市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:442000",
+      "layer": "city",
+      "rank": 9,
+      "provinceName": "广东省",
+      "cityName": "中山市",
+      "sourceProvinceName": "广东省",
+      "canonicalRegionKey": "city:442000",
+      "regionId": "guangdong_zhongshan_city",
+      "displaySlug": "guangdong_zhongshan_city",
+      "packId": "school-safety-guangdong-zhongshan-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 365307,
+      "provinceDemandScore": 2295349,
+      "concentrationShare": 0.1592,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 215490,
+        "2025_开学第一课": 149817
+      },
+      "parentRef": "guangdong_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": false
+      },
+      "firstDistrictHint": null,
+      "candidateStatus": "needs_district_strategy_review",
+      "candidateScore": 42,
+      "recommendedAction": "review_city_structure_then_select_first_district",
+      "draftProfile": {
+        "regionId": "guangdong_zhongshan_city",
+        "packId": "school-safety-guangdong-zhongshan-city-pack-v1",
+        "displayName": "中山市市级 Pack",
+        "layer": "city",
+        "parentRef": "guangdong_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "广东省",
+          "cityCode": "442000",
+          "cityName": "中山市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:320200",
+      "layer": "city",
+      "rank": 10,
+      "provinceName": "江苏省",
+      "cityName": "无锡市",
+      "sourceProvinceName": "江苏省",
+      "canonicalRegionKey": "city:320200",
+      "regionId": "jiangsu_wuxi_city",
+      "displaySlug": "jiangsu_wuxi_city",
+      "packId": "school-safety-jiangsu-wuxi-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 360603,
+      "provinceDemandScore": 2212609,
+      "concentrationShare": 0.163,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 194640,
+        "2025_开学第一课": 165963
+      },
+      "parentRef": "jiangsu_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "梁溪区",
+        "districtCode": "320213",
+        "regionId": "jiangsu_wuxi_liangxi_primary",
+        "displaySlug": "jiangsu_wuxi_liangxi_primary",
+        "packId": "school-safety-jiangsu-wuxi-liangxi-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 47,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "jiangsu_wuxi_city",
+        "packId": "school-safety-jiangsu-wuxi-city-pack-v1",
+        "displayName": "无锡市市级 Pack",
+        "layer": "city",
+        "parentRef": "jiangsu_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "江苏省",
+          "cityCode": "320200",
+          "cityName": "无锡市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:411400",
+      "layer": "city",
+      "rank": 11,
+      "provinceName": "河南省",
+      "cityName": "商丘市",
+      "sourceProvinceName": "河南省",
+      "canonicalRegionKey": "city:411400",
+      "regionId": "henan_shangqiu_city",
+      "displaySlug": "henan_shangqiu_city",
+      "packId": "school-safety-henan-shangqiu-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 350437,
+      "provinceDemandScore": 3772834,
+      "concentrationShare": 0.0929,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 229993,
+        "2025_开学第一课": 120444
+      },
+      "parentRef": "henan_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "梁园区",
+        "districtCode": "411402",
+        "regionId": "henan_shangqiu_liangyuan_primary",
+        "displaySlug": "henan_shangqiu_liangyuan_primary",
+        "packId": "school-safety-henan-shangqiu-liangyuan-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 44,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "henan_shangqiu_city",
+        "packId": "school-safety-henan-shangqiu-city-pack-v1",
+        "displayName": "商丘市市级 Pack",
+        "layer": "city",
+        "parentRef": "henan_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "河南省",
+          "cityCode": "411400",
+          "cityName": "商丘市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:411300",
+      "layer": "city",
+      "rank": 12,
+      "provinceName": "河南省",
+      "cityName": "南阳市",
+      "sourceProvinceName": "河南省",
+      "canonicalRegionKey": "city:411300",
+      "regionId": "henan_nanyang_city",
+      "displaySlug": "henan_nanyang_city",
+      "packId": "school-safety-henan-nanyang-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 344451,
+      "provinceDemandScore": 3772834,
+      "concentrationShare": 0.0913,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 197849,
+        "2025_开学第一课": 146602
+      },
+      "parentRef": "henan_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "宛城区",
+        "districtCode": "411302",
+        "regionId": "henan_nanyang_wancheng_primary",
+        "displaySlug": "henan_nanyang_wancheng_primary",
+        "packId": "school-safety-henan-nanyang-wancheng-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 44,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "henan_nanyang_city",
+        "packId": "school-safety-henan-nanyang-city-pack-v1",
+        "displayName": "南阳市市级 Pack",
+        "layer": "city",
+        "parentRef": "henan_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "河南省",
+          "cityCode": "411300",
+          "cityName": "南阳市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:371500",
+      "layer": "city",
+      "rank": 13,
+      "provinceName": "山东省",
+      "cityName": "聊城市",
+      "sourceProvinceName": "山东省",
+      "canonicalRegionKey": "city:371500",
+      "regionId": "shandong_liaocheng_city",
+      "displaySlug": "shandong_liaocheng_city",
+      "packId": "school-safety-shandong-liaocheng-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 251572,
+      "provinceDemandScore": 981350,
+      "concentrationShare": 0.2564,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 152640,
+        "2025_开学第一课": 98932
+      },
+      "parentRef": "shandong_province",
+      "parentStatus": "candidate_parent_ready",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "东昌府区",
+        "districtCode": "371502",
+        "regionId": "shandong_liaocheng_dongchangfu_primary",
+        "displaySlug": "shandong_liaocheng_dongchangfu_primary",
+        "packId": "school-safety-shandong-liaocheng-dongchangfu-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 37,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "shandong_liaocheng_city",
+        "packId": "school-safety-shandong-liaocheng-city-pack-v1",
+        "displayName": "聊城市市级 Pack",
+        "layer": "city",
+        "parentRef": "shandong_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "370000",
+          "provinceName": "山东省",
+          "cityCode": "371500",
+          "cityName": "聊城市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:320900",
+      "layer": "city",
+      "rank": 14,
+      "provinceName": "江苏省",
+      "cityName": "盐城市",
+      "sourceProvinceName": "江苏省",
+      "canonicalRegionKey": "city:320900",
+      "regionId": "jiangsu_yancheng_city",
+      "displaySlug": "jiangsu_yancheng_city",
+      "packId": "school-safety-jiangsu-yancheng-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 220283,
+      "provinceDemandScore": 2212609,
+      "concentrationShare": 0.0996,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 154852,
+        "2025_开学第一课": 65431
+      },
+      "parentRef": "jiangsu_province",
+      "parentStatus": "verified_existing_parent",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "亭湖区",
+        "districtCode": "320902",
+        "regionId": "jiangsu_yancheng_tinghu_primary",
+        "displaySlug": "jiangsu_yancheng_tinghu_primary",
+        "packId": "school-safety-jiangsu-yancheng-tinghu-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 36,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "jiangsu_yancheng_city",
+        "packId": "school-safety-jiangsu-yancheng-city-pack-v1",
+        "displayName": "盐城市市级 Pack",
+        "layer": "city",
+        "parentRef": "jiangsu_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": null,
+          "provinceName": "江苏省",
+          "cityCode": "320900",
+          "cityName": "盐城市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:370800",
+      "layer": "city",
+      "rank": 15,
+      "provinceName": "山东省",
+      "cityName": "济宁市",
+      "sourceProvinceName": "山东省",
+      "canonicalRegionKey": "city:370800",
+      "regionId": "shandong_jining_city",
+      "displaySlug": "shandong_jining_city",
+      "packId": "school-safety-shandong-jining-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 212779,
+      "provinceDemandScore": 981350,
+      "concentrationShare": 0.2168,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 144279,
+        "2025_开学第一课": 68500
+      },
+      "parentRef": "shandong_province",
+      "parentStatus": "candidate_parent_ready",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "任城区",
+        "districtCode": "370811",
+        "regionId": "shandong_jining_rencheng_primary",
+        "displaySlug": "shandong_jining_rencheng_primary",
+        "packId": "school-safety-shandong-jining-rencheng-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 34,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "shandong_jining_city",
+        "packId": "school-safety-shandong-jining-city-pack-v1",
+        "displayName": "济宁市市级 Pack",
+        "layer": "city",
+        "parentRef": "shandong_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "370000",
+          "provinceName": "山东省",
+          "cityCode": "370800",
+          "cityName": "济宁市"
+        }
+      }
+    },
+    {
+      "candidateId": "city_name:福建省::宁德市",
+      "layer": "city",
+      "rank": 16,
+      "provinceName": "福建省",
+      "cityName": "宁德市",
+      "sourceProvinceName": "福建省",
+      "canonicalRegionKey": null,
+      "regionId": null,
+      "displaySlug": null,
+      "packId": null,
+      "specialRegionType": null,
+      "demandScore": 212473,
+      "provinceDemandScore": 520052,
+      "concentrationShare": 0.4086,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 124889,
+        "2025_开学第一课": 87584
+      },
+      "parentRef": "fujian_province",
+      "parentStatus": "candidate_parent_ready",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": false,
+        "hasFirstDistrictHint": false
+      },
+      "firstDistrictHint": null,
+      "candidateStatus": "needs_code_binding",
+      "candidateScore": 34,
+      "recommendedAction": "bind_city_code_then_bootstrap",
+      "draftProfile": {
+        "regionId": null,
+        "packId": null,
+        "displayName": "宁德市市级 Pack",
+        "layer": "city",
+        "parentRef": "fujian_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "350000",
+          "provinceName": "福建省",
+          "cityCode": null,
+          "cityName": "宁德市"
+        }
+      }
+    },
+    {
+      "candidateId": "city:360700",
+      "layer": "city",
+      "rank": 17,
+      "provinceName": "江西省",
+      "cityName": "赣州市",
+      "sourceProvinceName": "江西省",
+      "canonicalRegionKey": "city:360700",
+      "regionId": "jiangxi_ganzhou_city",
+      "displaySlug": "jiangxi_ganzhou_city",
+      "packId": "school-safety-jiangxi-ganzhou-city-pack-v1",
+      "specialRegionType": null,
+      "demandScore": 209759,
+      "provinceDemandScore": 209759,
+      "concentrationShare": 1,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 133983,
+        "2025_开学第一课": 75776
+      },
+      "parentRef": null,
+      "parentStatus": "missing_parent_candidate",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": false,
+        "hasCityCodeBinding": true,
+        "hasFirstDistrictHint": true
+      },
+      "firstDistrictHint": {
+        "districtName": "章贡区",
+        "districtCode": "360702",
+        "regionId": "jiangxi_ganzhou_zhanggong_primary",
+        "displaySlug": "jiangxi_ganzhou_zhanggong_primary",
+        "packId": "school-safety-jiangxi-ganzhou-zhanggong-district-delta-v1"
+      },
+      "candidateStatus": "candidate_ready",
+      "candidateScore": 43,
+      "recommendedAction": "bootstrap_city_assets_and_first_district",
+      "draftProfile": {
+        "regionId": "jiangxi_ganzhou_city",
+        "packId": "school-safety-jiangxi-ganzhou-city-pack-v1",
+        "displayName": "赣州市市级 Pack",
+        "layer": "city",
+        "parentRef": null,
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "360000",
+          "provinceName": "江西省",
+          "cityCode": "360700",
+          "cityName": "赣州市"
+        }
+      }
+    },
+    {
+      "candidateId": "city_name:甘肃省::平凉市",
+      "layer": "city",
+      "rank": 18,
+      "provinceName": "甘肃省",
+      "cityName": "平凉市",
+      "sourceProvinceName": "甘肃省",
+      "canonicalRegionKey": null,
+      "regionId": null,
+      "displaySlug": null,
+      "packId": null,
+      "specialRegionType": null,
+      "demandScore": 193903,
+      "provinceDemandScore": 1087812,
+      "concentrationShare": 0.1783,
+      "eventCount": 2,
+      "events": {
+        "2024_119消防活动": 106422,
+        "2025_开学第一课": 87481
+      },
+      "parentRef": "gansu_province",
+      "parentStatus": "candidate_parent_ready",
+      "officialSourceHints": [
+        "市教育局",
+        "市应急管理局",
+        "市气象局 / 市消防救援支队 / 市公安交管"
+      ],
+      "readiness": {
+        "hasParentBinding": true,
+        "hasCityCodeBinding": false,
+        "hasFirstDistrictHint": false
+      },
+      "firstDistrictHint": null,
+      "candidateStatus": "needs_code_binding",
+      "candidateScore": 27,
+      "recommendedAction": "bind_city_code_then_bootstrap",
+      "draftProfile": {
+        "regionId": null,
+        "packId": null,
+        "displayName": "平凉市市级 Pack",
+        "layer": "city",
+        "parentRef": "gansu_province",
+        "status": "planned",
+        "scope": {
+          "countryCode": "CN",
+          "provinceCode": "620000",
+          "provinceName": "甘肃省",
+          "cityCode": null,
+          "cityName": "平凉市"
+        }
+      }
+    }
+  ],
+  "districtBootstrapCandidates": [
+    {
+      "candidateId": "district:140403:primary",
+      "layer": "district",
+      "rank": 1,
+      "basedOnCityCandidateId": "city:140400",
+      "provinceName": "山西省",
+      "cityName": "长治市",
+      "districtName": "潞州区",
+      "canonicalRegionKey": "district:140403:primary",
+      "regionId": "shanxi_changzhi_luzhou_primary",
+      "displaySlug": "shanxi_changzhi_luzhou_primary",
+      "packId": "school-safety-shanxi-changzhi-luzhou-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:450405:primary",
+      "layer": "district",
+      "rank": 2,
+      "basedOnCityCandidateId": "city:450400",
+      "provinceName": "广西壮族自治区",
+      "cityName": "梧州市",
+      "districtName": "长洲区",
+      "canonicalRegionKey": "district:450405:primary",
+      "regionId": "guangxi_wuzhou_changzhou_primary",
+      "displaySlug": "guangxi_wuzhou_changzhou_primary",
+      "packId": "school-safety-guangxi-wuzhou-changzhou-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:320602:primary",
+      "layer": "district",
+      "rank": 3,
+      "basedOnCityCandidateId": "city:320600",
+      "provinceName": "江苏省",
+      "cityName": "南通市",
+      "districtName": "崇川区",
+      "canonicalRegionKey": "district:320602:primary",
+      "regionId": "jiangsu_nantong_chongchuan_primary",
+      "displaySlug": "jiangsu_nantong_chongchuan_primary",
+      "packId": "school-safety-jiangsu-nantong-chongchuan-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:411602:primary",
+      "layer": "district",
+      "rank": 4,
+      "basedOnCityCandidateId": "city:411600",
+      "provinceName": "河南省",
+      "cityName": "周口市",
+      "districtName": "川汇区",
+      "canonicalRegionKey": "district:411602:primary",
+      "regionId": "henan_zhoukou_chuanhui_primary",
+      "displaySlug": "henan_zhoukou_chuanhui_primary",
+      "packId": "school-safety-henan-zhoukou-chuanhui-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:440106:primary",
+      "layer": "district",
+      "rank": 5,
+      "basedOnCityCandidateId": "city:440100",
+      "provinceName": "广东省",
+      "cityName": "广州市",
+      "districtName": "天河区",
+      "canonicalRegionKey": "district:440106:primary",
+      "regionId": "guangdong_guangzhou_tianhe_primary",
+      "displaySlug": "guangdong_guangzhou_tianhe_primary",
+      "packId": "school-safety-guangdong-guangzhou-tianhe-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:140702:primary",
+      "layer": "district",
+      "rank": 6,
+      "basedOnCityCandidateId": "city:140700",
+      "provinceName": "山西省",
+      "cityName": "晋中市",
+      "districtName": "榆次区",
+      "canonicalRegionKey": "district:140702:primary",
+      "regionId": "shanxi_jinzhong_yuci_primary",
+      "displaySlug": "shanxi_jinzhong_yuci_primary",
+      "packId": "school-safety-shanxi-jinzhong-yuci-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:141002:primary",
+      "layer": "district",
+      "rank": 7,
+      "basedOnCityCandidateId": "city:141000",
+      "provinceName": "山西省",
+      "cityName": "临汾市",
+      "districtName": "尧都区",
+      "canonicalRegionKey": "district:141002:primary",
+      "regionId": "shanxi_linfen_yaodu_primary",
+      "displaySlug": "shanxi_linfen_yaodu_primary",
+      "packId": "school-safety-shanxi-linfen-yaodu-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:320213:primary",
+      "layer": "district",
+      "rank": 8,
+      "basedOnCityCandidateId": "city:320200",
+      "provinceName": "江苏省",
+      "cityName": "无锡市",
+      "districtName": "梁溪区",
+      "canonicalRegionKey": "district:320213:primary",
+      "regionId": "jiangsu_wuxi_liangxi_primary",
+      "displaySlug": "jiangsu_wuxi_liangxi_primary",
+      "packId": "school-safety-jiangsu-wuxi-liangxi-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:411402:primary",
+      "layer": "district",
+      "rank": 9,
+      "basedOnCityCandidateId": "city:411400",
+      "provinceName": "河南省",
+      "cityName": "商丘市",
+      "districtName": "梁园区",
+      "canonicalRegionKey": "district:411402:primary",
+      "regionId": "henan_shangqiu_liangyuan_primary",
+      "displaySlug": "henan_shangqiu_liangyuan_primary",
+      "packId": "school-safety-henan-shangqiu-liangyuan-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:411302:primary",
+      "layer": "district",
+      "rank": 10,
+      "basedOnCityCandidateId": "city:411300",
+      "provinceName": "河南省",
+      "cityName": "南阳市",
+      "districtName": "宛城区",
+      "canonicalRegionKey": "district:411302:primary",
+      "regionId": "henan_nanyang_wancheng_primary",
+      "displaySlug": "henan_nanyang_wancheng_primary",
+      "packId": "school-safety-henan-nanyang-wancheng-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:371502:primary",
+      "layer": "district",
+      "rank": 11,
+      "basedOnCityCandidateId": "city:371500",
+      "provinceName": "山东省",
+      "cityName": "聊城市",
+      "districtName": "东昌府区",
+      "canonicalRegionKey": "district:371502:primary",
+      "regionId": "shandong_liaocheng_dongchangfu_primary",
+      "displaySlug": "shandong_liaocheng_dongchangfu_primary",
+      "packId": "school-safety-shandong-liaocheng-dongchangfu-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:320902:primary",
+      "layer": "district",
+      "rank": 12,
+      "basedOnCityCandidateId": "city:320900",
+      "provinceName": "江苏省",
+      "cityName": "盐城市",
+      "districtName": "亭湖区",
+      "canonicalRegionKey": "district:320902:primary",
+      "regionId": "jiangsu_yancheng_tinghu_primary",
+      "displaySlug": "jiangsu_yancheng_tinghu_primary",
+      "packId": "school-safety-jiangsu-yancheng-tinghu-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:370811:primary",
+      "layer": "district",
+      "rank": 13,
+      "basedOnCityCandidateId": "city:370800",
+      "provinceName": "山东省",
+      "cityName": "济宁市",
+      "districtName": "任城区",
+      "canonicalRegionKey": "district:370811:primary",
+      "regionId": "shandong_jining_rencheng_primary",
+      "displaySlug": "shandong_jining_rencheng_primary",
+      "packId": "school-safety-shandong-jining-rencheng-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    },
+    {
+      "candidateId": "district:360702:primary",
+      "layer": "district",
+      "rank": 14,
+      "basedOnCityCandidateId": "city:360700",
+      "provinceName": "江西省",
+      "cityName": "赣州市",
+      "districtName": "章贡区",
+      "canonicalRegionKey": "district:360702:primary",
+      "regionId": "jiangxi_ganzhou_zhanggong_primary",
+      "displaySlug": "jiangxi_ganzhou_zhanggong_primary",
+      "packId": "school-safety-jiangxi-ganzhou-zhanggong-district-delta-v1",
+      "officialSourceHints": [
+        "区教育局",
+        "区政府公开页",
+        "学校公开通知"
+      ],
+      "candidateStatus": "candidate_ready",
+      "recommendedAction": "bootstrap_first_district_delta_and_regression_bundle"
+    }
+  ]
+}

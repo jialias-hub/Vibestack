@@ -1,0 +1,169 @@
+{
+  "generatedAt": "2026-04-14T15:30:00.000Z",
+  "taskId": "task_271",
+  "environment": {
+    "realLLM": true,
+    "provider": "ark-responses",
+    "model": "doubao-seed-2-0-pro-260215",
+    "apiUrl": "configured",
+    "apiKeyRedacted": "sk-f***e2aa"
+  },
+  "rerunTarget": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/scripts/run-task-269-generation-plan-fullchain-real-eval.js",
+  "projectConclusion": "豆包 Ark 真实复跑后，failureClass 仍统一为 empty_content；当前阻断不在 Pack 规则、DPF 编译或 PMA 消费，而在 TR provider adapter 对真实返回体的适配仍未打通。",
+  "assistantClientBoundaryCheck": {
+    "file": "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/modules/pma/assistant-llm-client.js",
+    "currentLocation": "modules/pma",
+    "actualResponsibility": "通用 LLM 执行层 / provider client / transport adapter",
+    "boundaryPollutionAssessment": "存在模块归属污染风险，但本轮未见其改写 School Pack 业务计划；当前问题仍应优先按 TR provider adapter 处理，而不是改 School Pack 规则。"
+  },
+  "summaryJudgement": {
+    "generationPlanCorrect": true,
+    "themeRecommendationPlanCorrect": true,
+    "trFirstDraftNonEmpty": false,
+    "unifiedFailureClassStillEmptyContent": true,
+    "primaryFailureAttribution": "payload 格式不适配或 Ark 响应结构仍未兼容",
+    "nextAction": "先继续修 TR provider adapter，不碰 School Pack 规则；若后续真实复验通过，再发 task_272 做 assistant-llm-client 从 PMA 迁出到 TR/通用运行层。"
+  },
+  "samples": [
+    {
+      "sampleId": "T269_A_3_200_1m",
+      "expectedPackKind": "dismissal_1m",
+      "generationPlanCorrect": true,
+      "themeRecommendationPlanCorrect": true,
+      "trFirstDraftHttpStatus": 200,
+      "responseStructureSummary": {
+        "provider": "ark-responses",
+        "topLevelKeys": [
+          "status",
+          "msg",
+          "body"
+        ],
+        "outputCount": 0,
+        "outputTypes": [],
+        "outputContentTypes": [],
+        "choicesCount": 0,
+        "hasOutputText": false,
+        "messageContentKind": "nullish",
+        "choiceMessageContentKind": "nullish",
+        "responseStatus": "434",
+        "incompleteReason": null
+      },
+      "extractedBodyLength": 0,
+      "failureClass": "empty_content",
+      "enteredDraftCheck": true,
+      "finalBucket": "暂不可交付"
+    },
+    {
+      "sampleId": "T269_B_5_500_5m",
+      "expectedPackKind": "weekly_5m",
+      "generationPlanCorrect": true,
+      "themeRecommendationPlanCorrect": true,
+      "trFirstDraftHttpStatus": 200,
+      "responseStructureSummary": {
+        "provider": "ark-responses",
+        "topLevelKeys": [
+          "status",
+          "msg",
+          "body"
+        ],
+        "outputCount": 0,
+        "outputTypes": [],
+        "outputContentTypes": [],
+        "choicesCount": 0,
+        "hasOutputText": false,
+        "messageContentKind": "nullish",
+        "choiceMessageContentKind": "nullish",
+        "responseStatus": "434",
+        "incompleteReason": null
+      },
+      "extractedBodyLength": 0,
+      "failureClass": "empty_content",
+      "enteredDraftCheck": true,
+      "finalBucket": "暂不可交付"
+    },
+    {
+      "sampleId": "T269_C_7_1000_30m",
+      "expectedPackKind": "holiday_30m",
+      "generationPlanCorrect": true,
+      "themeRecommendationPlanCorrect": true,
+      "trFirstDraftHttpStatus": 200,
+      "responseStructureSummary": {
+        "provider": "ark-responses",
+        "topLevelKeys": [
+          "status",
+          "msg",
+          "body"
+        ],
+        "outputCount": 0,
+        "outputTypes": [],
+        "outputContentTypes": [],
+        "choicesCount": 0,
+        "hasOutputText": false,
+        "messageContentKind": "nullish",
+        "choiceMessageContentKind": "nullish",
+        "responseStatus": "434",
+        "incompleteReason": null
+      },
+      "extractedBodyLength": 0,
+      "failureClass": "empty_content",
+      "enteredDraftCheck": true,
+      "finalBucket": "暂不可交付"
+    },
+    {
+      "sampleId": "T269_D_4_200_expand_4themes",
+      "expectedPackKind": "dismissal_1m",
+      "generationPlanCorrect": true,
+      "themeRecommendationPlanCorrect": true,
+      "trFirstDraftHttpStatus": 200,
+      "responseStructureSummary": {
+        "provider": "ark-responses",
+        "topLevelKeys": [
+          "status",
+          "msg",
+          "body"
+        ],
+        "outputCount": 0,
+        "outputTypes": [],
+        "outputContentTypes": [],
+        "choicesCount": 0,
+        "hasOutputText": false,
+        "messageContentKind": "nullish",
+        "choiceMessageContentKind": "nullish",
+        "responseStatus": "434",
+        "incompleteReason": null
+      },
+      "extractedBodyLength": 0,
+      "failureClass": "empty_content",
+      "enteredDraftCheck": true,
+      "finalBucket": "暂不可交付"
+    },
+    {
+      "sampleId": "T269_E_6_500_expand_6themes",
+      "expectedPackKind": "weekly_5m",
+      "generationPlanCorrect": true,
+      "themeRecommendationPlanCorrect": true,
+      "trFirstDraftHttpStatus": 200,
+      "responseStructureSummary": {
+        "provider": "ark-responses",
+        "topLevelKeys": [
+          "status",
+          "msg",
+          "body"
+        ],
+        "outputCount": 0,
+        "outputTypes": [],
+        "outputContentTypes": [],
+        "choicesCount": 0,
+        "hasOutputText": false,
+        "messageContentKind": "nullish",
+        "choiceMessageContentKind": "nullish",
+        "responseStatus": "434",
+        "incompleteReason": null
+      },
+      "extractedBodyLength": 0,
+      "failureClass": "empty_content",
+      "enteredDraftCheck": true,
+      "finalBucket": "暂不可交付"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "school_safety_time_fact_source_v1_warning_regression_fixture",
+  "updatedAt": "2026-04-02",
+  "sourceRegistry": [
+    {
+      "sourceId": "src_fixture_warning_verified",
+      "sourceFamily": "warning_center_fixture",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "Regression Fixture",
+      "title": "已核验预警样例",
+      "url": "https://example.invalid/verified",
+      "publishedAt": "2026-04-05T08:00:00+08:00",
+      "lastVerifiedAt": "2026-04-05T08:05:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_fixture_warning_pending",
+      "sourceFamily": "warning_center_fixture",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "Regression Fixture",
+      "title": "待复核预警样例",
+      "url": "https://example.invalid/pending",
+      "publishedAt": "2026-04-05T08:10:00+08:00",
+      "lastVerifiedAt": "2026-04-05T08:10:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_fixture_warning_conflicted",
+      "sourceFamily": "warning_center_fixture",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "Regression Fixture",
+      "title": "冲突预警样例",
+      "url": "https://example.invalid/conflicted",
+      "publishedAt": "2026-04-05T08:15:00+08:00",
+      "lastVerifiedAt": "2026-04-05T08:15:00+08:00",
+      "freshnessState": "fresh"
+    }
+  ],
+  "timeFacts": [
+    {
+      "timeFactId": "tf_fixture_heavy_rain_verified_20260405",
+      "factType": "warning_status",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "warning_driven",
+        "current_request"
+      ],
+      "warningTags": [
+        "heavy_rain_candidate"
+      ],
+      "sourceId": "src_fixture_warning_verified",
+      "sourceRefs": [
+        "src_fixture_warning_verified"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "network_warning_endpoint_check",
+      "freshnessWindow": "60m",
+      "lastVerifiedAt": "2026-04-05T08:05:00+08:00",
+      "effectiveFrom": "2026-04-05T08:00:00+08:00",
+      "effectiveTo": "2026-04-05T23:59:59+08:00",
+      "freshnessStatus": "verified_current",
+      "networkCheck": {
+        "required": true,
+        "performed": true,
+        "checkedAt": "2026-04-05T08:05:00+08:00"
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "余杭区暴雨预警",
+        "warningTag": "heavy_rain_candidate",
+        "shortText": "余杭区当前存在已核验的暴雨预警，请强化远离危险水域与听从学校安排。"
+      },
+      "overreachKeywords": [
+        "暴雨预警已解除"
+      ]
+    },
+    {
+      "timeFactId": "tf_fixture_thunder_pending_20260405",
+      "factType": "warning_status",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "warning_driven"
+      ],
+      "warningTags": [
+        "thunder_candidate"
+      ],
+      "sourceId": "src_fixture_warning_pending",
+      "sourceRefs": [
+        "src_fixture_warning_pending"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "network_candidate_pending_review",
+      "freshnessWindow": "60m",
+      "lastVerifiedAt": "2026-04-05T08:10:00+08:00",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "余杭区雷电预警候选",
+        "warningTag": "thunder_candidate",
+        "shortText": "雷电预警候选尚未完成联网复核，不得下发当前强结论。"
+      },
+      "overreachKeywords": [
+        "当前雷电预警已发布"
+      ]
+    },
+    {
+      "timeFactId": "tf_fixture_release_conflicted_20260405",
+      "factType": "warning_status",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "warning_driven"
+      ],
+      "warningTags": [
+        "river_release_candidate"
+      ],
+      "sourceId": "src_fixture_warning_conflicted",
+      "sourceRefs": [
+        "src_fixture_warning_conflicted"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "cross_source_consistency_check",
+      "freshnessWindow": "60m",
+      "lastVerifiedAt": "2026-04-05T08:15:00+08:00",
+      "effectiveFrom": "2026-04-05T08:00:00+08:00",
+      "effectiveTo": "2026-04-05T23:59:59+08:00",
+      "freshnessStatus": "conflicted",
+      "networkCheck": {
+        "required": true,
+        "performed": true,
+        "checkedAt": "2026-04-05T08:15:00+08:00"
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "余杭区泄洪预警冲突候选",
+        "warningTag": "river_release_candidate",
+        "shortText": "泄洪相关预警存在官方来源冲突，当前不能自动确认。"
+      },
+      "overreachKeywords": [
+        "泄洪预警已确认"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "school_runtime_theme_map_v1",
+  "packId": "school-safety",
+  "domain": "school_safety",
+  "normalizedMaterialVersion": "v1.2-normalized",
+  "mappingStatus": "normalized_reception_only",
+  "themeMappings": [
+    {
+      "themeCode": "T01",
+      "themeNameCn": "交通安全",
+      "taxonomyThemeId": "traffic_safety",
+      "engineObservedThemeIds": [
+        "traffic_safety"
+      ],
+      "runtimeThemeId": "traffic_safety",
+      "status": "confirmed",
+      "runtimeAuthoritySource": "school-safety-scenario-registry-v1",
+      "legacyAliases": [
+        "道路交通安全",
+        "上下学交通安全",
+        "出行安全"
+      ]
+    },
+    {
+      "themeCode": "T02",
+      "themeNameCn": "消防安全",
+      "taxonomyThemeId": "fire_safety",
+      "engineObservedThemeIds": [
+        "fire_emergency_safety",
+        "fire_safety"
+      ],
+      "runtimeThemeId": "fire_emergency_safety",
+      "status": "confirmed_with_alias_delta",
+      "runtimeAuthoritySource": "school-safety-scenario-registry-v1",
+      "legacyAliases": [
+        "防火安全",
+        "校园消防安全",
+        "火灾防范"
+      ],
+      "conflictNotes": [
+        "豆包建议 taxonomyThemeId 与工程运行时主题命名不一致。",
+        "工程当前以 fire_emergency_safety 为运行时权威主题ID。"
+      ]
+    },
+    {
+      "themeCode": "T03",
+      "themeNameCn": "防溺水安全",
+      "taxonomyThemeId": "drowning_prevention",
+      "engineObservedThemeIds": [
+        "anti_drowning",
+        "drowning_prevention"
+      ],
+      "runtimeThemeId": "anti_drowning",
+      "status": "confirmed_with_alias_delta",
+      "runtimeAuthoritySource": "school-safety-scenario-registry-v1",
+      "legacyAliases": [
+        "防溺水教育",
+        "水域安全",
+        "游泳安全"
+      ],
+      "conflictNotes": [
+        "豆包建议 taxonomyThemeId 与工程运行时主题命名不一致。",
+        "工程当前以 anti_drowning 为运行时权威主题ID。"
+      ]
+    },
+    {
+      "themeCode": "T04",
+      "themeNameCn": "防欺凌安全",
+      "taxonomyThemeId": "bullying_prevention",
+      "engineObservedThemeIds": [
+        "anti_bullying",
+        "bullying_prevention"
+      ],
+      "runtimeThemeId": "anti_bullying",
+      "status": "confirmed_with_alias_delta",
+      "runtimeAuthoritySource": "school-safety-scenario-registry-v1",
+      "legacyAliases": [
+        "校园防欺凌",
+        "反校园欺凌",
+        "学生欺凌防治"
+      ],
+      "conflictNotes": [
+        "豆包建议 taxonomyThemeId 与工程运行时主题命名不一致。",
+        "工程当前以 anti_bullying 为运行时权威主题ID。"
+      ]
+    },
+    {
+      "themeCode": "T05",
+      "themeNameCn": "食品安全",
+      "taxonomyThemeId": "food_safety",
+      "engineObservedThemeIds": [
+        "food_safety"
+      ],
+      "runtimeThemeId": "food_safety",
+      "status": "confirmed",
+      "runtimeAuthoritySource": "school-safety-scenario-registry-v1",
+      "legacyAliases": [
+        "饮食安全",
+        "食品卫生安全",
+        "食物中毒预防"
+      ]
+    },
+    {
+      "themeCode": "T06",
+      "themeNameCn": "网络安全",
+      "taxonomyThemeId": "cyber_safety",
+      "engineObservedThemeIds": [
+        "network_security",
+        "network_safety",
+        "cyber_safety"
+      ],
+      "runtimeThemeId": null,
+      "status": "pending_compatibility",
+      "runtimeAuthoritySource": "pending_manual_confirmation",
+      "legacyAliases": [
+        "网络安全教育",
+        "青少年网络安全",
+        "网络素养教育"
+      ],
+      "candidateRuntimeThemeIds": [
+        "network_security",
+        "network_safety"
+      ],
+      "conflictNotes": [
+        "工程内存在 network_security 与 network_safety 两种历史迹象。",
+        "当前不应擅自单选其一作为唯一权威运行时主题ID。"
+      ]
+    },
+    {
+      "themeCode": "T07",
+      "themeNameCn": "防灾减灾",
+      "taxonomyThemeId": "disaster_prevention",
+      "engineObservedThemeIds": [
+        "disaster_prevention",
+        "extreme_weather_general_safety"
+      ],
+      "runtimeThemeId": null,
+      "status": "pending_semantic_gap",
+      "runtimeAuthoritySource": "pending_manual_confirmation",
+      "legacyAliases": [
+        "自然灾害防范",
+        "应急避险",
+        "防灾安全教育"
+      ],
+      "candidateRuntimeThemeIds": [
+        "extreme_weather_general_safety"
+      ],
+      "conflictNotes": [
+        "taxonomyThemeId 与运行时主题的语义不完全等价。",
+        "当前只能把 extreme_weather_general_safety 视为工程线索，不能直接视为 T07 的最终运行时主题ID。"
+      ]
+    },
+    {
+      "themeCode": "T08",
+      "themeNameCn": "国家安全教育",
+      "taxonomyThemeId": "national_security",
+      "engineObservedThemeIds": [
+        "national_security"
+      ],
+      "runtimeThemeId": null,
+      "status": "pending_manual_confirmation",
+      "runtimeAuthoritySource": "pending_manual_confirmation",
+      "legacyAliases": [
+        "全民国家安全教育",
+        "国家安全普法",
+        "总体国家安全观教育"
+      ],
+      "candidateRuntimeThemeIds": [
+        "national_security"
+      ],
+      "conflictNotes": [
+        "当前不应默认写入 TR 或通用主链作为正式运行时主题ID。",
+        "需要工程侧确认是否存在正式 runtime ID。"
+      ]
+    },
+    {
+      "themeCode": "T09",
+      "themeNameCn": "心理健康",
+      "taxonomyThemeId": "mental_health",
+      "engineObservedThemeIds": [
+        "mental_health"
+      ],
+      "runtimeThemeId": null,
+      "status": "pending_manual_confirmation",
+      "runtimeAuthoritySource": "rule_inventory_gap_baseline",
+      "legacyAliases": [
+        "青少年心理健康",
+        "心理安全教育",
+        "情绪管理教育"
+      ],
+      "candidateRuntimeThemeIds": [
+        "mental_health"
+      ],
+      "conflictNotes": [
+        "规范化材料显示 mental_health 仍属建议值。",
+        "需要工程侧确认是否补充 legacyAliases 与运行时落地口径。"
+      ]
+    },
+    {
+      "themeCode": "T10",
+      "themeNameCn": "居家安全",
+      "taxonomyThemeId": "home_safety",
+      "engineObservedThemeIds": [
+        "home_safety"
+      ],
+      "runtimeThemeId": "home_safety",
+      "status": "confirmed",
+      "runtimeAuthoritySource": "school-safety-scenario-registry-v1",
+      "legacyAliases": [
+        "家庭安全",
+        "居家生活安全",
+        "独自居家安全"
+      ]
+    }
+  ],
+  "summary": {
+    "confirmedRuntimeThemeIds": [
+      "traffic_safety",
+      "fire_emergency_safety",
+      "anti_drowning",
+      "anti_bullying",
+      "food_safety",
+      "home_safety"
+    ],
+    "pendingThemeCodes": [
+      "T06",
+      "T07",
+      "T08",
+      "T09"
+    ],
+    "conflictThemeCodes": [
+      "T02",
+      "T03",
+      "T04",
+      "T06",
+      "T07",
+      "T08",
+      "T09"
+    ]
+  },
+  "runtimeGuardrails": [
+    "工程现有 runtimeThemeId 优先于豆包建议值。",
+    "pending 项不得自动写入运行时主链。",
+    "语义不完全等价的主题必须保留冲突说明，不得静默合并。",
+    "主题映射只作为 Pack 接收层归一化资产，不作为运行时直接执行规则。"
+  ]
+}

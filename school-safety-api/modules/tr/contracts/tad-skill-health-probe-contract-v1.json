@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "tad_skill_health_probe_contract_v1",
+  "contractName": "TAD Skill Health Probe Contract v1",
+  "purpose": "统一 skill 恢复前与人工释放前的健康探针输入输出口径。",
+  "request": {
+    "request_meta": {
+      "requestId": "string",
+      "traceId": "string | optional",
+      "requestedAt": "ISO-8601 string | optional"
+    },
+    "target": {
+      "skillCapabilityRef": "string",
+      "hookId": "string | null",
+      "currentState": "string"
+    },
+    "probe": {
+      "mode": "health_probe | auto_recover_probe | manual_release_probe",
+      "timeoutMs": "number"
+    }
+  },
+  "response": {
+    "schemaVersion": "tad_skill_health_probe_contract_v1",
+    "probeId": "string",
+    "requestId": "string",
+    "target": {
+      "skillCapabilityRef": "string",
+      "hookId": "string | null",
+      "currentState": "string"
+    },
+    "performed": "boolean",
+    "ok": "boolean",
+    "failureType": "null | invalid_probe_request | invalid_probe_output_shape | probe_exception | probe_returned_false | probe_failed | skill_not_registered",
+    "reason": "string | null",
+    "checkedAt": "ISO-8601 string",
+    "durationMs": "number",
+    "timeoutMs": "number",
+    "details": "object | null"
+  },
+  "rules": {
+    "success": "ok === true",
+    "failure": "ok === false",
+    "timeout": "由 request.probe.timeoutMs 声明并由 runtime 透传到响应",
+    "invalidOutputHandling": "probe 返回非对象或缺少 ok 布尔值时，必须判为 invalid_probe_output_shape"
+  }
+}

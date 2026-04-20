@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "skill_manifest_v1",
+  "skillId": "external_tracewatch_probe",
+  "version": "1.0.0",
+  "owner": "Ampere",
+  "entry": "skills/external-tracewatch-probe/index.js",
+  "authorityScope": "pack",
+  "hookBindings": {
+    "tracewatch.eval": {
+      "mode": "observe",
+      "priority": 20,
+      "hookRole": "observe",
+      "exclusive": false,
+      "status": "active"
+    }
+  },
+  "capabilities": [
+    "skill.external_tracewatch_probe"
+  ],
+  "permissions": {
+    "readContexts": [
+      "trace_context",
+      "llm_node_payload"
+    ],
+    "writeSlots": [
+      "advisory_notes"
+    ]
+  },
+  "failurePolicy": {
+    "timeoutMs": 80,
+    "maxConsecutiveTimeouts": 2,
+    "onException": "isolate",
+    "onOverreach": "isolate",
+    "onInvalidStructure": "degrade",
+    "recoverPolicy": "manual"
+  },
+  "status": "active"
+}

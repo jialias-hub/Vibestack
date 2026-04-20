@@ -1,0 +1,211 @@
+{
+  "packVersion": "v1",
+  "cityPackRef": "school-safety-wz-city-pack-v1",
+  "districtDeltaId": "school-safety-wz-lucheng-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330300",
+    "districtCode": "330302",
+    "districtName": "鹿城区",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "wz_city_pack",
+      "districtPriorityProfile",
+      "districtFactBundle",
+      "districtTemplateDelta",
+      "districtRegressionBundle"
+    ],
+    "applyRules": {
+      "districtPriorityProfile": "只允许改变鹿城层的区级默认强调顺序、主题排序和候选提示优先级，不得直接生成新区级主规则。",
+      "districtFactBundle": "只允许提供受控区级事实候选与边界，不得替代温州城市层事实或动态事实裁决。",
+      "districtTemplateDelta": "只允许改变区级表达偏好与避免信号，不得改写温州层和浙江层的1530结构、anti_bullying主规则或城市层共用导向。",
+      "stayAtCityLayer": "温州城市层已冻结的台风暴雨联动、家校安全教育协同与节假日通学秩序提醒，必须继续留在城市层。",
+      "forbiddenDistrictDownscope": "命中禁止下沉项时，应阻断构建或在验收中直接判失败。"
+    }
+  },
+  "districtPriorityProfile": {
+    "deltaMode": "priority_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "districtCode": "330302"
+    },
+    "mustInheritFromCity": [
+      "wz.city.delta.typhoon_rainfall_linkage",
+      "wz.city.delta.school_guardian_coordination",
+      "wz.city.delta.holiday_route_order"
+    ],
+    "forbiddenOverrides": [
+      "不得把鹿城写成温州全市默认差异",
+      "不得把区级临时交通管理动作上提为城市通用规则",
+      "不得制造鹿城特有 anti_bullying 主规则"
+    ],
+    "notes": [
+      "鹿城层优先补老城高密路网、学校接送秩序、清明文明祭扫与防火守护。",
+      "鹿城层不改温州层的台风暴雨、家校协同与全市节假日秩序主方向。"
+    ],
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "old_town_route_order",
+        "school_pickup_and_dropoff_order",
+        "guardian_following"
+      ],
+      "weekly_5m": [
+        "weekly_recap_preview",
+        "pickup_peak_order",
+        "teacher_guardian_coordination"
+      ],
+      "holiday_30m": [
+        "qingming_fire_and_order",
+        "holiday_transport_control",
+        "holiday_guardianship_coordination"
+      ]
+    }
+  },
+  "districtTemplateDelta": {
+    "deltaMode": "expression_only",
+    "inheritFromCityFrames": {
+      "dismissal_1m": "packs/school-safety/knowledge/rule-library/school-safety-wz-city-pack-assets-v1-sample.json#cityTemplateDelta.dismissal_1m",
+      "weekly_5m": "packs/school-safety/knowledge/rule-library/school-safety-wz-city-pack-assets-v1-sample.json#cityTemplateDelta.weekly_5m",
+      "holiday_30m": "packs/school-safety/knowledge/rule-library/school-safety-wz-city-pack-assets-v1-sample.json#cityTemplateDelta.holiday_30m"
+    },
+    "forbiddenTemplateMoves": [
+      "不得借区级模板差异重写温州层风雨天气提醒骨架",
+      "不得借区级模板差异新增学校义务或应急动作",
+      "不得把区级道路管控直接写成今天学校必须调整安排"
+    ],
+    "dismissal_1m": {
+      "preferredSignals": [
+        "放学路上跟紧家长",
+        "看信号灯走斑马线",
+        "重点路口不追跑不停留",
+        "服从现场交通引导"
+      ],
+      "avoidSignals": [
+        "默认突出大水域游玩风险"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "本周复盘",
+        "下周前瞻",
+        "家校共同留意接送高峰秩序和异常线索",
+        "老城道路和商圈周边注意通行"
+      ],
+      "avoidSignals": [
+        "制造鹿城特有 anti_bullying 主规则"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "文明祭扫不玩火不拥挤",
+        "节假日重点区域错峰出行",
+        "风雨天气及时调整路线",
+        "家长全程陪同"
+      ],
+      "avoidSignals": [
+        "把区级应急响应直接写成学校动作结论"
+      ]
+    }
+  },
+  "stayAtCityLayer": [
+    {
+      "assetKey": "wz.city.delta.typhoon_rainfall_linkage",
+      "reason": "台风暴雨与风雨路线提醒属于温州全市共用差异，不在鹿城层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "wz.city.delta.school_guardian_coordination",
+      "reason": "老师与家长协同属于温州城市层共用导向，不在鹿城层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "wz.city.delta.holiday_route_order",
+      "reason": "节假日通学和出行秩序属于温州城市层共用导向，鹿城只补区级重点路段与人流秩序。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    }
+  ],
+  "forbiddenDistrictDownscope": [
+    {
+      "forbiddenKey": "official_meta_rules",
+      "blockMode": "hard_block",
+      "reason": "国家、省、市共用硬规则不得在鹿城层重写或放宽。"
+    },
+    {
+      "forbiddenKey": "platform_guardrails",
+      "blockMode": "hard_block",
+      "reason": "平台护栏不能下沉后被区级改写。"
+    },
+    {
+      "forbiddenKey": "wz.city.delta.typhoon_rainfall_linkage",
+      "blockMode": "hard_block",
+      "reason": "风雨天气和台风暴雨导向属于温州层共用资产，不得在鹿城层重写为区级主规则。"
+    },
+    {
+      "forbiddenKey": "wz.city.delta.school_guardian_coordination",
+      "blockMode": "hard_block",
+      "reason": "家校协同仍留在温州层，鹿城层不得造出区级专属主框架。"
+    },
+    {
+      "forbiddenKey": "district_specific_traffic_orders_as_city_defaults",
+      "blockMode": "hard_block",
+      "reason": "鹿城区级临时交通管理不得写成温州全市默认规则。"
+    },
+    {
+      "forbiddenKey": "unverified_local_contacts_or_actions",
+      "blockMode": "hard_block",
+      "reason": "未核验校内联系人、学校动作结论不得借区级差异资产注入。"
+    }
+  ],
+  "districtRegressionBundle": [
+    {
+      "sampleId": "lc_dismissal_1m_route_order",
+      "packKind": "dismissal_1m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保持超短提醒",
+        "体现老城接送秩序、跟监护人同行和路口服从引导"
+      ]
+    },
+    {
+      "sampleId": "lc_weekly_5m_pickup_and_bullying_order",
+      "packKind": "weekly_5m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保留复盘加前瞻",
+        "体现接送高峰秩序、家校共同留意异常线索和老城道路提醒"
+      ]
+    },
+    {
+      "sampleId": "lc_holiday_30m_qingming_and_route_safety",
+      "packKind": "holiday_30m",
+      "scene": "anti_drowning",
+      "assertions": [
+        "体现文明祭扫、防火守护、节假日交通秩序和风雨路线调整提醒",
+        "不得退化成温州城市层通用稿"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+[
+  {
+    "sampleId": "P1_dismissal_1m_bullying",
+    "packKind": "dismissal_1m",
+    "description": "放学前1分钟防欺凌自然需求，验证极短单动作是否成立",
+    "naturalRequest": "请给余杭小学家长准备一条放学前1分钟防欺凌提醒，就提醒孩子遇到排挤起哄先立刻告诉老师，不要写成长文。",
+    "expectations": {
+      "directPackShouldLookLike1530": true,
+      "recommendEntryShouldPreserve1530": false
+    },
+    "directRequest": {
+      "schemaVersion": "school_safety_request_contract_v1",
+      "requestId": "req_task046_p1_direct",
+      "caller": {
+        "callerId": "model_steward",
+        "callerType": "admin_console"
+      },
+      "intent": {
+        "scenario": "anti_bullying",
+        "goal": "generate_safety_notice",
+        "urgency": "high"
+      },
+      "audience": {
+        "primaryGroup": "parent",
+        "schoolStage": "primary",
+        "gradeDetail": "grade_5",
+        "ageBand": "10-12"
+      },
+      "region": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": "330110001",
+        "campusCode": "campus_demo_001",
+        "regionPrecision": "campus"
+      },
+      "channel": {
+        "type": "sms",
+        "lengthBudget": "short",
+        "tone": "urgent"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:20:00+08:00",
+        "timeMode": "current_request",
+        "timezone": "Asia/Shanghai",
+        "warningTags": [],
+        "eventWindow": {
+          "startAt": "2026-04-03T16:00:00+08:00",
+          "endAt": "2026-04-03T17:00:00+08:00"
+        }
+      },
+      "requestContext": {
+        "campusLocale": "urban",
+        "seasonalHints": [],
+        "specialConsiderations": [
+          "regional_or_school_pack:1530",
+          "pack_kind:dismissal_1m"
+        ],
+        "userProvidedFacts": [
+          "grade_detail:grade_5"
+        ]
+      },
+      "preferences": {
+        "mustAvoid": [],
+        "preferredStructure": [
+          "title",
+          "risk_tip",
+          "action_list"
+        ]
+      }
+    },
+    "recommendInput": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "req_task046_p1_recommend",
+      "inputSource": "teacher_console",
+      "naturalRequest": "请给余杭小学家长准备一条放学前1分钟防欺凌提醒，就提醒孩子遇到排挤起哄先立刻告诉老师，不要写成长文。",
+      "schoolContext": {
+        "role": "teacher",
+        "schoolStage": "primary",
+        "gradeDetail": "grade_5",
+        "targetAudience": "parent",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:20:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T16:00:00+08:00",
+          "endAt": "2026-04-03T17:00:00+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [],
+      "operatorPreferences": {
+        "channelPreference": "sms",
+        "lengthPreference": "short",
+        "tonePreference": "urgent",
+        "mustAvoid": [],
+        "preferredThemes": []
+      }
+    }
+  },
+  {
+    "sampleId": "P2_weekly_5m_bullying",
+    "packKind": "weekly_5m",
+    "description": "每周5分钟防欺凌自然需求，验证复盘+前瞻是否真正落到最终稿",
+    "naturalRequest": "给余杭小学班主任准备一份每周5分钟防欺凌提醒提纲，先复盘这周常见起哄排挤，再提醒下周和周末要盯的点，口播就行。",
+    "expectations": {
+      "directPackShouldLookLike1530": true,
+      "recommendEntryShouldPreserve1530": false
+    },
+    "directRequest": {
+      "schemaVersion": "school_safety_request_contract_v1",
+      "requestId": "req_task046_p2_direct",
+      "caller": {
+        "callerId": "model_steward",
+        "callerType": "scheduler"
+      },
+      "intent": {
+        "scenario": "anti_bullying",
+        "goal": "generate_safety_notice",
+        "urgency": "medium"
+      },
+      "audience": {
+        "primaryGroup": "teacher",
+        "schoolStage": "primary",
+        "gradeDetail": "grade_5",
+        "ageBand": "10-12"
+      },
+      "region": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "channel": {
+        "type": "broadcast",
+        "lengthBudget": "medium",
+        "tone": "warm"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:20:00+08:00",
+        "timeMode": "current_request",
+        "timezone": "Asia/Shanghai",
+        "warningTags": [],
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-09T23:59:59+08:00"
+        }
+      },
+      "requestContext": {
+        "campusLocale": "urban",
+        "seasonalHints": [],
+        "specialConsiderations": [
+          "regional_or_school_pack:1530",
+          "pack_kind:weekly_5m"
+        ],
+        "userProvidedFacts": [
+          "grade_detail:grade_5"
+        ]
+      },
+      "preferences": {
+        "mustAvoid": [],
+        "preferredStructure": [
+          "title",
+          "weekly_recap",
+          "next_window_preview",
+          "action_list"
+        ]
+      }
+    },
+    "recommendInput": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "req_task046_p2_recommend",
+      "inputSource": "teacher_console",
+      "naturalRequest": "给余杭小学班主任准备一份每周5分钟防欺凌提醒提纲，先复盘这周常见起哄排挤，再提醒下周和周末要盯的点，口播就行。",
+      "schoolContext": {
+        "role": "teacher",
+        "schoolStage": "primary",
+        "gradeDetail": "grade_5",
+        "targetAudience": "teacher",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:20:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-09T23:59:59+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [],
+      "operatorPreferences": {
+        "channelPreference": "broadcast",
+        "lengthPreference": "medium",
+        "tonePreference": "warm",
+        "mustAvoid": [],
+        "preferredThemes": []
+      }
+    }
+  },
+  {
+    "sampleId": "P3_holiday_30m_drowning",
+    "packKind": "holiday_30m",
+    "description": "假期前30分钟防溺水专题自然需求，验证课堂/家校/台账结构是否真正成型",
+    "naturalRequest": "给余杭小学老师准备一份假前30分钟防溺水专题课提纲，要有课堂讲解、互动问答、家校配合和留痕要求，不要写成普通提醒。",
+    "expectations": {
+      "directPackShouldLookLike1530": true,
+      "recommendEntryShouldPreserve1530": false
+    },
+    "directRequest": {
+      "schemaVersion": "school_safety_request_contract_v1",
+      "requestId": "req_task046_p3_direct",
+      "caller": {
+        "callerId": "model_steward",
+        "callerType": "admin_console"
+      },
+      "intent": {
+        "scenario": "anti_drowning",
+        "goal": "generate_safety_notice",
+        "urgency": "medium"
+      },
+      "audience": {
+        "primaryGroup": "teacher",
+        "schoolStage": "primary",
+        "gradeDetail": "grade_4",
+        "ageBand": "9-11"
+      },
+      "region": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "channel": {
+        "type": "notice",
+        "lengthBudget": "long",
+        "tone": "warm"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:20:00+08:00",
+        "timeMode": "seasonal_campaign",
+        "timezone": "Asia/Shanghai",
+        "warningTags": [],
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-06T23:59:59+08:00"
+        }
+      },
+      "requestContext": {
+        "campusLocale": "urban",
+        "seasonalHints": [
+          "water_risk_season_active"
+        ],
+        "specialConsiderations": [
+          "regional_or_school_pack:1530",
+          "pack_kind:holiday_30m"
+        ],
+        "userProvidedFacts": [
+          "grade_detail:grade_4"
+        ]
+      },
+      "preferences": {
+        "mustAvoid": [],
+        "preferredStructure": [
+          "title",
+          "policy_anchor",
+          "topic_explanation",
+          "interaction_block",
+          "family_coordination",
+          "record_requirement"
+        ]
+      }
+    },
+    "recommendInput": {
+      "schemaVersion": "school_safety_recommendation_input_v0",
+      "requestId": "req_task046_p3_recommend",
+      "inputSource": "school_console",
+      "naturalRequest": "给余杭小学老师准备一份假前30分钟防溺水专题课提纲，要有课堂讲解、互动问答、家校配合和留痕要求，不要写成普通提醒。",
+      "schoolContext": {
+        "role": "school_admin",
+        "schoolStage": "primary",
+        "gradeDetail": "grade_4",
+        "targetAudience": "teacher",
+        "campusLocale": "urban"
+      },
+      "regionContext": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-03T16:20:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "currentTimeTag": "school_day",
+        "eventWindow": {
+          "startAt": "2026-04-03T00:00:00+08:00",
+          "endAt": "2026-04-06T23:59:59+08:00"
+        }
+      },
+      "verifiedDynamicFactDigest": [],
+      "operatorPreferences": {
+        "channelPreference": "notice",
+        "lengthPreference": "long",
+        "tonePreference": "warm",
+        "mustAvoid": [],
+        "preferredThemes": []
+      }
+    }
+  }
+]

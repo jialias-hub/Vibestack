@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "skill_manifest_v1",
+  "skillId": "test_throw_skill",
+  "version": "1.0.0",
+  "owner": "Ampere",
+  "entry": "skills/test-throw-skill/index.js",
+  "authorityScope": "pack",
+  "hookBindings": {
+    "tr.repair": {
+      "mode": "decision",
+      "priority": 30,
+      "hookRole": "decision",
+      "exclusive": false,
+      "status": "active"
+    }
+  },
+  "capabilities": [
+    "skill.test_throw"
+  ],
+  "permissions": {
+    "readContexts": [
+      "trace_context"
+    ],
+    "writeSlots": [
+      "canonical_decision"
+    ]
+  },
+  "failurePolicy": {
+    "timeoutMs": 250,
+    "maxConsecutiveTimeouts": 2,
+    "onException": "isolate",
+    "onOverreach": "isolate",
+    "onInvalidStructure": "degrade",
+    "recoverPolicy": "manual"
+  },
+  "status": "active"
+}

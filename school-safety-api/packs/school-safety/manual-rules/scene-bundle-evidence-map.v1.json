@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "school_scene_bundle_evidence_map_v1",
+  "packId": "school-safety",
+  "assetLayer": "scene-bundle-evidence-map",
+  "trustedForRuntime": false,
+  "evidenceEntries": [
+    {
+      "evidenceId": "evidence_core_t01_normalized_catalog",
+      "evidenceScope": "core",
+      "appliesToThemeCodes": ["T01"],
+      "appliesToBundleIds": ["core_t01_traffic_general_v1"],
+      "sourceType": "normalized_rule_pack",
+      "sourceName": "School Scene Bundle Catalog v1.2.normalized",
+      "sourceAuthorityLevel": "reception_layer_compilation_input",
+      "isLocalitySpecific": false,
+      "runtimeUsage": "compile_trace_only",
+      "mustNotAppearInGeneratedDraft": true,
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "evidenceId": "evidence_core_t02_normalized_catalog",
+      "evidenceScope": "core",
+      "appliesToThemeCodes": ["T02"],
+      "appliesToBundleIds": ["core_t02_fire_emergency_v1"],
+      "sourceType": "normalized_rule_pack",
+      "sourceName": "School Scene Bundle Catalog v1.2.normalized",
+      "sourceAuthorityLevel": "reception_layer_compilation_input",
+      "isLocalitySpecific": false,
+      "runtimeUsage": "compile_trace_only",
+      "mustNotAppearInGeneratedDraft": true,
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "evidenceId": "evidence_core_t03_normalized_catalog",
+      "evidenceScope": "core",
+      "appliesToThemeCodes": ["T03"],
+      "appliesToBundleIds": ["core_t03_anti_drowning_v1"],
+      "sourceType": "normalized_rule_pack",
+      "sourceName": "School Scene Bundle Catalog v1.2.normalized",
+      "sourceAuthorityLevel": "reception_layer_compilation_input",
+      "isLocalitySpecific": false,
+      "runtimeUsage": "compile_trace_only",
+      "mustNotAppearInGeneratedDraft": true,
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "evidenceId": "evidence_core_t04_normalized_catalog",
+      "evidenceScope": "core",
+      "appliesToThemeCodes": ["T04"],
+      "appliesToBundleIds": ["core_t04_anti_bullying_v1"],
+      "sourceType": "normalized_rule_pack",
+      "sourceName": "School Scene Bundle Catalog v1.2.normalized",
+      "sourceAuthorityLevel": "reception_layer_compilation_input",
+      "isLocalitySpecific": false,
+      "runtimeUsage": "compile_trace_only",
+      "mustNotAppearInGeneratedDraft": true,
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "evidenceId": "evidence_core_t05_normalized_catalog",
+      "evidenceScope": "core",
+      "appliesToThemeCodes": ["T05"],
+      "appliesToBundleIds": ["core_t05_food_safety_v1"],
+      "sourceType": "normalized_rule_pack",
+      "sourceName": "School Scene Bundle Catalog v1.2.normalized",
+      "sourceAuthorityLevel": "reception_layer_compilation_input",
+      "isLocalitySpecific": false,
+      "runtimeUsage": "compile_trace_only",
+      "mustNotAppearInGeneratedDraft": true,
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "evidenceId": "evidence_core_t10_normalized_catalog",
+      "evidenceScope": "core",
+      "appliesToThemeCodes": ["T10"],
+      "appliesToBundleIds": ["core_t10_home_safety_v1"],
+      "sourceType": "normalized_rule_pack",
+      "sourceName": "School Scene Bundle Catalog v1.2.normalized",
+      "sourceAuthorityLevel": "reception_layer_compilation_input",
+      "isLocalitySpecific": false,
+      "runtimeUsage": "compile_trace_only",
+      "mustNotAppearInGeneratedDraft": true,
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "evidenceId": "evidence_overlay_placeholder_locality",
+      "evidenceScope": "locality_overlay",
+      "appliesToThemeCodes": ["T01", "T03", "T05", "T10"],
+      "appliesToBundleIds": [
+        "core_t01_traffic_general_v1",
+        "core_t03_anti_drowning_v1",
+        "core_t05_food_safety_v1",
+        "core_t10_home_safety_v1"
+      ],
+      "sourceType": "normalized_rule_pack_placeholder",
+      "sourceName": "规范化属地样例占位输入",
+      "sourceAuthorityLevel": "locality_placeholder_only",
+      "isLocalitySpecific": true,
+      "runtimeUsage": "overlay_trace_only",
+      "mustNotAppearInGeneratedDraft": true,
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/README.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+      ]
+    },
+    {
+      "evidenceId": "evidence_pending_theme_trace",
+      "evidenceScope": "pending_trace",
+      "appliesToThemeCodes": ["T06", "T07", "T08", "T09"],
+      "appliesToBundleIds": [
+        "pending_t06_network_safety_v1",
+        "pending_t07_disaster_prevention_v1",
+        "pending_t08_national_security_v1",
+        "pending_t09_mental_health_v1"
+      ],
+      "sourceType": "normalized_rule_pack",
+      "sourceName": "School Pack Taxonomy Version 1.1.normalized",
+      "sourceAuthorityLevel": "pending_theme_reference_only",
+      "isLocalitySpecific": false,
+      "runtimeUsage": "non_executable_trace_only",
+      "mustNotAppearInGeneratedDraft": true,
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    }
+  ],
+  "runtimeGuardrails": [
+    "evidence map 只表达来源与证据关系，不进入正文候选。",
+    "证据文本不得直接进入生成正文。",
+    "属地证据只能作为 locality overlay 追溯线索，不得变成全国通用证据。"
+  ]
+}

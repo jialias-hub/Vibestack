@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "school_safety_shanxi_province_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-04",
+  "provincePackRef": "school-safety-shanxi-province-overlay-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "140000",
+    "provinceName": "山西省",
+    "schoolStage": "primary"
+  },
+  "provinceDynamicFactWhitelistRefs": {
+    "warning_status": "sx.warning_status.whitelist",
+    "weather_now": "sx.weather_now.whitelist",
+    "temporary_notice": "sx.temporary_notice.whitelist"
+  },
+  "provinceFactBundle": [
+    {
+      "factId": "sx.safety_production_guidance.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "supports": [
+        "fire_and_food_safety_watch",
+        "teacher_guardian_coordination"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "专项整治内部要求"
+        ],
+        "expressionCandidateSignals": [
+          "留意消防、食品和日常安全隐患",
+          "老师和家长共同提醒孩子守规则"
+        ],
+        "helperOnlySignals": [
+          "山西层强调安全生产底线，但不替代城市层表达。"
+        ],
+        "forbiddenInferences": [
+          "学校已启动专项整治",
+          "学校已完成统一排查"
+        ]
+      }
+    },
+    {
+      "factId": "sx.flood_season_reference.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "supports": [
+        "flood_and_fire_prevention",
+        "holiday_guardianship_coordination"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "省级防汛调度细节"
+        ],
+        "expressionCandidateSignals": [
+          "汛期天气变化时减少危险区域活动",
+          "假期和周末持续做好看护"
+        ],
+        "helperOnlySignals": [
+          "只作为风险导向，不自动推出预警或停课结论。"
+        ],
+        "forbiddenInferences": [
+          "全省学校统一调整安排"
+        ]
+      }
+    },
+    {
+      "factId": "sx.school_health_publicity.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "supports": [
+        "campus_hygiene_watch",
+        "weekly_recap_preview"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "宣传活动统计"
+        ],
+        "expressionCandidateSignals": [
+          "注意校园卫生和食品安全",
+          "复盘本周安全点，提前提醒下周风险"
+        ],
+        "helperOnlySignals": [
+          "山西层可以强化校园安全和健康导向。"
+        ],
+        "forbiddenInferences": [
+          "学校当前已开展统一活动"
+        ]
+      }
+    }
+  ]
+}

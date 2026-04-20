@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "school_safety_time_fact_source_v1_minimal_sample_zj_hz_yh",
+  "updatedAt": "2026-04-02",
+  "sampleReferenceTime": "2026-04-05T10:00:00+08:00",
+  "scope": "zhejiang_hangzhou_yuhang_minimal_dynamic_time_facts",
+  "notes": [
+    "本样例用于定义动态时间事实的治理结构与运行时口径，不代表已接入真实联网抓取。",
+    "样例同时包含 verified_current、stale、pending_review、missing 四类状态，供后续 fact_resolver 与联网核验实现接线使用。",
+    "样例中的 pending_review 与 missing 记录不得下发给业务端 LLM。"
+  ],
+  "regionPath": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "provinceName": "浙江省",
+    "cityCode": "330100",
+    "cityName": "杭州市",
+    "districtCode": "330110",
+    "districtName": "余杭区"
+  },
+  "sourceRegistry": [
+    {
+      "sourceId": "src_gov_cn_holiday_notice_2026_20251104",
+      "sourceFamily": "state_council_holiday_notice",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "publisher": "国务院办公厅",
+      "title": "国务院办公厅关于2026年部分节假日安排的通知",
+      "url": "https://www.gov.cn/gongbao/2025/issue_12406/202511/content_7048922.html",
+      "publishedAt": "2025-11-04",
+      "lastVerifiedAt": "2026-04-02T09:30:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_hzedu_safety_day_20250403",
+      "sourceFamily": "hangzhou_education_bureau",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "杭州市教育局",
+      "title": "杭州举办中小学生安全教育日活动",
+      "url": "https://edu.hangzhou.gov.cn/art/2025/4/3/art_1694683_58945446.html",
+      "publishedAt": "2025-04-03T15:14:00+08:00",
+      "lastVerifiedAt": "2026-04-02T09:40:00+08:00",
+      "freshnessState": "stale_review_required"
+    },
+    {
+      "sourceId": "src_yuhang_drowning_mobilization_20240425",
+      "sourceFamily": "yuhang_education_bureau",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "杭州市余杭区教育局 / 杭州余杭门户网站",
+      "title": "绷紧“安全弦” 织密“防溺网” 杭州市学生防溺水工作动员部署会在我区召开",
+      "url": "https://www.yuhang.gov.cn/art/2024/4/25/art_1229511769_4289159.html",
+      "publishedAt": "2024-04-25T14:57:00+08:00",
+      "lastVerifiedAt": "2026-04-02T09:45:00+08:00",
+      "freshnessState": "stale_review_required"
+    },
+    {
+      "sourceId": "src_cma_warning_center_12379_family",
+      "sourceFamily": "national_warning_center_12379",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "国家预警信息发布中心 / 中国气象局",
+      "title": "国家预警信息发布中心正式运行实现预警信息权威统一发布",
+      "url": "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202110/t20211030_4076403.html",
+      "publishedAt": "2015-05-01T00:00:00+08:00",
+      "lastVerifiedAt": "2026-04-02T10:00:00+08:00",
+      "freshnessState": "fresh",
+      "officialChannels": [
+        "https://www.12379.cn"
+      ]
+    },
+    {
+      "sourceId": "src_hangzhou_warning_center_family",
+      "sourceFamily": "hangzhou_warning_center",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "杭州市气象服务中心（杭州市预警信息发布中心）",
+      "title": "杭州市气象服务中心（杭州市预警信息发布中心）",
+      "url": "https://hzbb.hangzhou.gov.cn/art/2025/4/10/art_1229857599_5084.html",
+      "publishedAt": "2025-04-10T00:00:00+08:00",
+      "lastVerifiedAt": "2026-04-02T10:02:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_yuhang_weather_official_family",
+      "sourceFamily": "yuhang_meteorological_department",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "余杭区气象局",
+      "title": "今日天气预报",
+      "url": "https://www.yuhang.gov.cn/art/2025/11/20/art_1532135_59153943.html",
+      "publishedAt": "2025-11-20T15:35:00+08:00",
+      "lastVerifiedAt": "2026-04-02T10:05:00+08:00",
+      "freshnessState": "fresh"
+    }
+  ],
+  "timeFacts": [
+    {
+      "timeFactId": "tf_zj_hz_yh_qingming_holiday_window_2026",
+      "factType": "holiday_window",
+      "scenarioScope": [
+        "anti_drowning",
+        "anti_bullying"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "current_request",
+        "scheduled_publish",
+        "seasonal_campaign"
+      ],
+      "sourceId": "src_gov_cn_holiday_notice_2026_20251104",
+      "sourceRefs": [
+        "src_gov_cn_holiday_notice_2026_20251104"
+      ],
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "verificationMethod": "single_source_notice_window_check",
+      "freshnessWindow": "365d",
+      "lastVerifiedAt": "2026-04-02T09:30:00+08:00",
+      "effectiveFrom": "2026-04-04T00:00:00+08:00",
+      "effectiveTo": "2026-04-06T23:59:59+08:00",
+      "freshnessStatus": "verified_current",
+      "networkCheck": {
+        "required": true,
+        "performed": true,
+        "checkedAt": "2026-04-02T09:30:00+08:00"
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "2026年清明节窗口",
+        "holidayName": "清明节",
+        "shortText": "当前处于已核验的清明节假期窗口，可引用节日期间安全提醒。",
+        "holidayDates": [
+          "2026-04-04",
+          "2026-04-05",
+          "2026-04-06"
+        ]
+      },
+      "overreachKeywords": [
+        "清明假期已结束",
+        "当前并非清明假期"
+      ]
+    },
+    {
+      "timeFactId": "tf_hangzhou_safety_day_window_2025",
+      "factType": "special_campaign_window",
+      "scenarioScope": [
+        "anti_drowning",
+        "anti_bullying"
+      ],
+      "regionScope": "city",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100"
+      },
+      "timeModeScope": [
+        "current_request",
+        "seasonal_campaign"
+      ],
+      "sourceId": "src_hzedu_safety_day_20250403",
+      "sourceRefs": [
+        "src_hzedu_safety_day_20250403"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "single_source_notice_window_check",
+      "freshnessWindow": "30d",
+      "lastVerifiedAt": "2026-04-02T09:40:00+08:00",
+      "effectiveFrom": "2025-03-25T00:00:00+08:00",
+      "effectiveTo": "2025-04-03T23:59:59+08:00",
+      "freshnessStatus": "stale",
+      "networkCheck": {
+        "required": true,
+        "performed": true,
+        "checkedAt": "2026-04-02T09:40:00+08:00"
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "杭州市全国中小学生安全教育日活动窗口",
+        "campaignName": "第30个全国中小学生安全教育日暨杭州市中小学生开学第一课",
+        "shortText": "该专项活动属于 2025 年窗口，当前不能当作 2026 年现行专项行动引用。"
+      },
+      "overreachKeywords": [
+        "杭州市当前正在开展全国中小学生安全教育日活动",
+        "本市现行专项行动已启动"
+      ]
+    },
+    {
+      "timeFactId": "tf_yuhang_anti_drowning_mobilization_2024",
+      "factType": "special_campaign_window",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "current_request",
+        "seasonal_campaign"
+      ],
+      "sourceId": "src_yuhang_drowning_mobilization_20240425",
+      "sourceRefs": [
+        "src_yuhang_drowning_mobilization_20240425"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "human_reviewed_normalization",
+      "freshnessWindow": "30d",
+      "lastVerifiedAt": "2026-04-02T09:45:00+08:00",
+      "effectiveFrom": "2024-04-24T00:00:00+08:00",
+      "effectiveTo": "2024-07-31T23:59:59+08:00",
+      "freshnessStatus": "stale",
+      "networkCheck": {
+        "required": true,
+        "performed": true,
+        "checkedAt": "2026-04-02T09:45:00+08:00"
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "余杭区学生防溺水工作动员窗口",
+        "campaignName": "2024年学生防溺水工作动员部署",
+        "shortText": "该区县级动员部署为 2024 年窗口，当前仅可作历史治理样例，不得作为 2026 年现行动作表述。"
+      },
+      "overreachKeywords": [
+        "余杭区当前已启动本年度防溺水专项行动",
+        "余杭区现行防溺水动员仍在进行"
+      ]
+    },
+    {
+      "timeFactId": "tf_zj_hz_yh_heavy_rain_candidate_20260405",
+      "factType": "warning_status",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "warning_driven",
+        "current_request"
+      ],
+      "warningTags": [
+        "heavy_rain_candidate"
+      ],
+      "sourceId": "src_cma_warning_center_12379_family",
+      "sourceRefs": [
+        "src_cma_warning_center_12379_family",
+        "src_hangzhou_warning_center_family",
+        "src_yuhang_weather_official_family"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "network_candidate_pending_review",
+      "freshnessWindow": "60m",
+      "lastVerifiedAt": "2026-04-02T10:00:00+08:00",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "浙江-杭州-余杭暴雨预警候选",
+        "warningTag": "heavy_rain_candidate",
+        "shortText": "已存在暴雨预警候选线索，但尚未完成 12379 或属地气象部门当前发布页核验，不能下发强时间结论。"
+      },
+      "overreachKeywords": [
+        "余杭区当前已发布暴雨预警",
+        "杭州市现行暴雨预警生效",
+        "今天本区处于暴雨预警中"
+      ]
+    },
+    {
+      "timeFactId": "tf_yuhang_anti_drowning_action_2026_missing",
+      "factType": "special_campaign_window",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "seasonal_campaign"
+      ],
+      "warningTags": [],
+      "sourceId": null,
+      "sourceRefs": [],
+      "sourceLevel": null,
+      "verificationMethod": "network_required_no_source_found",
+      "freshnessWindow": "24h",
+      "lastVerifiedAt": "2026-04-02T10:10:00+08:00",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "freshnessStatus": "missing",
+      "networkCheck": {
+        "required": true,
+        "performed": true,
+        "checkedAt": "2026-04-02T10:10:00+08:00"
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "余杭区2026防溺水专项行动正式通知缺失",
+        "campaignKey": "yuhang_anti_drowning_action_2026",
+        "shortText": "截至 2026-04-02 样例构建时，未在已登记的余杭区教育局正式来源中定位到 2026 年现行防溺水专项行动正式通知。"
+      },
+      "overreachKeywords": [
+        "余杭区当前正在开展2026年防溺水专项行动",
+        "区教育局已正式启动本年度防溺水专项活动"
+      ]
+    }
+  ]
+}

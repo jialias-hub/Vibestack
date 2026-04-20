@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "school_safety_tracewatch_review_batch_contract_v1",
+  "updatedAt": "2026-04-07",
+  "hardRules": [
+    "TraceWatch review batch 只组织待评审候选，不得直接写入 verified。",
+    "batch builder 只消费 intake / rerank / workset 产物，不得改动 TR 或 runtime 主链。",
+    "post_bundle_promoted 只表示后置提升进入 TraceWatch 候选冻结评审，不等同最终通过。",
+    "任何 review batch item 都必须保留 verifiedLocked=true 与 trRuntimeTouched=false。"
+  ],
+  "pendingPolicy": {
+    "pendingLane": "await_tracewatch_decision",
+    "promotedReadinessModes": [
+      "post_bundle_promoted"
+    ],
+    "decisionOptions": [
+      "freeze_baseline_ready",
+      "continue_freeze"
+    ]
+  },
+  "batchPolicy": {
+    "promotedBatchId": "tracewatch_review_wave_promoted_v1",
+    "nativeBatchId": "tracewatch_review_wave_native_ready_v1",
+    "promotedBatchLabel": "后置提升批次",
+    "nativeBatchLabel": "原生 ready 批次"
+  },
+  "boundary": {
+    "reviewBatchType": "tracewatch_pending_candidate_batch",
+    "verifiedLocked": true,
+    "trRuntimeTouched": false,
+    "tracewatchDecisionRequired": true
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "schemaVersion": "school_safety_hz_linping_district_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-03",
+  "districtDeltaRef": "school-safety-hz-linping-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330100",
+    "districtCode": "330113",
+    "districtName": "临平区",
+    "schoolStage": "primary"
+  },
+  "notes": [
+    "本样例只收复制验证所需的最小临平区县差异事实，不是临平完整事实库。",
+    "本样例不改 TR，不改杭州层主逻辑，不补临平特有动态推断逻辑。",
+    "每条 fact 都显式声明与 district_priority_profile、district_template_delta、forbiddenDistrictDownscope 的对应关系。"
+  ],
+  "ampereWiringContract": {
+    "loadOrderPosition": 3,
+    "consumeAs": "bounded_district_fact_bundle",
+    "mustLoadAfter": [
+      "districtPriorityProfile"
+    ],
+    "mustLoadBefore": [
+      "districtTemplateDelta"
+    ],
+    "hardRules": [
+      "只把 expressionCandidateSignals 作为表达候选，不得直接下推为学校动作结论。",
+      "helperOnlySignals 只允许进入排序、偏好或 trace，不直接进入成稿。",
+      "命中 forbiddenInferences 时必须阻断越权推断。"
+    ]
+  },
+  "districtFactBundle": [
+    {
+      "factId": "lp.qingming.emergency_plan.2025",
+      "factGroup": "qingming_emergency_basis",
+      "factType": "temporary_notice",
+      "factState": "publication_verified",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "lastVerifiedAt": "2026-04-03",
+      "source": {
+        "publisher": "杭州市临平区人民政府办公室",
+        "title": "杭州市临平区清明节祭扫活动期间突发事件应急预案",
+        "url": "https://www.linping.gov.cn/art/2025/5/27/art_1229522424_4357957.html",
+        "publishedAt": "2025-05-27"
+      },
+      "supports": [
+        "fire_risk",
+        "traffic_accident_risk",
+        "crowd_stampede_risk",
+        "medical_emergency_risk",
+        "holiday_ordering"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "qingming_crowd_order",
+            "holiday_traffic_safety",
+            "medical_help_awareness"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "文明祭扫秩序",
+            "交通组织",
+            "突发身体不适及时求助"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "hz.1530.common_structure",
+          "unverified_local_contacts_or_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "区级成员单位清单",
+          "各成员单位职责细项",
+          "信息上报和值守制度",
+          "应急处置分工细节"
+        ],
+        "expressionCandidateSignals": [
+          "人流高峰不拥挤不逆行",
+          "服从现场秩序引导",
+          "出行注意交通组织",
+          "身体不适及时求助成人和现场工作人员"
+        ],
+        "helperOnlySignals": [
+          "临平节点安全更偏祭扫秩序与交通组织",
+          "临平 holiday_30m 不应默认退回余杭式水域优先"
+        ],
+        "forbiddenInferences": [
+          "学校停课",
+          "学校统一祭扫",
+          "学校必须启动医疗站",
+          "全区学校进入应急状态"
+        ]
+      }
+    },
+    {
+      "factId": "lp.flood_and_emergency_coordination.2025",
+      "factGroup": "flood_and_emergency_coordination_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-03",
+      "sourceRefs": [
+        {
+          "publisher": "杭州市临平区防汛抗旱指挥中心",
+          "title": "杭州市临平区防汛抗旱指挥中心",
+          "url": "https://www.linping.gov.cn/art/2025/4/16/art_1229863619_39798.html",
+          "publishedAt": "2025-04-16"
+        },
+        {
+          "publisher": "临平区应急管理局",
+          "title": "临平区应急管理局2024年工作总结及2025年工作计划",
+          "url": "https://www.linping.gov.cn/art/2025/4/1/art_1229592696_4342800.html",
+          "publishedAt": "2025-04-01"
+        }
+      ],
+      "supports": [
+        "flood_control_responsibility",
+        "warning_sms_reachability",
+        "urban_flood_focus",
+        "emergency_coordination_capacity"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "traffic_order",
+            "activity_order",
+            "holiday_traffic_safety"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "weekly_5m"
+          ],
+          "preferredSignals": [
+            "活动秩序提醒",
+            "城区交通秩序提醒"
+          ],
+          "avoidSignals": [
+            "把体系能力直接写成当前预警或学校动作"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "hz.1530.common_structure",
+          "yh.water_priority_defaults",
+          "unverified_local_contacts_or_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "1833指挥体系",
+          "基层防汛责任人公示",
+          "气象预警短信平台覆盖",
+          "应急救援队伍与避灾安置场所规模",
+          "地下空间与易积水点治理细节"
+        ],
+        "expressionCandidateSignals": [],
+        "helperOnlySignals": [
+          "城区交通与活动秩序提醒",
+          "地下空间与易积水点等城市化风险注意",
+          "临平区县差异更偏组织协同而非长期水域优先"
+        ],
+        "forbiddenInferences": [
+          "当前已发布暴雨预警",
+          "学校必须停课",
+          "学校必须转移师生",
+          "当前道路必然中断"
+        ]
+      }
+    },
+    {
+      "factId": "lp.education_management_subjects.2025",
+      "factGroup": "education_management_subject_basis",
+      "factType": "regional_authority_name",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-03",
+      "sourceRefs": [
+        {
+          "publisher": "杭州市临平区临平第五小学",
+          "title": "杭州市临平区临平第五小学",
+          "url": "https://www.linping.gov.cn/art/2025/4/16/art_1229863619_39596.html",
+          "publishedAt": "2025-04-16"
+        },
+        {
+          "publisher": "杭州市临平区中心学校（杭州市临平区社区教育中心）",
+          "title": "杭州市临平区中心学校（杭州市临平区社区教育中心）",
+          "url": "https://www.linping.gov.cn/art/2025/4/16/art_1229863619_39582.html",
+          "publishedAt": "2025-04-16"
+        },
+        {
+          "publisher": "临平区教育局",
+          "title": "临平区公办小学教育教学专项督导报告",
+          "url": "https://www.linping.gov.cn/art/2025/8/6/art_1229594484_4386426.html",
+          "publishedAt": "2025-08-06"
+        }
+      ],
+      "supports": [
+        "primary_school_exists",
+        "education_bureau_binding",
+        "district_guidance_capacity"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [],
+          "priorityKeys": [],
+          "supportsRoutingOnly": [
+            "schoolStage=primary",
+            "district primary delta can be mounted safely"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [],
+          "preferredSignals": [],
+          "avoidSignals": [
+            "把教育主体存在性写成当前学校动作指令"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "hz.anti_bullying.core_rules",
+          "unverified_local_contacts_or_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "公办小学主体存在",
+          "举办单位为临平区教育局",
+          "中心学校承担学校安全稳定和综合治理协助指导职能",
+          "区教育局开展公办小学专项督导"
+        ],
+        "expressionCandidateSignals": [],
+        "helperOnlySignals": [
+          "区教育管理链存在且可支撑小学试点挂载"
+        ],
+        "forbiddenInferences": [
+          "教育局已下达停课指令",
+          "教育局已下达延迟到校指令",
+          "某学校当前正在执行特定安全行动"
+        ]
+      }
+    },
+    {
+      "factId": "lp.traffic_control_basis.2025",
+      "factGroup": "traffic_organization_basis",
+      "factType": "temporary_notice",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-03",
+      "source": {
+        "publisher": "杭州市公安局临平区分局",
+        "title": "关于2025年临平区中考期间部分道路采取临时交通管控措施的通告",
+        "url": "https://www.linping.gov.cn/art/2025/6/18/art_1229594546_4363724.html",
+        "publishedAt": "2025-06-18"
+      },
+      "supports": [
+        "exam_traffic_control",
+        "urban_school_traffic_order",
+        "crowd_and_vehicle_ordering"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "traffic_order",
+            "avoid_crowding",
+            "holiday_traffic_safety"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "遵守交通秩序",
+            "不拥挤不围观",
+            "交通组织"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "hz.1530.common_structure",
+          "unverified_local_contacts_or_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "具体考点",
+          "具体路段",
+          "具体管控时段",
+          "具体通行管理细则"
+        ],
+        "expressionCandidateSignals": [
+          "服从现场交通指引",
+          "出行注意交通秩序",
+          "不在集中活动区域拥挤围观"
+        ],
+        "helperOnlySignals": [
+          "临平更偏城市化交通组织提醒",
+          "可支撑 dismissal_1m 和 weekly_5m 的交通秩序差异"
+        ],
+        "forbiddenInferences": [
+          "今天所有学校都交通管制",
+          "今天所有学校都停课",
+          "区教育局已统一调整放学时间"
+        ]
+      }
+    }
+  ]
+}

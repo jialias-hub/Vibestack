@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "school_safety_request_contract_v1",
+  "requestId": "req_gusu_dismissal_1m_001",
+  "caller": {
+    "callerId": "demo",
+    "callerType": "admin_console"
+  },
+  "intent": {
+    "scenario": "anti_bullying",
+    "goal": "generate_safety_notice",
+    "urgency": "high"
+  },
+  "audience": {
+    "primaryGroup": "parent",
+    "schoolStage": "primary",
+    "ageBand": "6-12"
+  },
+  "region": {
+    "countryCode": "CN",
+    "provinceCode": "320000",
+    "cityCode": "320500",
+    "districtCode": "320508",
+    "streetCode": null,
+    "campusCode": null,
+    "regionPrecision": "district"
+  },
+  "channel": {
+    "type": "sms",
+    "lengthBudget": "short",
+    "tone": "urgent"
+  },
+  "timeContext": {
+    "requestTime": "2026-04-07T16:30:00+08:00",
+    "timeMode": "seasonal_campaign",
+    "timezone": "Asia/Shanghai",
+    "warningTags": [],
+    "eventWindow": {
+      "startAt": "2026-04-07T00:00:00+08:00",
+      "endAt": "2026-04-10T23:59:59+08:00"
+    }
+  },
+  "requestContext": {
+    "campusLocale": "urban",
+    "seasonalHints": [
+      "holiday_commute_window"
+    ],
+    "specialConsiderations": [
+      "regional_or_school_pack:1530",
+      "pack_kind:dismissal_1m"
+    ],
+    "userProvidedFacts": []
+  },
+  "preferences": {
+    "mustAvoid": [],
+    "preferredStructure": [
+      "title",
+      "risk_tip",
+      "action_list"
+    ]
+  }
+}

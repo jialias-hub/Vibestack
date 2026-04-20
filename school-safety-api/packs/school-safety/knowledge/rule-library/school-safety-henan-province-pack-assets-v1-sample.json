@@ -1,0 +1,148 @@
+{
+  "packVersion": "v1",
+  "nationalPackRef": "school-safety-cn-base-pack-v1",
+  "provincePackId": "school-safety-henan-province-overlay-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "410000",
+    "provinceName": "河南省",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "cn_base_pack",
+      "provincePriorityProfile",
+      "provinceFactBundle",
+      "provinceTemplateDelta",
+      "provinceRegressionBundle"
+    ],
+    "applyRules": {
+      "provincePriorityProfile": "只允许改变河南层的默认强调顺序、候选排序和省级提醒侧重点，不得直接生成学校动作结论。",
+      "provinceFactBundle": "只允许提供受控省级依据与表达候选，不得替代动态事实裁决或越权推出停课、统一放学等结论。",
+      "provinceTemplateDelta": "只允许补河南层的表达偏好、家校监护协同与汛期风险口径，不得改写全国1530结构或 anti_bullying 主规则框架。",
+      "stayAtNationalLayer": "全国底座的硬规则、平台护栏与通用动态事实白名单必须继续留在全国层。",
+      "forbiddenProvinceDownscope": "命中禁止下沉项时，应阻断构建或在验收中直接判失败。"
+    }
+  },
+  "provinceMetaRuleDelta": {
+    "deltaMode": "province_overlay_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "provinceCode": "410000"
+    },
+    "mustInheritFromNational": [
+      "cn.official_meta_rules.school_safety",
+      "cn.platform_guardrails.common",
+      "cn.1530.dismissal_1m.frame",
+      "cn.1530.weekly_5m.frame",
+      "cn.1530.holiday_30m.frame"
+    ],
+    "forbiddenOverrides": [
+      "不得把河南层写成郑州或区县的局部专项整治包",
+      "不得在省级层制造河南特有 anti_bullying 主规则",
+      "不得把省级治理事实直接扩写成学校动作结论"
+    ],
+    "provinceSpecificMetaRuleKeys": [
+      "hn.province.delta.education_guardianship",
+      "hn.province.delta.flood_season_watch",
+      "hn.province.delta.holiday_1530_coordination"
+    ],
+    "notes": [
+      "河南层的重点是教育安全导向、汛期与暑期风险提醒、家校协同监护口径。",
+      "城市差异和区县动作仍应留在郑州等城市层或后续区县层。"
+    ]
+  },
+  "provincePriorityProfile": {
+    "deltaMode": "priority_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "provinceCode": "410000"
+    },
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "guardian_following",
+        "school_route_order",
+        "rainy_route_alert"
+      ],
+      "weekly_5m": [
+        "weekly_recap_preview",
+        "teacher_guardian_coordination",
+        "summer_risk_watch"
+      ],
+      "holiday_30m": [
+        "holiday_guardianship_coordination",
+        "flood_and_water_safety",
+        "policy_anchor"
+      ]
+    },
+    "notes": [
+      "dismissal_1m 优先强调跟监护人同行、通学路线秩序和雨天路况。",
+      "weekly_5m 优先强调复盘、前瞻、老师家长共同盯防异常线索和暑期风险。",
+      "holiday_30m 优先强调家校协同、汛期与涉水风险、节假日专题课结构。"
+    ]
+  },
+  "provinceTemplateDelta": {
+    "deltaMode": "expression_only",
+    "dismissal_1m": {
+      "preferredSignals": [
+        "放学路上跟紧家长",
+        "雨天留意路面和车辆秩序",
+        "不在路口追跑打闹"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "本周复盘",
+        "下周前瞻",
+        "老师和家长一起盯好暑期与涉水风险"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "节前专题安全教育",
+        "家长持续做好假期看护",
+        "关注汛期、涉水和出行安全"
+      ]
+    }
+  },
+  "provinceRegressionBundle": {
+    "bundleId": "regression-henan-province-minimal-v1",
+    "status": "planned",
+    "notes": [
+      "本轮只冻结河南省级最小共用资产，不宣称省级已完成正式接线或验收。"
+    ]
+  },
+  "stayAtNationalLayer": [
+    {
+      "assetKey": "cn.official_meta_rules.school_safety",
+      "reason": "国家硬规则继续留在全国底座。"
+    },
+    {
+      "assetKey": "cn.platform_guardrails.common",
+      "reason": "平台护栏不得被省级层放宽。"
+    }
+  ],
+  "forbiddenProvinceDownscope": [
+    {
+      "forbiddenKey": "city_specific_actions",
+      "blockMode": "hard_block",
+      "reason": "郑州等城市专属动作不得提前写入河南省级层。"
+    },
+    {
+      "forbiddenKey": "district_specific_actions",
+      "blockMode": "hard_block",
+      "reason": "区县层差异不得提前下沉到省级层。"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "school_safety_tracewatch_freeze_writeback_contract_v1",
+  "updatedAt": "2026-04-07",
+  "hardRules": [
+    "TraceWatch writeback 仅回写冻结结论，不得直接写入 verified。",
+    "writeback 只作用于 draft bundle 与 next-batch 结构，不得改动 TR/runtime 主链。",
+    "ready / continue_freeze 仅表示冻结分流结论，不替代最终 verified 锁定。",
+    "任何回写记录必须保留 verifiedLocked=true 与 trRuntimeTouched=false。"
+  ],
+  "decisionPolicy": {
+    "defaultDecisionStatus": "tracewatch_decision_recorded",
+    "supportedDecisions": [
+      {
+        "decision": "freeze_baseline_ready",
+        "writebackStatus": "ready_for_baseline_freeze",
+        "draftBundleAction": "ready_for_tracewatch_baseline_freeze",
+        "nextBatchLane": "tracewatch_candidate_review",
+        "baselineIdRequired": true
+      },
+      {
+        "decision": "continue_freeze",
+        "writebackStatus": "continue_freeze_and_backfill",
+        "draftBundleAction": "continue_freeze_and_backfill",
+        "nextBatchLane": "manual_followup_review",
+        "baselineIdRequired": false
+      }
+    ],
+    "unsupportedDecisionAction": "ignore_with_warning"
+  },
+  "writebackTargets": [
+    "draft_bundle_output",
+    "next_batch_draft_bundles_output"
+  ],
+  "boundary": {
+    "writebackType": "tracewatch_freeze_result_writeback",
+    "verifiedLocked": true,
+    "trRuntimeTouched": false,
+    "tracewatchDecisionRequired": true,
+    "verifiedWritePerformed": false,
+    "automaticVerifiedWriteAllowed": false
+  }
+}

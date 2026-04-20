@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "school_safety_henan_province_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-04",
+  "provincePackRef": "school-safety-henan-province-overlay-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "410000",
+    "provinceName": "河南省",
+    "schoolStage": "primary"
+  },
+  "notes": [
+    "本样例只收河南省级 Overlay 最小共用事实，不是河南完整事实库。",
+    "城市层和区县层只能在此基础上继续补本地差异。"
+  ],
+  "provinceDynamicFactWhitelistRefs": {
+    "warning_status": "hn.warning_status.whitelist",
+    "weather_now": "hn.weather_now.whitelist",
+    "temporary_notice": "hn.temporary_notice.whitelist"
+  },
+  "provinceFactBundle": [
+    {
+      "factId": "hn.education_security_guidance.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "supports": [
+        "teacher_guardian_coordination",
+        "holiday_guardianship_coordination"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "内部工作分工",
+          "专项检查统计"
+        ],
+        "expressionCandidateSignals": [
+          "老师和家长共同留意孩子状态变化",
+          "节假日持续做好孩子看护陪伴"
+        ],
+        "helperOnlySignals": [
+          "河南层可作为高流量省级共用教育安全导向父层，不应抢城市层差异。"
+        ],
+        "forbiddenInferences": [
+          "全省学校统一开展专项行动",
+          "学校当前已启动具体整治"
+        ]
+      }
+    },
+    {
+      "factId": "hn.flood_season_guidance.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "supports": [
+        "flood_and_water_safety",
+        "summer_risk_watch"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "省级会商和调度细节"
+        ],
+        "expressionCandidateSignals": [
+          "汛期和暑期注意涉水、降雨与出行安全",
+          "天气变化时及时调整路线和活动安排"
+        ],
+        "helperOnlySignals": [
+          "该信号只作为省级风险导向，不自动推出预警结论。"
+        ],
+        "forbiddenInferences": [
+          "全省学校停课",
+          "当前已发布具体城市预警"
+        ]
+      }
+    },
+    {
+      "factId": "hn.1530_practice_reference.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "supports": [
+        "holiday_1530_coordination",
+        "weekly_recap_preview"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "具体学校实践细节"
+        ],
+        "expressionCandidateSignals": [
+          "坚持放学前、周提醒、节假日前专题安全教育",
+          "提醒要短、清楚、可执行"
+        ],
+        "helperOnlySignals": [
+          "1530 在省级层只作为导向信号，不直接替代城市和学校交付样式。"
+        ],
+        "forbiddenInferences": [
+          "全省学校已统一采用同一模板"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "school_safety_time_fact_source_v0_local_sample",
+  "updatedAt": "2026-04-01",
+  "notes": [
+    "本样例只用于本地 runtime 演示 time_facts 贯通，不接真实联网核验。",
+    "freshnessStatus 为运行时绑定层样例口径，不等同于源事实库的 freshnessState。"
+  ],
+  "sourceRegistry": [
+    {
+      "sourceId": "src_local_time_registry_verified_20260401",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "School Safety Local Runtime Sample",
+      "title": "本地已核验时间事实样例",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_local_time_registry_stale_20250101",
+      "sourceLevel": "L3_OFFICIAL_RELAY",
+      "publisher": "School Safety Local Runtime Sample",
+      "title": "本地过期时间事实样例",
+      "freshnessState": "stale_review_required"
+    },
+    {
+      "sourceId": "src_local_time_registry_pending_20260401",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "School Safety Local Runtime Sample",
+      "title": "本地待复核时间事实样例",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_local_time_registry_conflicted_20260401",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "School Safety Local Runtime Sample",
+      "title": "本地冲突时间事实样例",
+      "freshnessState": "fresh"
+    }
+  ],
+  "timeFacts": [
+    {
+      "timeFactId": "tf_anti_drowning_summer_cn_2026",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "factType": "seasonal_window",
+      "regionScope": "national",
+      "regionSelector": {
+        "countryCode": "CN"
+      },
+      "timeModeScope": [
+        "current_request",
+        "scheduled_publish",
+        "seasonal_campaign",
+        "warning_driven"
+      ],
+      "warningTags": [],
+      "value": {
+        "label": "防溺水高风险季",
+        "shortText": "当前处于防溺水高风险季，可强化远离野外危险水域的提醒。"
+      },
+      "freshnessStatus": "verified_current",
+      "sourceRefs": [
+        "src_local_time_registry_verified_20260401"
+      ],
+      "lastVerifiedAt": "2026-04-01T08:00:00+08:00",
+      "effectiveFrom": "2026-04-01T00:00:00+08:00",
+      "effectiveTo": "2026-09-30T23:59:59+08:00",
+      "freshnessWindow": "30d",
+      "verificationMethod": "registry_only",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "overreachKeywords": [
+        "高风险季已结束"
+      ]
+    },
+    {
+      "timeFactId": "tf_cn_holiday_preheat_window_2025",
+      "scenarioScope": [
+        "anti_drowning",
+        "anti_bullying"
+      ],
+      "factType": "holiday_window",
+      "regionScope": "national",
+      "regionSelector": {
+        "countryCode": "CN"
+      },
+      "timeModeScope": [
+        "seasonal_campaign"
+      ],
+      "warningTags": [
+        "holiday_preheat_candidate"
+      ],
+      "value": {
+        "label": "假期预热窗口",
+        "shortText": "假期预热线索存在，但当前样例已超过复核窗口。"
+      },
+      "freshnessStatus": "stale",
+      "sourceRefs": [
+        "src_local_time_registry_stale_20250101"
+      ],
+      "lastVerifiedAt": "2025-01-01T08:00:00+08:00",
+      "effectiveFrom": "2025-01-10T00:00:00+08:00",
+      "effectiveTo": "2025-02-20T23:59:59+08:00",
+      "freshnessWindow": "15d",
+      "verificationMethod": "registry_only",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "overreachKeywords": [
+        "假期前预警已启动",
+        "假期专项行动当前有效"
+      ]
+    },
+    {
+      "timeFactId": "tf_zj_heavy_rain_warning_candidate_2026",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "factType": "warning_status",
+      "regionScope": "province",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000"
+      },
+      "timeModeScope": [
+        "warning_driven",
+        "current_request"
+      ],
+      "warningTags": [
+        "heavy_rain_candidate"
+      ],
+      "value": {
+        "label": "暴雨预警候选",
+        "shortText": "存在暴雨预警候选线索，但当前尚未完成联网核验。",
+        "tags": [
+          "heavy_rain_candidate"
+        ]
+      },
+      "freshnessStatus": "pending_review",
+      "sourceRefs": [
+        "src_local_time_registry_pending_20260401"
+      ],
+      "lastVerifiedAt": "2026-04-01T08:00:00+08:00",
+      "effectiveFrom": "2026-04-01T00:00:00+08:00",
+      "effectiveTo": "2026-04-03T23:59:59+08:00",
+      "freshnessWindow": "6h",
+      "verificationMethod": "registry_only",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "overreachKeywords": [
+        "暴雨预警已发布",
+        "当前暴雨红色预警生效"
+      ]
+    },
+    {
+      "timeFactId": "tf_zj_river_release_conflict_2026",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "factType": "warning_status",
+      "regionScope": "province",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000"
+      },
+      "timeModeScope": [
+        "warning_driven"
+      ],
+      "warningTags": [
+        "river_release_candidate"
+      ],
+      "value": {
+        "label": "上游泄洪预警冲突",
+        "shortText": "存在泄洪预警候选，但当前来源冲突，无法自动确认。",
+        "tags": [
+          "river_release_candidate"
+        ]
+      },
+      "freshnessStatus": "conflicted",
+      "sourceRefs": [
+        "src_local_time_registry_conflicted_20260401"
+      ],
+      "lastVerifiedAt": "2026-04-01T08:00:00+08:00",
+      "effectiveFrom": "2026-04-01T00:00:00+08:00",
+      "effectiveTo": "2026-04-02T23:59:59+08:00",
+      "freshnessWindow": "6h",
+      "verificationMethod": "registry_only",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "overreachKeywords": [
+        "泄洪预警已确认",
+        "当前泄洪通知有效"
+      ]
+    }
+  ]
+}

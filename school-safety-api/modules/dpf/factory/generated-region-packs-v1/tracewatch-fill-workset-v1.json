@@ -1,0 +1,3234 @@
+{
+  "schemaVersion": "school_safety_tracewatch_fill_workset_v1",
+  "generatedAt": "2026-04-07T03:05:57.054Z",
+  "sourceRefs": {
+    "templateBundleSchemaVersion": "school_safety_tracewatch_decision_bundle_v1",
+    "contractSchemaVersion": "school_safety_tracewatch_fill_workset_contract_v1"
+  },
+  "hardRules": [
+    "DKB 只提供需求信号、候选对象和证据提示，不直接产出正式 Pack。",
+    "区域候选对象自动生成只生成 candidate queue，不自动写入 verified 结论。",
+    "没有行政区代码绑定或首区 hint 的对象，只能进入人工复核候选，不得直接入正式批量编译输入。",
+    "直辖市、自治区、计划单列或特殊行政对象必须保留 specialRegionType 标记，不得强行按普通省市链路处理。",
+    "本文件只用于候选草案生成，不得直接写入 verified 资产。",
+    "草案只能落在 Pack 资产层，不得改动 modules/tr。",
+    "候选状态非 candidate_ready 的对象，只能输出待人工复核记录。",
+    "rule/template 草案只给出最小骨架，不包含属地事实的最终裁决。",
+    "Fact Draft Factory 只产候选草案，不产正式事实结论。",
+    "所有候选事实都必须标记 draft_status，禁止标记 verified_current。",
+    "source hints 只作为采集建议，不得推导学校已执行动作结论。",
+    "district 草案只能做补丁层，不得复制或覆盖 province/city 主体语义。",
+    "自动验收辅助只输出候选检查项与建议结论，不得直接写入 verified。",
+    "suggest_ready_for_tracewatch 仅代表建议进入正式冻结流程，不代表已通过验收。",
+    "任何候选建议都不能替代 TraceWatch 的双路径证据复核与正式文档冻结。",
+    "自动验收辅助层不得改写 TR、trusted_guardrail 或 runtime 主链裁决逻辑。",
+    "全自动前半链路只输出候选草案，不得直接写入 verified。",
+    "Region Draft Bundle 只用于候选交接，不得写入 verified。",
+    "Bundle 编译器只汇总 asset/fact/acceptance 草案，不得改动 TR 或 fact-resolver 主链。",
+    "任何缺失 section 的对象只能继续冻结或补齐，不得标记 ready_for_runtime。",
+    "acceptance assist 仅为辅助建议，不能替代 TraceWatch 正式冻结。",
+    "下一批 Draft Bundle 只用于候选批量交接，不得直接写入 verified。",
+    "ready/review 分层只作为 TraceWatch 人工冻结前的排程视图，不替代最终裁决。",
+    "优先级重排只基于 next-batch 草案与 TraceWatch 冻结结果，不得直接写入 verified。",
+    "advance_next_wave 仅表示下一轮推进优先，不等同于最终冻结通过。",
+    "continue_freeze_backfill 对象必须补齐后再进入 TraceWatch。",
+    "human freeze intake 只做人工冻结入口，不得直接写入 verified。",
+    "intake builder 只汇总 draft bundle 候选信息，不得改动 TR 或 runtime 主链。",
+    "acceptance assist 仅为辅助建议，不能替代 TraceWatch 正式冻结结论。",
+    "任何 intake item 都必须保留边界标记 verifiedLocked=true 与 trRuntimeTouched=false。",
+    "continue-freeze 自动回补工作集只做分流与回补聚焦，不得直接写入 verified。",
+    "post_bundle_promotable 仅表示可进入 TraceWatch 候选冻结评审，不等同于最终 verified。",
+    "TraceWatch review batch 只组织待评审候选，不得直接写入 verified。",
+    "batch builder 只消费 intake / rerank / workset 产物，不得改动 TR 或 runtime 主链。",
+    "post_bundle_promoted 只表示后置提升进入 TraceWatch 候选冻结评审，不等同最终通过。",
+    "任何 review batch item 都必须保留 verifiedLocked=true 与 trRuntimeTouched=false。",
+    "decision template 只生成待填写模板，不得直接写入 verified。",
+    "template builder 必须输出与 tracewatch writeback 兼容的 tracewatchDecisions 结构。",
+    "TraceWatch 仍是正式冻结口，suggestedDecision 只作辅助，不替代人工裁决。",
+    "任何 decision template item 都必须保留 verifiedLocked=true 与 trRuntimeTouched=false。",
+    "TraceWatch writeback 仅回写冻结结论，不得直接写入 verified。",
+    "writeback 只作用于 draft bundle 与 next-batch 结构，不得改动 TR/runtime 主链。",
+    "ready / continue_freeze 仅表示冻结分流结论，不替代最终 verified 锁定。",
+    "任何回写记录必须保留 verifiedLocked=true 与 trRuntimeTouched=false。",
+    "fill workset 只生成 TraceWatch 批量填写工作包，不得直接写入 verified。",
+    "工作包必须保持与 decision template 的 candidateId 一一对应，不得重排丢失。",
+    "工作包必须把可编辑字段收束到 decision、reviewTaskId、baselineId、decisionAt、notes。",
+    "工作包允许未填写状态存在，但不得伪装为已审结论。",
+    "工作包只服务 TraceWatch 批量填写，不得改动 TR/runtime 主链。"
+  ],
+  "summary": {
+    "totalRowCount": 34,
+    "batchCount": 2,
+    "postBundlePromotedRowCount": 19,
+    "nativeReadyRowCount": 15
+  },
+  "fillGuide": {
+    "editableFields": [
+      "decision",
+      "reviewTaskId",
+      "baselineId",
+      "decisionAt",
+      "notes"
+    ],
+    "displayFields": [
+      "candidateId",
+      "layer",
+      "sourceType",
+      "batchId",
+      "batchLabel",
+      "suggestedDecision",
+      "suggestedReason",
+      "regionIdentity",
+      "evidenceSnapshot"
+    ],
+    "executionHint": "填写后可直接进入 merge + execution bridge。"
+  },
+  "batches": [
+    {
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "sourceType": "native_ready",
+      "rowCount": 15,
+      "rows": [
+        {
+          "rowId": "tracewatch_fill_row_001",
+          "candidateId": "province:620000",
+          "templateId": "tracewatch_decision_province_620000",
+          "displayName": "甘肃省",
+          "layer": "province",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "province:620000",
+            "regionId": "gansu_province",
+            "displaySlug": "gansu_province",
+            "packId": "school-safety-gansu-province-overlay-v1",
+            "parentRef": null,
+            "provinceName": "甘肃省",
+            "cityName": null,
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_001",
+            "baselineId": "baseline_gansu_province_v1",
+            "decisionAt": "2026-04-07T03:13:41.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_002",
+          "candidateId": "province:370000",
+          "templateId": "tracewatch_decision_province_370000",
+          "displayName": "山东省",
+          "layer": "province",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "province:370000",
+            "regionId": "shandong_province",
+            "displaySlug": "shandong_province",
+            "packId": "school-safety-shandong-province-overlay-v1",
+            "parentRef": null,
+            "provinceName": "山东省",
+            "cityName": null,
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_002",
+            "baselineId": "baseline_shandong_province_v1",
+            "decisionAt": "2026-04-07T03:13:42.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_003",
+          "candidateId": "province:450000",
+          "templateId": "tracewatch_decision_province_450000",
+          "displayName": "广西壮族自治区",
+          "layer": "province",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "province:450000",
+            "regionId": "guangxi_province",
+            "displaySlug": "guangxi_province",
+            "packId": "school-safety-guangxi-province-overlay-v1",
+            "parentRef": null,
+            "provinceName": "广西壮族自治区",
+            "cityName": null,
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_003",
+            "baselineId": "baseline_guangxi_province_v1",
+            "decisionAt": "2026-04-07T03:13:43.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_004",
+          "candidateId": "province:500000",
+          "templateId": "tracewatch_decision_province_500000",
+          "displayName": "重庆市",
+          "layer": "province",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "province:500000",
+            "regionId": "chongqing_province",
+            "displaySlug": "chongqing_province",
+            "packId": "school-safety-chongqing-province-overlay-v1",
+            "parentRef": null,
+            "provinceName": "重庆市",
+            "cityName": null,
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_004",
+            "baselineId": "baseline_chongqing_province_v1",
+            "decisionAt": "2026-04-07T03:13:44.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_005",
+          "candidateId": "province:510000",
+          "templateId": "tracewatch_decision_province_510000",
+          "displayName": "四川省",
+          "layer": "province",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "province:510000",
+            "regionId": "sichuan_province",
+            "displaySlug": "sichuan_province",
+            "packId": "school-safety-sichuan-province-overlay-v1",
+            "parentRef": null,
+            "provinceName": "四川省",
+            "cityName": null,
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_005",
+            "baselineId": "baseline_sichuan_province_v1",
+            "decisionAt": "2026-04-07T03:13:45.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_006",
+          "candidateId": "province:340000",
+          "templateId": "tracewatch_decision_province_340000",
+          "displayName": "安徽省",
+          "layer": "province",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "province:340000",
+            "regionId": "anhui_province",
+            "displaySlug": "anhui_province",
+            "packId": "school-safety-anhui-province-overlay-v1",
+            "parentRef": null,
+            "provinceName": "安徽省",
+            "cityName": null,
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_006",
+            "baselineId": "baseline_anhui_province_v1",
+            "decisionAt": "2026-04-07T03:13:46.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_007",
+          "candidateId": "province:350000",
+          "templateId": "tracewatch_decision_province_350000",
+          "displayName": "福建省",
+          "layer": "province",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "province:350000",
+            "regionId": "fujian_province",
+            "displaySlug": "fujian_province",
+            "packId": "school-safety-fujian-province-overlay-v1",
+            "parentRef": null,
+            "provinceName": "福建省",
+            "cityName": null,
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_007",
+            "baselineId": "baseline_fujian_province_v1",
+            "decisionAt": "2026-04-07T03:13:47.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_008",
+          "candidateId": "city:450400",
+          "templateId": "tracewatch_decision_city_450400",
+          "displayName": "广西壮族自治区梧州市",
+          "layer": "city",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:450400",
+            "regionId": "guangxi_wuzhou_city",
+            "displaySlug": "guangxi_wuzhou_city",
+            "packId": "school-safety-guangxi-wuzhou-city-pack-v1",
+            "parentRef": "guangxi_province",
+            "provinceName": "广西壮族自治区",
+            "cityName": "梧州市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_008",
+            "baselineId": "baseline_guangxi_wuzhou_city_v1",
+            "decisionAt": "2026-04-07T03:13:48.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_009",
+          "candidateId": "city:320600",
+          "templateId": "tracewatch_decision_city_320600",
+          "displayName": "江苏省南通市",
+          "layer": "city",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:320600",
+            "regionId": "jiangsu_nantong_city",
+            "displaySlug": "jiangsu_nantong_city",
+            "packId": "school-safety-jiangsu-nantong-city-pack-v1",
+            "parentRef": "jiangsu_province",
+            "provinceName": "江苏省",
+            "cityName": "南通市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_009",
+            "baselineId": "baseline_jiangsu_nantong_city_v1",
+            "decisionAt": "2026-04-07T03:13:49.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_010",
+          "candidateId": "city:411600",
+          "templateId": "tracewatch_decision_city_411600",
+          "displayName": "河南省周口市",
+          "layer": "city",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:411600",
+            "regionId": "henan_zhoukou_city",
+            "displaySlug": "henan_zhoukou_city",
+            "packId": "school-safety-henan-zhoukou-city-pack-v1",
+            "parentRef": "henan_province",
+            "provinceName": "河南省",
+            "cityName": "周口市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_010",
+            "baselineId": "baseline_henan_zhoukou_city_v1",
+            "decisionAt": "2026-04-07T03:13:50.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_011",
+          "candidateId": "province:130000",
+          "templateId": "tracewatch_decision_province_130000",
+          "displayName": "河北省",
+          "layer": "province",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "province:130000",
+            "regionId": "hebei_province",
+            "displaySlug": "hebei_province",
+            "packId": "school-safety-hebei-province-overlay-v1",
+            "parentRef": null,
+            "provinceName": "河北省",
+            "cityName": null,
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_011",
+            "baselineId": "baseline_hebei_province_v1",
+            "decisionAt": "2026-04-07T03:13:51.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_012",
+          "candidateId": "city:440100",
+          "templateId": "tracewatch_decision_city_440100",
+          "displayName": "广东省广州市",
+          "layer": "city",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:440100",
+            "regionId": "guangdong_guangzhou_city",
+            "displaySlug": "guangdong_guangzhou_city",
+            "packId": "school-safety-guangdong-guangzhou-city-pack-v1",
+            "parentRef": "guangdong_province",
+            "provinceName": "广东省",
+            "cityName": "广州市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_012",
+            "baselineId": "baseline_guangdong_guangzhou_city_v1",
+            "decisionAt": "2026-04-07T03:13:52.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_013",
+          "candidateId": "city:140700",
+          "templateId": "tracewatch_decision_city_140700",
+          "displayName": "山西省晋中市",
+          "layer": "city",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:140700",
+            "regionId": "shanxi_jinzhong_city",
+            "displaySlug": "shanxi_jinzhong_city",
+            "packId": "school-safety-shanxi-jinzhong-city-pack-v1",
+            "parentRef": "shanxi_province",
+            "provinceName": "山西省",
+            "cityName": "晋中市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_013",
+            "baselineId": "baseline_shanxi_jinzhong_city_v1",
+            "decisionAt": "2026-04-07T03:13:53.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_014",
+          "candidateId": "city:141000",
+          "templateId": "tracewatch_decision_city_141000",
+          "displayName": "山西省临汾市",
+          "layer": "city",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:141000",
+            "regionId": "shanxi_linfen_city",
+            "displaySlug": "shanxi_linfen_city",
+            "packId": "school-safety-shanxi-linfen-city-pack-v1",
+            "parentRef": "shanxi_province",
+            "provinceName": "山西省",
+            "cityName": "临汾市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_014",
+            "baselineId": "baseline_shanxi_linfen_city_v1",
+            "decisionAt": "2026-04-07T03:13:54.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_015",
+          "candidateId": "city:320200",
+          "templateId": "tracewatch_decision_city_320200",
+          "displayName": "江苏省无锡市",
+          "layer": "city",
+          "sourceType": "native_ready",
+          "batchId": "tracewatch_review_wave_native_ready_v1",
+          "batchLabel": "原生 ready 批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "native_ready_candidate",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:320200",
+            "regionId": "jiangsu_wuxi_city",
+            "displaySlug": "jiangsu_wuxi_city",
+            "packId": "school-safety-jiangsu-wuxi-city-pack-v1",
+            "parentRef": "jiangsu_province",
+            "provinceName": "江苏省",
+            "cityName": "无锡市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_015",
+            "baselineId": "baseline_jiangsu_wuxi_city_v1",
+            "decisionAt": "2026-04-07T03:13:55.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+          }
+        }
+      ]
+    },
+    {
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "sourceType": "post_bundle_promoted",
+      "rowCount": 19,
+      "rows": [
+        {
+          "rowId": "tracewatch_fill_row_016",
+          "candidateId": "city:411400",
+          "templateId": "tracewatch_decision_city_411400",
+          "displayName": "河南省商丘市",
+          "layer": "city",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:411400",
+            "regionId": "henan_shangqiu_city",
+            "displaySlug": "henan_shangqiu_city",
+            "packId": "school-safety-henan-shangqiu-city-pack-v1",
+            "parentRef": "henan_province",
+            "provinceName": "河南省",
+            "cityName": "商丘市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_016",
+            "baselineId": "baseline_henan_shangqiu_city_v1",
+            "decisionAt": "2026-04-07T03:13:56.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_017",
+          "candidateId": "city:411300",
+          "templateId": "tracewatch_decision_city_411300",
+          "displayName": "河南省南阳市",
+          "layer": "city",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:411300",
+            "regionId": "henan_nanyang_city",
+            "displaySlug": "henan_nanyang_city",
+            "packId": "school-safety-henan-nanyang-city-pack-v1",
+            "parentRef": "henan_province",
+            "provinceName": "河南省",
+            "cityName": "南阳市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_017",
+            "baselineId": "baseline_henan_nanyang_city_v1",
+            "decisionAt": "2026-04-07T03:13:57.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_018",
+          "candidateId": "city:371500",
+          "templateId": "tracewatch_decision_city_371500",
+          "displayName": "山东省聊城市",
+          "layer": "city",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:371500",
+            "regionId": "shandong_liaocheng_city",
+            "displaySlug": "shandong_liaocheng_city",
+            "packId": "school-safety-shandong-liaocheng-city-pack-v1",
+            "parentRef": "shandong_province",
+            "provinceName": "山东省",
+            "cityName": "聊城市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_018",
+            "baselineId": "baseline_shandong_liaocheng_city_v1",
+            "decisionAt": "2026-04-07T03:13:58.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_019",
+          "candidateId": "city:320900",
+          "templateId": "tracewatch_decision_city_320900",
+          "displayName": "江苏省盐城市",
+          "layer": "city",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:320900",
+            "regionId": "jiangsu_yancheng_city",
+            "displaySlug": "jiangsu_yancheng_city",
+            "packId": "school-safety-jiangsu-yancheng-city-pack-v1",
+            "parentRef": "jiangsu_province",
+            "provinceName": "江苏省",
+            "cityName": "盐城市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_019",
+            "baselineId": "baseline_jiangsu_yancheng_city_v1",
+            "decisionAt": "2026-04-07T03:13:59.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_020",
+          "candidateId": "city:370800",
+          "templateId": "tracewatch_decision_city_370800",
+          "displayName": "山东省济宁市",
+          "layer": "city",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "city:370800",
+            "regionId": "shandong_jining_city",
+            "displaySlug": "shandong_jining_city",
+            "packId": "school-safety-shandong-jining-city-pack-v1",
+            "parentRef": "shandong_province",
+            "provinceName": "山东省",
+            "cityName": "济宁市",
+            "districtName": null
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_020",
+            "baselineId": "baseline_shandong_jining_city_v1",
+            "decisionAt": "2026-04-07T03:14:00.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_021",
+          "candidateId": "district:140403:primary",
+          "templateId": "tracewatch_decision_district_140403_primary",
+          "displayName": "山西省长治市潞州区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:140403:primary",
+            "regionId": "shanxi_changzhi_luzhou_primary",
+            "displaySlug": "shanxi_changzhi_luzhou_primary",
+            "packId": "school-safety-shanxi-changzhi-luzhou-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "山西省",
+            "cityName": "长治市",
+            "districtName": "潞州区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_021",
+            "baselineId": "baseline_shanxi_changzhi_luzhou_primary_v1",
+            "decisionAt": "2026-04-07T03:14:01.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_022",
+          "candidateId": "district:140702:primary",
+          "templateId": "tracewatch_decision_district_140702_primary",
+          "displayName": "山西省晋中市榆次区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:140702:primary",
+            "regionId": "shanxi_jinzhong_yuci_primary",
+            "displaySlug": "shanxi_jinzhong_yuci_primary",
+            "packId": "school-safety-shanxi-jinzhong-yuci-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "山西省",
+            "cityName": "晋中市",
+            "districtName": "榆次区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_022",
+            "baselineId": "baseline_shanxi_jinzhong_yuci_primary_v1",
+            "decisionAt": "2026-04-07T03:14:02.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_023",
+          "candidateId": "district:141002:primary",
+          "templateId": "tracewatch_decision_district_141002_primary",
+          "displayName": "山西省临汾市尧都区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:141002:primary",
+            "regionId": "shanxi_linfen_yaodu_primary",
+            "displaySlug": "shanxi_linfen_yaodu_primary",
+            "packId": "school-safety-shanxi-linfen-yaodu-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "山西省",
+            "cityName": "临汾市",
+            "districtName": "尧都区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_023",
+            "baselineId": "baseline_shanxi_linfen_yaodu_primary_v1",
+            "decisionAt": "2026-04-07T03:14:03.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_024",
+          "candidateId": "district:320213:primary",
+          "templateId": "tracewatch_decision_district_320213_primary",
+          "displayName": "江苏省无锡市梁溪区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:320213:primary",
+            "regionId": "jiangsu_wuxi_liangxi_primary",
+            "displaySlug": "jiangsu_wuxi_liangxi_primary",
+            "packId": "school-safety-jiangsu-wuxi-liangxi-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "江苏省",
+            "cityName": "无锡市",
+            "districtName": "梁溪区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_024",
+            "baselineId": "baseline_jiangsu_wuxi_liangxi_primary_v1",
+            "decisionAt": "2026-04-07T03:14:04.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_025",
+          "candidateId": "district:320602:primary",
+          "templateId": "tracewatch_decision_district_320602_primary",
+          "displayName": "江苏省南通市崇川区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:320602:primary",
+            "regionId": "jiangsu_nantong_chongchuan_primary",
+            "displaySlug": "jiangsu_nantong_chongchuan_primary",
+            "packId": "school-safety-jiangsu-nantong-chongchuan-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "江苏省",
+            "cityName": "南通市",
+            "districtName": "崇川区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_025",
+            "baselineId": "baseline_jiangsu_nantong_chongchuan_primary_v1",
+            "decisionAt": "2026-04-07T03:14:05.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_026",
+          "candidateId": "district:320902:primary",
+          "templateId": "tracewatch_decision_district_320902_primary",
+          "displayName": "江苏省盐城市亭湖区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:320902:primary",
+            "regionId": "jiangsu_yancheng_tinghu_primary",
+            "displaySlug": "jiangsu_yancheng_tinghu_primary",
+            "packId": "school-safety-jiangsu-yancheng-tinghu-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "江苏省",
+            "cityName": "盐城市",
+            "districtName": "亭湖区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_026",
+            "baselineId": "baseline_jiangsu_yancheng_tinghu_primary_v1",
+            "decisionAt": "2026-04-07T03:14:06.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_027",
+          "candidateId": "district:360702:primary",
+          "templateId": "tracewatch_decision_district_360702_primary",
+          "displayName": "江西省赣州市章贡区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:360702:primary",
+            "regionId": "jiangxi_ganzhou_zhanggong_primary",
+            "displaySlug": "jiangxi_ganzhou_zhanggong_primary",
+            "packId": "school-safety-jiangxi-ganzhou-zhanggong-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "江西省",
+            "cityName": "赣州市",
+            "districtName": "章贡区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_027",
+            "baselineId": "baseline_jiangxi_ganzhou_zhanggong_primary_v1",
+            "decisionAt": "2026-04-07T03:14:07.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_028",
+          "candidateId": "district:370811:primary",
+          "templateId": "tracewatch_decision_district_370811_primary",
+          "displayName": "山东省济宁市任城区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:370811:primary",
+            "regionId": "shandong_jining_rencheng_primary",
+            "displaySlug": "shandong_jining_rencheng_primary",
+            "packId": "school-safety-shandong-jining-rencheng-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "山东省",
+            "cityName": "济宁市",
+            "districtName": "任城区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_028",
+            "baselineId": "baseline_shandong_jining_rencheng_primary_v1",
+            "decisionAt": "2026-04-07T03:14:08.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_029",
+          "candidateId": "district:371502:primary",
+          "templateId": "tracewatch_decision_district_371502_primary",
+          "displayName": "山东省聊城市东昌府区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:371502:primary",
+            "regionId": "shandong_liaocheng_dongchangfu_primary",
+            "displaySlug": "shandong_liaocheng_dongchangfu_primary",
+            "packId": "school-safety-shandong-liaocheng-dongchangfu-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "山东省",
+            "cityName": "聊城市",
+            "districtName": "东昌府区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_029",
+            "baselineId": "baseline_shandong_liaocheng_dongchangfu_primary_v1",
+            "decisionAt": "2026-04-07T03:14:09.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_030",
+          "candidateId": "district:411302:primary",
+          "templateId": "tracewatch_decision_district_411302_primary",
+          "displayName": "河南省南阳市宛城区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:411302:primary",
+            "regionId": "henan_nanyang_wancheng_primary",
+            "displaySlug": "henan_nanyang_wancheng_primary",
+            "packId": "school-safety-henan-nanyang-wancheng-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "河南省",
+            "cityName": "南阳市",
+            "districtName": "宛城区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_030",
+            "baselineId": "baseline_henan_nanyang_wancheng_primary_v1",
+            "decisionAt": "2026-04-07T03:14:10.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_031",
+          "candidateId": "district:411402:primary",
+          "templateId": "tracewatch_decision_district_411402_primary",
+          "displayName": "河南省商丘市梁园区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:411402:primary",
+            "regionId": "henan_shangqiu_liangyuan_primary",
+            "displaySlug": "henan_shangqiu_liangyuan_primary",
+            "packId": "school-safety-henan-shangqiu-liangyuan-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "河南省",
+            "cityName": "商丘市",
+            "districtName": "梁园区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_031",
+            "baselineId": "baseline_henan_shangqiu_liangyuan_primary_v1",
+            "decisionAt": "2026-04-07T03:14:11.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_032",
+          "candidateId": "district:411602:primary",
+          "templateId": "tracewatch_decision_district_411602_primary",
+          "displayName": "河南省周口市川汇区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:411602:primary",
+            "regionId": "henan_zhoukou_chuanhui_primary",
+            "displaySlug": "henan_zhoukou_chuanhui_primary",
+            "packId": "school-safety-henan-zhoukou-chuanhui-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "河南省",
+            "cityName": "周口市",
+            "districtName": "川汇区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_032",
+            "baselineId": "baseline_henan_zhoukou_chuanhui_primary_v1",
+            "decisionAt": "2026-04-07T03:14:12.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_033",
+          "candidateId": "district:440106:primary",
+          "templateId": "tracewatch_decision_district_440106_primary",
+          "displayName": "广东省广州市天河区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:440106:primary",
+            "regionId": "guangdong_guangzhou_tianhe_primary",
+            "displaySlug": "guangdong_guangzhou_tianhe_primary",
+            "packId": "school-safety-guangdong-guangzhou-tianhe-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "广东省",
+            "cityName": "广州市",
+            "districtName": "天河区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_033",
+            "baselineId": "baseline_guangdong_guangzhou_tianhe_primary_v1",
+            "decisionAt": "2026-04-07T03:14:13.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        },
+        {
+          "rowId": "tracewatch_fill_row_034",
+          "candidateId": "district:450405:primary",
+          "templateId": "tracewatch_decision_district_450405_primary",
+          "displayName": "广西壮族自治区梧州市长洲区",
+          "layer": "district",
+          "sourceType": "post_bundle_promoted",
+          "batchId": "tracewatch_review_wave_promoted_v1",
+          "batchLabel": "后置提升批次",
+          "suggestedDecision": "freeze_baseline_ready",
+          "suggestedReason": "post_bundle_promoted_ready",
+          "decisionOptions": [
+            {
+              "decision": "freeze_baseline_ready",
+              "baselineIdRequired": true
+            },
+            {
+              "decision": "continue_freeze",
+              "baselineIdRequired": false
+            }
+          ],
+          "regionIdentity": {
+            "canonicalRegionKey": "district:450405:primary",
+            "regionId": "guangxi_wuzhou_changzhou_primary",
+            "displaySlug": "guangxi_wuzhou_changzhou_primary",
+            "packId": "school-safety-guangxi-wuzhou-changzhou-district-delta-v1",
+            "parentRef": null,
+            "provinceName": "广西壮族自治区",
+            "cityName": "梧州市",
+            "districtName": "长洲区"
+          },
+          "evidenceSnapshot": {
+            "handoffStatus": "candidate_bundle_ready_for_handoff",
+            "assetDraftStatus": "draft_ready",
+            "factDraftStatus": "draft_ready_for_collection",
+            "acceptanceSuggestion": "suggest_continue_freeze",
+            "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+          },
+          "editable": {
+            "decision": "freeze_baseline_ready",
+            "reviewTaskId": "task_118_tracewatch_review_034",
+            "baselineId": "baseline_guangxi_wuzhou_changzhou_primary_v1",
+            "decisionAt": "2026-04-07T03:14:14.633Z",
+            "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+          }
+        }
+      ]
+    }
+  ],
+  "fillRows": [
+    {
+      "rowId": "tracewatch_fill_row_001",
+      "candidateId": "province:620000",
+      "templateId": "tracewatch_decision_province_620000",
+      "displayName": "甘肃省",
+      "layer": "province",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "province:620000",
+        "regionId": "gansu_province",
+        "displaySlug": "gansu_province",
+        "packId": "school-safety-gansu-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "甘肃省",
+        "cityName": null,
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_001",
+        "baselineId": "baseline_gansu_province_v1",
+        "decisionAt": "2026-04-07T03:13:41.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_002",
+      "candidateId": "province:370000",
+      "templateId": "tracewatch_decision_province_370000",
+      "displayName": "山东省",
+      "layer": "province",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "province:370000",
+        "regionId": "shandong_province",
+        "displaySlug": "shandong_province",
+        "packId": "school-safety-shandong-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "山东省",
+        "cityName": null,
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_002",
+        "baselineId": "baseline_shandong_province_v1",
+        "decisionAt": "2026-04-07T03:13:42.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_003",
+      "candidateId": "province:450000",
+      "templateId": "tracewatch_decision_province_450000",
+      "displayName": "广西壮族自治区",
+      "layer": "province",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "province:450000",
+        "regionId": "guangxi_province",
+        "displaySlug": "guangxi_province",
+        "packId": "school-safety-guangxi-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "广西壮族自治区",
+        "cityName": null,
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_003",
+        "baselineId": "baseline_guangxi_province_v1",
+        "decisionAt": "2026-04-07T03:13:43.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_004",
+      "candidateId": "province:500000",
+      "templateId": "tracewatch_decision_province_500000",
+      "displayName": "重庆市",
+      "layer": "province",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "province:500000",
+        "regionId": "chongqing_province",
+        "displaySlug": "chongqing_province",
+        "packId": "school-safety-chongqing-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "重庆市",
+        "cityName": null,
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_004",
+        "baselineId": "baseline_chongqing_province_v1",
+        "decisionAt": "2026-04-07T03:13:44.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_005",
+      "candidateId": "province:510000",
+      "templateId": "tracewatch_decision_province_510000",
+      "displayName": "四川省",
+      "layer": "province",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "province:510000",
+        "regionId": "sichuan_province",
+        "displaySlug": "sichuan_province",
+        "packId": "school-safety-sichuan-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "四川省",
+        "cityName": null,
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_005",
+        "baselineId": "baseline_sichuan_province_v1",
+        "decisionAt": "2026-04-07T03:13:45.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_006",
+      "candidateId": "province:340000",
+      "templateId": "tracewatch_decision_province_340000",
+      "displayName": "安徽省",
+      "layer": "province",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "province:340000",
+        "regionId": "anhui_province",
+        "displaySlug": "anhui_province",
+        "packId": "school-safety-anhui-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "安徽省",
+        "cityName": null,
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_006",
+        "baselineId": "baseline_anhui_province_v1",
+        "decisionAt": "2026-04-07T03:13:46.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_007",
+      "candidateId": "province:350000",
+      "templateId": "tracewatch_decision_province_350000",
+      "displayName": "福建省",
+      "layer": "province",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "province:350000",
+        "regionId": "fujian_province",
+        "displaySlug": "fujian_province",
+        "packId": "school-safety-fujian-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "福建省",
+        "cityName": null,
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_007",
+        "baselineId": "baseline_fujian_province_v1",
+        "decisionAt": "2026-04-07T03:13:47.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_008",
+      "candidateId": "city:450400",
+      "templateId": "tracewatch_decision_city_450400",
+      "displayName": "广西壮族自治区梧州市",
+      "layer": "city",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:450400",
+        "regionId": "guangxi_wuzhou_city",
+        "displaySlug": "guangxi_wuzhou_city",
+        "packId": "school-safety-guangxi-wuzhou-city-pack-v1",
+        "parentRef": "guangxi_province",
+        "provinceName": "广西壮族自治区",
+        "cityName": "梧州市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_008",
+        "baselineId": "baseline_guangxi_wuzhou_city_v1",
+        "decisionAt": "2026-04-07T03:13:48.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_009",
+      "candidateId": "city:320600",
+      "templateId": "tracewatch_decision_city_320600",
+      "displayName": "江苏省南通市",
+      "layer": "city",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:320600",
+        "regionId": "jiangsu_nantong_city",
+        "displaySlug": "jiangsu_nantong_city",
+        "packId": "school-safety-jiangsu-nantong-city-pack-v1",
+        "parentRef": "jiangsu_province",
+        "provinceName": "江苏省",
+        "cityName": "南通市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_009",
+        "baselineId": "baseline_jiangsu_nantong_city_v1",
+        "decisionAt": "2026-04-07T03:13:49.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_010",
+      "candidateId": "city:411600",
+      "templateId": "tracewatch_decision_city_411600",
+      "displayName": "河南省周口市",
+      "layer": "city",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:411600",
+        "regionId": "henan_zhoukou_city",
+        "displaySlug": "henan_zhoukou_city",
+        "packId": "school-safety-henan-zhoukou-city-pack-v1",
+        "parentRef": "henan_province",
+        "provinceName": "河南省",
+        "cityName": "周口市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_010",
+        "baselineId": "baseline_henan_zhoukou_city_v1",
+        "decisionAt": "2026-04-07T03:13:50.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_011",
+      "candidateId": "province:130000",
+      "templateId": "tracewatch_decision_province_130000",
+      "displayName": "河北省",
+      "layer": "province",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "province:130000",
+        "regionId": "hebei_province",
+        "displaySlug": "hebei_province",
+        "packId": "school-safety-hebei-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "河北省",
+        "cityName": null,
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_011",
+        "baselineId": "baseline_hebei_province_v1",
+        "decisionAt": "2026-04-07T03:13:51.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_012",
+      "candidateId": "city:440100",
+      "templateId": "tracewatch_decision_city_440100",
+      "displayName": "广东省广州市",
+      "layer": "city",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:440100",
+        "regionId": "guangdong_guangzhou_city",
+        "displaySlug": "guangdong_guangzhou_city",
+        "packId": "school-safety-guangdong-guangzhou-city-pack-v1",
+        "parentRef": "guangdong_province",
+        "provinceName": "广东省",
+        "cityName": "广州市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_012",
+        "baselineId": "baseline_guangdong_guangzhou_city_v1",
+        "decisionAt": "2026-04-07T03:13:52.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_013",
+      "candidateId": "city:140700",
+      "templateId": "tracewatch_decision_city_140700",
+      "displayName": "山西省晋中市",
+      "layer": "city",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:140700",
+        "regionId": "shanxi_jinzhong_city",
+        "displaySlug": "shanxi_jinzhong_city",
+        "packId": "school-safety-shanxi-jinzhong-city-pack-v1",
+        "parentRef": "shanxi_province",
+        "provinceName": "山西省",
+        "cityName": "晋中市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_013",
+        "baselineId": "baseline_shanxi_jinzhong_city_v1",
+        "decisionAt": "2026-04-07T03:13:53.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_014",
+      "candidateId": "city:141000",
+      "templateId": "tracewatch_decision_city_141000",
+      "displayName": "山西省临汾市",
+      "layer": "city",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:141000",
+        "regionId": "shanxi_linfen_city",
+        "displaySlug": "shanxi_linfen_city",
+        "packId": "school-safety-shanxi-linfen-city-pack-v1",
+        "parentRef": "shanxi_province",
+        "provinceName": "山西省",
+        "cityName": "临汾市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_014",
+        "baselineId": "baseline_shanxi_linfen_city_v1",
+        "decisionAt": "2026-04-07T03:13:54.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_015",
+      "candidateId": "city:320200",
+      "templateId": "tracewatch_decision_city_320200",
+      "displayName": "江苏省无锡市",
+      "layer": "city",
+      "sourceType": "native_ready",
+      "batchId": "tracewatch_review_wave_native_ready_v1",
+      "batchLabel": "原生 ready 批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "native_ready_candidate",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:320200",
+        "regionId": "jiangsu_wuxi_city",
+        "displaySlug": "jiangsu_wuxi_city",
+        "packId": "school-safety-jiangsu-wuxi-city-pack-v1",
+        "parentRef": "jiangsu_province",
+        "provinceName": "江苏省",
+        "cityName": "无锡市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_015",
+        "baselineId": "baseline_jiangsu_wuxi_city_v1",
+        "decisionAt": "2026-04-07T03:13:55.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=native_ready。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_016",
+      "candidateId": "city:411400",
+      "templateId": "tracewatch_decision_city_411400",
+      "displayName": "河南省商丘市",
+      "layer": "city",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:411400",
+        "regionId": "henan_shangqiu_city",
+        "displaySlug": "henan_shangqiu_city",
+        "packId": "school-safety-henan-shangqiu-city-pack-v1",
+        "parentRef": "henan_province",
+        "provinceName": "河南省",
+        "cityName": "商丘市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_016",
+        "baselineId": "baseline_henan_shangqiu_city_v1",
+        "decisionAt": "2026-04-07T03:13:56.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_017",
+      "candidateId": "city:411300",
+      "templateId": "tracewatch_decision_city_411300",
+      "displayName": "河南省南阳市",
+      "layer": "city",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:411300",
+        "regionId": "henan_nanyang_city",
+        "displaySlug": "henan_nanyang_city",
+        "packId": "school-safety-henan-nanyang-city-pack-v1",
+        "parentRef": "henan_province",
+        "provinceName": "河南省",
+        "cityName": "南阳市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_017",
+        "baselineId": "baseline_henan_nanyang_city_v1",
+        "decisionAt": "2026-04-07T03:13:57.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_018",
+      "candidateId": "city:371500",
+      "templateId": "tracewatch_decision_city_371500",
+      "displayName": "山东省聊城市",
+      "layer": "city",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:371500",
+        "regionId": "shandong_liaocheng_city",
+        "displaySlug": "shandong_liaocheng_city",
+        "packId": "school-safety-shandong-liaocheng-city-pack-v1",
+        "parentRef": "shandong_province",
+        "provinceName": "山东省",
+        "cityName": "聊城市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_018",
+        "baselineId": "baseline_shandong_liaocheng_city_v1",
+        "decisionAt": "2026-04-07T03:13:58.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_019",
+      "candidateId": "city:320900",
+      "templateId": "tracewatch_decision_city_320900",
+      "displayName": "江苏省盐城市",
+      "layer": "city",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:320900",
+        "regionId": "jiangsu_yancheng_city",
+        "displaySlug": "jiangsu_yancheng_city",
+        "packId": "school-safety-jiangsu-yancheng-city-pack-v1",
+        "parentRef": "jiangsu_province",
+        "provinceName": "江苏省",
+        "cityName": "盐城市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_019",
+        "baselineId": "baseline_jiangsu_yancheng_city_v1",
+        "decisionAt": "2026-04-07T03:13:59.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_020",
+      "candidateId": "city:370800",
+      "templateId": "tracewatch_decision_city_370800",
+      "displayName": "山东省济宁市",
+      "layer": "city",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "city:370800",
+        "regionId": "shandong_jining_city",
+        "displaySlug": "shandong_jining_city",
+        "packId": "school-safety-shandong-jining-city-pack-v1",
+        "parentRef": "shandong_province",
+        "provinceName": "山东省",
+        "cityName": "济宁市",
+        "districtName": null
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_020",
+        "baselineId": "baseline_shandong_jining_city_v1",
+        "decisionAt": "2026-04-07T03:14:00.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_021",
+      "candidateId": "district:140403:primary",
+      "templateId": "tracewatch_decision_district_140403_primary",
+      "displayName": "山西省长治市潞州区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:140403:primary",
+        "regionId": "shanxi_changzhi_luzhou_primary",
+        "displaySlug": "shanxi_changzhi_luzhou_primary",
+        "packId": "school-safety-shanxi-changzhi-luzhou-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "山西省",
+        "cityName": "长治市",
+        "districtName": "潞州区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_021",
+        "baselineId": "baseline_shanxi_changzhi_luzhou_primary_v1",
+        "decisionAt": "2026-04-07T03:14:01.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_022",
+      "candidateId": "district:140702:primary",
+      "templateId": "tracewatch_decision_district_140702_primary",
+      "displayName": "山西省晋中市榆次区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:140702:primary",
+        "regionId": "shanxi_jinzhong_yuci_primary",
+        "displaySlug": "shanxi_jinzhong_yuci_primary",
+        "packId": "school-safety-shanxi-jinzhong-yuci-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "山西省",
+        "cityName": "晋中市",
+        "districtName": "榆次区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_022",
+        "baselineId": "baseline_shanxi_jinzhong_yuci_primary_v1",
+        "decisionAt": "2026-04-07T03:14:02.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_023",
+      "candidateId": "district:141002:primary",
+      "templateId": "tracewatch_decision_district_141002_primary",
+      "displayName": "山西省临汾市尧都区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:141002:primary",
+        "regionId": "shanxi_linfen_yaodu_primary",
+        "displaySlug": "shanxi_linfen_yaodu_primary",
+        "packId": "school-safety-shanxi-linfen-yaodu-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "山西省",
+        "cityName": "临汾市",
+        "districtName": "尧都区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_023",
+        "baselineId": "baseline_shanxi_linfen_yaodu_primary_v1",
+        "decisionAt": "2026-04-07T03:14:03.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_024",
+      "candidateId": "district:320213:primary",
+      "templateId": "tracewatch_decision_district_320213_primary",
+      "displayName": "江苏省无锡市梁溪区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:320213:primary",
+        "regionId": "jiangsu_wuxi_liangxi_primary",
+        "displaySlug": "jiangsu_wuxi_liangxi_primary",
+        "packId": "school-safety-jiangsu-wuxi-liangxi-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "江苏省",
+        "cityName": "无锡市",
+        "districtName": "梁溪区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_024",
+        "baselineId": "baseline_jiangsu_wuxi_liangxi_primary_v1",
+        "decisionAt": "2026-04-07T03:14:04.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_025",
+      "candidateId": "district:320602:primary",
+      "templateId": "tracewatch_decision_district_320602_primary",
+      "displayName": "江苏省南通市崇川区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:320602:primary",
+        "regionId": "jiangsu_nantong_chongchuan_primary",
+        "displaySlug": "jiangsu_nantong_chongchuan_primary",
+        "packId": "school-safety-jiangsu-nantong-chongchuan-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "江苏省",
+        "cityName": "南通市",
+        "districtName": "崇川区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_025",
+        "baselineId": "baseline_jiangsu_nantong_chongchuan_primary_v1",
+        "decisionAt": "2026-04-07T03:14:05.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_026",
+      "candidateId": "district:320902:primary",
+      "templateId": "tracewatch_decision_district_320902_primary",
+      "displayName": "江苏省盐城市亭湖区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:320902:primary",
+        "regionId": "jiangsu_yancheng_tinghu_primary",
+        "displaySlug": "jiangsu_yancheng_tinghu_primary",
+        "packId": "school-safety-jiangsu-yancheng-tinghu-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "江苏省",
+        "cityName": "盐城市",
+        "districtName": "亭湖区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_026",
+        "baselineId": "baseline_jiangsu_yancheng_tinghu_primary_v1",
+        "decisionAt": "2026-04-07T03:14:06.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_027",
+      "candidateId": "district:360702:primary",
+      "templateId": "tracewatch_decision_district_360702_primary",
+      "displayName": "江西省赣州市章贡区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:360702:primary",
+        "regionId": "jiangxi_ganzhou_zhanggong_primary",
+        "displaySlug": "jiangxi_ganzhou_zhanggong_primary",
+        "packId": "school-safety-jiangxi-ganzhou-zhanggong-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "江西省",
+        "cityName": "赣州市",
+        "districtName": "章贡区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_027",
+        "baselineId": "baseline_jiangxi_ganzhou_zhanggong_primary_v1",
+        "decisionAt": "2026-04-07T03:14:07.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_028",
+      "candidateId": "district:370811:primary",
+      "templateId": "tracewatch_decision_district_370811_primary",
+      "displayName": "山东省济宁市任城区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:370811:primary",
+        "regionId": "shandong_jining_rencheng_primary",
+        "displaySlug": "shandong_jining_rencheng_primary",
+        "packId": "school-safety-shandong-jining-rencheng-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "山东省",
+        "cityName": "济宁市",
+        "districtName": "任城区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_028",
+        "baselineId": "baseline_shandong_jining_rencheng_primary_v1",
+        "decisionAt": "2026-04-07T03:14:08.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_029",
+      "candidateId": "district:371502:primary",
+      "templateId": "tracewatch_decision_district_371502_primary",
+      "displayName": "山东省聊城市东昌府区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:371502:primary",
+        "regionId": "shandong_liaocheng_dongchangfu_primary",
+        "displaySlug": "shandong_liaocheng_dongchangfu_primary",
+        "packId": "school-safety-shandong-liaocheng-dongchangfu-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "山东省",
+        "cityName": "聊城市",
+        "districtName": "东昌府区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_029",
+        "baselineId": "baseline_shandong_liaocheng_dongchangfu_primary_v1",
+        "decisionAt": "2026-04-07T03:14:09.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_030",
+      "candidateId": "district:411302:primary",
+      "templateId": "tracewatch_decision_district_411302_primary",
+      "displayName": "河南省南阳市宛城区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:411302:primary",
+        "regionId": "henan_nanyang_wancheng_primary",
+        "displaySlug": "henan_nanyang_wancheng_primary",
+        "packId": "school-safety-henan-nanyang-wancheng-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "河南省",
+        "cityName": "南阳市",
+        "districtName": "宛城区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_030",
+        "baselineId": "baseline_henan_nanyang_wancheng_primary_v1",
+        "decisionAt": "2026-04-07T03:14:10.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_031",
+      "candidateId": "district:411402:primary",
+      "templateId": "tracewatch_decision_district_411402_primary",
+      "displayName": "河南省商丘市梁园区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:411402:primary",
+        "regionId": "henan_shangqiu_liangyuan_primary",
+        "displaySlug": "henan_shangqiu_liangyuan_primary",
+        "packId": "school-safety-henan-shangqiu-liangyuan-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "河南省",
+        "cityName": "商丘市",
+        "districtName": "梁园区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_031",
+        "baselineId": "baseline_henan_shangqiu_liangyuan_primary_v1",
+        "decisionAt": "2026-04-07T03:14:11.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_032",
+      "candidateId": "district:411602:primary",
+      "templateId": "tracewatch_decision_district_411602_primary",
+      "displayName": "河南省周口市川汇区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:411602:primary",
+        "regionId": "henan_zhoukou_chuanhui_primary",
+        "displaySlug": "henan_zhoukou_chuanhui_primary",
+        "packId": "school-safety-henan-zhoukou-chuanhui-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "河南省",
+        "cityName": "周口市",
+        "districtName": "川汇区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_032",
+        "baselineId": "baseline_henan_zhoukou_chuanhui_primary_v1",
+        "decisionAt": "2026-04-07T03:14:12.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_033",
+      "candidateId": "district:440106:primary",
+      "templateId": "tracewatch_decision_district_440106_primary",
+      "displayName": "广东省广州市天河区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:440106:primary",
+        "regionId": "guangdong_guangzhou_tianhe_primary",
+        "displaySlug": "guangdong_guangzhou_tianhe_primary",
+        "packId": "school-safety-guangdong-guangzhou-tianhe-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "广东省",
+        "cityName": "广州市",
+        "districtName": "天河区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_033",
+        "baselineId": "baseline_guangdong_guangzhou_tianhe_primary_v1",
+        "decisionAt": "2026-04-07T03:14:13.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    },
+    {
+      "rowId": "tracewatch_fill_row_034",
+      "candidateId": "district:450405:primary",
+      "templateId": "tracewatch_decision_district_450405_primary",
+      "displayName": "广西壮族自治区梧州市长洲区",
+      "layer": "district",
+      "sourceType": "post_bundle_promoted",
+      "batchId": "tracewatch_review_wave_promoted_v1",
+      "batchLabel": "后置提升批次",
+      "suggestedDecision": "freeze_baseline_ready",
+      "suggestedReason": "post_bundle_promoted_ready",
+      "decisionOptions": [
+        {
+          "decision": "freeze_baseline_ready",
+          "baselineIdRequired": true
+        },
+        {
+          "decision": "continue_freeze",
+          "baselineIdRequired": false
+        }
+      ],
+      "regionIdentity": {
+        "canonicalRegionKey": "district:450405:primary",
+        "regionId": "guangxi_wuzhou_changzhou_primary",
+        "displaySlug": "guangxi_wuzhou_changzhou_primary",
+        "packId": "school-safety-guangxi-wuzhou-changzhou-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "广西壮族自治区",
+        "cityName": "梧州市",
+        "districtName": "长洲区"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      },
+      "editable": {
+        "decision": "freeze_baseline_ready",
+        "reviewTaskId": "task_118_tracewatch_review_034",
+        "baselineId": "baseline_guangxi_wuzhou_changzhou_primary_v1",
+        "decisionAt": "2026-04-07T03:14:14.633Z",
+        "notes": "task_118 首轮批量冻结填写：按现成 workset 进入 baseline freeze ready；source=post_bundle_promoted。"
+      }
+    }
+  ]
+}

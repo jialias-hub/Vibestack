@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "school_safety_recommendation_input_v0",
+  "requestId": "rec_demo_drowning_001",
+  "inputSource": "teacher_console",
+  "naturalRequest": "我是余杭区小学三年级老师，今天想给家长群发一条防溺水提醒，提一下强降雨后不要靠近河道和积水点。",
+  "schoolContext": {
+    "role": "teacher",
+    "schoolStage": "primary",
+    "gradeDetail": "grade_3",
+    "targetAudience": "parent",
+    "campusLocale": "urban"
+  },
+  "regionContext": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330100",
+    "districtCode": "330110",
+    "streetCode": null,
+    "campusCode": null,
+    "regionPrecision": "district"
+  },
+  "timeContext": {
+    "requestTime": "2026-04-03T16:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "currentTimeTag": "school_day",
+    "eventWindow": {
+      "startAt": "2026-04-03T00:00:00+08:00",
+      "endAt": "2026-04-03T23:59:59+08:00"
+    }
+  },
+  "verifiedDynamicFactDigest": [
+    {
+      "factType": "weather_now",
+      "factId": "tf_weather_now_demo_001",
+      "freshnessStatus": "verified_current",
+      "allowedExpressionScope": "risk_tip_only",
+      "summaryText": "属地天气态势较差，涉水风险上升。"
+    }
+  ],
+  "operatorPreferences": {
+    "channelPreference": "parent_group",
+    "lengthPreference": "short",
+    "tonePreference": "warm",
+    "mustAvoid": [
+      "official_warning_claim"
+    ],
+    "preferredThemes": []
+  }
+}

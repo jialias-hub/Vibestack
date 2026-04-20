@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "school_safety_henan_zhengzhou_jinshui_district_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-04",
+  "districtDeltaRef": "school-safety-henan-zhengzhou-jinshui-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "410000",
+    "cityCode": "410100",
+    "districtCode": "410105",
+    "districtName": "金水区",
+    "schoolStage": "primary"
+  },
+  "notes": [
+    "本样例只收郑州金水区复制验证所需的最小区级差异事实，不是金水完整事实库。",
+    "本样例继续复用河南省级与郑州城市层，不改 TR，不补金水特有动态推断。"
+  ],
+  "ampereWiringContract": {
+    "loadOrderPosition": 4,
+    "consumeAs": "bounded_district_fact_bundle",
+    "mustLoadAfter": [
+      "cityPriorityProfile",
+      "cityFactBundle",
+      "cityTemplateDelta",
+      "districtPriorityProfile"
+    ],
+    "mustLoadBefore": [
+      "districtTemplateDelta"
+    ],
+    "hardRules": [
+      "expressionCandidateSignals 只做区级表达候选，不得直接下推成学校动作结论。",
+      "helperOnlySignals 只允许进入排序、偏好或 trace，不直接进入成稿。",
+      "命中 forbiddenInferences 时必须阻断越权推断。"
+    ]
+  },
+  "districtFactBundle": [
+    {
+      "factId": "js.pickup_peak_and_school_zone_order.2026",
+      "factGroup": "district_pickup_peak_basis",
+      "factType": "temporary_notice",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "source": {
+        "publisher": "金水区人民政府",
+        "title": "金水区人民政府门户网站",
+        "url": "https://www.jinshui.gov.cn/",
+        "publishedAt": "2026-04-04"
+      },
+      "supports": [
+        "route_order",
+        "school_pickup_and_dropoff_order",
+        "dismissal_route_alert",
+        "holiday_transport_order"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "pickup_peak_order",
+            "school_zone_order",
+            "holiday_transport_control"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "放学高峰跟紧家长",
+            "路口听指挥不追跑",
+            "假期商圈公园错峰出行"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_traffic_orders_as_city_defaults"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "具体管制路段",
+          "具体疏导时段",
+          "现场保障部署细节"
+        ],
+        "expressionCandidateSignals": [
+          "放学高峰跟紧家长",
+          "路口听指挥不追跑",
+          "学校门口不聚集不围观"
+        ],
+        "helperOnlySignals": [
+          "主干道车流高峰",
+          "学校周边接送压力",
+          "商圈与学校重叠通行压力"
+        ],
+        "forbiddenInferences": [
+          "默认写成学校护学岗",
+          "全区道路统一管制",
+          "学校统一接送安排"
+        ]
+      }
+    },
+    {
+      "factId": "js.rainfall_underpass_and_lowlying_route.2026",
+      "factGroup": "district_rainfall_route_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "lastVerifiedAt": "2026-04-04",
+      "sourceRefs": [
+        {
+          "publisher": "郑州市人民政府",
+          "title": "郑州市人民政府门户网站",
+          "url": "https://www.zhengzhou.gov.cn/",
+          "publishedAt": "2026-04-04"
+        },
+        {
+          "publisher": "金水区人民政府",
+          "title": "金水区人民政府门户网站",
+          "url": "https://www.jinshui.gov.cn/",
+          "publishedAt": "2026-04-04"
+        }
+      ],
+      "supports": [
+        "rainy_route_alert",
+        "urban_lowlying_area_alert",
+        "holiday_travel_prevention"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "underpass_route_alert",
+            "school_zone_order",
+            "holiday_transport_control"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "桥下和低洼路段绕行",
+            "雨天积水处不围观",
+            "强降雨时避开低洼和桥下"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "zz.city.delta.heavy_rain_and_waterlogging",
+          "district_specific_traffic_orders_as_city_defaults"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "低洼点位明细",
+          "联动机制和处置细节",
+          "临时排涝保障安排"
+        ],
+        "expressionCandidateSignals": [
+          "桥下和低洼路段绕行",
+          "雨天积水处不围观",
+          "强降雨减少不必要外出"
+        ],
+        "helperOnlySignals": [
+          "桥下通道",
+          "低洼点位",
+          "汛期通行风险"
+        ],
+        "forbiddenInferences": [
+          "全区停课",
+          "学校统一转移",
+          "已发布具体红色预警",
+          "学校必须启动专项安置"
+        ]
+      }
+    },
+    {
+      "factId": "js.education_guardianship_and_civilized_order.2026",
+      "factGroup": "district_education_guardianship_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "source": {
+        "publisher": "金水区教育局",
+        "title": "金水区教育局信息公开",
+        "url": "https://www.jinshui.gov.cn/",
+        "publishedAt": "2026-04-04"
+      },
+      "supports": [
+        "teacher_guardian_coordination",
+        "holiday_guardianship_coordination",
+        "school_expression_boundary"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "teacher_guardian_coordination",
+            "holiday_guardianship_coordination"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "家校共同留意接送高峰秩序和异常线索",
+            "家长全程看护",
+            "学校周边主干道注意通行"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "unverified_local_contacts_or_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "教育系统内部安排",
+          "覆盖学校统计",
+          "工作流程细节"
+        ],
+        "expressionCandidateSignals": [
+          "家校共同留意接送高峰秩序和异常线索",
+          "家长全程看护",
+          "学校周边主干道注意通行"
+        ],
+        "helperOnlySignals": [
+          "教育治理主体边界",
+          "家校协同只作区级补点",
+          "学校周边文明秩序导向"
+        ],
+        "forbiddenInferences": [
+          "推出全区统一班主任职责",
+          "擅自补学校联系人",
+          "学校已统一开展专项整治"
+        ]
+      }
+    }
+  ]
+}

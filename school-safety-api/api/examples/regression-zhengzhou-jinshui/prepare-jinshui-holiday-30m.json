@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "school_safety_request_contract_v1",
+  "requestId": "req_jinshui_holiday_30m_001",
+  "caller": {
+    "callerId": "demo",
+    "callerType": "admin_console"
+  },
+  "intent": {
+    "scenario": "anti_drowning",
+    "goal": "generate_safety_notice",
+    "urgency": "medium"
+  },
+  "audience": {
+    "primaryGroup": "parent",
+    "schoolStage": "primary",
+    "ageBand": "6-12"
+  },
+  "region": {
+    "countryCode": "CN",
+    "provinceCode": "410000",
+    "cityCode": "410100",
+    "districtCode": "410105",
+    "streetCode": null,
+    "campusCode": null,
+    "regionPrecision": "district"
+  },
+  "channel": {
+    "type": "notice",
+    "lengthBudget": "long",
+    "tone": "warm"
+  },
+  "timeContext": {
+    "requestTime": "2026-04-04T16:30:00+08:00",
+    "timeMode": "seasonal_campaign",
+    "timezone": "Asia/Shanghai",
+    "warningTags": [],
+    "eventWindow": {
+      "startAt": "2026-04-03T00:00:00+08:00",
+      "endAt": "2026-04-06T23:59:59+08:00"
+    }
+  },
+  "requestContext": {
+    "campusLocale": "urban",
+    "seasonalHints": [
+      "rainy_commute_window",
+      "holiday_travel_window"
+    ],
+    "specialConsiderations": [
+      "regional_or_school_pack:1530",
+      "pack_kind:holiday_30m"
+    ],
+    "userProvidedFacts": []
+  },
+  "preferences": {
+    "mustAvoid": [],
+    "preferredStructure": [
+      "title",
+      "policy_anchor",
+      "topic_explanation",
+      "interaction_block",
+      "family_coordination",
+      "record_requirement"
+    ]
+  }
+}

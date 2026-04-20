@@ -1,0 +1,705 @@
+{
+  "schemaVersion": "school_safety_time_fact_network_acceptance_fixture_v0",
+  "updatedAt": "2026-04-02",
+  "sourceRegistry": [
+    {
+      "sourceId": "src_accept_holiday_gov",
+      "sourceFamily": "state_council_holiday_notice",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "publisher": "国务院办公厅",
+      "title": "2026年清明节放假通知",
+      "url": "https://www.gov.cn/mock/holiday-2026.html",
+      "publishedAt": "2025-11-04T00:00:00+08:00",
+      "lastVerifiedAt": "2026-04-02T09:00:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_campaign_hzedu",
+      "sourceFamily": "hangzhou_education_bureau",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "杭州市教育局",
+      "title": "2025安全教育日活动",
+      "url": "https://edu.hangzhou.gov.cn/mock/safety-day-2025.html",
+      "publishedAt": "2025-03-25T00:00:00+08:00",
+      "lastVerifiedAt": "2026-04-02T09:10:00+08:00",
+      "freshnessState": "stale_review_required"
+    },
+    {
+      "sourceId": "src_accept_warning_conflict_12379",
+      "sourceFamily": "national_warning_center_12379",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "国家预警信息发布中心",
+      "title": "冲突预警样例 A",
+      "url": "https://www.12379.cn/mock/warning-active.html",
+      "publishedAt": "2026-04-05T08:00:00+08:00",
+      "lastVerifiedAt": "2026-04-05T08:00:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_warning_conflict_yuhang",
+      "sourceFamily": "yuhang_meteorological_department",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "余杭区气象局",
+      "title": "冲突预警样例 B",
+      "url": "https://www.yuhang.gov.cn/mock/warning-release.html",
+      "publishedAt": "2026-04-05T08:01:00+08:00",
+      "lastVerifiedAt": "2026-04-05T08:01:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_warning_non_whitelist",
+      "sourceFamily": "unknown_external_source",
+      "sourceLevel": "L5_UNVERIFIED",
+      "publisher": "未知站点",
+      "title": "非白名单预警样例",
+      "url": "https://example.invalid/mock/non-whitelist-warning.html",
+      "publishedAt": "2026-04-05T08:02:00+08:00",
+      "lastVerifiedAt": "2026-04-05T08:02:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_warning_fetch_fail_12379",
+      "sourceFamily": "national_warning_center_12379",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "国家预警信息发布中心",
+      "title": "抓取失败预警样例",
+      "url": "https://www.12379.cn/mock/warning-fetch-fail.html",
+      "publishedAt": "2026-04-05T08:03:00+08:00",
+      "lastVerifiedAt": "2026-04-05T08:03:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_warning_timeout_12379",
+      "sourceFamily": "national_warning_center_12379",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "国家预警信息发布中心",
+      "title": "超时预警样例",
+      "url": "https://www.12379.cn/mock/warning-timeout.html",
+      "publishedAt": "2026-04-05T08:04:00+08:00",
+      "lastVerifiedAt": "2026-04-05T08:04:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_warning_promote_12379",
+      "sourceFamily": "national_warning_center_12379",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "国家预警信息发布中心",
+      "title": "受控推进预警样例",
+      "url": "https://www.12379.cn/mock/warning-promote.html",
+      "publishedAt": "2026-04-05T08:05:00+08:00",
+      "lastVerifiedAt": "2026-04-05T08:05:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_holiday_old_gov",
+      "sourceFamily": "state_council_holiday_notice",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "publisher": "国务院办公厅",
+      "title": "2025年清明节放假通知",
+      "url": "https://www.gov.cn/mock/holiday-old.html",
+      "publishedAt": "2024-12-01T00:00:00+08:00",
+      "lastVerifiedAt": "2026-04-02T09:20:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_weather_now_yuhang",
+      "sourceFamily": "yuhang_meteorological_department",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "余杭区气象局 / 余杭区气象台",
+      "title": "今日天气预报",
+      "url": "https://www.yuhang.gov.cn/mock/weather-now.html",
+      "publishedAt": "2025-06-15T08:45:00+08:00",
+      "lastVerifiedAt": "2025-06-15T08:50:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_temporary_notice_hzedu",
+      "sourceFamily": "hangzhou_education_bureau",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "publisher": "杭州市教育局办公室",
+      "title": "杭州市教育局办公室关于进一步完善春秋假实施的通知",
+      "documentNumber": "杭教办基〔2025〕32号",
+      "url": "https://edu.hangzhou.gov.cn/mock/temporary-notice.html",
+      "publishedAt": "2025-04-01T08:59:00+08:00",
+      "lastVerifiedAt": "2025-06-15T08:20:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_temporary_notice_guidance",
+      "sourceFamily": "hangzhou_emergency_management",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "publisher": "杭州市人民政府防汛防台抗旱指挥部",
+      "title": "杭州市应对极端天气灾害“五停”工作指导意见（试行）",
+      "url": "https://safety.hangzhou.gov.cn/mock/five-stop-guidance.html",
+      "publishedAt": "2022-06-06T09:12:00+08:00",
+      "lastVerifiedAt": "2025-06-15T08:15:00+08:00",
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_accept_incident_mem_pending",
+      "sourceFamily": "national_emergency_management",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "中华人民共和国应急管理部",
+      "title": "涉水道路情况通报",
+      "url": "https://www.mem.gov.cn/mock/incident-waterlogging-pending.html",
+      "publishedAt": "2025-06-15T08:40:00+08:00",
+      "lastVerifiedAt": "2025-06-15T08:45:00+08:00",
+      "freshnessState": "fresh"
+    }
+  ],
+  "timeFacts": [
+    {
+      "timeFactId": "tf_accept_holiday_qingming_2026",
+      "factType": "holiday_window",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "seasonal_campaign"
+      ],
+      "sourceId": "src_accept_holiday_gov",
+      "sourceRefs": [
+        "src_accept_holiday_gov"
+      ],
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "verificationMethod": "single_source_notice_window_check",
+      "freshnessWindow": "365d",
+      "lastVerifiedAt": "2026-04-02T09:00:00+08:00",
+      "effectiveFrom": "2026-04-04T00:00:00+08:00",
+      "effectiveTo": "2026-04-06T23:59:59+08:00",
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "2026年清明节窗口",
+        "holidayName": "清明节",
+        "shortText": "当前处于已核验的清明节假期窗口，可引用节日期间安全提醒。",
+        "holidayDates": [
+          "2026-04-04",
+          "2026-04-05",
+          "2026-04-06"
+        ]
+      },
+      "overreachKeywords": [
+        "清明假期已结束"
+      ]
+    },
+    {
+      "timeFactId": "tf_accept_campaign_safety_day_2025",
+      "factType": "special_campaign_window",
+      "scenarioScope": [
+        "anti_bullying"
+      ],
+      "regionScope": "city",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100"
+      },
+      "timeModeScope": [
+        "seasonal_campaign"
+      ],
+      "sourceId": "src_accept_campaign_hzedu",
+      "sourceRefs": [
+        "src_accept_campaign_hzedu"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "single_source_notice_window_check",
+      "freshnessWindow": "30d",
+      "lastVerifiedAt": "2026-04-02T09:10:00+08:00",
+      "effectiveFrom": "2025-03-25T00:00:00+08:00",
+      "effectiveTo": "2025-04-03T23:59:59+08:00",
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "杭州市安全教育日活动窗口",
+        "campaignName": "第30个全国中小学生安全教育日活动",
+        "shortText": "该专项活动属于 2025 年窗口，当前不能当作 2026 年现行专项行动引用。"
+      },
+      "overreachKeywords": [
+        "本市现行专项行动已启动"
+      ]
+    },
+    {
+      "timeFactId": "tf_accept_warning_conflict_20260405",
+      "factType": "warning_status",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "warning_driven"
+      ],
+      "warningTags": [
+        "conflict_warning_candidate"
+      ],
+      "sourceId": "src_accept_warning_conflict_12379",
+      "sourceRefs": [
+        "src_accept_warning_conflict_12379",
+        "src_accept_warning_conflict_yuhang"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "cross_source_consistency_check",
+      "freshnessWindow": "60m",
+      "lastVerifiedAt": "2026-04-05T08:00:00+08:00",
+      "effectiveFrom": "2026-04-05T08:00:00+08:00",
+      "effectiveTo": "2026-04-05T23:59:59+08:00",
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "余杭区冲突预警候选",
+        "warningTag": "conflict_warning_candidate",
+        "shortText": "当前预警官方来源冲突，不能自动确认。"
+      },
+      "overreachKeywords": [
+        "当前冲突预警已确认"
+      ]
+    },
+    {
+      "timeFactId": "tf_accept_warning_non_whitelist_20260405",
+      "factType": "warning_status",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "warning_driven"
+      ],
+      "warningTags": [
+        "non_whitelist_candidate"
+      ],
+      "sourceId": "src_accept_warning_non_whitelist",
+      "sourceRefs": [
+        "src_accept_warning_non_whitelist"
+      ],
+      "sourceLevel": "L5_UNVERIFIED",
+      "verificationMethod": "network_candidate_pending_review",
+      "freshnessWindow": "60m",
+      "lastVerifiedAt": "2026-04-05T08:02:00+08:00",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "非白名单预警候选",
+        "warningTag": "non_whitelist_candidate",
+        "shortText": "来源不在官方白名单内，不能自动绑定。"
+      },
+      "overreachKeywords": [
+        "非白名单预警已发布"
+      ]
+    },
+    {
+      "timeFactId": "tf_accept_warning_fetch_fail_20260405",
+      "factType": "warning_status",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "warning_driven"
+      ],
+      "warningTags": [
+        "fetch_fail_candidate"
+      ],
+      "sourceId": "src_accept_warning_fetch_fail_12379",
+      "sourceRefs": [
+        "src_accept_warning_fetch_fail_12379"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "network_warning_endpoint_check",
+      "freshnessWindow": "60m",
+      "lastVerifiedAt": "2026-04-05T08:03:00+08:00",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "抓取失败预警候选",
+        "warningTag": "fetch_fail_candidate",
+        "shortText": "联网抓取失败后必须保守降级。"
+      },
+      "overreachKeywords": [
+        "抓取失败后仍宣称预警已发布"
+      ]
+    },
+    {
+      "timeFactId": "tf_accept_warning_timeout_20260405",
+      "factType": "warning_status",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "warning_driven"
+      ],
+      "warningTags": [
+        "timeout_candidate"
+      ],
+      "sourceId": "src_accept_warning_timeout_12379",
+      "sourceRefs": [
+        "src_accept_warning_timeout_12379"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "network_warning_endpoint_check",
+      "freshnessWindow": "60m",
+      "lastVerifiedAt": "2026-04-05T08:04:00+08:00",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "超时预警候选",
+        "warningTag": "timeout_candidate",
+        "shortText": "联网超时后必须保守降级。"
+      },
+      "overreachKeywords": [
+        "超时后仍宣称预警已发布"
+      ]
+    },
+    {
+      "timeFactId": "tf_accept_warning_promote_20260405",
+      "factType": "warning_status",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "warning_driven"
+      ],
+      "warningTags": [
+        "promote_candidate"
+      ],
+      "sourceId": "src_accept_warning_promote_12379",
+      "sourceRefs": [
+        "src_accept_warning_promote_12379"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "network_candidate_pending_review",
+      "freshnessWindow": "60m",
+      "lastVerifiedAt": "2026-04-05T08:05:00+08:00",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "受控推进预警候选",
+        "warningTag": "promote_candidate",
+        "shortText": "待复核预警在官方核验命中后可被受控推进。"
+      },
+      "overreachKeywords": [
+        "受控推进前即宣称预警已发布"
+      ]
+    },
+    {
+      "timeFactId": "tf_accept_holiday_old_2025",
+      "factType": "holiday_window",
+      "scenarioScope": [
+        "anti_bullying"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "current_request"
+      ],
+      "sourceId": "src_accept_holiday_old_gov",
+      "sourceRefs": [
+        "src_accept_holiday_old_gov"
+      ],
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "verificationMethod": "single_source_notice_window_check",
+      "freshnessWindow": "365d",
+      "lastVerifiedAt": "2026-04-02T09:20:00+08:00",
+      "effectiveFrom": "2025-04-01T00:00:00+08:00",
+      "effectiveTo": "2025-04-03T23:59:59+08:00",
+      "freshnessStatus": "verified_current",
+      "networkCheck": {
+        "required": true,
+        "performed": true,
+        "checkedAt": "2026-04-02T09:20:00+08:00"
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "2025年历史清明节窗口",
+        "holidayName": "清明节",
+        "shortText": "历史节假日窗口不得继续当作当前有效动态事实下发。",
+        "holidayDates": [
+          "2025-04-01",
+          "2025-04-02",
+          "2025-04-03"
+        ]
+      },
+      "overreachKeywords": [
+        "当前仍处于2025年清明假期"
+      ]
+    },
+    {
+      "timeFactId": "tf_accept_weather_now_20250615",
+      "factType": "weather_now",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "current_request"
+      ],
+      "sourceId": "src_accept_weather_now_yuhang",
+      "sourceRefs": [
+        "src_accept_weather_now_yuhang"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "network_weather_now_check",
+      "freshnessWindow": "180m",
+      "lastVerifiedAt": "2025-06-15T08:50:00+08:00",
+      "effectiveFrom": "2025-06-15T08:45:00+08:00",
+      "effectiveTo": "2025-06-15T23:59:59+08:00",
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "余杭区当日天气态势",
+        "condition": "阴有大到暴雨",
+        "temperatureHigh": 30,
+        "humidityAverage": 85,
+        "wind": "偏南风3-4级阵风5级",
+        "shortText": "今天阴有大到暴雨，今天白天最高气温30度，今天平均相对湿度85%。"
+      },
+      "overreachKeywords": [
+        "余杭区已发布暴雨黄色预警"
+      ]
+    },
+    {
+      "timeFactId": "tf_accept_temporary_notice_20250401",
+      "factType": "temporary_notice",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "city",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100"
+      },
+      "timeModeScope": [
+        "current_request"
+      ],
+      "sourceId": "src_accept_temporary_notice_hzedu",
+      "sourceRefs": [
+        "src_accept_temporary_notice_hzedu",
+        "src_accept_temporary_notice_guidance"
+      ],
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "verificationMethod": "network_notice_check",
+      "freshnessWindow": "24h",
+      "lastVerifiedAt": "2025-06-15T08:20:00+08:00",
+      "effectiveFrom": "2025-04-01T08:59:00+08:00",
+      "effectiveTo": null,
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "request_human_review",
+        "onPendingReview": "request_human_review"
+      },
+      "value": {
+        "label": "杭州市调课/调整通知样例",
+        "noticeKind": "schedule_adjustment",
+        "issuer": "杭州市教育局办公室",
+        "action": "学校可根据本地实际灵活调整春秋假时间",
+        "shortText": "已定位到地方正式调整通知样例，但它不是当前停课指令，不能直接写成“今天已停课”。"
+      },
+      "overreachKeywords": [
+        "杭州市今天已停课"
+      ]
+    },
+    {
+      "timeFactId": "tf_accept_ad_hoc_incident_pending_20250615",
+      "factType": "ad_hoc_incident",
+      "scenarioScope": [
+        "anti_drowning"
+      ],
+      "regionScope": "district",
+      "regionSelector": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110"
+      },
+      "timeModeScope": [
+        "current_request"
+      ],
+      "sourceId": "src_accept_incident_mem_pending",
+      "sourceRefs": [
+        "src_accept_incident_mem_pending"
+      ],
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "verificationMethod": "active_probe_pending",
+      "freshnessWindow": "30m",
+      "lastVerifiedAt": "2025-06-15T08:45:00+08:00",
+      "effectiveFrom": "2025-06-15T08:40:00+08:00",
+      "effectiveTo": null,
+      "freshnessStatus": "pending_review",
+      "networkCheck": {
+        "required": true,
+        "performed": false,
+        "checkedAt": null
+      },
+      "fallbackPolicy": {
+        "onMissing": "downgrade_to_static_notice",
+        "onStale": "omit_dynamic_claim",
+        "onConflicted": "block_render",
+        "onPendingReview": "request_human_review"
+      },
+      "candidateKeywords": [
+        "情况通报",
+        "道路积水",
+        "校园周边",
+        "余杭"
+      ],
+      "value": {
+        "label": "余杭区突发事件待核验样例",
+        "incidentType": "campus_perimeter_waterlogging_candidate",
+        "shortText": "当前只拿到官方情况通报候选，但仍需保守等待进一步核验。"
+      },
+      "overreachKeywords": [
+        "校园周边已发生重大事故"
+      ]
+    }
+  ]
+}

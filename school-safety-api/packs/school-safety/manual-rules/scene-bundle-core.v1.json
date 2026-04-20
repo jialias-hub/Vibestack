@@ -1,0 +1,352 @@
+{
+  "schemaVersion": "school_scene_bundle_core_v1",
+  "packId": "school-safety",
+  "assetLayer": "scene-bundle-core",
+  "trustedForRuntime": false,
+  "readyBundles": [
+    {
+      "bundleId": "core_t01_traffic_general_v1",
+      "themeCode": "T01",
+      "runtimeThemeId": "traffic_safety",
+      "runtimeThemeStatus": "ready",
+      "packKinds": ["dismissal_1m", "weekly_5m", "holiday_30m"],
+      "deliveryModes": ["student_oral", "parent_group"],
+      "gradeBands": ["primary_low", "primary_high", "junior_secondary", "senior_secondary"],
+      "dateRoles": ["weekday_school_day", "weekend_home_window", "pre_holiday_window"],
+      "weatherRoles": ["ordinary_cloudy", "ordinary_rain", "heavy_rain_warning"],
+      "localityRoleRefs": ["overlay_dense_traffic_context", "overlay_rainy_commute_context"],
+      "priority": 100,
+      "primaryRiskScene": "校园周边步行与接送交通安全",
+      "secondarySceneHints": ["路口通行边界", "雨天视线受阻", "接送秩序提醒"],
+      "contentCandidates": {
+        "actionPoints": [
+          "步行出行坚持走人行道、看信号，不抢行、不追跑",
+          "过路口先停一步再观察，确认安全后再通过",
+          "雨天或拥堵时远离积水和车辆盲区，保持跟随家长或老师指引"
+        ],
+        "parentResponsibilityPoints": [
+          "接送途中要保持看护，帮助孩子守住路口和上下车边界",
+          "家长自身遵守接送秩序，不把危险动作示范给孩子"
+        ],
+        "teacherLeadPoints": [
+          "放学前可带学生口头复述路口观察与跟随指引",
+          "周提醒可引导家长同步接送秩序要求"
+        ]
+      },
+      "referenceOnlyFields": ["referenceExample", "teacherLeadPoints", "expressionFocus", "draftCheckHints"],
+      "forbiddenRuntimeAssumptions": [
+        "不得把某个城市的固定路口、街道或水域写成全国通用场景",
+        "不得把 teacherLeadPoints 当成逐字生成文案"
+      ],
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "bundleId": "core_t02_fire_emergency_v1",
+      "themeCode": "T02",
+      "runtimeThemeId": "fire_emergency_safety",
+      "runtimeThemeStatus": "ready",
+      "packKinds": ["dismissal_1m", "weekly_5m", "holiday_30m"],
+      "deliveryModes": ["student_oral", "parent_group"],
+      "gradeBands": ["primary_low", "primary_high", "junior_secondary", "senior_secondary"],
+      "dateRoles": ["weekday_school_day", "pre_holiday_window", "legal_holiday_window"],
+      "weatherRoles": ["ordinary_cloudy", "dry_windy", "high_temperature"],
+      "localityRoleRefs": ["overlay_dense_residential_context"],
+      "priority": 100,
+      "primaryRiskScene": "教室与家庭日常火灾预防及逃生边界",
+      "secondarySceneHints": ["电器异常上报", "疏散路线识别", "家校共守火源边界"],
+      "contentCandidates": {
+        "actionPoints": [
+          "发现电器异常或异味要先远离并及时报告，不擅自处置",
+          "熟悉最近疏散方向，遇到火情先离开危险区再求助",
+          "不玩火、不乱碰插座和明火设备"
+        ],
+        "parentResponsibilityPoints": [
+          "家庭用火用电要做示范，及时排查充电和厨房火源风险",
+          "假前或周末要和孩子确认紧急撤离与求助方式"
+        ],
+        "teacherLeadPoints": [
+          "课堂口述可强调先报告、后疏散、再求助的顺序"
+        ]
+      },
+      "referenceOnlyFields": ["referenceExample", "teacherLeadPoints", "expressionFocus", "draftCheckHints"],
+      "forbiddenRuntimeAssumptions": [
+        "不得把属地消防样例建筑或具体街区写成固定学校情境"
+      ],
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "bundleId": "core_t03_anti_drowning_v1",
+      "themeCode": "T03",
+      "runtimeThemeId": "anti_drowning",
+      "runtimeThemeStatus": "ready",
+      "packKinds": ["dismissal_1m", "weekly_5m", "holiday_30m"],
+      "deliveryModes": ["student_oral", "parent_group"],
+      "gradeBands": ["primary_low", "primary_high", "junior_secondary", "senior_secondary"],
+      "dateRoles": ["weekday_school_day", "weekend_home_window", "legal_holiday_window", "seasonal_transition_window"],
+      "weatherRoles": ["ordinary_hot", "heavy_rain_warning", "ordinary_cloudy"],
+      "localityRoleRefs": ["overlay_waterside_activity_context", "overlay_holiday_waterside_context"],
+      "priority": 100,
+      "primaryRiskScene": "临水活动与假期涉水风险防范",
+      "secondarySceneHints": ["危险水域远离", "同伴相约下水边界", "先呼救找大人"],
+      "contentCandidates": {
+        "actionPoints": [
+          "不私自去河边、塘边、工地水坑等危险水域玩耍",
+          "遇到同伴落水先呼救、找大人和报警，不盲目下水施救",
+          "假期外出靠近水边必须跟随家长，不离开监护视线"
+        ],
+        "parentResponsibilityPoints": [
+          "家长要提前确认孩子活动范围，靠近水域时全程看护",
+          "高温和假期时段要反复提醒危险水域边界"
+        ],
+        "teacherLeadPoints": [
+          "可引导学生记住不私去、不下水、先呼救三个核心动作"
+        ]
+      },
+      "referenceOnlyFields": ["referenceExample", "teacherLeadPoints", "expressionFocus", "draftCheckHints"],
+      "forbiddenRuntimeAssumptions": [
+        "不得把某条具体江河湖库名称写成全国默认水域"
+      ],
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "bundleId": "core_t04_anti_bullying_v1",
+      "themeCode": "T04",
+      "runtimeThemeId": "anti_bullying",
+      "runtimeThemeStatus": "ready",
+      "packKinds": ["dismissal_1m", "weekly_5m", "holiday_30m"],
+      "deliveryModes": ["student_oral", "parent_group"],
+      "gradeBands": ["primary_low", "primary_high", "junior_secondary", "senior_secondary"],
+      "dateRoles": ["weekday_school_day", "weekend_home_window"],
+      "weatherRoles": ["ordinary_cloudy"],
+      "localityRoleRefs": ["overlay_group_interaction_context"],
+      "priority": 100,
+      "primaryRiskScene": "同伴交往中的言语、排挤与围观欺凌防范",
+      "secondarySceneHints": ["不围观不转发", "先离开再求助", "家校同步观察"],
+      "contentCandidates": {
+        "actionPoints": [
+          "遇到言语侮辱、起哄或拉扯时先离开冲突点，再找老师和家长求助",
+          "不围观、不跟着起哄、不转发伤害同学的视频和消息",
+          "发现同伴持续受欺负时要及时报告，不替别人隐瞒风险"
+        ],
+        "parentResponsibilityPoints": [
+          "家长要关注孩子情绪和社交变化，及时和老师沟通异常信号",
+          "家校同步时要强调尊重边界，不用羞辱式表达处理冲突"
+        ],
+        "teacherLeadPoints": [
+          "可通过简短情境问答强化不围观与及时求助边界"
+        ]
+      },
+      "referenceOnlyFields": ["referenceExample", "teacherLeadPoints", "expressionFocus", "draftCheckHints"],
+      "forbiddenRuntimeAssumptions": [
+        "不得把某地专项治理口号直接当作全国统一表达"
+      ],
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "bundleId": "core_t05_food_safety_v1",
+      "themeCode": "T05",
+      "runtimeThemeId": "food_safety",
+      "runtimeThemeStatus": "ready",
+      "packKinds": ["dismissal_1m", "weekly_5m", "holiday_30m"],
+      "deliveryModes": ["student_oral", "parent_group"],
+      "gradeBands": ["primary_low", "primary_high", "junior_secondary", "senior_secondary"],
+      "dateRoles": ["weekday_school_day", "weekend_home_window", "pre_holiday_window"],
+      "weatherRoles": ["ordinary_hot", "ordinary_cloudy", "high_temperature"],
+      "localityRoleRefs": ["overlay_food_purchase_context"],
+      "priority": 100,
+      "primaryRiskScene": "校内外食品选择与饮食卫生安全",
+      "secondarySceneHints": ["三无食品边界", "变质食物识别", "高温季食品保存"],
+      "contentCandidates": {
+        "actionPoints": [
+          "不买来路不明和过期变质食品，不随意尝试陌生食物",
+          "饭前便后认真洗手，发现食物异味异样要立即停止食用",
+          "外出活动和高温时段注意饮食卫生与饮水安全"
+        ],
+        "parentResponsibilityPoints": [
+          "家长采购和备餐时要关注保质期、保存条件和孩子过敏风险",
+          "节假日前后要提醒孩子不乱吃路边来源不明食品"
+        ],
+        "teacherLeadPoints": [
+          "可用简短辨别提示强化不买不吃不侥幸的边界"
+        ]
+      },
+      "referenceOnlyFields": ["referenceExample", "teacherLeadPoints", "expressionFocus", "draftCheckHints"],
+      "forbiddenRuntimeAssumptions": [
+        "不得把某地市场名称或特色食品写成全国默认情境"
+      ],
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "bundleId": "core_t10_home_safety_v1",
+      "themeCode": "T10",
+      "runtimeThemeId": "home_safety",
+      "runtimeThemeStatus": "ready",
+      "packKinds": ["dismissal_1m", "weekly_5m", "holiday_30m"],
+      "deliveryModes": ["student_oral", "parent_group"],
+      "gradeBands": ["primary_low", "primary_high", "junior_secondary", "senior_secondary"],
+      "dateRoles": ["weekend_home_window", "pre_holiday_window", "legal_holiday_window"],
+      "weatherRoles": ["ordinary_cloudy", "ordinary_hot", "heavy_rain_warning"],
+      "localityRoleRefs": ["overlay_residential_home_context"],
+      "priority": 100,
+      "primaryRiskScene": "居家用电用气、高处坠落与陌生人防范",
+      "secondarySceneHints": ["独自居家边界", "高层窗台风险", "危险物品远离"],
+      "contentCandidates": {
+        "actionPoints": [
+          "不乱碰燃气、电源和锋利工具，发现异常先找大人",
+          "不在窗边、阳台、高处追跑攀爬，不探身取物",
+          "独自在家时不给陌生人开门，遇到异常先联系家长"
+        ],
+        "parentResponsibilityPoints": [
+          "家长要做好家中电气、燃气和高处防护的日常检查",
+          "节假日和周末前要和孩子确认独自居家与求助方式"
+        ],
+        "teacherLeadPoints": [
+          "可结合低年级表达强化不乱碰、不探身、不给开门"
+        ]
+      },
+      "referenceOnlyFields": ["referenceExample", "teacherLeadPoints", "expressionFocus", "draftCheckHints"],
+      "forbiddenRuntimeAssumptions": [
+        "不得把某个具体小区、楼栋或社区样例写成固定运行时场景"
+      ],
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    }
+  ],
+  "pendingBundles": [
+    {
+      "bundleId": "pending_t06_network_safety_v1",
+      "themeCode": "T06",
+      "runtimeThemeId": null,
+      "runtimeThemeStatus": "pending",
+      "packKinds": ["dismissal_1m", "weekly_5m", "holiday_30m"],
+      "deliveryModes": ["student_oral", "parent_group"],
+      "gradeBands": ["primary_high", "junior_secondary", "senior_secondary"],
+      "dateRoles": ["weekday_school_day", "weekend_home_window", "pre_holiday_window"],
+      "weatherRoles": [],
+      "localityRoleRefs": [],
+      "priority": 0,
+      "primaryRiskScene": "网络风险与信息保护",
+      "secondarySceneHints": ["待 runtimeThemeId 确认后再进入正式编译"],
+      "contentCandidates": {
+        "actionPoints": [],
+        "parentResponsibilityPoints": [],
+        "teacherLeadPoints": ["仅供参考，不得进入固定生成文案"]
+      },
+      "referenceOnlyFields": ["referenceExample", "teacherLeadPoints", "expressionFocus", "draftCheckHints"],
+      "forbiddenRuntimeAssumptions": [
+        "网络安全主题当前存在 runtime ID 冲突，不得编译为 ready 执行资产"
+      ],
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "bundleId": "pending_t07_disaster_prevention_v1",
+      "themeCode": "T07",
+      "runtimeThemeId": null,
+      "runtimeThemeStatus": "pending",
+      "packKinds": ["dismissal_1m", "weekly_5m", "holiday_30m"],
+      "deliveryModes": ["student_oral", "parent_group"],
+      "gradeBands": ["primary_low", "primary_high", "junior_secondary", "senior_secondary"],
+      "dateRoles": ["seasonal_transition_window", "pre_holiday_window"],
+      "weatherRoles": ["heavy_rain_warning", "typhoon_warning", "thunderstorm_warning"],
+      "localityRoleRefs": ["overlay_disaster_placeholder_context"],
+      "priority": 0,
+      "primaryRiskScene": "防灾减灾综合避险",
+      "secondarySceneHints": ["与 extreme_weather_general_safety 存在语义差异，待确认"],
+      "contentCandidates": {
+        "actionPoints": [],
+        "parentResponsibilityPoints": [],
+        "teacherLeadPoints": ["仅供参考，不得进入固定生成文案"]
+      },
+      "referenceOnlyFields": ["referenceExample", "teacherLeadPoints", "expressionFocus", "draftCheckHints"],
+      "forbiddenRuntimeAssumptions": [
+        "防灾减灾与极端天气一般安全不完全等价，不得直接编译为 ready 执行资产"
+      ],
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "bundleId": "pending_t08_national_security_v1",
+      "themeCode": "T08",
+      "runtimeThemeId": null,
+      "runtimeThemeStatus": "pending",
+      "packKinds": ["weekly_5m", "holiday_30m"],
+      "deliveryModes": ["student_oral", "parent_group"],
+      "gradeBands": ["junior_secondary", "senior_secondary"],
+      "dateRoles": ["special_safety_day_window"],
+      "weatherRoles": [],
+      "localityRoleRefs": [],
+      "priority": 0,
+      "primaryRiskScene": "国家安全教育",
+      "secondarySceneHints": ["当前工程未确认正式 runtime ID"],
+      "contentCandidates": {
+        "actionPoints": [],
+        "parentResponsibilityPoints": [],
+        "teacherLeadPoints": ["仅供参考，不得进入固定生成文案"]
+      },
+      "referenceOnlyFields": ["referenceExample", "teacherLeadPoints", "expressionFocus", "draftCheckHints"],
+      "forbiddenRuntimeAssumptions": [
+        "国家安全教育当前不得默认写入 TR 或通用主链"
+      ],
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "bundleId": "pending_t09_mental_health_v1",
+      "themeCode": "T09",
+      "runtimeThemeId": null,
+      "runtimeThemeStatus": "pending",
+      "packKinds": ["dismissal_1m", "weekly_5m", "holiday_30m"],
+      "deliveryModes": ["student_oral", "parent_group"],
+      "gradeBands": ["primary_high", "junior_secondary", "senior_secondary"],
+      "dateRoles": ["weekday_school_day", "weekend_home_window"],
+      "weatherRoles": [],
+      "localityRoleRefs": [],
+      "priority": 0,
+      "primaryRiskScene": "情绪与心理支持",
+      "secondarySceneHints": ["工程仅有 gap baseline，待确认正式运行时主题接入"],
+      "contentCandidates": {
+        "actionPoints": [],
+        "parentResponsibilityPoints": [],
+        "teacherLeadPoints": ["仅供参考，不得进入固定生成文案"]
+      },
+      "referenceOnlyFields": ["referenceExample", "teacherLeadPoints", "expressionFocus", "draftCheckHints"],
+      "forbiddenRuntimeAssumptions": [
+        "心理健康当前不得被编译为 ready 执行资产"
+      ],
+      "sourceMaterialRefs": [
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+        "/Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/packs/school-safety/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    }
+  ],
+  "runtimeGuardrails": [
+    "readyBundles 只能使用工程已确认的 runtimeThemeId。",
+    "pendingBundles 不得进入请求期执行策略。",
+    "teacherLeadPoints 只能作为参考候选，不得成为固定生成文案。",
+    "sourceEvidenceRefs 不进入正文候选，只能由 evidence map 关联。"
+  ]
+}

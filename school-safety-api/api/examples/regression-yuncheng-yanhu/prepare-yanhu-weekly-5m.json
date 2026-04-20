@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "school_safety_request_contract_v1",
+  "requestId": "req_yanhu_weekly_5m_001",
+  "caller": {
+    "callerId": "demo",
+    "callerType": "scheduler"
+  },
+  "intent": {
+    "scenario": "anti_bullying",
+    "goal": "generate_safety_notice",
+    "urgency": "medium"
+  },
+  "audience": {
+    "primaryGroup": "teacher",
+    "schoolStage": "primary",
+    "ageBand": "6-12"
+  },
+  "region": {
+    "countryCode": "CN",
+    "provinceCode": "140000",
+    "cityCode": "140800",
+    "districtCode": "140802",
+    "streetCode": null,
+    "campusCode": null,
+    "regionPrecision": "district"
+  },
+  "channel": {
+    "type": "broadcast",
+    "lengthBudget": "medium",
+    "tone": "warm"
+  },
+  "timeContext": {
+    "requestTime": "2026-04-04T16:30:00+08:00",
+    "timeMode": "seasonal_campaign",
+    "timezone": "Asia/Shanghai",
+    "warningTags": [],
+    "eventWindow": {
+      "startAt": "2026-04-04T00:00:00+08:00",
+      "endAt": "2026-04-10T23:59:59+08:00"
+    }
+  },
+  "requestContext": {
+    "campusLocale": "urban",
+    "seasonalHints": [
+      "holiday_commute_window"
+    ],
+    "specialConsiderations": [
+      "regional_or_school_pack:1530",
+      "pack_kind:weekly_5m"
+    ],
+    "userProvidedFacts": []
+  },
+  "preferences": {
+    "mustAvoid": [],
+    "preferredStructure": [
+      "title",
+      "weekly_recap",
+      "next_window_preview",
+      "action_list"
+    ]
+  }
+}

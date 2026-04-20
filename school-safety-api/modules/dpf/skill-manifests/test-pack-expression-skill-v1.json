@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "skill_manifest_v1",
+  "skillId": "test_pack_expression",
+  "version": "1.0.0",
+  "owner": "Ampere",
+  "entry": "skills/test-pack-expression/index.js",
+  "authorityScope": "pack",
+  "hookBindings": {
+    "tr.repair": {
+      "mode": "expression",
+      "priority": 20,
+      "hookRole": "expression",
+      "exclusive": false,
+      "status": "active"
+    }
+  },
+  "capabilities": [
+    "skill.test_pack_expression"
+  ],
+  "permissions": {
+    "readContexts": [
+      "trace_context",
+      "llm_node_payload"
+    ],
+    "writeSlots": [
+      "canonical_decision",
+      "advisory_notes"
+    ]
+  },
+  "failurePolicy": {
+    "timeoutMs": 250,
+    "maxConsecutiveTimeouts": 2,
+    "onException": "isolate",
+    "onOverreach": "isolate",
+    "onInvalidStructure": "degrade",
+    "recoverPolicy": "manual"
+  },
+  "status": "active"
+}

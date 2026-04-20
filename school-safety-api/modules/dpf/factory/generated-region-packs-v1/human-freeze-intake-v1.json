@@ -1,0 +1,2844 @@
+{
+  "schemaVersion": "school_safety_human_freeze_intake_output_v1",
+  "generatedAt": "2026-04-07T02:30:06.098Z",
+  "sourceRefs": {
+    "draftBundleSchemaVersion": "school_safety_region_draft_bundle_output_v1",
+    "contractSchemaVersion": "school_safety_human_freeze_intake_contract_v1"
+  },
+  "hardRules": [
+    "本文件只用于候选草案生成，不得直接写入 verified 资产。",
+    "草案只能落在 Pack 资产层，不得改动 modules/tr。",
+    "候选状态非 candidate_ready 的对象，只能输出待人工复核记录。",
+    "rule/template 草案只给出最小骨架，不包含属地事实的最终裁决。",
+    "DKB 只提供需求信号、候选对象和证据提示，不直接产出正式 Pack。",
+    "区域候选对象自动生成只生成 candidate queue，不自动写入 verified 结论。",
+    "没有行政区代码绑定或首区 hint 的对象，只能进入人工复核候选，不得直接入正式批量编译输入。",
+    "直辖市、自治区、计划单列或特殊行政对象必须保留 specialRegionType 标记，不得强行按普通省市链路处理。",
+    "Fact Draft Factory 只产候选草案，不产正式事实结论。",
+    "所有候选事实都必须标记 draft_status，禁止标记 verified_current。",
+    "source hints 只作为采集建议，不得推导学校已执行动作结论。",
+    "district 草案只能做补丁层，不得复制或覆盖 province/city 主体语义。",
+    "自动验收辅助只输出候选检查项与建议结论，不得直接写入 verified。",
+    "suggest_ready_for_tracewatch 仅代表建议进入正式冻结流程，不代表已通过验收。",
+    "任何候选建议都不能替代 TraceWatch 的双路径证据复核与正式文档冻结。",
+    "自动验收辅助层不得改写 TR、trusted_guardrail 或 runtime 主链裁决逻辑。",
+    "Region Draft Bundle 只用于候选交接，不得写入 verified。",
+    "Bundle 编译器只汇总 asset/fact/acceptance 草案，不得改动 TR 或 fact-resolver 主链。",
+    "任何缺失 section 的对象只能继续冻结或补齐，不得标记 ready_for_runtime。",
+    "acceptance assist 仅为辅助建议，不能替代 TraceWatch 正式冻结。",
+    "human freeze intake 只做人工冻结入口，不得直接写入 verified。",
+    "intake builder 只汇总 draft bundle 候选信息，不得改动 TR 或 runtime 主链。",
+    "acceptance assist 仅为辅助建议，不能替代 TraceWatch 正式冻结结论。",
+    "任何 intake item 都必须保留边界标记 verifiedLocked=true 与 trRuntimeTouched=false。"
+  ],
+  "summary": {
+    "intakeCount": 40,
+    "readyLaneCount": 35,
+    "followupLaneCount": 5,
+    "missingSectionIntakeCount": 0,
+    "manualReviewFlagCount": 4
+  },
+  "freezeIntakeItems": [
+    {
+      "intakeId": "freeze_intake_city_name",
+      "candidateId": "city_name:重庆市::重庆市",
+      "bundleId": "draft_bundle_city_name",
+      "lane": "manual_followup_review",
+      "layer": "city",
+      "intakeStatus": "needs_followup_before_freeze_review",
+      "nextAction": "continue_freeze_and_backfill",
+      "regionIdentity": {
+        "canonicalRegionKey": null,
+        "regionId": "chongqing_city",
+        "displaySlug": "chongqing_city",
+        "packId": "school-safety-chongqing-city-pack-v1",
+        "parentRef": "chongqing_province",
+        "provinceName": "重庆市",
+        "cityName": "重庆市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "pending_manual_review",
+        "factDraft": "draft_needs_manual_review",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.53,
+        "score": 47,
+        "threshold": 70,
+        "blockers": [
+          "candidate_status_not_ready",
+          "missing_region_identity_binding"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "reasons": [
+          "demand_score=872872",
+          "candidate_status=needs_manual_city_code",
+          "identity_bound=false"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [
+        "asset_manual_review_needed",
+        "fact_manual_review_needed",
+        "acceptance_not_ready"
+      ],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "标记缺失项并回退到草案补齐队列",
+        "补齐官方依据与事实来源提示后再进入 TraceWatch"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "continue_freeze_and_backfill",
+        "mode": "identity_binding_backfill",
+        "blockers": [
+          "candidate_status_not_ready",
+          "missing_region_identity_binding"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "manualBackfillFocus": [
+          "bind_canonical_region_identity",
+          "backfill_first_district_hint",
+          "finish_asset_manual_review",
+          "finish_fact_manual_review"
+        ],
+        "recommendedNextAction": "continue_freeze_and_bind_identity"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_needs_followup",
+        "assetDraftStatus": "pending_manual_review",
+        "factDraftStatus": "draft_needs_manual_review",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "continue_freeze_and_backfill"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_name",
+      "candidateId": "city_name:福建省::宁德市",
+      "bundleId": "draft_bundle_city_name",
+      "lane": "manual_followup_review",
+      "layer": "city",
+      "intakeStatus": "needs_followup_before_freeze_review",
+      "nextAction": "continue_freeze_and_backfill",
+      "regionIdentity": {
+        "canonicalRegionKey": null,
+        "regionId": null,
+        "displaySlug": null,
+        "packId": null,
+        "parentRef": "fujian_province",
+        "provinceName": "福建省",
+        "cityName": "宁德市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "pending_manual_review",
+        "factDraft": "draft_needs_manual_review",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.33,
+        "score": 19,
+        "threshold": 70,
+        "blockers": [
+          "candidate_status_not_ready",
+          "missing_region_identity_binding"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "reasons": [
+          "demand_score=212473",
+          "candidate_status=needs_code_binding",
+          "identity_bound=false"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [
+        "asset_manual_review_needed",
+        "fact_manual_review_needed",
+        "acceptance_not_ready"
+      ],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "标记缺失项并回退到草案补齐队列",
+        "补齐官方依据与事实来源提示后再进入 TraceWatch"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "continue_freeze_and_backfill",
+        "mode": "identity_binding_backfill",
+        "blockers": [
+          "candidate_status_not_ready",
+          "missing_region_identity_binding"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "manualBackfillFocus": [
+          "bind_canonical_region_identity",
+          "backfill_first_district_hint",
+          "finish_asset_manual_review",
+          "finish_fact_manual_review"
+        ],
+        "recommendedNextAction": "continue_freeze_and_bind_identity"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_needs_followup",
+        "assetDraftStatus": "pending_manual_review",
+        "factDraftStatus": "draft_needs_manual_review",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "continue_freeze_and_backfill"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_name",
+      "candidateId": "city_name:甘肃省::平凉市",
+      "bundleId": "draft_bundle_city_name",
+      "lane": "manual_followup_review",
+      "layer": "city",
+      "intakeStatus": "needs_followup_before_freeze_review",
+      "nextAction": "continue_freeze_and_backfill",
+      "regionIdentity": {
+        "canonicalRegionKey": null,
+        "regionId": null,
+        "displaySlug": null,
+        "packId": null,
+        "parentRef": "gansu_province",
+        "provinceName": "甘肃省",
+        "cityName": "平凉市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "pending_manual_review",
+        "factDraft": "draft_needs_manual_review",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.33,
+        "score": 19,
+        "threshold": 70,
+        "blockers": [
+          "candidate_status_not_ready",
+          "missing_region_identity_binding"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "reasons": [
+          "demand_score=193903",
+          "candidate_status=needs_code_binding",
+          "identity_bound=false"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [
+        "asset_manual_review_needed",
+        "fact_manual_review_needed",
+        "acceptance_not_ready"
+      ],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "标记缺失项并回退到草案补齐队列",
+        "补齐官方依据与事实来源提示后再进入 TraceWatch"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "continue_freeze_and_backfill",
+        "mode": "identity_binding_backfill",
+        "blockers": [
+          "candidate_status_not_ready",
+          "missing_region_identity_binding"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "manualBackfillFocus": [
+          "bind_canonical_region_identity",
+          "backfill_first_district_hint",
+          "finish_asset_manual_review",
+          "finish_fact_manual_review"
+        ],
+        "recommendedNextAction": "continue_freeze_and_bind_identity"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_needs_followup",
+        "assetDraftStatus": "pending_manual_review",
+        "factDraftStatus": "draft_needs_manual_review",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "continue_freeze_and_backfill"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_140400",
+      "candidateId": "city:140400",
+      "bundleId": "draft_bundle_city_140400",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:140400",
+        "regionId": "shanxi_changzhi_city",
+        "displaySlug": "shanxi_changzhi_city",
+        "packId": "school-safety-shanxi-changzhi-city-pack-v1",
+        "parentRef": "shanxi_province",
+        "provinceName": "山西省",
+        "cityName": "长治市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.9,
+        "score": 77,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=530752",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_140700",
+      "candidateId": "city:140700",
+      "bundleId": "draft_bundle_city_140700",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:140700",
+        "regionId": "shanxi_jinzhong_city",
+        "displaySlug": "shanxi_jinzhong_city",
+        "packId": "school-safety-shanxi-jinzhong-city-pack-v1",
+        "parentRef": "shanxi_province",
+        "provinceName": "山西省",
+        "cityName": "晋中市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.87,
+        "score": 73,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=435996",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_141000",
+      "candidateId": "city:141000",
+      "bundleId": "draft_bundle_city_141000",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:141000",
+        "regionId": "shanxi_linfen_city",
+        "displaySlug": "shanxi_linfen_city",
+        "packId": "school-safety-shanxi-linfen-city-pack-v1",
+        "parentRef": "shanxi_province",
+        "provinceName": "山西省",
+        "cityName": "临汾市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.85,
+        "score": 70,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=373091",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_320200",
+      "candidateId": "city:320200",
+      "bundleId": "draft_bundle_city_320200",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:320200",
+        "regionId": "jiangsu_wuxi_city",
+        "displaySlug": "jiangsu_wuxi_city",
+        "packId": "school-safety-jiangsu-wuxi-city-pack-v1",
+        "parentRef": "jiangsu_province",
+        "provinceName": "江苏省",
+        "cityName": "无锡市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.85,
+        "score": 70,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=360603",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_320600",
+      "candidateId": "city:320600",
+      "bundleId": "draft_bundle_city_320600",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:320600",
+        "regionId": "jiangsu_nantong_city",
+        "displaySlug": "jiangsu_nantong_city",
+        "packId": "school-safety-jiangsu-nantong-city-pack-v1",
+        "parentRef": "jiangsu_province",
+        "provinceName": "江苏省",
+        "cityName": "南通市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.89,
+        "score": 76,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=497801",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_320900",
+      "candidateId": "city:320900",
+      "bundleId": "draft_bundle_city_320900",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:320900",
+        "regionId": "jiangsu_yancheng_city",
+        "displaySlug": "jiangsu_yancheng_city",
+        "packId": "school-safety-jiangsu-yancheng-city-pack-v1",
+        "parentRef": "jiangsu_province",
+        "provinceName": "江苏省",
+        "cityName": "盐城市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.81,
+        "score": 64,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=220283",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_360700",
+      "candidateId": "city:360700",
+      "bundleId": "draft_bundle_city_360700",
+      "lane": "manual_followup_review",
+      "layer": "city",
+      "intakeStatus": "needs_followup_before_freeze_review",
+      "nextAction": "continue_freeze_and_backfill",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:360700",
+        "regionId": "jiangxi_ganzhou_city",
+        "displaySlug": "jiangxi_ganzhou_city",
+        "packId": "school-safety-jiangxi-ganzhou-city-pack-v1",
+        "parentRef": null,
+        "provinceName": "江西省",
+        "cityName": "赣州市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.68,
+        "score": 58,
+        "threshold": 70,
+        "blockers": [
+          "missing_parent_ref"
+        ],
+        "warnings": [],
+        "reasons": [
+          "demand_score=209759",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [
+        "acceptance_not_ready"
+      ],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "标记缺失项并回退到草案补齐队列",
+        "补齐官方依据与事实来源提示后再进入 TraceWatch"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "continue_freeze_and_backfill",
+        "mode": "metadata_structure_backfill",
+        "blockers": [
+          "missing_parent_ref"
+        ],
+        "warnings": [],
+        "manualBackfillFocus": [
+          "backfill_parent_ref"
+        ],
+        "recommendedNextAction": "continue_freeze_and_backfill"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_needs_followup",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "continue_freeze_and_backfill"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_370800",
+      "candidateId": "city:370800",
+      "bundleId": "draft_bundle_city_370800",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:370800",
+        "regionId": "shandong_jining_city",
+        "displaySlug": "shandong_jining_city",
+        "packId": "school-safety-shandong-jining-city-pack-v1",
+        "parentRef": "shandong_province",
+        "provinceName": "山东省",
+        "cityName": "济宁市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.81,
+        "score": 64,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=212779",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_371500",
+      "candidateId": "city:371500",
+      "bundleId": "draft_bundle_city_371500",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:371500",
+        "regionId": "shandong_liaocheng_city",
+        "displaySlug": "shandong_liaocheng_city",
+        "packId": "school-safety-shandong-liaocheng-city-pack-v1",
+        "parentRef": "shandong_province",
+        "provinceName": "山东省",
+        "cityName": "聊城市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.81,
+        "score": 65,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=251572",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_411300",
+      "candidateId": "city:411300",
+      "bundleId": "draft_bundle_city_411300",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:411300",
+        "regionId": "henan_nanyang_city",
+        "displaySlug": "henan_nanyang_city",
+        "packId": "school-safety-henan-nanyang-city-pack-v1",
+        "parentRef": "henan_province",
+        "provinceName": "河南省",
+        "cityName": "南阳市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.84,
+        "score": 69,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=344451",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_411400",
+      "candidateId": "city:411400",
+      "bundleId": "draft_bundle_city_411400",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:411400",
+        "regionId": "henan_shangqiu_city",
+        "displaySlug": "henan_shangqiu_city",
+        "packId": "school-safety-henan-shangqiu-city-pack-v1",
+        "parentRef": "henan_province",
+        "provinceName": "河南省",
+        "cityName": "商丘市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.84,
+        "score": 69,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=350437",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_411600",
+      "candidateId": "city:411600",
+      "bundleId": "draft_bundle_city_411600",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:411600",
+        "regionId": "henan_zhoukou_city",
+        "displaySlug": "henan_zhoukou_city",
+        "packId": "school-safety-henan-zhoukou-city-pack-v1",
+        "parentRef": "henan_province",
+        "provinceName": "河南省",
+        "cityName": "周口市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.89,
+        "score": 76,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=497158",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_440100",
+      "candidateId": "city:440100",
+      "bundleId": "draft_bundle_city_440100",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:440100",
+        "regionId": "guangdong_guangzhou_city",
+        "displaySlug": "guangdong_guangzhou_city",
+        "packId": "school-safety-guangdong-guangzhou-city-pack-v1",
+        "parentRef": "guangdong_province",
+        "provinceName": "广东省",
+        "cityName": "广州市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.87,
+        "score": 73,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=439299",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_442000",
+      "candidateId": "city:442000",
+      "bundleId": "draft_bundle_city_442000",
+      "lane": "manual_followup_review",
+      "layer": "city",
+      "intakeStatus": "needs_followup_before_freeze_review",
+      "nextAction": "continue_freeze_and_backfill",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:442000",
+        "regionId": "guangdong_zhongshan_city",
+        "displaySlug": "guangdong_zhongshan_city",
+        "packId": "school-safety-guangdong-zhongshan-city-pack-v1",
+        "parentRef": "guangdong_province",
+        "provinceName": "广东省",
+        "cityName": "中山市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "pending_manual_review",
+        "factDraft": "draft_needs_manual_review",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.56,
+        "score": 41,
+        "threshold": 70,
+        "blockers": [
+          "candidate_status_not_ready"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "reasons": [
+          "demand_score=365307",
+          "candidate_status=needs_district_strategy_review",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [
+        "asset_manual_review_needed",
+        "fact_manual_review_needed",
+        "acceptance_not_ready"
+      ],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "标记缺失项并回退到草案补齐队列",
+        "补齐官方依据与事实来源提示后再进入 TraceWatch"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "continue_freeze_and_backfill",
+        "mode": "manual_draft_review",
+        "blockers": [
+          "candidate_status_not_ready"
+        ],
+        "warnings": [
+          "missing_first_district_hint"
+        ],
+        "manualBackfillFocus": [
+          "backfill_first_district_hint",
+          "finish_asset_manual_review",
+          "finish_fact_manual_review"
+        ],
+        "recommendedNextAction": "continue_draft_collection_and_manual_review"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_needs_followup",
+        "assetDraftStatus": "pending_manual_review",
+        "factDraftStatus": "draft_needs_manual_review",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "continue_freeze_and_backfill"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_city_450400",
+      "candidateId": "city:450400",
+      "bundleId": "draft_bundle_city_450400",
+      "lane": "tracewatch_candidate_review",
+      "layer": "city",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "city:450400",
+        "regionId": "guangxi_wuzhou_city",
+        "displaySlug": "guangxi_wuzhou_city",
+        "packId": "school-safety-guangxi-wuzhou-city-pack-v1",
+        "parentRef": "guangxi_province",
+        "provinceName": "广西壮族自治区",
+        "cityName": "梧州市",
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.89,
+        "score": 76,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=519641",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_140403_primary",
+      "candidateId": "district:140403:primary",
+      "bundleId": "draft_bundle_district_140403_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:140403:primary",
+        "regionId": "shanxi_changzhi_luzhou_primary",
+        "displaySlug": "shanxi_changzhi_luzhou_primary",
+        "packId": "school-safety-shanxi-changzhi-luzhou-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "山西省",
+        "cityName": "长治市",
+        "districtName": "潞州区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_140702_primary",
+      "candidateId": "district:140702:primary",
+      "bundleId": "draft_bundle_district_140702_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:140702:primary",
+        "regionId": "shanxi_jinzhong_yuci_primary",
+        "displaySlug": "shanxi_jinzhong_yuci_primary",
+        "packId": "school-safety-shanxi-jinzhong-yuci-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "山西省",
+        "cityName": "晋中市",
+        "districtName": "榆次区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_141002_primary",
+      "candidateId": "district:141002:primary",
+      "bundleId": "draft_bundle_district_141002_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:141002:primary",
+        "regionId": "shanxi_linfen_yaodu_primary",
+        "displaySlug": "shanxi_linfen_yaodu_primary",
+        "packId": "school-safety-shanxi-linfen-yaodu-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "山西省",
+        "cityName": "临汾市",
+        "districtName": "尧都区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_320213_primary",
+      "candidateId": "district:320213:primary",
+      "bundleId": "draft_bundle_district_320213_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:320213:primary",
+        "regionId": "jiangsu_wuxi_liangxi_primary",
+        "displaySlug": "jiangsu_wuxi_liangxi_primary",
+        "packId": "school-safety-jiangsu-wuxi-liangxi-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "江苏省",
+        "cityName": "无锡市",
+        "districtName": "梁溪区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_320602_primary",
+      "candidateId": "district:320602:primary",
+      "bundleId": "draft_bundle_district_320602_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:320602:primary",
+        "regionId": "jiangsu_nantong_chongchuan_primary",
+        "displaySlug": "jiangsu_nantong_chongchuan_primary",
+        "packId": "school-safety-jiangsu-nantong-chongchuan-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "江苏省",
+        "cityName": "南通市",
+        "districtName": "崇川区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_320902_primary",
+      "candidateId": "district:320902:primary",
+      "bundleId": "draft_bundle_district_320902_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:320902:primary",
+        "regionId": "jiangsu_yancheng_tinghu_primary",
+        "displaySlug": "jiangsu_yancheng_tinghu_primary",
+        "packId": "school-safety-jiangsu-yancheng-tinghu-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "江苏省",
+        "cityName": "盐城市",
+        "districtName": "亭湖区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_360702_primary",
+      "candidateId": "district:360702:primary",
+      "bundleId": "draft_bundle_district_360702_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:360702:primary",
+        "regionId": "jiangxi_ganzhou_zhanggong_primary",
+        "displaySlug": "jiangxi_ganzhou_zhanggong_primary",
+        "packId": "school-safety-jiangxi-ganzhou-zhanggong-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "江西省",
+        "cityName": "赣州市",
+        "districtName": "章贡区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_370811_primary",
+      "candidateId": "district:370811:primary",
+      "bundleId": "draft_bundle_district_370811_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:370811:primary",
+        "regionId": "shandong_jining_rencheng_primary",
+        "displaySlug": "shandong_jining_rencheng_primary",
+        "packId": "school-safety-shandong-jining-rencheng-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "山东省",
+        "cityName": "济宁市",
+        "districtName": "任城区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_371502_primary",
+      "candidateId": "district:371502:primary",
+      "bundleId": "draft_bundle_district_371502_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:371502:primary",
+        "regionId": "shandong_liaocheng_dongchangfu_primary",
+        "displaySlug": "shandong_liaocheng_dongchangfu_primary",
+        "packId": "school-safety-shandong-liaocheng-dongchangfu-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "山东省",
+        "cityName": "聊城市",
+        "districtName": "东昌府区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_411302_primary",
+      "candidateId": "district:411302:primary",
+      "bundleId": "draft_bundle_district_411302_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:411302:primary",
+        "regionId": "henan_nanyang_wancheng_primary",
+        "displaySlug": "henan_nanyang_wancheng_primary",
+        "packId": "school-safety-henan-nanyang-wancheng-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "河南省",
+        "cityName": "南阳市",
+        "districtName": "宛城区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_411402_primary",
+      "candidateId": "district:411402:primary",
+      "bundleId": "draft_bundle_district_411402_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:411402:primary",
+        "regionId": "henan_shangqiu_liangyuan_primary",
+        "displaySlug": "henan_shangqiu_liangyuan_primary",
+        "packId": "school-safety-henan-shangqiu-liangyuan-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "河南省",
+        "cityName": "商丘市",
+        "districtName": "梁园区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_411602_primary",
+      "candidateId": "district:411602:primary",
+      "bundleId": "draft_bundle_district_411602_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:411602:primary",
+        "regionId": "henan_zhoukou_chuanhui_primary",
+        "displaySlug": "henan_zhoukou_chuanhui_primary",
+        "packId": "school-safety-henan-zhoukou-chuanhui-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "河南省",
+        "cityName": "周口市",
+        "districtName": "川汇区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_440106_primary",
+      "candidateId": "district:440106:primary",
+      "bundleId": "draft_bundle_district_440106_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:440106:primary",
+        "regionId": "guangdong_guangzhou_tianhe_primary",
+        "displaySlug": "guangdong_guangzhou_tianhe_primary",
+        "packId": "school-safety-guangdong-guangzhou-tianhe-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "广东省",
+        "cityName": "广州市",
+        "districtName": "天河区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_district_450405_primary",
+      "candidateId": "district:450405:primary",
+      "bundleId": "draft_bundle_district_450405_primary",
+      "lane": "tracewatch_candidate_review",
+      "layer": "district",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "district:450405:primary",
+        "regionId": "guangxi_wuzhou_changzhou_primary",
+        "displaySlug": "guangxi_wuzhou_changzhou_primary",
+        "packId": "school-safety-guangxi-wuzhou-changzhou-district-delta-v1",
+        "parentRef": null,
+        "provinceName": "广西壮族自治区",
+        "cityName": "梧州市",
+        "districtName": "长洲区"
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_continue_freeze"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_continue_freeze",
+        "confidence": 0.74,
+        "score": 55,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=0",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "post_bundle_promoted",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_continue_freeze",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_province_130000",
+      "candidateId": "province:130000",
+      "bundleId": "draft_bundle_province_130000",
+      "lane": "tracewatch_candidate_review",
+      "layer": "province",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "province:130000",
+        "regionId": "hebei_province",
+        "displaySlug": "hebei_province",
+        "packId": "school-safety-hebei-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "河北省",
+        "cityName": null,
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.89,
+        "score": 75,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=477566",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_province_340000",
+      "candidateId": "province:340000",
+      "bundleId": "draft_bundle_province_340000",
+      "lane": "tracewatch_candidate_review",
+      "layer": "province",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "province:340000",
+        "regionId": "anhui_province",
+        "displaySlug": "anhui_province",
+        "packId": "school-safety-anhui-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "安徽省",
+        "cityName": null,
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.93,
+        "score": 81,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=632240",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_province_350000",
+      "candidateId": "province:350000",
+      "bundleId": "draft_bundle_province_350000",
+      "lane": "tracewatch_candidate_review",
+      "layer": "province",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "province:350000",
+        "regionId": "fujian_province",
+        "displaySlug": "fujian_province",
+        "packId": "school-safety-fujian-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "福建省",
+        "cityName": null,
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.9,
+        "score": 77,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=520052",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_province_370000",
+      "candidateId": "province:370000",
+      "bundleId": "draft_bundle_province_370000",
+      "lane": "tracewatch_candidate_review",
+      "layer": "province",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "province:370000",
+        "regionId": "shandong_province",
+        "displaySlug": "shandong_province",
+        "packId": "school-safety-shandong-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "山东省",
+        "cityName": null,
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.95,
+        "score": 96,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=981350",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_province_450000",
+      "candidateId": "province:450000",
+      "bundleId": "draft_bundle_province_450000",
+      "lane": "tracewatch_candidate_review",
+      "layer": "province",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "province:450000",
+        "regionId": "guangxi_province",
+        "displaySlug": "guangxi_province",
+        "packId": "school-safety-guangxi-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "广西壮族自治区",
+        "cityName": null,
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.95,
+        "score": 92,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=901420",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_province_500000",
+      "candidateId": "province:500000",
+      "bundleId": "draft_bundle_province_500000",
+      "lane": "tracewatch_candidate_review",
+      "layer": "province",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "province:500000",
+        "regionId": "chongqing_province",
+        "displaySlug": "chongqing_province",
+        "packId": "school-safety-chongqing-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "重庆市",
+        "cityName": null,
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.95,
+        "score": 91,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=872872",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_province_510000",
+      "candidateId": "province:510000",
+      "bundleId": "draft_bundle_province_510000",
+      "lane": "tracewatch_candidate_review",
+      "layer": "province",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "province:510000",
+        "regionId": "sichuan_province",
+        "displaySlug": "sichuan_province",
+        "packId": "school-safety-sichuan-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "四川省",
+        "cityName": null,
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.94,
+        "score": 83,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=668697",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    },
+    {
+      "intakeId": "freeze_intake_province_620000",
+      "candidateId": "province:620000",
+      "bundleId": "draft_bundle_province_620000",
+      "lane": "tracewatch_candidate_review",
+      "layer": "province",
+      "intakeStatus": "ready_for_tracewatch_freeze_review",
+      "nextAction": "open_tracewatch_freeze_review",
+      "regionIdentity": {
+        "canonicalRegionKey": "province:620000",
+        "regionId": "gansu_province",
+        "displaySlug": "gansu_province",
+        "packId": "school-safety-gansu-province-overlay-v1",
+        "parentRef": null,
+        "provinceName": "甘肃省",
+        "cityName": null,
+        "districtName": null
+      },
+      "sectionStatuses": {
+        "assetDraft": "draft_ready",
+        "factDraft": "draft_ready_for_collection",
+        "acceptanceAssist": "suggest_ready_for_tracewatch"
+      },
+      "acceptanceRecommendation": {
+        "suggestion": "suggest_ready_for_tracewatch",
+        "confidence": 0.95,
+        "score": 100,
+        "threshold": 70,
+        "blockers": [],
+        "warnings": [],
+        "reasons": [
+          "demand_score=1087812",
+          "candidate_status=candidate_ready",
+          "identity_bound=true"
+        ],
+        "note": "仅为自动验收辅助建议，必须由 TraceWatch 完成正式冻结。"
+      },
+      "riskFlags": [],
+      "missingSections": [],
+      "checklist": [
+        "核对候选对象主键与行政区代码映射",
+        "核对规则草案、事实草案、验收辅助是否齐全",
+        "核对边界声明：仅候选草案、不可直写 verified",
+        "核对 acceptance 建议是否为 suggest_ready_for_tracewatch",
+        "核对 requiredPoints 与禁止项是否具备可审计证据"
+      ],
+      "freezeBoundary": {
+        "intakeType": "draft_bundle_to_tracewatch_human_review",
+        "verifiedLocked": true,
+        "trRuntimeTouched": false,
+        "tracewatchDecisionRequired": true
+      },
+      "tracewatchReadiness": {
+        "status": "ready_for_tracewatch_candidate_review",
+        "mode": "acceptance_ready",
+        "blockers": [],
+        "warnings": [],
+        "manualBackfillFocus": [],
+        "recommendedNextAction": "handoff_to_tracewatch_candidate_bundle"
+      },
+      "evidenceSnapshot": {
+        "handoffStatus": "candidate_bundle_ready_for_handoff",
+        "assetDraftStatus": "draft_ready",
+        "factDraftStatus": "draft_ready_for_collection",
+        "acceptanceSuggestion": "suggest_ready_for_tracewatch",
+        "postBundleReadiness": "ready_for_tracewatch_candidate_review"
+      }
+    }
+  ]
+}

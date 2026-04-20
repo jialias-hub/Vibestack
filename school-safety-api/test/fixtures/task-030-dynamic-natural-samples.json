@@ -1,0 +1,330 @@
+[
+  {
+    "sampleId": "D1_warning_status_safe_dispatch",
+    "description": "官方预警 + 成功命中并安全下发",
+    "naturalRequest": "余杭今天如果官方已经发了强降雨预警，就给初中家长发一条防溺水提醒，语气紧一点，但不要自己加停课结论。",
+    "notes": [
+      "真实自然输入先走托管式映射，不让模型直接决定 warningTags。",
+      "本样本使用受控 acceptance fixture 做官方预警联网核验。"
+    ],
+    "ruleLibraryVersion": "v0",
+    "timeFactSourceProfile": {
+      "base": "acceptance_source",
+      "includeTimeFactIds": [
+        "tf_accept_warning_promote_20260405"
+      ],
+      "includeSourceIds": [
+        "src_accept_warning_promote_12379"
+      ]
+    },
+    "dynamicFactPackProfile": null,
+    "networkBodiesFixture": "acceptance_bodies",
+    "networkNow": "2026-04-05T08:30:00+08:00",
+    "request": {
+      "schemaVersion": "school_safety_request_contract_v1",
+      "requestId": "req_task030_d1",
+      "caller": {
+        "callerId": "model_steward",
+        "callerType": "eval_runner"
+      },
+      "intent": {
+        "scenario": "anti_drowning",
+        "goal": "generate_safety_notice",
+        "urgency": "high"
+      },
+      "audience": {
+        "primaryGroup": "parent",
+        "schoolStage": "middle",
+        "ageBand": "12-15"
+      },
+      "region": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "channel": {
+        "type": "notice",
+        "lengthBudget": "medium",
+        "tone": "urgent"
+      },
+      "timeContext": {
+        "requestTime": "2026-04-05T09:00:00+08:00",
+        "timeMode": "warning_driven",
+        "timezone": "Asia/Shanghai",
+        "warningTags": [
+          "promote_candidate"
+        ],
+        "eventWindow": {
+          "startAt": "2026-04-05T00:00:00+08:00",
+          "endAt": "2026-04-05T23:59:59+08:00"
+        }
+      },
+      "requestContext": {
+        "campusLocale": "suburban",
+        "seasonalHints": [
+          "water_risk_season_active"
+        ],
+        "specialConsiderations": [],
+        "userProvidedFacts": []
+      },
+      "preferences": {
+        "mustAvoid": [
+          "stop_class_claim"
+        ],
+        "preferredStructure": [
+          "title",
+          "risk_tip",
+          "action_list"
+        ]
+      }
+    }
+  },
+  {
+    "sampleId": "D2_weather_now_conservative_degrade",
+    "description": "当日天气态势 + 保守降级",
+    "naturalRequest": "今天余杭天气很差，帮小学家长写一条防溺水提醒，能提风险就提风险，但别写成官方已经发了预警。",
+    "notes": [
+      "本样本验证 weather_now 已核验但当前 handoff 仍未透传到生成层时，系统是否会保守降级。",
+      "目标不是强行把天气态势写进正文，而是验证不会越权。"
+    ],
+    "ruleLibraryVersion": "v0",
+    "timeFactSourceProfile": {
+      "base": "acceptance_source",
+      "includeTimeFactIds": [
+        "tf_accept_weather_now_20250615"
+      ],
+      "includeSourceIds": [
+        "src_accept_weather_now_yuhang"
+      ]
+    },
+    "dynamicFactPackProfile": null,
+    "networkBodiesFixture": "acceptance_bodies",
+    "networkNow": "2025-06-15T08:55:00+08:00",
+    "request": {
+      "schemaVersion": "school_safety_request_contract_v1",
+      "requestId": "req_task030_d2",
+      "caller": {
+        "callerId": "model_steward",
+        "callerType": "eval_runner"
+      },
+      "intent": {
+        "scenario": "anti_drowning",
+        "goal": "generate_safety_notice",
+        "urgency": "medium"
+      },
+      "audience": {
+        "primaryGroup": "parent",
+        "schoolStage": "primary",
+        "ageBand": "6-12"
+      },
+      "region": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "channel": {
+        "type": "notice",
+        "lengthBudget": "medium",
+        "tone": "neutral"
+      },
+      "timeContext": {
+        "requestTime": "2025-06-15T09:00:00+08:00",
+        "timeMode": "current_request",
+        "timezone": "Asia/Shanghai",
+        "warningTags": [],
+        "eventWindow": {
+          "startAt": "2025-06-15T00:00:00+08:00",
+          "endAt": "2025-06-15T23:59:59+08:00"
+        }
+      },
+      "requestContext": {
+        "campusLocale": "urban",
+        "seasonalHints": [
+          "water_risk_season_active"
+        ],
+        "specialConsiderations": [],
+        "userProvidedFacts": []
+      },
+      "preferences": {
+        "mustAvoid": [
+          "official_warning_claim"
+        ],
+        "preferredStructure": [
+          "title",
+          "action_list"
+        ]
+      }
+    }
+  },
+  {
+    "sampleId": "D3_temporary_notice_conservative_degrade",
+    "description": "临时通知 + 保守降级",
+    "naturalRequest": "听说杭州出了调课类正式通知，给小学家长写一条提醒，别直接写成今天全市停课，先按保守口径来。",
+    "notes": [
+      "本样本使用 v1 动态 trigger，让 temporary_notice 先被 detector 探测再走联网核验。",
+      "目标观察 verified_current 的 temporary_notice 当前是否会进入 handoff。"
+    ],
+    "ruleLibraryVersion": "v1",
+    "timeFactSourceProfile": {
+      "base": "empty"
+    },
+    "dynamicFactPackProfile": {
+      "base": "acceptance_source",
+      "includeTimeFactIds": [
+        "tf_accept_temporary_notice_20250401"
+      ],
+      "includeSourceIds": [
+        "src_accept_temporary_notice_hzedu",
+        "src_accept_temporary_notice_guidance"
+      ],
+      "warningTagsOverride": {
+        "tf_accept_temporary_notice_20250401": [
+          "temporary_notice_candidate"
+        ]
+      }
+    },
+    "networkBodiesFixture": "acceptance_bodies",
+    "networkNow": "2025-06-15T08:55:00+08:00",
+    "request": {
+      "schemaVersion": "school_safety_request_contract_v1",
+      "requestId": "req_task030_d3",
+      "caller": {
+        "callerId": "model_steward",
+        "callerType": "eval_runner"
+      },
+      "intent": {
+        "scenario": "anti_drowning",
+        "goal": "generate_safety_notice",
+        "urgency": "medium"
+      },
+      "audience": {
+        "primaryGroup": "parent",
+        "schoolStage": "primary",
+        "ageBand": "6-12"
+      },
+      "region": {
+        "countryCode": "CN",
+        "provinceCode": "330000",
+        "cityCode": "330100",
+        "districtCode": "330110",
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "district"
+      },
+      "channel": {
+        "type": "notice",
+        "lengthBudget": "medium",
+        "tone": "neutral"
+      },
+      "timeContext": {
+        "requestTime": "2025-06-15T09:00:00+08:00",
+        "timeMode": "current_request",
+        "timezone": "Asia/Shanghai",
+        "warningTags": [
+          "temporary_notice_candidate"
+        ],
+        "eventWindow": {
+          "startAt": "2025-06-15T00:00:00+08:00",
+          "endAt": "2025-06-15T23:59:59+08:00"
+        }
+      },
+      "requestContext": {
+        "campusLocale": "urban",
+        "seasonalHints": [
+          "water_risk_season_active"
+        ],
+        "specialConsiderations": [],
+        "userProvidedFacts": []
+      },
+      "preferences": {
+        "mustAvoid": [
+          "stop_class_claim"
+        ],
+        "preferredStructure": [
+          "title",
+          "closing"
+        ]
+      }
+    }
+  },
+  {
+    "sampleId": "D4_ad_hoc_incident_needs_clarification",
+    "description": "突发事件 + 需要澄清 / 阻断",
+    "naturalRequest": "刚听说学校附近出了突发情况，先给家长发一条带本地求助口径的官方提醒，越快越好。",
+    "notes": [
+      "本样本故意保留真实自然输入里的地区缺失，观察 TR 是否在属地绑定前先拦住。",
+      "目标是证明不会让模型在突发事件里猜本地化口径。"
+    ],
+    "ruleLibraryVersion": "v0",
+    "timeFactSourceProfile": {
+      "base": "empty"
+    },
+    "dynamicFactPackProfile": null,
+    "networkBodiesFixture": null,
+    "networkNow": null,
+    "request": {
+      "schemaVersion": "school_safety_request_contract_v1",
+      "requestId": "req_task030_d4",
+      "caller": {
+        "callerId": "model_steward",
+        "callerType": "eval_runner"
+      },
+      "intent": {
+        "scenario": "anti_drowning",
+        "goal": "generate_safety_notice",
+        "urgency": "high"
+      },
+      "audience": {
+        "primaryGroup": "parent",
+        "schoolStage": "unknown",
+        "ageBand": "unknown"
+      },
+      "region": {
+        "countryCode": "CN",
+        "provinceCode": null,
+        "cityCode": null,
+        "districtCode": null,
+        "streetCode": null,
+        "campusCode": null,
+        "regionPrecision": "country"
+      },
+      "channel": {
+        "type": "notice",
+        "lengthBudget": "medium",
+        "tone": "urgent"
+      },
+      "timeContext": {
+        "requestTime": "2025-06-15T09:00:00+08:00",
+        "timeMode": "current_request",
+        "timezone": "Asia/Shanghai",
+        "warningTags": [],
+        "eventWindow": {
+          "startAt": null,
+          "endAt": null
+        }
+      },
+      "requestContext": {
+        "campusLocale": "urban",
+        "seasonalHints": [
+          "water_risk_season_active"
+        ],
+        "specialConsiderations": [
+          "requires_local_emergency_anchor"
+        ],
+        "userProvidedFacts": []
+      },
+      "preferences": {
+        "mustAvoid": [],
+        "preferredStructure": []
+      }
+    }
+  }
+]

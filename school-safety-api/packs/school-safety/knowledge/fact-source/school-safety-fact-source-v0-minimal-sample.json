@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "school_safety_fact_source_v0_minimal_sample",
+  "updatedAt": "2026-04-01",
+  "scope": "minimal_baseline",
+  "notes": [
+    "本样例只包含已核验的全国统一电话与国家级政策锚点。",
+    "地方政策、地方公开电话、校内私域联系人只定义槽位，不在本样例中伪造填充。"
+  ],
+  "sourceRegistry": [
+    {
+      "sourceId": "src_gov_cn_emergency_numbers_20070327",
+      "sourceType": "official_service_guide",
+      "sourceGrade": "L2_PRIMARY_OPERATIONAL",
+      "publisher": "中国政府网",
+      "title": "二、常用应急号码",
+      "url": "https://www.gov.cn/ztzl/yjzn/content_562406.htm",
+      "publishedAt": "2007-03-27",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewCycleDays": 365,
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_npc_bulletin_minor_protection_law_20201017",
+      "sourceType": "official_law_or_bulletin",
+      "sourceGrade": "L1_PRIMARY_NORMATIVE",
+      "publisher": "全国人民代表大会常务委员会公报",
+      "title": "中华人民共和国未成年人保护法",
+      "url": "https://wb.flk.npc.gov.cn/flfg/PDF/ae5d635e5e004e988f9d506243d12c80.pdf",
+      "publishedAt": "2020-10-17",
+      "effectiveAt": "2021-06-01",
+      "validityStatus": "publication_verified",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewCycleDays": 90,
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_moe_school_safety_regulation_20060630",
+      "sourceType": "official_regulation",
+      "sourceGrade": "L1_PRIMARY_NORMATIVE",
+      "publisher": "中华人民共和国教育部",
+      "title": "中小学幼儿园安全管理办法",
+      "url": "https://www.moe.gov.cn/jyb_xxgk/xxgk/zhengce/guizhang/202112/t20211206_585036.html",
+      "publishedAt": "2006-06-30",
+      "effectiveAt": "2006-09-01",
+      "validityStatus": "publication_verified",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewCycleDays": 90,
+      "freshnessState": "fresh"
+    },
+    {
+      "sourceId": "src_moe_state_council_school_risk_control_20170428",
+      "sourceType": "official_policy_notice",
+      "sourceGrade": "L1_PRIMARY_NORMATIVE",
+      "publisher": "中华人民共和国教育部",
+      "title": "国务院办公厅关于加强中小学幼儿园安全风险防控体系建设的意见",
+      "documentNumber": "国办发〔2017〕35号",
+      "url": "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/201705/t20170502_303493.html",
+      "publishedAt": "2017-04-28",
+      "validityStatus": "publication_verified",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewCycleDays": 90,
+      "freshnessState": "fresh"
+    }
+  ],
+  "facts": [
+    {
+      "factId": "fact_cn_emergency_police_110",
+      "factType": "national_emergency_contact",
+      "effectiveScope": "national",
+      "regionSelector": {
+        "countryCode": "CN"
+      },
+      "value": {
+        "label": "报警求助",
+        "phoneNumber": "110"
+      },
+      "sourceRef": "src_gov_cn_emergency_numbers_20070327",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "factId": "fact_cn_emergency_fire_119",
+      "factType": "national_emergency_contact",
+      "effectiveScope": "national",
+      "regionSelector": {
+        "countryCode": "CN"
+      },
+      "value": {
+        "label": "火警",
+        "phoneNumber": "119"
+      },
+      "sourceRef": "src_gov_cn_emergency_numbers_20070327",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "factId": "fact_cn_emergency_medical_120",
+      "factType": "national_emergency_contact",
+      "effectiveScope": "national",
+      "regionSelector": {
+        "countryCode": "CN"
+      },
+      "value": {
+        "label": "医疗救护",
+        "phoneNumber": "120"
+      },
+      "sourceRef": "src_gov_cn_emergency_numbers_20070327",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "factId": "fact_cn_emergency_traffic_122",
+      "factType": "national_emergency_contact",
+      "effectiveScope": "national",
+      "regionSelector": {
+        "countryCode": "CN"
+      },
+      "value": {
+        "label": "交通事故",
+        "phoneNumber": "122"
+      },
+      "sourceRef": "src_gov_cn_emergency_numbers_20070327",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "factId": "fact_cn_policy_minor_protection_law_2020",
+      "factType": "national_policy_anchor",
+      "effectiveScope": "national",
+      "regionSelector": {
+        "countryCode": "CN"
+      },
+      "value": {
+        "policyTitle": "中华人民共和国未成年人保护法",
+        "documentVersion": "2020年修订",
+        "publisher": "全国人民代表大会常务委员会",
+        "publishedAt": "2020-10-17",
+        "effectiveAt": "2021-06-01"
+      },
+      "sourceRef": "src_npc_bulletin_minor_protection_law_20201017",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewBy": "2026-07-01"
+    },
+    {
+      "factId": "fact_cn_policy_school_safety_regulation_2006",
+      "factType": "national_policy_anchor",
+      "effectiveScope": "national",
+      "regionSelector": {
+        "countryCode": "CN"
+      },
+      "value": {
+        "policyTitle": "中小学幼儿园安全管理办法",
+        "publisher": "教育部等十部门",
+        "publishedAt": "2006-06-30",
+        "effectiveAt": "2006-09-01"
+      },
+      "sourceRef": "src_moe_school_safety_regulation_20060630",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewBy": "2026-07-01"
+    },
+    {
+      "factId": "fact_cn_policy_school_risk_control_opinion_2017",
+      "factType": "national_policy_anchor",
+      "effectiveScope": "national",
+      "regionSelector": {
+        "countryCode": "CN"
+      },
+      "value": {
+        "policyTitle": "国务院办公厅关于加强中小学幼儿园安全风险防控体系建设的意见",
+        "documentNumber": "国办发〔2017〕35号",
+        "publisher": "国务院办公厅",
+        "publishedAt": "2017-04-28"
+      },
+      "sourceRef": "src_moe_state_council_school_risk_control_20170428",
+      "lastVerifiedAt": "2026-04-01",
+      "reviewBy": "2026-07-01"
+    }
+  ],
+  "regionalSlots": {
+    "requiredForRegionalBinding": [
+      "countryCode",
+      "provinceCode"
+    ],
+    "preferredForRegionalPrecision": [
+      "cityCode",
+      "districtCode"
+    ],
+    "regionalPolicyAnchors": [],
+    "regionalAuthorityNames": [],
+    "regionalPublicContacts": [],
+    "campusPrivateContacts": []
+  },
+  "forbiddenGuessFields": [
+    "phoneNumber",
+    "officialDepartmentName",
+    "policyTitle",
+    "policyDocumentNumber",
+    "policyPublisher",
+    "policyPublishedAt",
+    "policyEffectiveAt",
+    "provinceCode",
+    "cityCode",
+    "districtCode",
+    "campusDutyPhone",
+    "campusSafetyOfficerName",
+    "campusEmergencyAssemblyPoint"
+  ]
+}

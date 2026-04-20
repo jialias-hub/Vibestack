@@ -1,0 +1,4673 @@
+{
+  "schemaVersion": "school_safety_activity_demand_signals_v1",
+  "sourceFileName": "2025开学第一课+2024119年消防专题.xlsx",
+  "eventCount": 2,
+  "events": [
+    {
+      "eventName": "2024年119消防活动",
+      "eventKey": "2024_119消防活动",
+      "provinceTotals": [
+        {
+          "provinceName": "河南省",
+          "completedStudents": 2371149
+        },
+        {
+          "provinceName": "山西省",
+          "completedStudents": 1935350
+        },
+        {
+          "provinceName": "广东省",
+          "completedStudents": 1365376
+        },
+        {
+          "provinceName": "江苏省",
+          "completedStudents": 1310139
+        },
+        {
+          "provinceName": "浙江省",
+          "completedStudents": 707126
+        },
+        {
+          "provinceName": "甘肃省",
+          "completedStudents": 659557
+        },
+        {
+          "provinceName": "山东省",
+          "completedStudents": 632358
+        },
+        {
+          "provinceName": "广西",
+          "completedStudents": 544367
+        },
+        {
+          "provinceName": "重庆市",
+          "completedStudents": 487359
+        },
+        {
+          "provinceName": "四川省",
+          "completedStudents": 453742
+        },
+        {
+          "provinceName": "安徽省",
+          "completedStudents": 368452
+        },
+        {
+          "provinceName": "河北省",
+          "completedStudents": 281432
+        },
+        {
+          "provinceName": "福建省",
+          "completedStudents": 279036
+        },
+        {
+          "provinceName": "江西省",
+          "completedStudents": 133983
+        },
+        {
+          "provinceName": "湖南省",
+          "completedStudents": 67323
+        },
+        {
+          "provinceName": "兵团",
+          "completedStudents": 13650
+        },
+        {
+          "provinceName": "上海市",
+          "completedStudents": 7885
+        },
+        {
+          "provinceName": "北京市",
+          "completedStudents": 7636
+        },
+        {
+          "provinceName": "宁夏",
+          "completedStudents": 6282
+        },
+        {
+          "provinceName": "内蒙古",
+          "completedStudents": 4810
+        },
+        {
+          "provinceName": "西藏",
+          "completedStudents": 4592
+        },
+        {
+          "provinceName": "新疆",
+          "completedStudents": 520
+        }
+      ],
+      "cityTotals": [
+        {
+          "provinceName": "重庆市",
+          "cityName": "重庆市",
+          "completedStudents": 487359
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "郑州市",
+          "completedStudents": 410588
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "茂名市",
+          "completedStudents": 371161
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "运城市",
+          "completedStudents": 344211
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "南通市",
+          "completedStudents": 305084
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "梧州市",
+          "completedStudents": 297612
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "周口市",
+          "completedStudents": 297413
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "苏州市",
+          "completedStudents": 294943
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "长治市",
+          "completedStudents": 278380
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "广州市",
+          "completedStudents": 269524
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "宁波市",
+          "completedStudents": 242517
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "晋中市",
+          "completedStudents": 235640
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "商丘市",
+          "completedStudents": 229993
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "中山市",
+          "completedStudents": 215490
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "临汾市",
+          "completedStudents": 209263
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "南阳市",
+          "completedStudents": 197849
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "无锡市",
+          "completedStudents": 194640
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "忻州市",
+          "completedStudents": 169564
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "温州市",
+          "completedStudents": 162656
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "晋城市",
+          "completedStudents": 159082
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "吕梁市",
+          "completedStudents": 157448
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "盐城市",
+          "completedStudents": 154852
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "太原市",
+          "completedStudents": 153123
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "聊城市",
+          "completedStudents": 152640
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "济宁市",
+          "completedStudents": 144279
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "许昌市",
+          "completedStudents": 140264
+        },
+        {
+          "provinceName": "江西省",
+          "cityName": "赣州市",
+          "completedStudents": 133983
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "宁德市",
+          "completedStudents": 124889
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "常州市",
+          "completedStudents": 124293
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "平顶山市",
+          "completedStudents": 122006
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "开封市",
+          "completedStudents": 117062
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "柳州市",
+          "completedStudents": 107239
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "平凉市",
+          "completedStudents": 106422
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "洛阳市",
+          "completedStudents": 105631
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "固始县",
+          "completedStudents": 103310
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "大同市",
+          "completedStudents": 101403
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "安阳市",
+          "completedStudents": 93299
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "湛江市",
+          "completedStudents": 92797
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "阳泉市",
+          "completedStudents": 92648
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "天水市",
+          "completedStudents": 91476
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "唐山市",
+          "completedStudents": 87441
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "濮阳市",
+          "completedStudents": 86708
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "梅州市",
+          "completedStudents": 85945
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "济南市",
+          "completedStudents": 84805
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "六安市",
+          "completedStudents": 82662
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "武威市",
+          "completedStudents": 81548
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "徐州市",
+          "completedStudents": 80471
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "兰州市",
+          "completedStudents": 77370
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "张掖市",
+          "completedStudents": 73774
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "绍兴市",
+          "completedStudents": 71488
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "台州市",
+          "completedStudents": 70828
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "焦作市",
+          "completedStudents": 69632
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "南京市",
+          "completedStudents": 68349
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "庆阳市",
+          "completedStudents": 67714
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "安庆市",
+          "completedStudents": 62137
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "泰州市",
+          "completedStudents": 59630
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "内江市",
+          "completedStudents": 58265
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "杭州市",
+          "completedStudents": 54512
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "信阳市",
+          "completedStudents": 51838
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "石家庄市",
+          "completedStudents": 51682
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "深圳市",
+          "completedStudents": 49820
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "东莞市",
+          "completedStudents": 48132
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "定西市",
+          "completedStudents": 46883
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "三门峡市",
+          "completedStudents": 46748
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "福州市",
+          "completedStudents": 45992
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "邓州市",
+          "completedStudents": 45286
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "泉州市",
+          "completedStudents": 45029
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "宿州市",
+          "completedStudents": 45017
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "汝州市",
+          "completedStudents": 44178
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "宜宾市",
+          "completedStudents": 43770
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "烟台市",
+          "completedStudents": 43377
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "钦州市",
+          "completedStudents": 42621
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "长垣市",
+          "completedStudents": 42330
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "秦皇岛市",
+          "completedStudents": 41067
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "定州市",
+          "completedStudents": 39621
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "资阳市",
+          "completedStudents": 39110
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "白银市",
+          "completedStudents": 38441
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "韶关市",
+          "completedStudents": 38436
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "菏泽市",
+          "completedStudents": 38202
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "成都市",
+          "completedStudents": 37996
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "百色市",
+          "completedStudents": 36205
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "青岛市",
+          "completedStudents": 34900
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "朔州市",
+          "completedStudents": 34588
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "云浮市",
+          "completedStudents": 34190
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "凉山州",
+          "completedStudents": 32838
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "驻马店市",
+          "completedStudents": 32300
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "湖州市",
+          "completedStudents": 30951
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "珠海市",
+          "completedStudents": 30912
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "丽水市",
+          "completedStudents": 30239
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "佛山市",
+          "completedStudents": 29880
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "日照市",
+          "completedStudents": 29775
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "湘潭市",
+          "completedStudents": 29264
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "金华市",
+          "completedStudents": 28965
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "江门市",
+          "completedStudents": 28942
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "攀枝花市",
+          "completedStudents": 28644
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "镇江市",
+          "completedStudents": 27877
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "亳州市",
+          "completedStudents": 27015
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "合肥市",
+          "completedStudents": 26719
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "鹤壁市",
+          "completedStudents": 25974
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "泸州市",
+          "completedStudents": 25918
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "莆田市",
+          "completedStudents": 25400
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "自贡市",
+          "completedStudents": 25072
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "沧州市",
+          "completedStudents": 24396
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "泰安市",
+          "completedStudents": 24386
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "陇南市",
+          "completedStudents": 24035
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "宣城市",
+          "completedStudents": 23953
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "遂宁市",
+          "completedStudents": 23721
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "广元市",
+          "completedStudents": 23676
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "德州市",
+          "completedStudents": 23152
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "邯郸市",
+          "completedStudents": 22540
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "马鞍山市",
+          "completedStudents": 22520
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "广安市",
+          "completedStudents": 22335
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "桂林市",
+          "completedStudents": 22301
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "金昌市",
+          "completedStudents": 21101
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "阿坝州",
+          "completedStudents": 20509
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "甘南州",
+          "completedStudents": 20120
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "威海市",
+          "completedStudents": 20024
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "新乡市",
+          "completedStudents": 19751
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "漯河市",
+          "completedStudents": 19714
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "南宁市",
+          "completedStudents": 19162
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "达州市",
+          "completedStudents": 17673
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "揭阳市",
+          "completedStudents": 17601
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "潮州市",
+          "completedStudents": 16844
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "永城市",
+          "completedStudents": 16071
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "厦门市",
+          "completedStudents": 15010
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "淮北市",
+          "completedStudents": 14981
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "池州市",
+          "completedStudents": 14665
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "新蔡县",
+          "completedStudents": 14463
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "鹿邑县",
+          "completedStudents": 14066
+        },
+        {
+          "provinceName": "兵团",
+          "cityName": "兵团十二师",
+          "completedStudents": 13650
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "汕尾市",
+          "completedStudents": 12764
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "乐山市",
+          "completedStudents": 12592
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "蚌埠市",
+          "completedStudents": 12436
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "贺州市",
+          "completedStudents": 11592
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "巩义市",
+          "completedStudents": 10585
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "娄底市",
+          "completedStudents": 10236
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "济源市",
+          "completedStudents": 10185
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "芜湖市",
+          "completedStudents": 9915
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "雅安市",
+          "completedStudents": 9526
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "绵阳市",
+          "completedStudents": 9453
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "滁州市",
+          "completedStudents": 9101
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "东营市",
+          "completedStudents": 8994
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "永州市",
+          "completedStudents": 8685
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "潍坊市",
+          "completedStudents": 8489
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "黄山市",
+          "completedStudents": 8474
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "阜阳市",
+          "completedStudents": 8342
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "龙岩市",
+          "completedStudents": 8227
+        },
+        {
+          "provinceName": "上海市",
+          "cityName": "上海市",
+          "completedStudents": 7885
+        },
+        {
+          "provinceName": "北京市",
+          "cityName": "北京市",
+          "completedStudents": 7636
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "漳州市",
+          "completedStudents": 6870
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "酒泉市",
+          "completedStudents": 6415
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "临沂市",
+          "completedStudents": 6023
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "衢州市",
+          "completedStudents": 5639
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "枣庄市",
+          "completedStudents": 5487
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "嘉兴市",
+          "completedStudents": 5333
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "肇庆市",
+          "completedStudents": 5213
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "辛集市",
+          "completedStudents": 5208
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "清远市",
+          "completedStudents": 5149
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "怀化市",
+          "completedStudents": 5081
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "甘孜州",
+          "completedStudents": 5036
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "滨州市",
+          "completedStudents": 4967
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "南充市",
+          "completedStudents": 4956
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "惠州市",
+          "completedStudents": 4915
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "汕头市",
+          "completedStudents": 4833
+        },
+        {
+          "provinceName": "内蒙古",
+          "cityName": "包头市",
+          "completedStudents": 4810
+        },
+        {
+          "provinceName": "西藏",
+          "cityName": "昌都市",
+          "completedStudents": 4592
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "眉山市",
+          "completedStudents": 4517
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "岳阳市",
+          "completedStudents": 4509
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "德阳市",
+          "completedStudents": 4083
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "衡水市",
+          "completedStudents": 4081
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "巴中市",
+          "completedStudents": 4052
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "舟山市",
+          "completedStudents": 3998
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "保定市",
+          "completedStudents": 3863
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "兰考县",
+          "completedStudents": 3307
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "河池市",
+          "completedStudents": 3223
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "临夏州",
+          "completedStudents": 3191
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "三明市",
+          "completedStudents": 3162
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "株洲市",
+          "completedStudents": 3153
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "淄博市",
+          "completedStudents": 2858
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "河源市",
+          "completedStudents": 2696
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "南平市",
+          "completedStudents": 2371
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "郴州市",
+          "completedStudents": 2331
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "银川市",
+          "completedStudents": 2317
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "北海市",
+          "completedStudents": 2135
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "平潭",
+          "completedStudents": 2086
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "邵阳市",
+          "completedStudents": 1887
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "固原市",
+          "completedStudents": 1488
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "承德市",
+          "completedStudents": 1109
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "吴忠市",
+          "completedStudents": 1080
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "嘉峪关市",
+          "completedStudents": 1067
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "益阳市",
+          "completedStudents": 1033
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "中卫市",
+          "completedStudents": 999
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "玉林市",
+          "completedStudents": 838
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "滑县",
+          "completedStudents": 598
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "来宾市",
+          "completedStudents": 533
+        },
+        {
+          "provinceName": "新疆",
+          "cityName": "克拉玛依",
+          "completedStudents": 520
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "崇左市",
+          "completedStudents": 519
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "长沙市",
+          "completedStudents": 490
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "铜陵市",
+          "completedStudents": 430
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "张家口市",
+          "completedStudents": 421
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "衡阳市",
+          "completedStudents": 421
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "防城港市",
+          "completedStudents": 371
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "石嘴山市",
+          "completedStudents": 358
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "常德市",
+          "completedStudents": 134
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "阳江市",
+          "completedStudents": 132
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "淮南市",
+          "completedStudents": 85
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "张家界市",
+          "completedStudents": 52
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "湘西州",
+          "completedStudents": 47
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "宁东管委会",
+          "completedStudents": 40
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "贵港市",
+          "completedStudents": 16
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "邢台市",
+          "completedStudents": 2
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "廊坊市",
+          "completedStudents": 1
+        }
+      ]
+    },
+    {
+      "eventName": "2025年开学第一课",
+      "eventKey": "2025_开学第一课",
+      "provinceTotals": [
+        {
+          "provinceName": "山西省",
+          "completedStudents": 1449478
+        },
+        {
+          "provinceName": "河南省",
+          "completedStudents": 1401685
+        },
+        {
+          "provinceName": "广东省",
+          "completedStudents": 929973
+        },
+        {
+          "provinceName": "江苏省",
+          "completedStudents": 902470
+        },
+        {
+          "provinceName": "浙江省",
+          "completedStudents": 466496
+        },
+        {
+          "provinceName": "甘肃省",
+          "completedStudents": 428255
+        },
+        {
+          "provinceName": "重庆市",
+          "completedStudents": 385513
+        },
+        {
+          "provinceName": "广西",
+          "completedStudents": 357053
+        },
+        {
+          "provinceName": "山东省",
+          "completedStudents": 348992
+        },
+        {
+          "provinceName": "安徽省",
+          "completedStudents": 263788
+        },
+        {
+          "provinceName": "福建省",
+          "completedStudents": 241016
+        },
+        {
+          "provinceName": "四川省",
+          "completedStudents": 214955
+        },
+        {
+          "provinceName": "河北省",
+          "completedStudents": 196134
+        },
+        {
+          "provinceName": "江西省",
+          "completedStudents": 75776
+        },
+        {
+          "provinceName": "湖南省",
+          "completedStudents": 24712
+        },
+        {
+          "provinceName": "兵团",
+          "completedStudents": 9256
+        },
+        {
+          "provinceName": "上海市",
+          "completedStudents": 5490
+        },
+        {
+          "provinceName": "北京市",
+          "completedStudents": 4546
+        },
+        {
+          "provinceName": "内蒙古",
+          "completedStudents": 3786
+        },
+        {
+          "provinceName": "西藏",
+          "completedStudents": 2616
+        },
+        {
+          "provinceName": "宁夏",
+          "completedStudents": 1957
+        },
+        {
+          "provinceName": "新疆",
+          "completedStudents": 95
+        }
+      ],
+      "cityTotals": [
+        {
+          "provinceName": "重庆市",
+          "cityName": "重庆市",
+          "completedStudents": 385513
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "茂名市",
+          "completedStudents": 258160
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "长治市",
+          "completedStudents": 252372
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "运城市",
+          "completedStudents": 245979
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "苏州市",
+          "completedStudents": 228113
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "梧州市",
+          "completedStudents": 222029
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "郑州市",
+          "completedStudents": 214112
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "晋中市",
+          "completedStudents": 200356
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "周口市",
+          "completedStudents": 199745
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "南通市",
+          "completedStudents": 192717
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "宁波市",
+          "completedStudents": 180750
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "广州市",
+          "completedStudents": 169775
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "无锡市",
+          "completedStudents": 165963
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "临汾市",
+          "completedStudents": 163828
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "中山市",
+          "completedStudents": 149817
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "南阳市",
+          "completedStudents": 146602
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "商丘市",
+          "completedStudents": 120444
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "晋城市",
+          "completedStudents": 119315
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "忻州市",
+          "completedStudents": 110499
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "平顶山市",
+          "completedStudents": 100188
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "太原市",
+          "completedStudents": 99096
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "聊城市",
+          "completedStudents": 98932
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "温州市",
+          "completedStudents": 94897
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "常州市",
+          "completedStudents": 92463
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "吕梁市",
+          "completedStudents": 88263
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "宁德市",
+          "completedStudents": 87584
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "平凉市",
+          "completedStudents": 87481
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "六安市",
+          "completedStudents": 86256
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "阳泉市",
+          "completedStudents": 81765
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "泉州市",
+          "completedStudents": 77359
+        },
+        {
+          "provinceName": "江西省",
+          "cityName": "赣州市",
+          "completedStudents": 75776
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "许昌市",
+          "completedStudents": 75403
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "唐山市",
+          "completedStudents": 74236
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "天水市",
+          "completedStudents": 73901
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "济宁市",
+          "completedStudents": 68500
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "开封市",
+          "completedStudents": 68268
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "湛江市",
+          "completedStudents": 67229
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "柳州市",
+          "completedStudents": 65800
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "盐城市",
+          "completedStudents": 65431
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "绍兴市",
+          "completedStudents": 64080
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "大同市",
+          "completedStudents": 63309
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "台州市",
+          "completedStudents": 59293
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "徐州市",
+          "completedStudents": 59184
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "濮阳市",
+          "completedStudents": 57951
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "梅州市",
+          "completedStudents": 55536
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "洛阳市",
+          "completedStudents": 54879
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "安阳市",
+          "completedStudents": 52149
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "济南市",
+          "completedStudents": 50725
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "焦作市",
+          "completedStudents": 49163
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "张掖市",
+          "completedStudents": 48500
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "固始县",
+          "completedStudents": 48404
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "南京市",
+          "completedStudents": 43110
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "庆阳市",
+          "completedStudents": 41874
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "安庆市",
+          "completedStudents": 40669
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "泰州市",
+          "completedStudents": 39454
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "揭阳市",
+          "completedStudents": 39418
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "武威市",
+          "completedStudents": 38370
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "兰州市",
+          "completedStudents": 36912
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "福州市",
+          "completedStudents": 33243
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "信阳市",
+          "completedStudents": 30403
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "定州市",
+          "completedStudents": 29629
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "潮州市",
+          "completedStudents": 29498
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "宿州市",
+          "completedStudents": 28593
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "定西市",
+          "completedStudents": 28548
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "深圳市",
+          "completedStudents": 28343
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "邓州市",
+          "completedStudents": 28343
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "石家庄市",
+          "completedStudents": 27183
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "杭州市",
+          "completedStudents": 26979
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "内江市",
+          "completedStudents": 26210
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "菏泽市",
+          "completedStudents": 26097
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "秦皇岛市",
+          "completedStudents": 25248
+        },
+        {
+          "provinceName": "山西省",
+          "cityName": "朔州市",
+          "completedStudents": 24696
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "钦州市",
+          "completedStudents": 24400
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "东莞市",
+          "completedStudents": 23791
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "白银市",
+          "completedStudents": 23536
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "资阳市",
+          "completedStudents": 22747
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "三门峡市",
+          "completedStudents": 22501
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "厦门市",
+          "completedStudents": 22411
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "长垣市",
+          "completedStudents": 21602
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "凉山州",
+          "completedStudents": 21480
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "汝州市",
+          "completedStudents": 21160
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "烟台市",
+          "completedStudents": 21020
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "珠海市",
+          "completedStudents": 19834
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "韶关市",
+          "completedStudents": 19670
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "佛山市",
+          "completedStudents": 18891
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "宣城市",
+          "completedStudents": 18209
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "陇南市",
+          "completedStudents": 18158
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "自贡市",
+          "completedStudents": 18084
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "邯郸市",
+          "completedStudents": 17745
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "鹤壁市",
+          "completedStudents": 16704
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "成都市",
+          "completedStudents": 16470
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "驻马店市",
+          "completedStudents": 16309
+        },
+        {
+          "provinceName": "江苏省",
+          "cityName": "镇江市",
+          "completedStudents": 16035
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "宜宾市",
+          "completedStudents": 15765
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "漯河市",
+          "completedStudents": 15738
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "沧州市",
+          "completedStudents": 15106
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "马鞍山市",
+          "completedStudents": 14865
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "青岛市",
+          "completedStudents": 14501
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "攀枝花市",
+          "completedStudents": 14402
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "金昌市",
+          "completedStudents": 14256
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "云浮市",
+          "completedStudents": 13910
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "亳州市",
+          "completedStudents": 13392
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "丽水市",
+          "completedStudents": 13003
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "威海市",
+          "completedStudents": 12786
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "百色市",
+          "completedStudents": 12778
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "合肥市",
+          "completedStudents": 12133
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "莆田市",
+          "completedStudents": 12126
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "遂宁市",
+          "completedStudents": 12027
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "甘南州",
+          "completedStudents": 12014
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "新蔡县",
+          "completedStudents": 12002
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "贺州市",
+          "completedStudents": 11984
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "湖州市",
+          "completedStudents": 11888
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "淮北市",
+          "completedStudents": 11791
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "达州市",
+          "completedStudents": 11689
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "德州市",
+          "completedStudents": 11559
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "泸州市",
+          "completedStudents": 11467
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "蚌埠市",
+          "completedStudents": 11378
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "新乡市",
+          "completedStudents": 10773
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "日照市",
+          "completedStudents": 10693
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "枣庄市",
+          "completedStudents": 10608
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "江门市",
+          "completedStudents": 10168
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "汕尾市",
+          "completedStudents": 10024
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "南宁市",
+          "completedStudents": 9705
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "池州市",
+          "completedStudents": 9656
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "泰安市",
+          "completedStudents": 9352
+        },
+        {
+          "provinceName": "兵团",
+          "cityName": "兵团十二师",
+          "completedStudents": 9256
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "湘潭市",
+          "completedStudents": 9063
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "肇庆市",
+          "completedStudents": 8482
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "金华市",
+          "completedStudents": 7016
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "芜湖市",
+          "completedStudents": 6936
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "广元市",
+          "completedStudents": 6877
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "阿坝州",
+          "completedStudents": 6765
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "永城市",
+          "completedStudents": 6562
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "桂林市",
+          "completedStudents": 6013
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "绵阳市",
+          "completedStudents": 5988
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "广安市",
+          "completedStudents": 5499
+        },
+        {
+          "provinceName": "上海市",
+          "cityName": "上海市",
+          "completedStudents": 5490
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "乐山市",
+          "completedStudents": 5457
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "娄底市",
+          "completedStudents": 5087
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "潍坊市",
+          "completedStudents": 4985
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "济源市",
+          "completedStudents": 4703
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "舟山市",
+          "completedStudents": 4627
+        },
+        {
+          "provinceName": "北京市",
+          "cityName": "北京市",
+          "completedStudents": 4546
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "岳阳市",
+          "completedStudents": 3919
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "黄山市",
+          "completedStudents": 3822
+        },
+        {
+          "provinceName": "内蒙古",
+          "cityName": "包头市",
+          "completedStudents": 3786
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "甘孜州",
+          "completedStudents": 3720
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "龙岩市",
+          "completedStudents": 3635
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "巩义市",
+          "completedStudents": 3525
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "鹿邑县",
+          "completedStudents": 3524
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "东营市",
+          "completedStudents": 3400
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "清远市",
+          "completedStudents": 3187
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "临沂市",
+          "completedStudents": 3119
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "衡水市",
+          "completedStudents": 3035
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "阜阳市",
+          "completedStudents": 2989
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "滁州市",
+          "completedStudents": 2963
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "眉山市",
+          "completedStudents": 2943
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "怀化市",
+          "completedStudents": 2829
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "汕头市",
+          "completedStudents": 2786
+        },
+        {
+          "provinceName": "西藏",
+          "cityName": "昌都市",
+          "completedStudents": 2616
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "临夏州",
+          "completedStudents": 2562
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "嘉兴市",
+          "completedStudents": 2519
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "漳州市",
+          "completedStudents": 2285
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "南充市",
+          "completedStudents": 2041
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "巴中市",
+          "completedStudents": 1968
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "永州市",
+          "completedStudents": 1879
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "雅安市",
+          "completedStudents": 1874
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "酒泉市",
+          "completedStudents": 1815
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "玉林市",
+          "completedStudents": 1726
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "保定市",
+          "completedStudents": 1707
+        },
+        {
+          "provinceName": "四川省",
+          "cityName": "德阳市",
+          "completedStudents": 1482
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "河池市",
+          "completedStudents": 1467
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "滨州市",
+          "completedStudents": 1455
+        },
+        {
+          "provinceName": "浙江省",
+          "cityName": "衢州市",
+          "completedStudents": 1444
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "三明市",
+          "completedStudents": 1278
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "辛集市",
+          "completedStudents": 1275
+        },
+        {
+          "provinceName": "山东省",
+          "cityName": "淄博市",
+          "completedStudents": 1260
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "惠州市",
+          "completedStudents": 1025
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "银川市",
+          "completedStudents": 900
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "北海市",
+          "completedStudents": 741
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "南平市",
+          "completedStudents": 704
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "株洲市",
+          "completedStudents": 636
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "承德市",
+          "completedStudents": 592
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "固原市",
+          "completedStudents": 419
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "长沙市",
+          "completedStudents": 400
+        },
+        {
+          "provinceName": "福建省",
+          "cityName": "平潭",
+          "completedStudents": 391
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "张家口市",
+          "completedStudents": 378
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "河源市",
+          "completedStudents": 350
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "衡阳市",
+          "completedStudents": 348
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "吴忠市",
+          "completedStudents": 329
+        },
+        {
+          "provinceName": "甘肃省",
+          "cityName": "嘉峪关市",
+          "completedStudents": 328
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "郴州市",
+          "completedStudents": 307
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "兰考县",
+          "completedStudents": 273
+        },
+        {
+          "provinceName": "河南省",
+          "cityName": "滑县",
+          "completedStudents": 255
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "中卫市",
+          "completedStudents": 221
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "崇左市",
+          "completedStudents": 203
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "来宾市",
+          "completedStudents": 137
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "常德市",
+          "completedStudents": 114
+        },
+        {
+          "provinceName": "新疆",
+          "cityName": "克拉玛依",
+          "completedStudents": 95
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "石嘴山市",
+          "completedStudents": 80
+        },
+        {
+          "provinceName": "广东省",
+          "cityName": "阳江市",
+          "completedStudents": 79
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "淮南市",
+          "completedStudents": 73
+        },
+        {
+          "provinceName": "安徽省",
+          "cityName": "铜陵市",
+          "completedStudents": 63
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "益阳市",
+          "completedStudents": 62
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "防城港市",
+          "completedStudents": 56
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "湘西州",
+          "completedStudents": 51
+        },
+        {
+          "provinceName": "广西",
+          "cityName": "贵港市",
+          "completedStudents": 14
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "邵阳市",
+          "completedStudents": 14
+        },
+        {
+          "provinceName": "宁夏",
+          "cityName": "宁东管委会",
+          "completedStudents": 8
+        },
+        {
+          "provinceName": "湖南省",
+          "cityName": "张家界市",
+          "completedStudents": 3
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "廊坊市",
+          "completedStudents": 0
+        },
+        {
+          "provinceName": "河北省",
+          "cityName": "邢台市",
+          "completedStudents": 0
+        }
+      ]
+    }
+  ],
+  "combinedProvinceRank": [
+    {
+      "provinceName": "河南省",
+      "events": {
+        "2024_119消防活动": 2371149,
+        "2025_开学第一课": 1401685
+      },
+      "combinedCompletedStudents": 3772834
+    },
+    {
+      "provinceName": "山西省",
+      "events": {
+        "2024_119消防活动": 1935350,
+        "2025_开学第一课": 1449478
+      },
+      "combinedCompletedStudents": 3384828
+    },
+    {
+      "provinceName": "广东省",
+      "events": {
+        "2024_119消防活动": 1365376,
+        "2025_开学第一课": 929973
+      },
+      "combinedCompletedStudents": 2295349
+    },
+    {
+      "provinceName": "江苏省",
+      "events": {
+        "2024_119消防活动": 1310139,
+        "2025_开学第一课": 902470
+      },
+      "combinedCompletedStudents": 2212609
+    },
+    {
+      "provinceName": "浙江省",
+      "events": {
+        "2024_119消防活动": 707126,
+        "2025_开学第一课": 466496
+      },
+      "combinedCompletedStudents": 1173622
+    },
+    {
+      "provinceName": "甘肃省",
+      "events": {
+        "2024_119消防活动": 659557,
+        "2025_开学第一课": 428255
+      },
+      "combinedCompletedStudents": 1087812
+    },
+    {
+      "provinceName": "山东省",
+      "events": {
+        "2024_119消防活动": 632358,
+        "2025_开学第一课": 348992
+      },
+      "combinedCompletedStudents": 981350
+    },
+    {
+      "provinceName": "广西",
+      "events": {
+        "2024_119消防活动": 544367,
+        "2025_开学第一课": 357053
+      },
+      "combinedCompletedStudents": 901420
+    },
+    {
+      "provinceName": "重庆市",
+      "events": {
+        "2024_119消防活动": 487359,
+        "2025_开学第一课": 385513
+      },
+      "combinedCompletedStudents": 872872
+    },
+    {
+      "provinceName": "四川省",
+      "events": {
+        "2024_119消防活动": 453742,
+        "2025_开学第一课": 214955
+      },
+      "combinedCompletedStudents": 668697
+    },
+    {
+      "provinceName": "安徽省",
+      "events": {
+        "2024_119消防活动": 368452,
+        "2025_开学第一课": 263788
+      },
+      "combinedCompletedStudents": 632240
+    },
+    {
+      "provinceName": "福建省",
+      "events": {
+        "2024_119消防活动": 279036,
+        "2025_开学第一课": 241016
+      },
+      "combinedCompletedStudents": 520052
+    },
+    {
+      "provinceName": "河北省",
+      "events": {
+        "2024_119消防活动": 281432,
+        "2025_开学第一课": 196134
+      },
+      "combinedCompletedStudents": 477566
+    },
+    {
+      "provinceName": "江西省",
+      "events": {
+        "2024_119消防活动": 133983,
+        "2025_开学第一课": 75776
+      },
+      "combinedCompletedStudents": 209759
+    },
+    {
+      "provinceName": "湖南省",
+      "events": {
+        "2024_119消防活动": 67323,
+        "2025_开学第一课": 24712
+      },
+      "combinedCompletedStudents": 92035
+    },
+    {
+      "provinceName": "兵团",
+      "events": {
+        "2024_119消防活动": 13650,
+        "2025_开学第一课": 9256
+      },
+      "combinedCompletedStudents": 22906
+    },
+    {
+      "provinceName": "上海市",
+      "events": {
+        "2024_119消防活动": 7885,
+        "2025_开学第一课": 5490
+      },
+      "combinedCompletedStudents": 13375
+    },
+    {
+      "provinceName": "北京市",
+      "events": {
+        "2024_119消防活动": 7636,
+        "2025_开学第一课": 4546
+      },
+      "combinedCompletedStudents": 12182
+    },
+    {
+      "provinceName": "内蒙古",
+      "events": {
+        "2024_119消防活动": 4810,
+        "2025_开学第一课": 3786
+      },
+      "combinedCompletedStudents": 8596
+    },
+    {
+      "provinceName": "宁夏",
+      "events": {
+        "2024_119消防活动": 6282,
+        "2025_开学第一课": 1957
+      },
+      "combinedCompletedStudents": 8239
+    },
+    {
+      "provinceName": "西藏",
+      "events": {
+        "2024_119消防活动": 4592,
+        "2025_开学第一课": 2616
+      },
+      "combinedCompletedStudents": 7208
+    },
+    {
+      "provinceName": "新疆",
+      "events": {
+        "2024_119消防活动": 520,
+        "2025_开学第一课": 95
+      },
+      "combinedCompletedStudents": 615
+    }
+  ],
+  "combinedCityRank": [
+    {
+      "provinceName": "重庆市",
+      "cityName": "重庆市",
+      "events": {
+        "2024_119消防活动": 487359,
+        "2025_开学第一课": 385513
+      },
+      "combinedCompletedStudents": 872872
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "茂名市",
+      "events": {
+        "2024_119消防活动": 371161,
+        "2025_开学第一课": 258160
+      },
+      "combinedCompletedStudents": 629321
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "郑州市",
+      "events": {
+        "2024_119消防活动": 410588,
+        "2025_开学第一课": 214112
+      },
+      "combinedCompletedStudents": 624700
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "运城市",
+      "events": {
+        "2024_119消防活动": 344211,
+        "2025_开学第一课": 245979
+      },
+      "combinedCompletedStudents": 590190
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "长治市",
+      "events": {
+        "2024_119消防活动": 278380,
+        "2025_开学第一课": 252372
+      },
+      "combinedCompletedStudents": 530752
+    },
+    {
+      "provinceName": "江苏省",
+      "cityName": "苏州市",
+      "events": {
+        "2024_119消防活动": 294943,
+        "2025_开学第一课": 228113
+      },
+      "combinedCompletedStudents": 523056
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "梧州市",
+      "events": {
+        "2024_119消防活动": 297612,
+        "2025_开学第一课": 222029
+      },
+      "combinedCompletedStudents": 519641
+    },
+    {
+      "provinceName": "江苏省",
+      "cityName": "南通市",
+      "events": {
+        "2024_119消防活动": 305084,
+        "2025_开学第一课": 192717
+      },
+      "combinedCompletedStudents": 497801
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "周口市",
+      "events": {
+        "2024_119消防活动": 297413,
+        "2025_开学第一课": 199745
+      },
+      "combinedCompletedStudents": 497158
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "广州市",
+      "events": {
+        "2024_119消防活动": 269524,
+        "2025_开学第一课": 169775
+      },
+      "combinedCompletedStudents": 439299
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "晋中市",
+      "events": {
+        "2024_119消防活动": 235640,
+        "2025_开学第一课": 200356
+      },
+      "combinedCompletedStudents": 435996
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "宁波市",
+      "events": {
+        "2024_119消防活动": 242517,
+        "2025_开学第一课": 180750
+      },
+      "combinedCompletedStudents": 423267
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "临汾市",
+      "events": {
+        "2024_119消防活动": 209263,
+        "2025_开学第一课": 163828
+      },
+      "combinedCompletedStudents": 373091
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "中山市",
+      "events": {
+        "2024_119消防活动": 215490,
+        "2025_开学第一课": 149817
+      },
+      "combinedCompletedStudents": 365307
+    },
+    {
+      "provinceName": "江苏省",
+      "cityName": "无锡市",
+      "events": {
+        "2024_119消防活动": 194640,
+        "2025_开学第一课": 165963
+      },
+      "combinedCompletedStudents": 360603
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "商丘市",
+      "events": {
+        "2024_119消防活动": 229993,
+        "2025_开学第一课": 120444
+      },
+      "combinedCompletedStudents": 350437
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "南阳市",
+      "events": {
+        "2024_119消防活动": 197849,
+        "2025_开学第一课": 146602
+      },
+      "combinedCompletedStudents": 344451
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "忻州市",
+      "events": {
+        "2024_119消防活动": 169564,
+        "2025_开学第一课": 110499
+      },
+      "combinedCompletedStudents": 280063
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "晋城市",
+      "events": {
+        "2024_119消防活动": 159082,
+        "2025_开学第一课": 119315
+      },
+      "combinedCompletedStudents": 278397
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "温州市",
+      "events": {
+        "2024_119消防活动": 162656,
+        "2025_开学第一课": 94897
+      },
+      "combinedCompletedStudents": 257553
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "太原市",
+      "events": {
+        "2024_119消防活动": 153123,
+        "2025_开学第一课": 99096
+      },
+      "combinedCompletedStudents": 252219
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "聊城市",
+      "events": {
+        "2024_119消防活动": 152640,
+        "2025_开学第一课": 98932
+      },
+      "combinedCompletedStudents": 251572
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "吕梁市",
+      "events": {
+        "2024_119消防活动": 157448,
+        "2025_开学第一课": 88263
+      },
+      "combinedCompletedStudents": 245711
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "平顶山市",
+      "events": {
+        "2024_119消防活动": 122006,
+        "2025_开学第一课": 100188
+      },
+      "combinedCompletedStudents": 222194
+    },
+    {
+      "provinceName": "江苏省",
+      "cityName": "盐城市",
+      "events": {
+        "2024_119消防活动": 154852,
+        "2025_开学第一课": 65431
+      },
+      "combinedCompletedStudents": 220283
+    },
+    {
+      "provinceName": "江苏省",
+      "cityName": "常州市",
+      "events": {
+        "2024_119消防活动": 124293,
+        "2025_开学第一课": 92463
+      },
+      "combinedCompletedStudents": 216756
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "许昌市",
+      "events": {
+        "2024_119消防活动": 140264,
+        "2025_开学第一课": 75403
+      },
+      "combinedCompletedStudents": 215667
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "济宁市",
+      "events": {
+        "2024_119消防活动": 144279,
+        "2025_开学第一课": 68500
+      },
+      "combinedCompletedStudents": 212779
+    },
+    {
+      "provinceName": "福建省",
+      "cityName": "宁德市",
+      "events": {
+        "2024_119消防活动": 124889,
+        "2025_开学第一课": 87584
+      },
+      "combinedCompletedStudents": 212473
+    },
+    {
+      "provinceName": "江西省",
+      "cityName": "赣州市",
+      "events": {
+        "2024_119消防活动": 133983,
+        "2025_开学第一课": 75776
+      },
+      "combinedCompletedStudents": 209759
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "平凉市",
+      "events": {
+        "2024_119消防活动": 106422,
+        "2025_开学第一课": 87481
+      },
+      "combinedCompletedStudents": 193903
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "开封市",
+      "events": {
+        "2024_119消防活动": 117062,
+        "2025_开学第一课": 68268
+      },
+      "combinedCompletedStudents": 185330
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "阳泉市",
+      "events": {
+        "2024_119消防活动": 92648,
+        "2025_开学第一课": 81765
+      },
+      "combinedCompletedStudents": 174413
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "柳州市",
+      "events": {
+        "2024_119消防活动": 107239,
+        "2025_开学第一课": 65800
+      },
+      "combinedCompletedStudents": 173039
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "六安市",
+      "events": {
+        "2024_119消防活动": 82662,
+        "2025_开学第一课": 86256
+      },
+      "combinedCompletedStudents": 168918
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "天水市",
+      "events": {
+        "2024_119消防活动": 91476,
+        "2025_开学第一课": 73901
+      },
+      "combinedCompletedStudents": 165377
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "大同市",
+      "events": {
+        "2024_119消防活动": 101403,
+        "2025_开学第一课": 63309
+      },
+      "combinedCompletedStudents": 164712
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "唐山市",
+      "events": {
+        "2024_119消防活动": 87441,
+        "2025_开学第一课": 74236
+      },
+      "combinedCompletedStudents": 161677
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "洛阳市",
+      "events": {
+        "2024_119消防活动": 105631,
+        "2025_开学第一课": 54879
+      },
+      "combinedCompletedStudents": 160510
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "湛江市",
+      "events": {
+        "2024_119消防活动": 92797,
+        "2025_开学第一课": 67229
+      },
+      "combinedCompletedStudents": 160026
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "固始县",
+      "events": {
+        "2024_119消防活动": 103310,
+        "2025_开学第一课": 48404
+      },
+      "combinedCompletedStudents": 151714
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "安阳市",
+      "events": {
+        "2024_119消防活动": 93299,
+        "2025_开学第一课": 52149
+      },
+      "combinedCompletedStudents": 145448
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "濮阳市",
+      "events": {
+        "2024_119消防活动": 86708,
+        "2025_开学第一课": 57951
+      },
+      "combinedCompletedStudents": 144659
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "梅州市",
+      "events": {
+        "2024_119消防活动": 85945,
+        "2025_开学第一课": 55536
+      },
+      "combinedCompletedStudents": 141481
+    },
+    {
+      "provinceName": "江苏省",
+      "cityName": "徐州市",
+      "events": {
+        "2024_119消防活动": 80471,
+        "2025_开学第一课": 59184
+      },
+      "combinedCompletedStudents": 139655
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "绍兴市",
+      "events": {
+        "2024_119消防活动": 71488,
+        "2025_开学第一课": 64080
+      },
+      "combinedCompletedStudents": 135568
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "济南市",
+      "events": {
+        "2024_119消防活动": 84805,
+        "2025_开学第一课": 50725
+      },
+      "combinedCompletedStudents": 135530
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "台州市",
+      "events": {
+        "2024_119消防活动": 70828,
+        "2025_开学第一课": 59293
+      },
+      "combinedCompletedStudents": 130121
+    },
+    {
+      "provinceName": "福建省",
+      "cityName": "泉州市",
+      "events": {
+        "2024_119消防活动": 45029,
+        "2025_开学第一课": 77359
+      },
+      "combinedCompletedStudents": 122388
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "张掖市",
+      "events": {
+        "2024_119消防活动": 73774,
+        "2025_开学第一课": 48500
+      },
+      "combinedCompletedStudents": 122274
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "武威市",
+      "events": {
+        "2024_119消防活动": 81548,
+        "2025_开学第一课": 38370
+      },
+      "combinedCompletedStudents": 119918
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "焦作市",
+      "events": {
+        "2024_119消防活动": 69632,
+        "2025_开学第一课": 49163
+      },
+      "combinedCompletedStudents": 118795
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "兰州市",
+      "events": {
+        "2024_119消防活动": 77370,
+        "2025_开学第一课": 36912
+      },
+      "combinedCompletedStudents": 114282
+    },
+    {
+      "provinceName": "江苏省",
+      "cityName": "南京市",
+      "events": {
+        "2024_119消防活动": 68349,
+        "2025_开学第一课": 43110
+      },
+      "combinedCompletedStudents": 111459
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "庆阳市",
+      "events": {
+        "2024_119消防活动": 67714,
+        "2025_开学第一课": 41874
+      },
+      "combinedCompletedStudents": 109588
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "安庆市",
+      "events": {
+        "2024_119消防活动": 62137,
+        "2025_开学第一课": 40669
+      },
+      "combinedCompletedStudents": 102806
+    },
+    {
+      "provinceName": "江苏省",
+      "cityName": "泰州市",
+      "events": {
+        "2024_119消防活动": 59630,
+        "2025_开学第一课": 39454
+      },
+      "combinedCompletedStudents": 99084
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "内江市",
+      "events": {
+        "2024_119消防活动": 58265,
+        "2025_开学第一课": 26210
+      },
+      "combinedCompletedStudents": 84475
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "信阳市",
+      "events": {
+        "2024_119消防活动": 51838,
+        "2025_开学第一课": 30403
+      },
+      "combinedCompletedStudents": 82241
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "杭州市",
+      "events": {
+        "2024_119消防活动": 54512,
+        "2025_开学第一课": 26979
+      },
+      "combinedCompletedStudents": 81491
+    },
+    {
+      "provinceName": "福建省",
+      "cityName": "福州市",
+      "events": {
+        "2024_119消防活动": 45992,
+        "2025_开学第一课": 33243
+      },
+      "combinedCompletedStudents": 79235
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "石家庄市",
+      "events": {
+        "2024_119消防活动": 51682,
+        "2025_开学第一课": 27183
+      },
+      "combinedCompletedStudents": 78865
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "深圳市",
+      "events": {
+        "2024_119消防活动": 49820,
+        "2025_开学第一课": 28343
+      },
+      "combinedCompletedStudents": 78163
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "定西市",
+      "events": {
+        "2024_119消防活动": 46883,
+        "2025_开学第一课": 28548
+      },
+      "combinedCompletedStudents": 75431
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "邓州市",
+      "events": {
+        "2024_119消防活动": 45286,
+        "2025_开学第一课": 28343
+      },
+      "combinedCompletedStudents": 73629
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "宿州市",
+      "events": {
+        "2024_119消防活动": 45017,
+        "2025_开学第一课": 28593
+      },
+      "combinedCompletedStudents": 73610
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "东莞市",
+      "events": {
+        "2024_119消防活动": 48132,
+        "2025_开学第一课": 23791
+      },
+      "combinedCompletedStudents": 71923
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "定州市",
+      "events": {
+        "2024_119消防活动": 39621,
+        "2025_开学第一课": 29629
+      },
+      "combinedCompletedStudents": 69250
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "三门峡市",
+      "events": {
+        "2024_119消防活动": 46748,
+        "2025_开学第一课": 22501
+      },
+      "combinedCompletedStudents": 69249
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "钦州市",
+      "events": {
+        "2024_119消防活动": 42621,
+        "2025_开学第一课": 24400
+      },
+      "combinedCompletedStudents": 67021
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "秦皇岛市",
+      "events": {
+        "2024_119消防活动": 41067,
+        "2025_开学第一课": 25248
+      },
+      "combinedCompletedStudents": 66315
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "汝州市",
+      "events": {
+        "2024_119消防活动": 44178,
+        "2025_开学第一课": 21160
+      },
+      "combinedCompletedStudents": 65338
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "烟台市",
+      "events": {
+        "2024_119消防活动": 43377,
+        "2025_开学第一课": 21020
+      },
+      "combinedCompletedStudents": 64397
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "菏泽市",
+      "events": {
+        "2024_119消防活动": 38202,
+        "2025_开学第一课": 26097
+      },
+      "combinedCompletedStudents": 64299
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "长垣市",
+      "events": {
+        "2024_119消防活动": 42330,
+        "2025_开学第一课": 21602
+      },
+      "combinedCompletedStudents": 63932
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "白银市",
+      "events": {
+        "2024_119消防活动": 38441,
+        "2025_开学第一课": 23536
+      },
+      "combinedCompletedStudents": 61977
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "资阳市",
+      "events": {
+        "2024_119消防活动": 39110,
+        "2025_开学第一课": 22747
+      },
+      "combinedCompletedStudents": 61857
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "宜宾市",
+      "events": {
+        "2024_119消防活动": 43770,
+        "2025_开学第一课": 15765
+      },
+      "combinedCompletedStudents": 59535
+    },
+    {
+      "provinceName": "山西省",
+      "cityName": "朔州市",
+      "events": {
+        "2024_119消防活动": 34588,
+        "2025_开学第一课": 24696
+      },
+      "combinedCompletedStudents": 59284
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "韶关市",
+      "events": {
+        "2024_119消防活动": 38436,
+        "2025_开学第一课": 19670
+      },
+      "combinedCompletedStudents": 58106
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "揭阳市",
+      "events": {
+        "2024_119消防活动": 17601,
+        "2025_开学第一课": 39418
+      },
+      "combinedCompletedStudents": 57019
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "成都市",
+      "events": {
+        "2024_119消防活动": 37996,
+        "2025_开学第一课": 16470
+      },
+      "combinedCompletedStudents": 54466
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "凉山州",
+      "events": {
+        "2024_119消防活动": 32838,
+        "2025_开学第一课": 21480
+      },
+      "combinedCompletedStudents": 54318
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "珠海市",
+      "events": {
+        "2024_119消防活动": 30912,
+        "2025_开学第一课": 19834
+      },
+      "combinedCompletedStudents": 50746
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "青岛市",
+      "events": {
+        "2024_119消防活动": 34900,
+        "2025_开学第一课": 14501
+      },
+      "combinedCompletedStudents": 49401
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "百色市",
+      "events": {
+        "2024_119消防活动": 36205,
+        "2025_开学第一课": 12778
+      },
+      "combinedCompletedStudents": 48983
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "佛山市",
+      "events": {
+        "2024_119消防活动": 29880,
+        "2025_开学第一课": 18891
+      },
+      "combinedCompletedStudents": 48771
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "驻马店市",
+      "events": {
+        "2024_119消防活动": 32300,
+        "2025_开学第一课": 16309
+      },
+      "combinedCompletedStudents": 48609
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "云浮市",
+      "events": {
+        "2024_119消防活动": 34190,
+        "2025_开学第一课": 13910
+      },
+      "combinedCompletedStudents": 48100
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "潮州市",
+      "events": {
+        "2024_119消防活动": 16844,
+        "2025_开学第一课": 29498
+      },
+      "combinedCompletedStudents": 46342
+    },
+    {
+      "provinceName": "江苏省",
+      "cityName": "镇江市",
+      "events": {
+        "2024_119消防活动": 27877,
+        "2025_开学第一课": 16035
+      },
+      "combinedCompletedStudents": 43912
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "丽水市",
+      "events": {
+        "2024_119消防活动": 30239,
+        "2025_开学第一课": 13003
+      },
+      "combinedCompletedStudents": 43242
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "自贡市",
+      "events": {
+        "2024_119消防活动": 25072,
+        "2025_开学第一课": 18084
+      },
+      "combinedCompletedStudents": 43156
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "攀枝花市",
+      "events": {
+        "2024_119消防活动": 28644,
+        "2025_开学第一课": 14402
+      },
+      "combinedCompletedStudents": 43046
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "湖州市",
+      "events": {
+        "2024_119消防活动": 30951,
+        "2025_开学第一课": 11888
+      },
+      "combinedCompletedStudents": 42839
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "鹤壁市",
+      "events": {
+        "2024_119消防活动": 25974,
+        "2025_开学第一课": 16704
+      },
+      "combinedCompletedStudents": 42678
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "陇南市",
+      "events": {
+        "2024_119消防活动": 24035,
+        "2025_开学第一课": 18158
+      },
+      "combinedCompletedStudents": 42193
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "宣城市",
+      "events": {
+        "2024_119消防活动": 23953,
+        "2025_开学第一课": 18209
+      },
+      "combinedCompletedStudents": 42162
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "日照市",
+      "events": {
+        "2024_119消防活动": 29775,
+        "2025_开学第一课": 10693
+      },
+      "combinedCompletedStudents": 40468
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "亳州市",
+      "events": {
+        "2024_119消防活动": 27015,
+        "2025_开学第一课": 13392
+      },
+      "combinedCompletedStudents": 40407
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "邯郸市",
+      "events": {
+        "2024_119消防活动": 22540,
+        "2025_开学第一课": 17745
+      },
+      "combinedCompletedStudents": 40285
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "沧州市",
+      "events": {
+        "2024_119消防活动": 24396,
+        "2025_开学第一课": 15106
+      },
+      "combinedCompletedStudents": 39502
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "江门市",
+      "events": {
+        "2024_119消防活动": 28942,
+        "2025_开学第一课": 10168
+      },
+      "combinedCompletedStudents": 39110
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "合肥市",
+      "events": {
+        "2024_119消防活动": 26719,
+        "2025_开学第一课": 12133
+      },
+      "combinedCompletedStudents": 38852
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "湘潭市",
+      "events": {
+        "2024_119消防活动": 29264,
+        "2025_开学第一课": 9063
+      },
+      "combinedCompletedStudents": 38327
+    },
+    {
+      "provinceName": "福建省",
+      "cityName": "莆田市",
+      "events": {
+        "2024_119消防活动": 25400,
+        "2025_开学第一课": 12126
+      },
+      "combinedCompletedStudents": 37526
+    },
+    {
+      "provinceName": "福建省",
+      "cityName": "厦门市",
+      "events": {
+        "2024_119消防活动": 15010,
+        "2025_开学第一课": 22411
+      },
+      "combinedCompletedStudents": 37421
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "泸州市",
+      "events": {
+        "2024_119消防活动": 25918,
+        "2025_开学第一课": 11467
+      },
+      "combinedCompletedStudents": 37385
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "马鞍山市",
+      "events": {
+        "2024_119消防活动": 22520,
+        "2025_开学第一课": 14865
+      },
+      "combinedCompletedStudents": 37385
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "金华市",
+      "events": {
+        "2024_119消防活动": 28965,
+        "2025_开学第一课": 7016
+      },
+      "combinedCompletedStudents": 35981
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "遂宁市",
+      "events": {
+        "2024_119消防活动": 23721,
+        "2025_开学第一课": 12027
+      },
+      "combinedCompletedStudents": 35748
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "漯河市",
+      "events": {
+        "2024_119消防活动": 19714,
+        "2025_开学第一课": 15738
+      },
+      "combinedCompletedStudents": 35452
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "金昌市",
+      "events": {
+        "2024_119消防活动": 21101,
+        "2025_开学第一课": 14256
+      },
+      "combinedCompletedStudents": 35357
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "德州市",
+      "events": {
+        "2024_119消防活动": 23152,
+        "2025_开学第一课": 11559
+      },
+      "combinedCompletedStudents": 34711
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "泰安市",
+      "events": {
+        "2024_119消防活动": 24386,
+        "2025_开学第一课": 9352
+      },
+      "combinedCompletedStudents": 33738
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "威海市",
+      "events": {
+        "2024_119消防活动": 20024,
+        "2025_开学第一课": 12786
+      },
+      "combinedCompletedStudents": 32810
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "甘南州",
+      "events": {
+        "2024_119消防活动": 20120,
+        "2025_开学第一课": 12014
+      },
+      "combinedCompletedStudents": 32134
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "广元市",
+      "events": {
+        "2024_119消防活动": 23676,
+        "2025_开学第一课": 6877
+      },
+      "combinedCompletedStudents": 30553
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "新乡市",
+      "events": {
+        "2024_119消防活动": 19751,
+        "2025_开学第一课": 10773
+      },
+      "combinedCompletedStudents": 30524
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "达州市",
+      "events": {
+        "2024_119消防活动": 17673,
+        "2025_开学第一课": 11689
+      },
+      "combinedCompletedStudents": 29362
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "南宁市",
+      "events": {
+        "2024_119消防活动": 19162,
+        "2025_开学第一课": 9705
+      },
+      "combinedCompletedStudents": 28867
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "桂林市",
+      "events": {
+        "2024_119消防活动": 22301,
+        "2025_开学第一课": 6013
+      },
+      "combinedCompletedStudents": 28314
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "广安市",
+      "events": {
+        "2024_119消防活动": 22335,
+        "2025_开学第一课": 5499
+      },
+      "combinedCompletedStudents": 27834
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "阿坝州",
+      "events": {
+        "2024_119消防活动": 20509,
+        "2025_开学第一课": 6765
+      },
+      "combinedCompletedStudents": 27274
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "淮北市",
+      "events": {
+        "2024_119消防活动": 14981,
+        "2025_开学第一课": 11791
+      },
+      "combinedCompletedStudents": 26772
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "新蔡县",
+      "events": {
+        "2024_119消防活动": 14463,
+        "2025_开学第一课": 12002
+      },
+      "combinedCompletedStudents": 26465
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "池州市",
+      "events": {
+        "2024_119消防活动": 14665,
+        "2025_开学第一课": 9656
+      },
+      "combinedCompletedStudents": 24321
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "蚌埠市",
+      "events": {
+        "2024_119消防活动": 12436,
+        "2025_开学第一课": 11378
+      },
+      "combinedCompletedStudents": 23814
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "贺州市",
+      "events": {
+        "2024_119消防活动": 11592,
+        "2025_开学第一课": 11984
+      },
+      "combinedCompletedStudents": 23576
+    },
+    {
+      "provinceName": "兵团",
+      "cityName": "兵团十二师",
+      "events": {
+        "2024_119消防活动": 13650,
+        "2025_开学第一课": 9256
+      },
+      "combinedCompletedStudents": 22906
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "汕尾市",
+      "events": {
+        "2024_119消防活动": 12764,
+        "2025_开学第一课": 10024
+      },
+      "combinedCompletedStudents": 22788
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "永城市",
+      "events": {
+        "2024_119消防活动": 16071,
+        "2025_开学第一课": 6562
+      },
+      "combinedCompletedStudents": 22633
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "乐山市",
+      "events": {
+        "2024_119消防活动": 12592,
+        "2025_开学第一课": 5457
+      },
+      "combinedCompletedStudents": 18049
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "鹿邑县",
+      "events": {
+        "2024_119消防活动": 14066,
+        "2025_开学第一课": 3524
+      },
+      "combinedCompletedStudents": 17590
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "芜湖市",
+      "events": {
+        "2024_119消防活动": 9915,
+        "2025_开学第一课": 6936
+      },
+      "combinedCompletedStudents": 16851
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "枣庄市",
+      "events": {
+        "2024_119消防活动": 5487,
+        "2025_开学第一课": 10608
+      },
+      "combinedCompletedStudents": 16095
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "绵阳市",
+      "events": {
+        "2024_119消防活动": 9453,
+        "2025_开学第一课": 5988
+      },
+      "combinedCompletedStudents": 15441
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "娄底市",
+      "events": {
+        "2024_119消防活动": 10236,
+        "2025_开学第一课": 5087
+      },
+      "combinedCompletedStudents": 15323
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "济源市",
+      "events": {
+        "2024_119消防活动": 10185,
+        "2025_开学第一课": 4703
+      },
+      "combinedCompletedStudents": 14888
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "巩义市",
+      "events": {
+        "2024_119消防活动": 10585,
+        "2025_开学第一课": 3525
+      },
+      "combinedCompletedStudents": 14110
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "肇庆市",
+      "events": {
+        "2024_119消防活动": 5213,
+        "2025_开学第一课": 8482
+      },
+      "combinedCompletedStudents": 13695
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "潍坊市",
+      "events": {
+        "2024_119消防活动": 8489,
+        "2025_开学第一课": 4985
+      },
+      "combinedCompletedStudents": 13474
+    },
+    {
+      "provinceName": "上海市",
+      "cityName": "上海市",
+      "events": {
+        "2024_119消防活动": 7885,
+        "2025_开学第一课": 5490
+      },
+      "combinedCompletedStudents": 13375
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "东营市",
+      "events": {
+        "2024_119消防活动": 8994,
+        "2025_开学第一课": 3400
+      },
+      "combinedCompletedStudents": 12394
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "黄山市",
+      "events": {
+        "2024_119消防活动": 8474,
+        "2025_开学第一课": 3822
+      },
+      "combinedCompletedStudents": 12296
+    },
+    {
+      "provinceName": "北京市",
+      "cityName": "北京市",
+      "events": {
+        "2024_119消防活动": 7636,
+        "2025_开学第一课": 4546
+      },
+      "combinedCompletedStudents": 12182
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "滁州市",
+      "events": {
+        "2024_119消防活动": 9101,
+        "2025_开学第一课": 2963
+      },
+      "combinedCompletedStudents": 12064
+    },
+    {
+      "provinceName": "福建省",
+      "cityName": "龙岩市",
+      "events": {
+        "2024_119消防活动": 8227,
+        "2025_开学第一课": 3635
+      },
+      "combinedCompletedStudents": 11862
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "雅安市",
+      "events": {
+        "2024_119消防活动": 9526,
+        "2025_开学第一课": 1874
+      },
+      "combinedCompletedStudents": 11400
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "阜阳市",
+      "events": {
+        "2024_119消防活动": 8342,
+        "2025_开学第一课": 2989
+      },
+      "combinedCompletedStudents": 11331
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "永州市",
+      "events": {
+        "2024_119消防活动": 8685,
+        "2025_开学第一课": 1879
+      },
+      "combinedCompletedStudents": 10564
+    },
+    {
+      "provinceName": "福建省",
+      "cityName": "漳州市",
+      "events": {
+        "2024_119消防活动": 6870,
+        "2025_开学第一课": 2285
+      },
+      "combinedCompletedStudents": 9155
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "临沂市",
+      "events": {
+        "2024_119消防活动": 6023,
+        "2025_开学第一课": 3119
+      },
+      "combinedCompletedStudents": 9142
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "甘孜州",
+      "events": {
+        "2024_119消防活动": 5036,
+        "2025_开学第一课": 3720
+      },
+      "combinedCompletedStudents": 8756
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "舟山市",
+      "events": {
+        "2024_119消防活动": 3998,
+        "2025_开学第一课": 4627
+      },
+      "combinedCompletedStudents": 8625
+    },
+    {
+      "provinceName": "内蒙古",
+      "cityName": "包头市",
+      "events": {
+        "2024_119消防活动": 4810,
+        "2025_开学第一课": 3786
+      },
+      "combinedCompletedStudents": 8596
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "岳阳市",
+      "events": {
+        "2024_119消防活动": 4509,
+        "2025_开学第一课": 3919
+      },
+      "combinedCompletedStudents": 8428
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "清远市",
+      "events": {
+        "2024_119消防活动": 5149,
+        "2025_开学第一课": 3187
+      },
+      "combinedCompletedStudents": 8336
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "酒泉市",
+      "events": {
+        "2024_119消防活动": 6415,
+        "2025_开学第一课": 1815
+      },
+      "combinedCompletedStudents": 8230
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "怀化市",
+      "events": {
+        "2024_119消防活动": 5081,
+        "2025_开学第一课": 2829
+      },
+      "combinedCompletedStudents": 7910
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "嘉兴市",
+      "events": {
+        "2024_119消防活动": 5333,
+        "2025_开学第一课": 2519
+      },
+      "combinedCompletedStudents": 7852
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "汕头市",
+      "events": {
+        "2024_119消防活动": 4833,
+        "2025_开学第一课": 2786
+      },
+      "combinedCompletedStudents": 7619
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "眉山市",
+      "events": {
+        "2024_119消防活动": 4517,
+        "2025_开学第一课": 2943
+      },
+      "combinedCompletedStudents": 7460
+    },
+    {
+      "provinceName": "西藏",
+      "cityName": "昌都市",
+      "events": {
+        "2024_119消防活动": 4592,
+        "2025_开学第一课": 2616
+      },
+      "combinedCompletedStudents": 7208
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "衡水市",
+      "events": {
+        "2024_119消防活动": 4081,
+        "2025_开学第一课": 3035
+      },
+      "combinedCompletedStudents": 7116
+    },
+    {
+      "provinceName": "浙江省",
+      "cityName": "衢州市",
+      "events": {
+        "2024_119消防活动": 5639,
+        "2025_开学第一课": 1444
+      },
+      "combinedCompletedStudents": 7083
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "南充市",
+      "events": {
+        "2024_119消防活动": 4956,
+        "2025_开学第一课": 2041
+      },
+      "combinedCompletedStudents": 6997
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "辛集市",
+      "events": {
+        "2024_119消防活动": 5208,
+        "2025_开学第一课": 1275
+      },
+      "combinedCompletedStudents": 6483
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "滨州市",
+      "events": {
+        "2024_119消防活动": 4967,
+        "2025_开学第一课": 1455
+      },
+      "combinedCompletedStudents": 6422
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "巴中市",
+      "events": {
+        "2024_119消防活动": 4052,
+        "2025_开学第一课": 1968
+      },
+      "combinedCompletedStudents": 6020
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "惠州市",
+      "events": {
+        "2024_119消防活动": 4915,
+        "2025_开学第一课": 1025
+      },
+      "combinedCompletedStudents": 5940
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "临夏州",
+      "events": {
+        "2024_119消防活动": 3191,
+        "2025_开学第一课": 2562
+      },
+      "combinedCompletedStudents": 5753
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "保定市",
+      "events": {
+        "2024_119消防活动": 3863,
+        "2025_开学第一课": 1707
+      },
+      "combinedCompletedStudents": 5570
+    },
+    {
+      "provinceName": "四川省",
+      "cityName": "德阳市",
+      "events": {
+        "2024_119消防活动": 4083,
+        "2025_开学第一课": 1482
+      },
+      "combinedCompletedStudents": 5565
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "河池市",
+      "events": {
+        "2024_119消防活动": 3223,
+        "2025_开学第一课": 1467
+      },
+      "combinedCompletedStudents": 4690
+    },
+    {
+      "provinceName": "福建省",
+      "cityName": "三明市",
+      "events": {
+        "2024_119消防活动": 3162,
+        "2025_开学第一课": 1278
+      },
+      "combinedCompletedStudents": 4440
+    },
+    {
+      "provinceName": "山东省",
+      "cityName": "淄博市",
+      "events": {
+        "2024_119消防活动": 2858,
+        "2025_开学第一课": 1260
+      },
+      "combinedCompletedStudents": 4118
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "株洲市",
+      "events": {
+        "2024_119消防活动": 3153,
+        "2025_开学第一课": 636
+      },
+      "combinedCompletedStudents": 3789
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "兰考县",
+      "events": {
+        "2024_119消防活动": 3307,
+        "2025_开学第一课": 273
+      },
+      "combinedCompletedStudents": 3580
+    },
+    {
+      "provinceName": "宁夏",
+      "cityName": "银川市",
+      "events": {
+        "2024_119消防活动": 2317,
+        "2025_开学第一课": 900
+      },
+      "combinedCompletedStudents": 3217
+    },
+    {
+      "provinceName": "福建省",
+      "cityName": "南平市",
+      "events": {
+        "2024_119消防活动": 2371,
+        "2025_开学第一课": 704
+      },
+      "combinedCompletedStudents": 3075
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "河源市",
+      "events": {
+        "2024_119消防活动": 2696,
+        "2025_开学第一课": 350
+      },
+      "combinedCompletedStudents": 3046
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "北海市",
+      "events": {
+        "2024_119消防活动": 2135,
+        "2025_开学第一课": 741
+      },
+      "combinedCompletedStudents": 2876
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "郴州市",
+      "events": {
+        "2024_119消防活动": 2331,
+        "2025_开学第一课": 307
+      },
+      "combinedCompletedStudents": 2638
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "玉林市",
+      "events": {
+        "2024_119消防活动": 838,
+        "2025_开学第一课": 1726
+      },
+      "combinedCompletedStudents": 2564
+    },
+    {
+      "provinceName": "福建省",
+      "cityName": "平潭",
+      "events": {
+        "2024_119消防活动": 2086,
+        "2025_开学第一课": 391
+      },
+      "combinedCompletedStudents": 2477
+    },
+    {
+      "provinceName": "宁夏",
+      "cityName": "固原市",
+      "events": {
+        "2024_119消防活动": 1488,
+        "2025_开学第一课": 419
+      },
+      "combinedCompletedStudents": 1907
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "邵阳市",
+      "events": {
+        "2024_119消防活动": 1887,
+        "2025_开学第一课": 14
+      },
+      "combinedCompletedStudents": 1901
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "承德市",
+      "events": {
+        "2024_119消防活动": 1109,
+        "2025_开学第一课": 592
+      },
+      "combinedCompletedStudents": 1701
+    },
+    {
+      "provinceName": "宁夏",
+      "cityName": "吴忠市",
+      "events": {
+        "2024_119消防活动": 1080,
+        "2025_开学第一课": 329
+      },
+      "combinedCompletedStudents": 1409
+    },
+    {
+      "provinceName": "甘肃省",
+      "cityName": "嘉峪关市",
+      "events": {
+        "2024_119消防活动": 1067,
+        "2025_开学第一课": 328
+      },
+      "combinedCompletedStudents": 1395
+    },
+    {
+      "provinceName": "宁夏",
+      "cityName": "中卫市",
+      "events": {
+        "2024_119消防活动": 999,
+        "2025_开学第一课": 221
+      },
+      "combinedCompletedStudents": 1220
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "益阳市",
+      "events": {
+        "2024_119消防活动": 1033,
+        "2025_开学第一课": 62
+      },
+      "combinedCompletedStudents": 1095
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "长沙市",
+      "events": {
+        "2024_119消防活动": 490,
+        "2025_开学第一课": 400
+      },
+      "combinedCompletedStudents": 890
+    },
+    {
+      "provinceName": "河南省",
+      "cityName": "滑县",
+      "events": {
+        "2024_119消防活动": 598,
+        "2025_开学第一课": 255
+      },
+      "combinedCompletedStudents": 853
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "张家口市",
+      "events": {
+        "2024_119消防活动": 421,
+        "2025_开学第一课": 378
+      },
+      "combinedCompletedStudents": 799
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "衡阳市",
+      "events": {
+        "2024_119消防活动": 421,
+        "2025_开学第一课": 348
+      },
+      "combinedCompletedStudents": 769
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "崇左市",
+      "events": {
+        "2024_119消防活动": 519,
+        "2025_开学第一课": 203
+      },
+      "combinedCompletedStudents": 722
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "来宾市",
+      "events": {
+        "2024_119消防活动": 533,
+        "2025_开学第一课": 137
+      },
+      "combinedCompletedStudents": 670
+    },
+    {
+      "provinceName": "新疆",
+      "cityName": "克拉玛依",
+      "events": {
+        "2024_119消防活动": 520,
+        "2025_开学第一课": 95
+      },
+      "combinedCompletedStudents": 615
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "铜陵市",
+      "events": {
+        "2024_119消防活动": 430,
+        "2025_开学第一课": 63
+      },
+      "combinedCompletedStudents": 493
+    },
+    {
+      "provinceName": "宁夏",
+      "cityName": "石嘴山市",
+      "events": {
+        "2024_119消防活动": 358,
+        "2025_开学第一课": 80
+      },
+      "combinedCompletedStudents": 438
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "防城港市",
+      "events": {
+        "2024_119消防活动": 371,
+        "2025_开学第一课": 56
+      },
+      "combinedCompletedStudents": 427
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "常德市",
+      "events": {
+        "2024_119消防活动": 134,
+        "2025_开学第一课": 114
+      },
+      "combinedCompletedStudents": 248
+    },
+    {
+      "provinceName": "广东省",
+      "cityName": "阳江市",
+      "events": {
+        "2024_119消防活动": 132,
+        "2025_开学第一课": 79
+      },
+      "combinedCompletedStudents": 211
+    },
+    {
+      "provinceName": "安徽省",
+      "cityName": "淮南市",
+      "events": {
+        "2024_119消防活动": 85,
+        "2025_开学第一课": 73
+      },
+      "combinedCompletedStudents": 158
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "湘西州",
+      "events": {
+        "2024_119消防活动": 47,
+        "2025_开学第一课": 51
+      },
+      "combinedCompletedStudents": 98
+    },
+    {
+      "provinceName": "湖南省",
+      "cityName": "张家界市",
+      "events": {
+        "2024_119消防活动": 52,
+        "2025_开学第一课": 3
+      },
+      "combinedCompletedStudents": 55
+    },
+    {
+      "provinceName": "宁夏",
+      "cityName": "宁东管委会",
+      "events": {
+        "2024_119消防活动": 40,
+        "2025_开学第一课": 8
+      },
+      "combinedCompletedStudents": 48
+    },
+    {
+      "provinceName": "广西",
+      "cityName": "贵港市",
+      "events": {
+        "2024_119消防活动": 16,
+        "2025_开学第一课": 14
+      },
+      "combinedCompletedStudents": 30
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "邢台市",
+      "events": {
+        "2024_119消防活动": 2,
+        "2025_开学第一课": 0
+      },
+      "combinedCompletedStudents": 2
+    },
+    {
+      "provinceName": "河北省",
+      "cityName": "廊坊市",
+      "events": {
+        "2024_119消防活动": 1,
+        "2025_开学第一课": 0
+      },
+      "combinedCompletedStudents": 1
+    }
+  ],
+  "topSummary": {
+    "provinces": [
+      {
+        "provinceName": "河南省",
+        "events": {
+          "2024_119消防活动": 2371149,
+          "2025_开学第一课": 1401685
+        },
+        "combinedCompletedStudents": 3772834
+      },
+      {
+        "provinceName": "山西省",
+        "events": {
+          "2024_119消防活动": 1935350,
+          "2025_开学第一课": 1449478
+        },
+        "combinedCompletedStudents": 3384828
+      },
+      {
+        "provinceName": "广东省",
+        "events": {
+          "2024_119消防活动": 1365376,
+          "2025_开学第一课": 929973
+        },
+        "combinedCompletedStudents": 2295349
+      },
+      {
+        "provinceName": "江苏省",
+        "events": {
+          "2024_119消防活动": 1310139,
+          "2025_开学第一课": 902470
+        },
+        "combinedCompletedStudents": 2212609
+      },
+      {
+        "provinceName": "浙江省",
+        "events": {
+          "2024_119消防活动": 707126,
+          "2025_开学第一课": 466496
+        },
+        "combinedCompletedStudents": 1173622
+      },
+      {
+        "provinceName": "甘肃省",
+        "events": {
+          "2024_119消防活动": 659557,
+          "2025_开学第一课": 428255
+        },
+        "combinedCompletedStudents": 1087812
+      },
+      {
+        "provinceName": "山东省",
+        "events": {
+          "2024_119消防活动": 632358,
+          "2025_开学第一课": 348992
+        },
+        "combinedCompletedStudents": 981350
+      },
+      {
+        "provinceName": "广西",
+        "events": {
+          "2024_119消防活动": 544367,
+          "2025_开学第一课": 357053
+        },
+        "combinedCompletedStudents": 901420
+      },
+      {
+        "provinceName": "重庆市",
+        "events": {
+          "2024_119消防活动": 487359,
+          "2025_开学第一课": 385513
+        },
+        "combinedCompletedStudents": 872872
+      },
+      {
+        "provinceName": "四川省",
+        "events": {
+          "2024_119消防活动": 453742,
+          "2025_开学第一课": 214955
+        },
+        "combinedCompletedStudents": 668697
+      }
+    ],
+    "cities": [
+      {
+        "provinceName": "重庆市",
+        "cityName": "重庆市",
+        "events": {
+          "2024_119消防活动": 487359,
+          "2025_开学第一课": 385513
+        },
+        "combinedCompletedStudents": 872872
+      },
+      {
+        "provinceName": "广东省",
+        "cityName": "茂名市",
+        "events": {
+          "2024_119消防活动": 371161,
+          "2025_开学第一课": 258160
+        },
+        "combinedCompletedStudents": 629321
+      },
+      {
+        "provinceName": "河南省",
+        "cityName": "郑州市",
+        "events": {
+          "2024_119消防活动": 410588,
+          "2025_开学第一课": 214112
+        },
+        "combinedCompletedStudents": 624700
+      },
+      {
+        "provinceName": "山西省",
+        "cityName": "运城市",
+        "events": {
+          "2024_119消防活动": 344211,
+          "2025_开学第一课": 245979
+        },
+        "combinedCompletedStudents": 590190
+      },
+      {
+        "provinceName": "山西省",
+        "cityName": "长治市",
+        "events": {
+          "2024_119消防活动": 278380,
+          "2025_开学第一课": 252372
+        },
+        "combinedCompletedStudents": 530752
+      },
+      {
+        "provinceName": "江苏省",
+        "cityName": "苏州市",
+        "events": {
+          "2024_119消防活动": 294943,
+          "2025_开学第一课": 228113
+        },
+        "combinedCompletedStudents": 523056
+      },
+      {
+        "provinceName": "广西",
+        "cityName": "梧州市",
+        "events": {
+          "2024_119消防活动": 297612,
+          "2025_开学第一课": 222029
+        },
+        "combinedCompletedStudents": 519641
+      },
+      {
+        "provinceName": "江苏省",
+        "cityName": "南通市",
+        "events": {
+          "2024_119消防活动": 305084,
+          "2025_开学第一课": 192717
+        },
+        "combinedCompletedStudents": 497801
+      },
+      {
+        "provinceName": "河南省",
+        "cityName": "周口市",
+        "events": {
+          "2024_119消防活动": 297413,
+          "2025_开学第一课": 199745
+        },
+        "combinedCompletedStudents": 497158
+      },
+      {
+        "provinceName": "广东省",
+        "cityName": "广州市",
+        "events": {
+          "2024_119消防活动": 269524,
+          "2025_开学第一课": 169775
+        },
+        "combinedCompletedStudents": 439299
+      },
+      {
+        "provinceName": "山西省",
+        "cityName": "晋中市",
+        "events": {
+          "2024_119消防活动": 235640,
+          "2025_开学第一课": 200356
+        },
+        "combinedCompletedStudents": 435996
+      },
+      {
+        "provinceName": "浙江省",
+        "cityName": "宁波市",
+        "events": {
+          "2024_119消防活动": 242517,
+          "2025_开学第一课": 180750
+        },
+        "combinedCompletedStudents": 423267
+      },
+      {
+        "provinceName": "山西省",
+        "cityName": "临汾市",
+        "events": {
+          "2024_119消防活动": 209263,
+          "2025_开学第一课": 163828
+        },
+        "combinedCompletedStudents": 373091
+      },
+      {
+        "provinceName": "广东省",
+        "cityName": "中山市",
+        "events": {
+          "2024_119消防活动": 215490,
+          "2025_开学第一课": 149817
+        },
+        "combinedCompletedStudents": 365307
+      },
+      {
+        "provinceName": "江苏省",
+        "cityName": "无锡市",
+        "events": {
+          "2024_119消防活动": 194640,
+          "2025_开学第一课": 165963
+        },
+        "combinedCompletedStudents": 360603
+      },
+      {
+        "provinceName": "河南省",
+        "cityName": "商丘市",
+        "events": {
+          "2024_119消防活动": 229993,
+          "2025_开学第一课": 120444
+        },
+        "combinedCompletedStudents": 350437
+      },
+      {
+        "provinceName": "河南省",
+        "cityName": "南阳市",
+        "events": {
+          "2024_119消防活动": 197849,
+          "2025_开学第一课": 146602
+        },
+        "combinedCompletedStudents": 344451
+      },
+      {
+        "provinceName": "山西省",
+        "cityName": "忻州市",
+        "events": {
+          "2024_119消防活动": 169564,
+          "2025_开学第一课": 110499
+        },
+        "combinedCompletedStudents": 280063
+      },
+      {
+        "provinceName": "山西省",
+        "cityName": "晋城市",
+        "events": {
+          "2024_119消防活动": 159082,
+          "2025_开学第一课": 119315
+        },
+        "combinedCompletedStudents": 278397
+      },
+      {
+        "provinceName": "浙江省",
+        "cityName": "温州市",
+        "events": {
+          "2024_119消防活动": 162656,
+          "2025_开学第一课": 94897
+        },
+        "combinedCompletedStudents": 257553
+      }
+    ]
+  }
+}

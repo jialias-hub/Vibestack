@@ -1,0 +1,573 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "school-safety.manual-rules.1530-packkind-policy.schema.v1",
+  "title": "School Pack 1530 PackKind 位形合同 Schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "policyStatus",
+    "packId",
+    "domain",
+    "sourceGuideRefs",
+    "manualRuleInventoryRef",
+    "packKindPolicies",
+    "tagCountInterpretation",
+    "themeActionBoundaryCatalog",
+    "gradeAdaptationPolicy",
+    "localityExpressionPolicy",
+    "weatherRolePolicy",
+    "audienceModePolicy",
+    "draftCheckPolicyMatrix",
+    "runtimeConsumptionHints"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "school_pack_1530_packkind_policy_v1"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policyStatus": {
+      "type": "string",
+      "enum": [
+        "frozen_for_pack_consumption"
+      ]
+    },
+    "packId": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "sourceGuideRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "manualRuleInventoryRef": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "packKindPolicies": {
+      "type": "object",
+      "required": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "properties": {
+        "dismissal_1m": {
+          "$ref": "#/$defs/packKindPolicy"
+        },
+        "weekly_5m": {
+          "$ref": "#/$defs/packKindPolicy"
+        },
+        "holiday_30m": {
+          "$ref": "#/$defs/packKindPolicy"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tagCountInterpretation": {
+      "type": "object",
+      "required": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "properties": {
+        "dismissal_1m": {
+          "$ref": "#/$defs/tagCountPolicy"
+        },
+        "weekly_5m": {
+          "$ref": "#/$defs/tagCountPolicy"
+        },
+        "holiday_30m": {
+          "$ref": "#/$defs/tagCountPolicy"
+        }
+      },
+      "additionalProperties": false
+    },
+    "themeActionBoundaryCatalog": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "$ref": "#/$defs/themeActionBoundary"
+      }
+    },
+    "gradeAdaptationPolicy": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "$ref": "#/$defs/gradeAdaptation"
+      }
+    },
+    "localityExpressionPolicy": {
+      "$ref": "#/$defs/localityExpressionPolicy"
+    },
+    "weatherRolePolicy": {
+      "$ref": "#/$defs/weatherRolePolicy"
+    },
+    "audienceModePolicy": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/audienceModePolicy"
+      }
+    },
+    "draftCheckPolicyMatrix": {
+      "$ref": "#/$defs/draftCheckPolicyMatrix"
+    },
+    "runtimeConsumptionHints": {
+      "$ref": "#/$defs/runtimeConsumptionHints"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "range": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "packKindPolicy": {
+      "type": "object",
+      "required": [
+        "packKind",
+        "positioning",
+        "executionWindow",
+        "goal",
+        "themeCount",
+        "maxCoreActionPoints",
+        "targetWordCount",
+        "wordCountTolerancePercent",
+        "requiredModules",
+        "structureContract",
+        "toneContract",
+        "forbiddenPatterns",
+        "homeSchoolBoundary",
+        "managementOnlyRequirements"
+      ],
+      "properties": {
+        "packKind": {
+          "type": "string"
+        },
+        "positioning": {
+          "type": "string"
+        },
+        "executionWindow": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "themeCount": {
+          "$ref": "#/$defs/range"
+        },
+        "maxCoreActionPoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "targetWordCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxWordCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "wordCountTolerancePercent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requiredModules": {
+          "$ref": "#/$defs/stringList"
+        },
+        "optionalModules": {
+          "$ref": "#/$defs/stringList"
+        },
+        "structureContract": {
+          "$ref": "#/$defs/stringList"
+        },
+        "toneContract": {
+          "$ref": "#/$defs/stringList"
+        },
+        "forbiddenPatterns": {
+          "$ref": "#/$defs/stringList"
+        },
+        "homeSchoolBoundary": {
+          "$ref": "#/$defs/stringList"
+        },
+        "managementOnlyRequirements": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tagCountPolicy": {
+      "type": "object",
+      "required": [
+        "semanticMeaning",
+        "mustNotBeInterpretedAs",
+        "runtimeImplication",
+        "draftCheckImplication"
+      ],
+      "properties": {
+        "semanticMeaning": {
+          "type": "string"
+        },
+        "mustNotBeInterpretedAs": {
+          "$ref": "#/$defs/stringList"
+        },
+        "runtimeImplication": {
+          "$ref": "#/$defs/stringList"
+        },
+        "draftCheckImplication": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "themeActionBoundary": {
+      "type": "object",
+      "required": [
+        "themeId",
+        "displayName",
+        "guideThemeLabel",
+        "applicablePackKinds",
+        "coreRiskFocus",
+        "allowedActionSemantics",
+        "forbiddenOverreach",
+        "minimumExpressionShape"
+      ],
+      "properties": {
+        "themeId": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "guideThemeLabel": {
+          "type": "string"
+        },
+        "applicablePackKinds": {
+          "$ref": "#/$defs/stringList"
+        },
+        "coreRiskFocus": {
+          "$ref": "#/$defs/stringList"
+        },
+        "allowedActionSemantics": {
+          "$ref": "#/$defs/stringList"
+        },
+        "forbiddenOverreach": {
+          "$ref": "#/$defs/stringList"
+        },
+        "minimumExpressionShape": {
+          "$ref": "#/$defs/stringList"
+        },
+        "gradeBiasNotes": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "gradeAdaptation": {
+      "type": "object",
+      "required": [
+        "gradeBand",
+        "displayName",
+        "riskFocus",
+        "languageRequirements",
+        "mustDo",
+        "mustAvoid",
+        "packKindLimits"
+      ],
+      "properties": {
+        "gradeBand": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "riskFocus": {
+          "$ref": "#/$defs/stringList"
+        },
+        "languageRequirements": {
+          "$ref": "#/$defs/stringList"
+        },
+        "mustDo": {
+          "$ref": "#/$defs/stringList"
+        },
+        "mustAvoid": {
+          "$ref": "#/$defs/stringList"
+        },
+        "packKindLimits": {
+          "type": "object",
+          "required": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "properties": {
+            "dismissal_1m": {
+              "$ref": "#/$defs/gradePackKindLimit"
+            },
+            "weekly_5m": {
+              "$ref": "#/$defs/gradePackKindLimit"
+            },
+            "holiday_30m": {
+              "$ref": "#/$defs/gradePackKindLimit"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "gradePackKindLimit": {
+      "type": "object",
+      "required": [
+        "maxThemes",
+        "maxActionPoints",
+        "deliveryPreference"
+      ],
+      "properties": {
+        "maxThemes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxActionPoints": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "deliveryPreference": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "localityExpressionPolicy": {
+      "type": "object",
+      "required": [
+        "allowedLocalityTypes",
+        "allowedMentionForms",
+        "primaryLineConditions",
+        "backgroundConditions",
+        "forbiddenPractices",
+        "managementOnlyRules"
+      ],
+      "properties": {
+        "allowedLocalityTypes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "allowedMentionForms": {
+          "$ref": "#/$defs/stringList"
+        },
+        "primaryLineConditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "backgroundConditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "forbiddenPractices": {
+          "$ref": "#/$defs/stringList"
+        },
+        "managementOnlyRules": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "weatherRolePolicy": {
+      "type": "object",
+      "required": [
+        "priorityLayers",
+        "noSignalRule",
+        "defaultGuardrails"
+      ],
+      "properties": {
+        "priorityLayers": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "$ref": "#/$defs/weatherPriorityLayer"
+          }
+        },
+        "noSignalRule": {
+          "type": "string"
+        },
+        "defaultGuardrails": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "weatherPriorityLayer": {
+      "type": "object",
+      "required": [
+        "priority",
+        "signalTypes",
+        "allowedInfluence",
+        "forbiddenInfluence"
+      ],
+      "properties": {
+        "priority": {
+          "type": "string",
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "signalTypes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "allowedInfluence": {
+          "$ref": "#/$defs/stringList"
+        },
+        "forbiddenInfluence": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "audienceModePolicy": {
+      "type": "object",
+      "required": [
+        "mode",
+        "positioning",
+        "whenToUse",
+        "mustContain",
+        "mustAvoid"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "positioning": {
+          "type": "string"
+        },
+        "whenToUse": {
+          "$ref": "#/$defs/stringList"
+        },
+        "mustContain": {
+          "$ref": "#/$defs/stringList"
+        },
+        "mustAvoid": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "draftCheckPolicyMatrix": {
+      "type": "object",
+      "required": [
+        "commonChecks",
+        "byPackKind"
+      ],
+      "properties": {
+        "commonChecks": {
+          "$ref": "#/$defs/stringList"
+        },
+        "byPackKind": {
+          "type": "object",
+          "required": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "properties": {
+            "dismissal_1m": {
+              "$ref": "#/$defs/packKindDraftCheck"
+            },
+            "weekly_5m": {
+              "$ref": "#/$defs/packKindDraftCheck"
+            },
+            "holiday_30m": {
+              "$ref": "#/$defs/packKindDraftCheck"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "packKindDraftCheck": {
+      "type": "object",
+      "required": [
+        "requiredChecks",
+        "highSeverityFailures",
+        "manualReviewTriggers"
+      ],
+      "properties": {
+        "requiredChecks": {
+          "$ref": "#/$defs/stringList"
+        },
+        "highSeverityFailures": {
+          "$ref": "#/$defs/stringList"
+        },
+        "manualReviewTriggers": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "runtimeConsumptionHints": {
+      "type": "object",
+      "required": [
+        "generationPrompt",
+        "pmaRecommendation",
+        "dpfCompilation",
+        "draftCheck",
+        "futureExecutionManagementOnly"
+      ],
+      "properties": {
+        "generationPrompt": {
+          "$ref": "#/$defs/stringList"
+        },
+        "pmaRecommendation": {
+          "$ref": "#/$defs/stringList"
+        },
+        "dpfCompilation": {
+          "$ref": "#/$defs/stringList"
+        },
+        "draftCheck": {
+          "$ref": "#/$defs/stringList"
+        },
+        "futureExecutionManagementOnly": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
