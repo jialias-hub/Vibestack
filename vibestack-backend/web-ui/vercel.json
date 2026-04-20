@@ -1,8 +1,0 @@
-{
-  "buildCommand": "npm run build",
-  "outputDirectory": ".next",
-  "devCommand": "npm run dev",
-  "env": {
-    "OPENCLAW_API_URL": "http://localhost:3000/api/v1/tool-exec"
-  }
-}

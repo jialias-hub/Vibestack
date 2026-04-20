@@ -1,4 +1,4 @@
-# School Safety API 项目记忆
+# TAD OS 项目记忆
 
 更新时间：2026-04-16
 
@@ -19501,6 +19501,14 @@ planned 区域包至少要满足以下条件才允许升级为 verified：
   - /Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test-results/task-355-dismissal-lightweight-first-draft-real-validation.json
   - /Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/test-results/task-355-dismissal-lightweight-first-draft-real-validation.md
   - /Users/rick/.codex/worktrees/school-safety-runtime/school-safety-api/docs/project-documents/SchoolSafety-dismissal_1m轻量业务提示词真实复验-v1-task_355-TraceWatch.md
+
+## task_357 / Codex：TAD OS 主命名工作区迁移
+
+- 时间：2026-04-20
+- 任务口径：创建新的 TAD OS 主命名工作区，不删除旧工作区；把 TAD OS Runtime 提升到工作区根目录，School Safety 保持为 `packs/school-safety` Pack。
+- 结论：已创建 `/Users/rick/.codex/worktrees/tad-os-runtime` 与 `codex/tad-os-runtime` 分支；旧 VibeStack 目录已从新分支移除，运行时入口、模块、Pack、测试和结果目录位于新工作区根目录。
+- 边界：旧 `/Users/rick/.codex/worktrees/school-safety-runtime` 保留不动；新工作区后续作为 TAD OS 主链继续推进。
+- 验证：`node --test test/task-356-tad-os-path-migration-compat.test.js` 通过，`npm test` 通过 `535/535 pass`，`jq empty .school-safety-agent-bus.json` 通过。
 
 ## task_356 / Codex：TAD OS 工作区迁移路径兼容审计与最小改造
 

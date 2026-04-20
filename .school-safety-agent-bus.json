@@ -1,7 +1,28 @@
 {
   "project": "tad-os-runtime",
-  "lastTaskNumber": 356,
+  "lastTaskNumber": 357,
   "tasks": [
+    {
+      "id": "task_357",
+      "owner": "Codex",
+      "title": "TAD OS 主命名工作区迁移",
+      "status": "done",
+      "summary": "已创建 /Users/rick/.codex/worktrees/tad-os-runtime 新工作区和 codex/tad-os-runtime 分支，将 TAD OS Runtime 提升到仓库根目录，并移除旧 VibeStack 目录；School Safety 保持为 packs/school-safety Pack。",
+      "artifacts": [
+        "README.md",
+        "package.json",
+        ".school-safety-agent-bus.json",
+        "api/",
+        "modules/",
+        "packs/school-safety/",
+        "test/task-356-tad-os-path-migration-compat.test.js"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-356-tad-os-path-migration-compat.test.js: 2/2 pass",
+        "full": "npm test: 535/535 pass",
+        "result": "passed"
+      }
+    },
     {
       "id": "task_356",
       "owner": "Codex",
