@@ -620,6 +620,33 @@ function compareAutonomousQueueItems(left = {}, right = {}, workbenchIntent = nu
   return normalizeText(left.queueItemId).localeCompare(normalizeText(right.queueItemId), "zh-Hans-CN");
 }
 
+function compareAutonomousQueueItemsWithPriorityMemory(
+  left = {},
+  right = {},
+  workbenchIntent = null,
+  stageId = "",
+  dispatchMemory = null
+) {
+  const leftPriorityAction = readPrioritizedCandidateAction(left, dispatchMemory);
+  const rightPriorityAction = readPrioritizedCandidateAction(right, dispatchMemory);
+  const leftPriorityOrder = Number.isFinite(Number(leftPriorityAction?.rankOrder)) ? Number(leftPriorityAction.rankOrder) : null;
+  const rightPriorityOrder = Number.isFinite(Number(rightPriorityAction?.rankOrder)) ? Number(rightPriorityAction.rankOrder) : null;
+  const leftIsPrioritized = leftPriorityOrder !== null;
+  const rightIsPrioritized = rightPriorityOrder !== null;
+  if (leftIsPrioritized !== rightIsPrioritized) {
+    return leftIsPrioritized ? -1 : 1;
+  }
+  if (leftIsPrioritized && rightIsPrioritized && leftPriorityOrder !== rightPriorityOrder) {
+    return leftPriorityOrder - rightPriorityOrder;
+  }
+  const leftRankScore = normalizeOptionalScore(leftPriorityAction?.rankScore) ?? 0;
+  const rightRankScore = normalizeOptionalScore(rightPriorityAction?.rankScore) ?? 0;
+  if (leftRankScore !== rightRankScore) {
+    return rightRankScore - leftRankScore;
+  }
+  return compareAutonomousQueueItems(left, right, workbenchIntent, stageId);
+}
+
 function mergeSourceLineageHint(items = []) {
   const containsRemoteSource = items.some((item) => readSourceLineageHint(item).containsRemoteSource === true);
   const containsLocalSource = items.some((item) => readSourceLineageHint(item).containsLocalSource === true);
@@ -2201,8 +2228,57 @@ function normalizeRecentDispatchMemory(options = {}) {
         .map((item) => normalizeText(item))
         .filter(Boolean)
     ),
-    recentProgressSignals: uniqueNormalizedList(options.recentProgressSignals, 12)
+    recentProgressSignals: uniqueNormalizedList(options.recentProgressSignals, 12),
+    prioritizedCandidateIds: new Set(
+      compactList(options.prioritizedCandidateActions, 16)
+        .map((item) => normalizeText(item?.candidateId))
+        .filter(Boolean)
+    ),
+    prioritizedQueueItemIds: new Set(
+      compactList(options.prioritizedCandidateActions, 16)
+        .map((item) => normalizeText(item?.queueItemId))
+        .filter(Boolean)
+    ),
+    prioritizedCandidateActionMap: new Map(
+      compactList(options.prioritizedCandidateActions, 16)
+        .filter((item) => item && typeof item === "object")
+        .map((item) => {
+          const candidateId = normalizeText(item.candidateId);
+          const queueItemId = normalizeText(item.queueItemId);
+          const key = candidateId || queueItemId;
+          return [
+            key,
+            compactObject({
+              candidateId: candidateId || null,
+              queueItemId: queueItemId || null,
+              suggestedActionId: normalizeText(item.suggestedActionId) || null,
+              rankOrder: Number.isFinite(Number(item.rankOrder)) ? Number(item.rankOrder) : null,
+              rankScore: normalizeOptionalScore(item.rankScore)
+            })
+          ];
+        })
+        .filter(([key]) => key)
+    )
   };
+}
+
+function readPrioritizedCandidateAction(item = {}, dispatchMemory = null) {
+  if (!dispatchMemory || typeof dispatchMemory !== "object") {
+    return null;
+  }
+  const candidateId = normalizeText(item.candidateId);
+  const queueItemId = normalizeText(item.queueItemId);
+  if (candidateId && dispatchMemory.prioritizedCandidateActionMap instanceof Map && dispatchMemory.prioritizedCandidateActionMap.has(candidateId)) {
+    return dispatchMemory.prioritizedCandidateActionMap.get(candidateId);
+  }
+  if (queueItemId && dispatchMemory.prioritizedCandidateActionMap instanceof Map && dispatchMemory.prioritizedCandidateActionMap.has(queueItemId)) {
+    return dispatchMemory.prioritizedCandidateActionMap.get(queueItemId);
+  }
+  return null;
+}
+
+function isPrioritizedCandidateItem(item = {}, dispatchMemory = null) {
+  return Boolean(readPrioritizedCandidateAction(item, dispatchMemory));
 }
 
 function wasRecentlyHandled(item = {}, dispatchMemory = null) {
@@ -2422,6 +2498,64 @@ function computeDispatchLaneStallRisk(stageId, lane = {}) {
   return Number(risk.toFixed(4));
 }
 
+function summarizeRoleProgressTrend(roleHistory = [], priorRoundResults = []) {
+  const normalizedRoleHistory = Array.isArray(roleHistory) ? roleHistory.map((item) => normalizeText(item)).filter(Boolean) : [];
+  const rounds = compactList(priorRoundResults, Number.MAX_SAFE_INTEGER)
+    .map((item) => ({
+      roundIndex: Number.isFinite(Number(item.roundIndex)) ? Number(item.roundIndex) : null,
+      dominantRoleHint: normalizeText(item.requestSummary?.dominantRoleHint || item.dominantRoleHint) || null,
+      carryForwardProgressedItemCount: Number(item.carryForwardProgressedItemCount || 0)
+    }))
+    .filter((item) => item.dominantRoleHint);
+  if (rounds.length === 0) {
+    return {
+      roleProgressTrendMap: new Map(),
+      decayingRoleHints: []
+    };
+  }
+  const groupedByRole = new Map();
+  for (const item of rounds) {
+    if (!groupedByRole.has(item.dominantRoleHint)) {
+      groupedByRole.set(item.dominantRoleHint, []);
+    }
+    groupedByRole.get(item.dominantRoleHint).push(item);
+  }
+  const roleProgressTrendMap = new Map();
+  const decayingRoleHints = [];
+  for (const [roleHint, items] of groupedByRole.entries()) {
+    const orderedItems = items
+      .slice()
+      .sort((left, right) => (left.roundIndex ?? 0) - (right.roundIndex ?? 0));
+    const progressSeries = orderedItems.map((item) => item.carryForwardProgressedItemCount);
+    const trailingRoleRepeats = countTrailingRoleRepeats(normalizedRoleHistory, roleHint);
+    const progressDelta = progressSeries.length >= 2
+      ? progressSeries[progressSeries.length - 1] - progressSeries[progressSeries.length - 2]
+      : null;
+    const latestProgressCount = progressSeries.length > 0
+      ? progressSeries[progressSeries.length - 1]
+      : 0;
+    const isDecaying = trailingRoleRepeats >= 2
+      && progressDelta !== null
+      && progressDelta <= 0
+      && latestProgressCount <= 1;
+    const trendSummary = compactObject({
+      trailingRoleRepeats,
+      latestProgressCount,
+      previousProgressCount: progressSeries.length >= 2 ? progressSeries[progressSeries.length - 2] : null,
+      progressDelta,
+      isDecaying
+    });
+    roleProgressTrendMap.set(roleHint, trendSummary);
+    if (isDecaying) {
+      decayingRoleHints.push(roleHint);
+    }
+  }
+  return {
+    roleProgressTrendMap,
+    decayingRoleHints
+  };
+}
+
 function computeDispatchLaneScore(stageId, lane = {}, options = {}) {
   const previousDominantRoleHint = normalizeText(options.previousDominantRoleHint);
   const roleHistory = Array.isArray(options.roleHistory) ? options.roleHistory : [];
@@ -2487,10 +2621,17 @@ function computeDispatchLaneScore(stageId, lane = {}, options = {}) {
     )
     : 0;
   const recentProgressRoleBoost = recentProgressRoleBias.roleScores.find((item) => item.roleHint === laneRole)?.score || 0;
+  const roleProgressTrendMap = options.roleProgressTrendMap instanceof Map
+    ? options.roleProgressTrendMap
+    : new Map();
+  const progressTrend = roleProgressTrendMap.get(laneRole) || null;
+  const decayPenalty = progressTrend?.isDecaying === true
+    ? Math.min(16, 8 + ((Number(progressTrend.trailingRoleRepeats) || 0) * 2))
+    : 0;
   const repeatPenalty = hasAlternativeLane && previousDominantRoleHint === laneRole
     ? (18 + (roleRepeatCount * 6))
     : 0;
-  return Number((baseScore + stageBoost + lateRoundBoost + recentProgressRoleBoost - repeatPenalty).toFixed(4));
+  return Number((baseScore + stageBoost + lateRoundBoost + recentProgressRoleBoost - repeatPenalty - decayPenalty).toFixed(4));
 }
 
 function chooseDynamicDispatchTargetLane(stageId, lanesWithScore = [], options = {}) {
@@ -2501,11 +2642,13 @@ function chooseDynamicDispatchTargetLane(stageId, lanesWithScore = [], options =
   const roleHistory = Array.isArray(options.roleHistory) ? options.roleHistory : [];
   const roundProgress = resolveDispatchRoundProgress(options.roundIndex, options.roundCount);
   const recentProgressRoleBias = options.recentProgressRoleBias || resolveRecentProgressRoleBias(options.recentProgressSignals);
+  const roleProgressTrendMap = options.roleProgressTrendMap instanceof Map ? options.roleProgressTrendMap : new Map();
   const preferredTargetRoleHint = normalizeText(options.preferredTargetRoleHint);
   const enrichedLanes = lanesWithScore.map((lane) => ({
     ...lane,
     opportunityScore: computeDispatchLaneOpportunityScore(stageId, lane, options),
     stallRiskScore: computeDispatchLaneStallRisk(stageId, lane),
+    progressDecayActive: roleProgressTrendMap.get(normalizeText(lane.roleHint))?.isDecaying === true,
     recentProgressRoleAffinityScore: normalizeOptionalScore(
       recentProgressRoleBias.roleScores.find((item) => item.roleHint === normalizeText(lane.roleHint))?.score
     ) ?? 0
@@ -2616,6 +2759,10 @@ function chooseDynamicDispatchTargetLane(stageId, lanesWithScore = [], options =
   const opportunityGap = Number((alternativeLane.opportunityScore - primaryLane.opportunityScore).toFixed(4));
   const stallRiskGap = Number((primaryLane.stallRiskScore - alternativeLane.stallRiskScore).toFixed(4));
   const lateRound = roundProgress >= 0.66;
+  const canRotateByDecay = primaryLane.progressDecayActive === true
+    && scoreGap <= 18
+    && stallRiskGap >= 2
+    && opportunityGap >= -4;
   const canRotateByOpportunity = roleRepeatCount >= 2
     && stallRiskGap >= 6
     && opportunityGap >= -2
@@ -2626,15 +2773,19 @@ function chooseDynamicDispatchTargetLane(stageId, lanesWithScore = [], options =
     && opportunityGap >= 0
     && scoreGap <= 18;
 
-  if (canRotateByOpportunity || canRotateByLateRoundClosure) {
+  if (canRotateByDecay || canRotateByOpportunity || canRotateByLateRoundClosure) {
     return {
       targetLane: alternativeLane,
-      decisionReasonCode: canRotateByLateRoundClosure
-        ? "late_round_progress_rotation"
-        : "repeat_pressure_high_value_rotation",
-      decisionReason: canRotateByLateRoundClosure
-        ? "当前已经进入后半轮次，继续停留在原角色的推进价值下降，切到更容易产出净进展的备选 lane。"
-        : "当前角色已连续主导多轮，且备选 lane 的推进机会值更高、阻塞风险更低，因此主动轮换。",
+      decisionReasonCode: canRotateByDecay
+        ? "progress_decay_rotation"
+        : canRotateByLateRoundClosure
+          ? "late_round_progress_rotation"
+          : "repeat_pressure_high_value_rotation",
+      decisionReason: canRotateByDecay
+        ? "当前角色虽然仍在推进，但连续几轮的净进展已经开始走弱，优先把资源切给另一条仍有空间的 lane。"
+        : canRotateByLateRoundClosure
+          ? "当前已经进入后半轮次，继续停留在原角色的推进价值下降，切到更容易产出净进展的备选 lane。"
+          : "当前角色已连续主导多轮，且备选 lane 的推进机会值更高、阻塞风险更低，因此主动轮换。",
       enrichedLanes,
       recentProgressRoleBias
     };
@@ -2701,6 +2852,7 @@ function summarizeDispatchLanesForTrace(lanes = []) {
 function resolveDynamicDispatchPlan(stageId, queueItems = [], batchSize = 8, options = {}, workbenchIntent = null) {
   const dispatchMemory = normalizeRecentDispatchMemory(options);
   const recentProgressRoleBias = resolveRecentProgressRoleBias(dispatchMemory.recentProgressSignals);
+  const roleProgressTrend = summarizeRoleProgressTrend(options.roleHistory, options.priorRoundResults);
   const lanes = buildDispatchLaneGroups(stageId, queueItems, workbenchIntent, dispatchMemory);
   if (lanes.length === 0) {
     return null;
@@ -2719,7 +2871,8 @@ function resolveDynamicDispatchPlan(stageId, queueItems = [], batchSize = 8, opt
       roundIndex,
       roundCount,
       recentProgressSignals: dispatchMemory.recentProgressSignals,
-      recentProgressRoleBias
+      recentProgressRoleBias,
+      roleProgressTrendMap: roleProgressTrend.roleProgressTrendMap
     })
   })).sort((left, right) => {
     if (left.dispatchScore !== right.dispatchScore) {
@@ -2733,7 +2886,8 @@ function resolveDynamicDispatchPlan(stageId, queueItems = [], batchSize = 8, opt
     roundIndex,
     roundCount,
     recentProgressSignals: dispatchMemory.recentProgressSignals,
-    recentProgressRoleBias
+    recentProgressRoleBias,
+    roleProgressTrendMap: roleProgressTrend.roleProgressTrendMap
   });
   const targetLane = targetLaneDecision?.targetLane;
   const enrichedLanes = Array.isArray(targetLaneDecision?.enrichedLanes)
@@ -2742,11 +2896,19 @@ function resolveDynamicDispatchPlan(stageId, queueItems = [], batchSize = 8, opt
   if (!targetLane) {
     return null;
   }
+  const targetLanePrioritizedItems = targetLane.items
+    .filter((item) => isPrioritizedCandidateItem(item, dispatchMemory))
+    .sort((left, right) => compareAutonomousQueueItemsWithPriorityMemory(left, right, workbenchIntent, stageId, dispatchMemory));
+  const targetLaneRegularItems = targetLane.items
+    .filter((item) => !isPrioritizedCandidateItem(item, dispatchMemory))
+    .sort((left, right) => compareAutonomousQueueItemsWithPriorityMemory(left, right, workbenchIntent, stageId, dispatchMemory));
   const selectedQueueItemIds = new Set();
   const selectedItems = [];
   const targetLanePreferredItems = [
-    ...targetLane.items.filter((item) => !wasRecentlyHandled(item, dispatchMemory)),
-    ...targetLane.items.filter((item) => wasRecentlyHandled(item, dispatchMemory))
+    ...targetLanePrioritizedItems.filter((item) => !wasRecentlyHandled(item, dispatchMemory)),
+    ...targetLanePrioritizedItems.filter((item) => wasRecentlyHandled(item, dispatchMemory)),
+    ...targetLaneRegularItems.filter((item) => !wasRecentlyHandled(item, dispatchMemory)),
+    ...targetLaneRegularItems.filter((item) => wasRecentlyHandled(item, dispatchMemory))
   ];
   for (const item of targetLanePreferredItems) {
     const queueItemId = normalizeText(item.queueItemId);
@@ -2761,9 +2923,17 @@ function resolveDynamicDispatchPlan(stageId, queueItems = [], batchSize = 8, opt
   if (selectedItems.length < batchSize) {
     const backfillLanes = enrichedLanes.filter((lane) => normalizeText(lane.roleHint) !== normalizeText(targetLane.roleHint));
     for (const lane of backfillLanes) {
+      const prioritizedLaneItems = lane.items
+        .filter((item) => isPrioritizedCandidateItem(item, dispatchMemory))
+        .sort((left, right) => compareAutonomousQueueItemsWithPriorityMemory(left, right, workbenchIntent, stageId, dispatchMemory));
+      const regularLaneItems = lane.items
+        .filter((item) => !isPrioritizedCandidateItem(item, dispatchMemory))
+        .sort((left, right) => compareAutonomousQueueItemsWithPriorityMemory(left, right, workbenchIntent, stageId, dispatchMemory));
       const preferredBackfillItems = [
-        ...lane.items.filter((item) => !wasRecentlyHandled(item, dispatchMemory)),
-        ...lane.items.filter((item) => wasRecentlyHandled(item, dispatchMemory))
+        ...prioritizedLaneItems.filter((item) => !wasRecentlyHandled(item, dispatchMemory)),
+        ...prioritizedLaneItems.filter((item) => wasRecentlyHandled(item, dispatchMemory)),
+        ...regularLaneItems.filter((item) => !wasRecentlyHandled(item, dispatchMemory)),
+        ...regularLaneItems.filter((item) => wasRecentlyHandled(item, dispatchMemory))
       ];
       for (const item of preferredBackfillItems) {
         const queueItemId = normalizeText(item.queueItemId);
@@ -2798,9 +2968,11 @@ function resolveDynamicDispatchPlan(stageId, queueItems = [], batchSize = 8, opt
       roundProgress: roundProgress,
       recentHandledQueueItemCount: dispatchMemory.recentHandledQueueItemIds.size,
       recentHandledCandidateCount: dispatchMemory.recentHandledCandidateIds.size,
+      prioritizedCandidateCount: dispatchMemory.prioritizedCandidateIds.size,
       recentProgressSignals: dispatchMemory.recentProgressSignals,
       recentProgressRoleHint: recentProgressRoleBias.dominantRoleHint,
       recentProgressRoleScore: recentProgressRoleBias.dominantRoleScore,
+      decayingRoleHints: roleProgressTrend.decayingRoleHints,
       roleRepeatCount: countTrailingRoleRepeats(roleHistory, targetLane.roleHint),
       laneSummaries: summarizeDispatchLanesForTrace(enrichedLanes)
     })

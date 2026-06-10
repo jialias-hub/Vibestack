@@ -338,7 +338,37 @@ test("独立 agent trace 接口会返回闭环决策摘要", async (t) => {
       status: "running",
       progressSignals: ["research_coverage_expanded", "unresolved_gap_reduced"],
       progressScore: 0.74,
-      progressClass: "meaningful"
+      progressClass: "meaningful",
+      explanation: {
+        actionOwner: "autonomous_loop",
+        handoffMode: "autonomous_continue",
+        shouldEscalateHuman: false,
+        summary: "当前自动循环仍在产生有效推进，应继续自动处理。",
+        recommendedNextActions: [
+          {
+            actionId: "resolve_evidence_gaps",
+            title: "优先处理证据缺口",
+            owner: "autonomous_loop",
+            priority: "P1",
+            rankScore: 14,
+            rankOrder: 1
+          }
+        ],
+        recommendedCandidateActions: [
+          {
+            candidateId: "cand_rule_trace_1",
+            queueItemId: "evq_trace_1",
+            queueKind: "evidence_gap_resolution",
+            title: "优先补证的条目",
+            owner: "autonomous_loop",
+            priority: "P1",
+            rankScore: 96.4,
+            suggestedActionId: "resolve_evidence_gaps",
+            whySelected: "优先级高，可信度仍低，可直接联网推进",
+            rankOrder: 1
+          }
+        ]
+      }
     },
     latestCyclePlan: {
       cycleIndex: 2,
@@ -348,7 +378,37 @@ test("独立 agent trace 接口会返回闭环决策摘要", async (t) => {
       loopDecision: {
         action: "continue",
         reason: "progress_detected",
-        status: "running"
+        status: "running",
+        explanation: {
+          actionOwner: "autonomous_loop",
+          handoffMode: "autonomous_continue",
+          shouldEscalateHuman: false,
+          summary: "当前自动循环仍在产生有效推进，应继续自动处理。",
+          recommendedNextActions: [
+            {
+              actionId: "resolve_evidence_gaps",
+              title: "优先处理证据缺口",
+              owner: "autonomous_loop",
+              priority: "P1",
+              rankScore: 14,
+              rankOrder: 1
+            }
+          ],
+          recommendedCandidateActions: [
+            {
+              candidateId: "cand_rule_trace_1",
+              queueItemId: "evq_trace_1",
+              queueKind: "evidence_gap_resolution",
+              title: "优先补证的条目",
+              owner: "autonomous_loop",
+              priority: "P1",
+              rankScore: 96.4,
+              suggestedActionId: "resolve_evidence_gaps",
+              whySelected: "优先级高，可信度仍低，可直接联网推进",
+              rankOrder: 1
+            }
+          ]
+        }
       },
       postCycleSnapshot: {
         governanceUnresolvedGapCandidateCount: 1,
@@ -373,12 +433,23 @@ test("独立 agent trace 接口会返回闭环决策摘要", async (t) => {
   assert.equal(response.body.loopDecisionSummary.reason, "progress_detected");
   assert.equal(response.body.loopDecisionSummary.progressScore, 0.74);
   assert.equal(response.body.loopDecisionSummary.progressClass, "meaningful");
+  assert.equal(response.body.loopDecisionSummary.explanation.actionOwner, "autonomous_loop");
+  assert.equal(response.body.loopDecisionSummary.explanation.handoffMode, "autonomous_continue");
+  assert.equal(response.body.loopDecisionSummary.explanation.shouldEscalateHuman, false);
+  assert.equal(response.body.loopDecisionSummary.explanation.recommendedNextActions[0].actionId, "resolve_evidence_gaps");
+  assert.equal(response.body.loopDecisionSummary.explanation.recommendedNextActions[0].rankOrder, 1);
+  assert.equal(response.body.loopDecisionSummary.explanation.recommendedCandidateActions[0].candidateId, "cand_rule_trace_1");
+  assert.equal(response.body.loopDecisionSummary.explanation.recommendedCandidateActions[0].suggestedActionId, "resolve_evidence_gaps");
+  assert.equal(response.body.loopDecisionSummary.explanation.recommendedCandidateActions[0].rankOrder, 1);
   assert.deepEqual(response.body.loopDecisionSummary.progressSignals, [
     "research_coverage_expanded",
     "unresolved_gap_reduced"
   ]);
   assert.equal(response.body.traceSummary.loopAction, "continue");
   assert.equal(response.body.traceSummary.loopReason, "progress_detected");
+  assert.equal(response.body.traceSummary.loopActionOwner, "autonomous_loop");
+  assert.equal(response.body.traceSummary.loopHandoffMode, "autonomous_continue");
+  assert.equal(response.body.traceSummary.loopShouldEscalateHuman, false);
 });
 
 test("独立 agent trace 接口会区分基础阶段数和循环执行阶段数", async (t) => {

@@ -1078,6 +1078,91 @@ test("orchestration kernel 在冲突复核后半轮次会从边界 lane 轮换�
   assert.equal(agentTaskWindow.batchItems[0].roleHint, "conflict_arbiter");
 });
 
+test("orchestration kernel 会在连续净进展走弱时主动切到另一条 lane", () => {
+  const queue = buildAutonomousStageTaskQueue("evidence_resolve", {
+    evidenceWriteback: {
+      candidateTaskQueue: [
+        {
+          queueItemId: "q_decay_web_1",
+          queueKind: "evidence_gap_resolution",
+          candidateId: "cand_decay_web_1",
+          priority: "P1",
+          reviewPriorityScore: 0.9,
+          confidenceScore: 0.28,
+          acquisitionMode: "public_web_first",
+          publicWebResearchAllowed: true,
+          nextActionOwner: "agent_autonomous",
+          automationDisposition: "auto_execute",
+          automationAction: "search_public_evidence",
+          statement: "继续公开补证"
+        },
+        {
+          queueItemId: "q_decay_web_2",
+          queueKind: "evidence_gap_resolution",
+          candidateId: "cand_decay_web_2",
+          priority: "P2",
+          reviewPriorityScore: 0.82,
+          confidenceScore: 0.3,
+          acquisitionMode: "public_web_first",
+          publicWebResearchAllowed: true,
+          nextActionOwner: "agent_autonomous",
+          automationDisposition: "auto_execute",
+          automationAction: "search_public_evidence",
+          statement: "继续公开补证二"
+        },
+        {
+          queueItemId: "q_decay_internal_1",
+          queueKind: "evidence_gap_resolution",
+          candidateId: "cand_decay_internal_1",
+          priority: "P1",
+          reviewPriorityScore: 0.86,
+          confidenceScore: 0.35,
+          acquisitionMode: "internal_definition_first",
+          requiresInternalMaterial: true,
+          nextActionOwner: "agent_autonomous",
+          automationDisposition: "auto_execute",
+          automationAction: "check_internal_material",
+          statement: "转向内部材料核查"
+        }
+      ]
+    }
+  });
+
+  const agentTaskWindow = buildDynamicAgentTaskWindow("evidence_resolve", queue, {
+    roundIndex: 2,
+    roundCount: 4,
+    batchSize: 1,
+    previousDominantRoleHint: "web_evidence_researcher",
+    roleHistory: ["web_evidence_researcher", "web_evidence_researcher", "web_evidence_researcher"],
+    priorRoundResults: [
+      {
+        roundIndex: 1,
+        requestSummary: {
+          dominantRoleHint: "web_evidence_researcher"
+        },
+        carryForwardProgressedItemCount: 2
+      },
+      {
+        roundIndex: 2,
+        requestSummary: {
+          dominantRoleHint: "web_evidence_researcher"
+        },
+        carryForwardProgressedItemCount: 1
+      }
+    ]
+  });
+
+  assert.equal(agentTaskWindow.queueSummary.dispatchSummary.targetRoleHint, "internal_evidence_analyst");
+  assert.equal(
+    ["progress_decay_rotation", "dispatch_score_role_shift"].includes(
+      agentTaskWindow.queueSummary.dispatchSummary.decisionReasonCode
+    ),
+    true
+  );
+  assert.deepEqual(agentTaskWindow.queueSummary.dispatchSummary.decayingRoleHints, ["web_evidence_researcher"]);
+  assert.equal(agentTaskWindow.batchItems[0].queueItemId, "q_decay_internal_1");
+});
+
 test("orchestration kernel 会在跨轮记忆下优先跳过刚处理过的同候选项", () => {
   const queue = buildAutonomousStageTaskQueue("evidence_resolve", {
     evidenceWriteback: {
@@ -1179,6 +1264,63 @@ test("orchestration kernel 会优先继续推进已经出现净进展的回提�
 
   assert.equal(agentTaskWindow.batchItems[0].queueItemId, "q_progressing_1");
   assert.equal(agentTaskWindow.queueSummary.dispatchSummary.laneSummaries[0].recentProgressItemCount > 0, true);
+});
+
+test("orchestration kernel 会优先处理执行策略明确点名的候选", () => {
+  const queue = buildAutonomousStageTaskQueue("evidence_resolve", {
+    evidenceWriteback: {
+      candidateTaskQueue: [
+        {
+          queueItemId: "q_general_high_1",
+          queueKind: "evidence_gap_resolution",
+          candidateId: "cand_general_high_1",
+          priority: "P1",
+          reviewPriorityScore: 0.95,
+          confidenceScore: 0.28,
+          acquisitionMode: "public_web_first",
+          publicWebResearchAllowed: true,
+          nextActionOwner: "agent_autonomous",
+          automationDisposition: "auto_execute",
+          automationAction: "search_public_evidence",
+          statement: "泛化排序下会更靠前的条目"
+        },
+        {
+          queueItemId: "q_targeted_1",
+          queueKind: "evidence_gap_resolution",
+          candidateId: "cand_targeted_1",
+          priority: "P2",
+          reviewPriorityScore: 0.62,
+          confidenceScore: 0.31,
+          acquisitionMode: "public_web_first",
+          publicWebResearchAllowed: true,
+          nextActionOwner: "agent_autonomous",
+          automationDisposition: "auto_execute",
+          automationAction: "search_public_evidence",
+          statement: "上一轮已经明确点名优先继续推进的条目"
+        }
+      ]
+    }
+  });
+
+  const agentTaskWindow = buildDynamicAgentTaskWindow("evidence_resolve", queue, {
+    roundIndex: 1,
+    roundCount: 3,
+    batchSize: 1,
+    previousDominantRoleHint: "web_evidence_researcher",
+    roleHistory: ["web_evidence_researcher"],
+    prioritizedCandidateActions: [
+      {
+        candidateId: "cand_targeted_1",
+        queueItemId: "q_targeted_1",
+        suggestedActionId: "resolve_evidence_gaps",
+        rankOrder: 1,
+        rankScore: 0.93
+      }
+    ]
+  });
+
+  assert.equal(agentTaskWindow.batchItems[0].queueItemId, "q_targeted_1");
+  assert.equal(agentTaskWindow.queueSummary.dispatchSummary.prioritizedCandidateCount, 1);
 });
 
 test("orchestration kernel 会把上一轮公开补证进展转成下一轮角色偏好", () => {

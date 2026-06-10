@@ -205,6 +205,58 @@ test("并行调度会尊重 DKB 调度画像给出的并发提示", () => {
   assert.equal(windows[0].parallelLanePlan.hintedParallelSlots, 1);
 });
 
+test("并行调度会把循环策略点名的候选优先派进窗口", () => {
+  const activeQueue = [
+    {
+      queueItemId: "q_general_high_1",
+      queueKind: "evidence_gap_resolution",
+      candidateId: "cand_general_high_1",
+      priority: "P1",
+      reviewPriorityScore: 0.95,
+      confidenceScore: 0.28,
+      acquisitionMode: "public_web_first",
+      publicWebResearchAllowed: true,
+      statement: "泛化排序下更靠前的条目"
+    },
+    {
+      queueItemId: "q_targeted_1",
+      queueKind: "evidence_gap_resolution",
+      candidateId: "cand_targeted_1",
+      priority: "P2",
+      reviewPriorityScore: 0.62,
+      confidenceScore: 0.31,
+      acquisitionMode: "public_web_first",
+      publicWebResearchAllowed: true,
+      statement: "上一轮明确点名继续处理的条目"
+    }
+  ];
+
+  const windows = buildParallelAgentTaskWindows({
+    stageId: "evidence_resolve",
+    activeQueue,
+    roundIndex: 0,
+    roundCount: 1,
+    batchSize: 1,
+    priorRoundResults: [],
+    workbenchIntent: null,
+    executionSteering: {
+      prioritizedCandidateActions: [
+        {
+          candidateId: "cand_targeted_1",
+          queueItemId: "q_targeted_1",
+          suggestedActionId: "resolve_evidence_gaps",
+          rankOrder: 1,
+          rankScore: 0.93
+        }
+      ]
+    }
+  });
+
+  assert.equal(windows.length, 1);
+  assert.equal(windows[0].batchItems[0].queueItemId, "q_targeted_1");
+  assert.equal(windows[0].queueSummary.dispatchSummary.prioritizedCandidateCount, 1);
+});
+
 test("并行调度会把高价值角色优先分配到并行槽位", () => {
   const activeQueue = [
     {
@@ -707,7 +759,17 @@ test("cycle execution steering 会在补证停滞时切到 research escalation",
       pendingResearchQueueCount: 4,
       queueProgressReadyItemCount: 0,
       queueMaxRecentProgressScore: 0.42,
-      candidateStalledAutoQueueCount: 2
+      candidateStalledAutoQueueCount: 2,
+      recommendedCandidateActions: [
+        {
+          candidateId: "cand_priority_1",
+          queueItemId: "q_priority_1",
+          queueKind: "evidence_gap_resolution",
+          suggestedActionId: "resolve_evidence_gaps",
+          rankOrder: 1,
+          rankScore: 0.92
+        }
+      ]
     },
     noProgressCycleStreak: 1,
     webSearchBinding: {
@@ -718,6 +780,8 @@ test("cycle execution steering 会在补证停滞时切到 research escalation",
   assert.equal(steering.focusMode, "research_escalation");
   assert.equal(steering.nextActionBias, "evidence_first");
   assert.deepEqual(steering.reviewFocus, ["证据", "权威来源"]);
+  assert.equal(steering.prioritizedCandidateActions[0].candidateId, "cand_priority_1");
+  assert.equal(steering.prioritizedCandidateActions[0].queueItemId, "q_priority_1");
 
   const stageIntent = buildStageSteeredWorkbenchIntent({
     reviewFocus: ["边界"],
@@ -3639,6 +3703,221 @@ test("continueUntilBuildable 在补证覆盖增加时不会误判为空转", asy
   const requestArtifact = JSON.parse(await fs.readFile(path.join(outputDir, "hermes-orchestration-request.json"), "utf8"));
   assert.ok(requestArtifact.cycleExecutionSteering);
   assert.equal(requestArtifact.cycleExecutionSteering.cycleIndex, 2);
+});
+
+test("continueUntilBuildable 会在自动推进收益递减且仍未收敛时提升为人工确认", async (t) => {
+  const hermesClient = createFakeHermesClient();
+  const originalHermesRun = hermesClient.run;
+  const dkbAgent = createFakeDkbAgent();
+  const frontchainAgent = createBoundFakeFrontchainAgent(dkbAgent);
+  const originalBuildDkbEvidenceWriteback = dkbAgent.buildDkbEvidenceWriteback;
+  const originalBuildGovernanceResolutionZone = dkbAgent.buildDkbGovernanceResolutionZone;
+  const originalBuildSemanticGrading = frontchainAgent.buildPdeSemanticGrading;
+  let evidenceCallCount = 0;
+
+  hermesClient.run = async function runDecayingScenario(payload) {
+    const response = await originalHermesRun.call(this, payload);
+    if (payload?.profile === "evidence_resolve_internal" || payload?.profile === "evidence_resolve_boundary") {
+      const finalResponseJson = {
+        resolution_summary: "已提炼出局部定义，但自动推进收益继续走弱",
+        verified_findings: [
+          {
+            finding_id: "finding_decay_partial_1",
+            candidate_id: "cand_decay_1",
+            status: "partially_verified",
+            summary: "仅确认了局部边界语义，仍不足以完成自动裁定"
+          }
+        ],
+        unresolved_gaps: [
+          {
+            gap_id: "gap_decay_1",
+            candidate_id: "cand_decay_1",
+            reason: "仍缺可直接裁定的正式定义与适用说明"
+          }
+        ],
+        conflict_inputs: {
+          directly_processable_conflicts: [],
+          pending_boundary_clarification: [
+            {
+              candidate_id: "cand_decay_1",
+              question: "该条目适用边界仍不清晰"
+            }
+          ]
+        },
+        source_candidates: [
+          {
+            source_type: "internal_material",
+            source_label: "业务内部定义材料",
+            rationale: "需要回到业务原始定义确认边界与适用条件"
+          }
+        ],
+        followup_actions: ["停止继续自动回合，提升人工确认"],
+        semantic_advisories: [
+          {
+            candidate_id: "cand_decay_1",
+            suggested_evidence_status: "needs_human_judgement",
+            reason: "自动推进已经提炼出部分信息，但边界与定义仍不足以继续自动处理。",
+            confidence: 0.43,
+            review_hints: ["转人工确认"]
+          }
+        ]
+      };
+      return {
+        ...response,
+        finalResponse: JSON.stringify(finalResponseJson),
+        rawResult: { final_response: "ok" }
+      };
+    }
+    return response;
+  };
+
+  dkbAgent.buildDkbEvidenceWriteback = async function buildDecayingEvidence(options = {}) {
+    evidenceCallCount += 1;
+    const result = await originalBuildDkbEvidenceWriteback.call(this, options);
+    result.evidenceWriteback.candidateTaskQueue = [
+      {
+        queueItemId: "evq_decay_1",
+        queueKind: "evidence_gap_resolution",
+        candidateId: "cand_decay_1",
+        priority: "P1",
+        acquisitionMode: "internal_definition_first",
+        publicWebResearchAllowed: false,
+        requiresInternalMaterial: true,
+        automationDisposition: "auto_loop",
+        statement: "持续走弱的条目",
+        reason: "仍需人工判断边界与定义",
+        carryForwardRoundCount: 2 + evidenceCallCount,
+        recentProgressScore: evidenceCallCount === 1 ? 0.39 : 0.28,
+        recentProgressSignals: evidenceCallCount === 1
+          ? ["boundary_scope_isolated", "evidence_partially_verified"]
+          : ["boundary_scope_isolated"],
+        externalResearchHighAuthorityFindingCount: 0
+      }
+    ];
+    result.evidenceWriteback.candidateTaskQueueSummary = {
+      totalItemCount: 1,
+      evidenceGapItemCount: 1,
+      conflictItemCount: 0,
+      boundaryItemCount: 1,
+      publicResearchItemCount: 0,
+      researchedItemCount: 0,
+      internalMaterialItemCount: 1,
+      duplicateReviewItemCount: 0,
+      progressReadyItemCount: 1,
+      maxRecentProgressScore: evidenceCallCount === 1 ? 0.39 : 0.28,
+      recentProgressSignals: evidenceCallCount === 1
+        ? ["boundary_scope_isolated", "evidence_partially_verified"]
+        : ["boundary_scope_isolated"]
+    };
+    result.evidenceWriteback.writebackSummary.candidateTaskQueueCount = 1;
+    return result;
+  };
+
+  dkbAgent.buildDkbGovernanceResolutionZone = async function buildDecayingGovernance(options = {}) {
+    const result = await originalBuildGovernanceResolutionZone.call(this, options);
+    result.governanceResolutionZone.priorityQueue = [];
+    result.governanceResolutionZone.resolutionSummary = {
+      ...(result.governanceResolutionZone.resolutionSummary || {}),
+      verifiedCandidateCount: 0,
+      unresolvedGapCandidateCount: 1,
+      confirmedConflictCandidateCount: 0,
+      boundaryConflictCandidateCount: 1,
+      humanDecisionCandidateCount: 0,
+      finalRecommendationStatus: "candidate_only"
+    };
+    return result;
+  };
+
+  frontchainAgent.buildPdeSemanticGrading = async function buildDecayingSemantic(options = {}) {
+    const result = await originalBuildSemanticGrading.call(this, options);
+    if (options.governanceResolutionZone) {
+      result.conflictFindings = [];
+      result.evidenceGaps = [{ gapId: "gap_decay_1", candidateId: "cand_decay_1", evidenceStatus: "needs_human_judgement" }];
+      result.boundaryQuestions = [{ questionId: "boundary_decay_1", candidateId: "cand_decay_1", question: "边界仍不清晰" }];
+      result.humanReviewQueue = [];
+      result.semanticGrading.trustSnapshot = {
+        trustState: "needs_evidence",
+        trustedSignals: ["自动推进已提炼出局部信息。"],
+        openRisks: ["边界仍然不清晰，自动推进收益走弱。"],
+        humanReviewRequired: true,
+        canProceed: false,
+        nextStage: "dkb_evidence_resolution",
+        proceedCondition: "应提升为人工确认。"
+      };
+    }
+    return result;
+  };
+
+  const server = createApp({
+    dkbAgent,
+    frontchainAgent,
+    hermesClient
+  });
+  const sourceRoot = await createOrchestrationSourceRoot();
+  const outputDir = await fs.mkdtemp(path.join(os.tmpdir(), "tad-os-hermes-orchestration-human-escalate-"));
+  t.after(() => server.close());
+  t.after(async () => {
+    await fs.rm(sourceRoot, { recursive: true, force: true });
+    await fs.rm(outputDir, { recursive: true, force: true });
+  });
+
+  const response = await invoke(server, "POST", "/api/v0/agent-harness/hermes/run-pack-orchestration", {
+    businessGoal: "为工业渠道拓展建立可信 pack",
+    businessConstraints: "自动推进收益走弱时不要空转，应明确提升人工确认",
+    sourceRoot,
+    outputDir,
+    sourceMode: "local_directory",
+    continueUntilBuildable: true,
+    maxCycleCount: 3
+  });
+
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body.orchestrationSummary.loopOutcome.action, "stop");
+  assert.equal(response.body.orchestrationSummary.loopOutcome.reason, "autonomous_progress_decay_escalate_human");
+  assert.equal(response.body.orchestrationSummary.loopOutcome.explanation.actionOwner, "human_review");
+  assert.equal(response.body.orchestrationSummary.loopOutcome.explanation.handoffMode, "human_review");
+  assert.equal(response.body.orchestrationSummary.loopOutcome.explanation.shouldEscalateHuman, true);
+  assert.match(response.body.orchestrationSummary.loopOutcome.explanation.summary, /自动推进已经没有继续投入的价值/u);
+  assert.equal(response.body.orchestrationSummary.loopOutcome.explanation.unresolvedCounts.evidenceGapItemCount > 0, true);
+  assert.ok(
+    response.body.orchestrationSummary.loopOutcome.explanation.recommendedNextActions.some((item) => (
+      item.actionId === "resolve_evidence_gaps" && item.owner === "autonomous_loop"
+    ))
+  );
+  assert.ok(
+    response.body.orchestrationSummary.loopOutcome.explanation.recommendedNextActions.some((item) => (
+      item.actionId === "clarify_boundaries" && item.owner === "autonomous_loop"
+    ))
+  );
+  assert.equal(
+    response.body.orchestrationSummary.loopOutcome.explanation.recommendedNextActions[0].actionId,
+    "resolve_evidence_gaps"
+  );
+  assert.equal(
+    response.body.orchestrationSummary.loopOutcome.explanation.recommendedNextActions[0].rankOrder,
+    1
+  );
+  assert.equal(
+    response.body.orchestrationSummary.loopOutcome.explanation.recommendedCandidateActions[0].candidateId,
+    "cand_decay_1"
+  );
+  assert.equal(
+    response.body.orchestrationSummary.loopOutcome.explanation.recommendedCandidateActions[0].queueItemId,
+    "evq_decay_1"
+  );
+  assert.equal(
+    response.body.orchestrationSummary.loopOutcome.explanation.recommendedCandidateActions[0].owner,
+    "autonomous_loop"
+  );
+  assert.equal(
+    response.body.orchestrationSummary.loopOutcome.explanation.recommendedCandidateActions[0].suggestedActionId,
+    "resolve_evidence_gaps"
+  );
+  assert.match(
+    response.body.orchestrationSummary.loopOutcome.explanation.recommendedCandidateActions[0].whySelected,
+    /已连续回提/u
+  );
+  assert.equal(response.body.orchestrationSummary.cycleCount >= 2, true);
 });
 
 test("未显式传 webSearchBinding 时会从环境变量自动启用联网补证", async (t) => {

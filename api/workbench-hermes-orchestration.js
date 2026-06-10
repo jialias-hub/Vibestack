@@ -1440,7 +1440,8 @@ function buildParallelAgentTaskWindows({
   batchSize = 8,
   schedulingProfile = null,
   priorRoundResults = [],
-  workbenchIntent = null
+  workbenchIntent = null,
+  executionSteering = null
 } = {}) {
   const windows = [];
   const parallelLanePlan = resolveAutonomousParallelLanePlan(
@@ -1490,7 +1491,10 @@ function buildParallelAgentTaskWindows({
         preferredTargetRoleHint: normalizeText(targetRoleHints[slotIndex]) || null,
         recentHandledQueueItemIds: priorDispatchMemory.recentHandledQueueItemIds,
         recentHandledCandidateIds: priorDispatchMemory.recentHandledCandidateIds,
-        recentProgressSignals: priorDispatchMemory.recentProgressSignals
+        recentProgressSignals: priorDispatchMemory.recentProgressSignals,
+        prioritizedCandidateActions: Array.isArray(executionSteering?.prioritizedCandidateActions)
+          ? executionSteering.prioritizedCandidateActions
+          : []
       },
       workbenchIntent
     );
@@ -3092,6 +3096,20 @@ function buildCycleExecutionSteering({
   const queueRecentProgressSignals = Array.isArray(previousSnapshot?.queueRecentProgressSignals)
     ? uniqueNormalizedList(previousSnapshot.queueRecentProgressSignals, 8)
     : [];
+  const prioritizedCandidateActions = Array.isArray(previousSnapshot?.recommendedCandidateActions)
+    ? previousSnapshot.recommendedCandidateActions
+      .map((item) => compactObject({
+        candidateId: normalizeText(item.candidateId) || null,
+        queueItemId: normalizeText(item.queueItemId) || null,
+        queueKind: normalizeText(item.queueKind) || null,
+        owner: normalizeText(item.owner) || null,
+        suggestedActionId: normalizeText(item.suggestedActionId) || null,
+        rankOrder: Number.isFinite(Number(item.rankOrder)) ? Number(item.rankOrder) : null,
+        rankScore: normalizeOptionalScore(item.rankScore)
+      }))
+      .filter((item) => item.candidateId || item.queueItemId)
+      .slice(0, 5)
+    : [];
   const webResearchEnabled = Boolean(webSearchBinding?.provider);
 
   let focusMode = "balanced";
@@ -3185,6 +3203,7 @@ function buildCycleExecutionSteering({
     reviewFocus,
     reason,
     noProgressCycleStreak: normalizedNoProgressCycleStreak,
+    prioritizedCandidateActions,
     searchBudgetProfile,
     batchBudgetProfile
   });
@@ -4033,6 +4052,150 @@ function countStalledAutonomousQueueItems(queueItems = []) {
   }).length;
 }
 
+function normalizePriorityRank(value) {
+  const match = normalizeText(value).match(/^P(\d+)$/iu);
+  if (!match) {
+    return 99;
+  }
+  return Number.parseInt(match[1], 10);
+}
+
+function mapQueueKindToSuggestedActionId(queueKind = "") {
+  const normalizedQueueKind = normalizeText(queueKind);
+  if (normalizedQueueKind === "evidence_gap_resolution") {
+    return "resolve_evidence_gaps";
+  }
+  if (normalizedQueueKind === "conflict_review") {
+    return "review_conflicts";
+  }
+  if (normalizedQueueKind === "boundary_clarification") {
+    return "clarify_boundaries";
+  }
+  return "manual_candidate_triage";
+}
+
+function mapQueueKindToSuggestedOwner(item = {}) {
+  if (isHumanOnlyAutonomousItem(item)) {
+    return "human_review";
+  }
+  const queueKind = normalizeText(item.queueKind);
+  if (queueKind === "evidence_gap_resolution" || queueKind === "conflict_review" || queueKind === "boundary_clarification") {
+    return "autonomous_loop";
+  }
+  return normalizeText(item.nextActionOwner) || "manual_triage";
+}
+
+function buildCandidateActionSelectionReason(item = {}, suggestedOwner = "", suggestedActionId = "") {
+  const reasons = [];
+  const reviewPriorityScore = normalizeOptionalScore(item.reviewPriorityScore);
+  const confidenceScore = normalizeOptionalScore(item.confidenceScore);
+  const recentProgressScore = normalizeOptionalScore(item.recentProgressScore);
+  const carryForwardRoundCount = Math.max(0, Number(item.carryForwardRoundCount || 0));
+  const highAuthorityFindingCount = Number(item.externalResearchHighAuthorityFindingCount || 0);
+  const queueKind = normalizeText(item.queueKind);
+
+  if (reviewPriorityScore !== null && reviewPriorityScore >= 0.84) {
+    reasons.push("优先级高");
+  }
+  if (confidenceScore !== null && confidenceScore <= 0.42) {
+    reasons.push("可信度仍低");
+  }
+  if (recentProgressScore !== null && recentProgressScore >= 0.62) {
+    reasons.push("近期已有净进展");
+  }
+  if (carryForwardRoundCount >= 2) {
+    reasons.push(`已连续回提 ${carryForwardRoundCount} 轮`);
+  }
+  if (highAuthorityFindingCount > 0) {
+    reasons.push(`已拿到 ${highAuthorityFindingCount} 条高权威补证`);
+  }
+  if (item.publicWebResearchAllowed === true && item.requiresInternalMaterial !== true) {
+    reasons.push("可直接联网推进");
+  }
+  if (item.requiresInternalMaterial === true) {
+    reasons.push("依赖内部材料");
+  }
+  if (queueKind === "boundary_clarification") {
+    reasons.push("定义仍需澄清");
+  }
+  if (queueKind === "conflict_review") {
+    reasons.push("存在待裁定分歧");
+  }
+  if (suggestedOwner === "human_review") {
+    reasons.push("更适合人工判断");
+  }
+  if (suggestedActionId === "manual_candidate_triage" && reasons.length === 0) {
+    reasons.push("需要人工判断下一步");
+  }
+  return reasons.slice(0, 4).join("，");
+}
+
+function computeCandidateActionRankScore(item = {}) {
+  const reviewPriorityScore = normalizeOptionalScore(item.reviewPriorityScore) ?? 0.5;
+  const confidenceScore = normalizeOptionalScore(item.confidenceScore) ?? 0.5;
+  const recentProgressScore = normalizeOptionalScore(item.recentProgressScore);
+  const carryForwardRoundCount = Math.max(0, Number(item.carryForwardRoundCount || 0));
+  const highAuthorityFindingCount = Number(item.externalResearchHighAuthorityFindingCount || 0);
+  let score = reviewPriorityScore * 100;
+  score += (1 - confidenceScore) * 26;
+  score += Math.min(3, carryForwardRoundCount) * 8;
+  score += Math.min(2, highAuthorityFindingCount) * 5;
+  score += item.publicWebResearchAllowed === true ? 6 : 0;
+  score += item.requiresInternalMaterial === true ? 4 : 0;
+  score += recentProgressScore !== null ? recentProgressScore * 12 : 0;
+  if (isHumanOnlyAutonomousItem(item)) {
+    score += 10;
+  }
+  return Number(score.toFixed(2));
+}
+
+function buildRecommendedCandidateActions(queueItems = [], maxItems = 5) {
+  return compactList(queueItems, Array.isArray(queueItems) ? queueItems.length : 0)
+    .filter((item) => item && typeof item === "object")
+    .map((item) => {
+      const suggestedActionId = mapQueueKindToSuggestedActionId(item.queueKind);
+      const owner = mapQueueKindToSuggestedOwner(item);
+      const priority = normalizeText(item.priority) || mapPriorityFromScore(normalizeOptionalScore(item.reviewPriorityScore));
+      const rankScore = computeCandidateActionRankScore(item);
+      return compactObject({
+        candidateId: normalizeText(item.candidateId) || null,
+        queueItemId: normalizeText(item.queueItemId) || null,
+        queueKind: normalizeText(item.queueKind) || null,
+        title: shortenText(item.statement || item.reason, 48) || null,
+        owner,
+        priority,
+        rankScore,
+        suggestedActionId,
+        whySelected: buildCandidateActionSelectionReason(item, owner, suggestedActionId),
+        reviewPriorityScore: normalizeOptionalScore(item.reviewPriorityScore),
+        confidenceScore: normalizeOptionalScore(item.confidenceScore),
+        carryForwardRoundCount: Math.max(0, Number(item.carryForwardRoundCount || 0)),
+        recentProgressScore: normalizeOptionalScore(item.recentProgressScore),
+        publicWebResearchAllowed: item.publicWebResearchAllowed === true,
+        requiresInternalMaterial: item.requiresInternalMaterial === true,
+        externalResearchHighAuthorityFindingCount: Number.isFinite(Number(item.externalResearchHighAuthorityFindingCount))
+          ? Number(item.externalResearchHighAuthorityFindingCount)
+          : null
+      });
+    })
+    .sort((left, right) => {
+      const priorityDelta = normalizePriorityRank(left.priority) - normalizePriorityRank(right.priority);
+      if (priorityDelta !== 0) {
+        return priorityDelta;
+      }
+      const rankScoreDelta = Number(right.rankScore || 0) - Number(left.rankScore || 0);
+      if (rankScoreDelta !== 0) {
+        return rankScoreDelta;
+      }
+      return normalizeText(left.queueItemId).localeCompare(normalizeText(right.queueItemId), "zh-CN");
+    })
+    .slice(0, Math.max(1, Number(maxItems) || 5))
+    .map((item, index) => compactObject({
+      ...item,
+      rankOrder: index + 1
+    }));
+}
+
 function buildLoopClosureSnapshot({
   pipelineResult,
   evidenceWritebackResult,
@@ -4060,6 +4223,7 @@ function buildLoopClosureSnapshot({
   const queueRecentProgressSignals = Array.isArray(queueSummary.recentProgressSignals)
     ? uniqueNormalizedList(queueSummary.recentProgressSignals, 12)
     : [];
+  const recommendedCandidateActions = buildRecommendedCandidateActions(candidateTaskQueue, 5);
   const blueprintGovernanceReadiness = pipelineSummary?.blueprintGovernanceReadiness || {};
   const assetBundleFinalSynthesisReadiness = pipelineSummary?.assetBundleFinalSynthesisReadiness || {};
 
@@ -4083,6 +4247,7 @@ function buildLoopClosureSnapshot({
     queueProgressReadyItemCount,
     queueMaxRecentProgressScore,
     queueRecentProgressSignals,
+    recommendedCandidateActions,
     pendingResearchItemCount: Math.max(0, publicResearchItemCount - researchedItemCount),
     pendingResearchQueueCount: countPendingResearchQueueItems(candidateTaskQueue),
     externalResearchRoundCount: Number(externalResearchWriteback?.roundCount || 0),
@@ -4171,6 +4336,312 @@ function hasHumanGateOnlyRemaining(snapshot = null) {
     || Number(snapshot.bundlePendingGovernanceGateCount || 0) > 0
     || Number(snapshot.bundleUnboundBindingCount || 0) > 0
     || Number(snapshot.candidateHumanOnlyQueueCount || 0) > 0;
+}
+
+function shouldEscalateAutonomousQueueToHuman({
+  nextSnapshot = null,
+  noProgressCycleStreak = 0
+} = {}) {
+  if (!nextSnapshot || typeof nextSnapshot !== "object") {
+    return null;
+  }
+  const candidateAutoQueueCount = Number(nextSnapshot.candidateAutoQueueCount || 0);
+  const candidateStalledAutoQueueCount = Number(nextSnapshot.candidateStalledAutoQueueCount || 0);
+  const candidateHumanOnlyQueueCount = Number(nextSnapshot.candidateHumanOnlyQueueCount || 0);
+  const governanceHumanDecisionCandidateCount = Number(nextSnapshot.governanceHumanDecisionCandidateCount || 0);
+  const queueMaxRecentProgressScore = normalizeOptionalScore(nextSnapshot.queueMaxRecentProgressScore) ?? 0;
+  const queueRecentProgressSignals = Array.isArray(nextSnapshot.queueRecentProgressSignals)
+    ? uniqueNormalizedList(nextSnapshot.queueRecentProgressSignals, 12)
+    : [];
+  const evidenceGapItemCount = Number(nextSnapshot.evidenceGapItemCount || 0);
+  const conflictItemCount = Number(nextSnapshot.conflictItemCount || 0);
+  const boundaryItemCount = Number(nextSnapshot.boundaryItemCount || 0);
+  const unresolvedAutoPressure = evidenceGapItemCount + conflictItemCount + boundaryItemCount;
+  const normalizedNoProgressCycleStreak = Number(noProgressCycleStreak) || 0;
+  const progressSignalsIndicatePriorWork = queueRecentProgressSignals.some((item) => {
+    return item.includes("research")
+      || item.includes("evidence")
+      || item.includes("conflict")
+      || item.includes("boundary")
+      || item.includes("arbitration");
+  });
+
+  if (candidateHumanOnlyQueueCount > 0 || governanceHumanDecisionCandidateCount > 0) {
+    return null;
+  }
+  const mostlyStalled = candidateStalledAutoQueueCount > 0
+    && candidateStalledAutoQueueCount >= candidateAutoQueueCount;
+  const weakResidualProgress = queueMaxRecentProgressScore > 0 && queueMaxRecentProgressScore < 0.42;
+  const autonomousPathWentCold = candidateAutoQueueCount <= 0 || mostlyStalled;
+  if (
+    unresolvedAutoPressure > 0
+    && autonomousPathWentCold
+    && normalizedNoProgressCycleStreak >= 1
+    && (weakResidualProgress || progressSignalsIndicatePriorWork)
+  ) {
+    return {
+      escalate: true,
+      reason: "autonomous_progress_decay_escalate_human"
+    };
+  }
+  return null;
+}
+
+function buildLoopDecisionExplanation({
+  reason = "",
+  action = "",
+  nextSnapshot = null,
+  currentPlan = null,
+  nextPlan = null,
+  noProgressCycleStreak = 0,
+  progress = null
+} = {}) {
+  const normalizedReason = normalizeText(reason) || "unknown";
+  const normalizedAction = normalizeText(action) || null;
+  const snapshot = nextSnapshot && typeof nextSnapshot === "object" ? nextSnapshot : {};
+  const unresolvedCounts = compactObject({
+    evidenceGapItemCount: Number(snapshot.evidenceGapItemCount || 0),
+    conflictItemCount: Number(snapshot.conflictItemCount || 0),
+    boundaryItemCount: Number(snapshot.boundaryItemCount || 0),
+    governanceUnresolvedGapCandidateCount: Number(snapshot.governanceUnresolvedGapCandidateCount || 0),
+    governanceConfirmedConflictCandidateCount: Number(snapshot.governanceConfirmedConflictCandidateCount || 0),
+    governanceBoundaryConflictCandidateCount: Number(snapshot.governanceBoundaryConflictCandidateCount || 0),
+    governanceHumanDecisionCandidateCount: Number(snapshot.governanceHumanDecisionCandidateCount || 0),
+    bundlePendingGovernanceGateCount: Number(snapshot.bundlePendingGovernanceGateCount || 0),
+    bundleUnboundBindingCount: Number(snapshot.bundleUnboundBindingCount || 0)
+  });
+  const autoCapacity = compactObject({
+    candidateAutoQueueCount: Number(snapshot.candidateAutoQueueCount || 0),
+    candidateStalledAutoQueueCount: Number(snapshot.candidateStalledAutoQueueCount || 0),
+    governanceAutoQueueCount: Number(snapshot.governanceAutoQueueCount || 0),
+    pendingResearchQueueCount: Number(snapshot.pendingResearchQueueCount || 0),
+    webResearchEnabled: snapshot.webResearchEnabled === true,
+    queueMaxRecentProgressScore: normalizeOptionalScore(snapshot.queueMaxRecentProgressScore),
+    queueRecentProgressSignals: Array.isArray(snapshot.queueRecentProgressSignals)
+      ? uniqueNormalizedList(snapshot.queueRecentProgressSignals, 8)
+      : []
+  });
+  const recommendedCandidateActions = Array.isArray(snapshot.recommendedCandidateActions)
+    ? snapshot.recommendedCandidateActions
+    : [];
+  const nextStageOrder = Array.isArray(nextPlan?.stageOrder)
+    ? nextPlan.stageOrder
+    : Array.isArray(currentPlan?.stageOrder)
+      ? currentPlan.stageOrder
+      : [];
+
+  const recommendedNextActions = [];
+  const pushRecommendedAction = (actionId, title, owner, priority, rankScore, condition = true) => {
+    if (!condition) {
+      return;
+    }
+    recommendedNextActions.push(compactObject({
+      actionId: normalizeText(actionId) || null,
+      title: normalizeText(title) || null,
+      owner: normalizeText(owner) || null,
+      priority: normalizeText(priority) || null,
+      rankScore: Number.isFinite(Number(rankScore)) ? Number(rankScore) : null
+    }));
+  };
+
+  const evidencePressure = Number(unresolvedCounts.evidenceGapItemCount || 0)
+    + Number(unresolvedCounts.governanceUnresolvedGapCandidateCount || 0);
+  const conflictPressure = Number(unresolvedCounts.conflictItemCount || 0)
+    + Number(unresolvedCounts.governanceConfirmedConflictCandidateCount || 0);
+  const boundaryPressure = Number(unresolvedCounts.boundaryItemCount || 0)
+    + Number(unresolvedCounts.governanceBoundaryConflictCandidateCount || 0);
+  const humanPressure = Number(unresolvedCounts.governanceHumanDecisionCandidateCount || 0)
+    + Number(unresolvedCounts.bundlePendingGovernanceGateCount || 0)
+    + Number(unresolvedCounts.bundleUnboundBindingCount || 0);
+  const autonomousStrength = (
+    Number(autoCapacity.candidateAutoQueueCount || 0)
+    + Number(autoCapacity.governanceAutoQueueCount || 0)
+    + Number(autoCapacity.pendingResearchQueueCount || 0)
+  );
+  const weakProgressPenalty = (normalizeOptionalScore(autoCapacity.queueMaxRecentProgressScore) ?? 0) < 0.42 ? 1.5 : 0;
+
+  pushRecommendedAction(
+    "resolve_evidence_gaps",
+    "优先处理证据缺口",
+    "autonomous_loop",
+    "P1",
+    evidencePressure * 10 + autonomousStrength * 2,
+    Number(unresolvedCounts.evidenceGapItemCount || 0) > 0
+  );
+  pushRecommendedAction(
+    "review_conflicts",
+    "优先处理冲突裁定",
+    "autonomous_loop",
+    "P1",
+    conflictPressure * 10 + autonomousStrength,
+    Number(unresolvedCounts.conflictItemCount || 0) > 0
+      || Number(unresolvedCounts.governanceConfirmedConflictCandidateCount || 0) > 0
+  );
+  pushRecommendedAction(
+    "clarify_boundaries",
+    "优先澄清适用范围与定义",
+    "autonomous_loop",
+    "P1",
+    boundaryPressure * 11 + autonomousStrength + weakProgressPenalty,
+    Number(unresolvedCounts.boundaryItemCount || 0) > 0
+      || Number(unresolvedCounts.governanceBoundaryConflictCandidateCount || 0) > 0
+  );
+  pushRecommendedAction(
+    "human_decision_review",
+    "转人工确认剩余判断项",
+    "human_review",
+    "P0",
+    humanPressure * 12 + (normalizedReason === "autonomous_progress_decay_escalate_human" ? 8 : 0),
+    Number(unresolvedCounts.governanceHumanDecisionCandidateCount || 0) > 0
+      || Number(unresolvedCounts.bundlePendingGovernanceGateCount || 0) > 0
+      || Number(unresolvedCounts.bundleUnboundBindingCount || 0) > 0
+  );
+  pushRecommendedAction(
+    "candidate_compile",
+    "进入候选编译与综合阶段",
+    "candidate_compilation",
+    "P1",
+    normalizedReason === "candidate_buildable_ready" ? 100 : 60,
+    normalizedReason === "candidate_buildable_ready" || normalizedReason === "final_only_cycle_completed"
+  );
+
+  const explanation = {
+    reasonCode: normalizedReason,
+    actionOwner: null,
+    handoffMode: null,
+    summary: "",
+    shouldEscalateHuman: false,
+    unresolvedCounts,
+    autoCapacity,
+    nextSuggestedStageOrder: nextStageOrder,
+    recommendedNextActions: recommendedNextActions
+      .sort((left, right) => {
+        const priorityRank = { P0: 0, P1: 1, P2: 2, P3: 3 };
+        const leftPriority = priorityRank[normalizeText(left.priority)] ?? 9;
+        const rightPriority = priorityRank[normalizeText(right.priority)] ?? 9;
+        if (leftPriority !== rightPriority) {
+          return leftPriority - rightPriority;
+        }
+        const scoreDelta = Number(right.rankScore || 0) - Number(left.rankScore || 0);
+        if (scoreDelta !== 0) {
+          return scoreDelta;
+        }
+        return normalizeText(left.actionId).localeCompare(normalizeText(right.actionId), "zh-CN");
+      })
+      .map((item, index) => compactObject({
+        actionId: item.actionId,
+        title: item.title,
+        owner: item.owner,
+        priority: item.priority,
+        rankScore: item.rankScore,
+        rankOrder: index + 1
+      })),
+    recommendedCandidateActions,
+    noProgressCycleStreak: Number(noProgressCycleStreak) || 0,
+    progressClass: normalizeText(progress?.progressClass) || null
+  };
+
+  if (normalizedReason === "progress_detected") {
+    explanation.actionOwner = "autonomous_loop";
+    explanation.handoffMode = "autonomous_continue";
+    explanation.summary = "当前自动循环仍在产生有效推进，应继续自动处理。";
+    return explanation;
+  }
+  if (normalizedReason === "pending_research_budget") {
+    explanation.actionOwner = "autonomous_loop";
+    explanation.handoffMode = "autonomous_continue";
+    explanation.summary = "当前仍有待补证据可继续自动处理，应优先继续补证。";
+    return explanation;
+  }
+  if (normalizedReason === "pending_governance_auto_queue") {
+    explanation.actionOwner = "autonomous_loop";
+    explanation.handoffMode = "autonomous_continue";
+    explanation.summary = "当前仍有治理自动队列未完成，应继续自动治理。";
+    return explanation;
+  }
+  if (normalizedReason === "pending_candidate_auto_queue") {
+    explanation.actionOwner = "autonomous_loop";
+    explanation.handoffMode = "autonomous_continue";
+    explanation.summary = "当前仍有候选自动队列未完成，应继续自动处理当前候选。";
+    return explanation;
+  }
+  if (normalizedReason === "pending_conflict_queue") {
+    explanation.actionOwner = "autonomous_loop";
+    explanation.handoffMode = "autonomous_continue";
+    explanation.summary = "当前仍有冲突项可自动裁定，应继续自动冲突处理。";
+    return explanation;
+  }
+  if (normalizedReason === "pending_evidence_queue") {
+    explanation.actionOwner = "autonomous_loop";
+    explanation.handoffMode = "autonomous_continue";
+    explanation.summary = "当前仍有证据或范围问题可自动推进，应继续自动处理。";
+    return explanation;
+  }
+  if (normalizedReason === "candidate_buildable_ready") {
+    explanation.actionOwner = "candidate_compilation";
+    explanation.handoffMode = "candidate_compilation";
+    explanation.summary = "当前候选已达到可继续编译状态，可进入下一阶段。";
+    return explanation;
+  }
+  if (normalizedReason === "human_gate_remaining") {
+    explanation.actionOwner = "human_review";
+    explanation.handoffMode = "human_review";
+    explanation.summary = "自动阶段已完成，当前只剩人工确认事项。";
+    explanation.shouldEscalateHuman = true;
+    return explanation;
+  }
+  if (normalizedReason === "autonomous_progress_decay_escalate_human") {
+    explanation.actionOwner = "human_review";
+    explanation.handoffMode = "human_review";
+    explanation.summary = "问题仍未解决，但自动推进已经没有继续投入的价值，应转人工确认。";
+    explanation.shouldEscalateHuman = true;
+    return explanation;
+  }
+  if (normalizedReason === "autonomous_queue_stalled") {
+    explanation.actionOwner = "human_review";
+    explanation.handoffMode = "human_review";
+    explanation.summary = "自动队列持续卡住，继续自动循环不会带来新结果，应转人工处理。";
+    explanation.shouldEscalateHuman = true;
+    return explanation;
+  }
+  if (normalizedReason === "autonomous_queue_exhausted") {
+    explanation.actionOwner = normalizedAction === "continue" ? "autonomous_loop" : "manual_triage";
+    explanation.handoffMode = normalizedAction === "continue" ? "autonomous_continue" : "manual_triage";
+    explanation.summary = "当前没有更多自动处理路径，但系统也没有形成新的自动推进结论。";
+    return explanation;
+  }
+  if (normalizedReason === "max_cycle_reached") {
+    explanation.actionOwner = "manual_triage";
+    explanation.handoffMode = "manual_triage";
+    explanation.summary = "自动循环已到本轮上限，需要人工判断是否继续下一轮。";
+    explanation.shouldEscalateHuman = true;
+    return explanation;
+  }
+  if (normalizedReason === "blocked_preflight") {
+    explanation.actionOwner = "manual_triage";
+    explanation.handoffMode = "manual_triage";
+    explanation.summary = "前置检查未通过，当前不能继续自动编排。";
+    explanation.shouldEscalateHuman = true;
+    return explanation;
+  }
+  if (normalizedReason === "missing_governance_closed_loop") {
+    explanation.actionOwner = "manual_triage";
+    explanation.handoffMode = "manual_triage";
+    explanation.summary = "治理闭环结果缺失，当前无法继续自动判断。";
+    explanation.shouldEscalateHuman = true;
+    return explanation;
+  }
+  if (normalizedReason === "final_only_cycle_completed") {
+    explanation.actionOwner = "candidate_compilation";
+    explanation.handoffMode = "candidate_compilation";
+    explanation.summary = "最终综合轮已经完成，等待后续编译或人工确认。";
+    return explanation;
+  }
+
+  explanation.actionOwner = normalizedAction === "continue" ? "autonomous_loop" : "manual_triage";
+  explanation.handoffMode = normalizedAction === "continue" ? "autonomous_continue" : "manual_triage";
+  explanation.summary = "当前循环已完成，但还需要结合未解决问题决定下一步。";
+  return explanation;
 }
 
 function assessLoopProgress(previousSnapshot = null, nextSnapshot = null) {
@@ -4407,7 +4878,16 @@ function decideNextLoopAction({
       status: "completed",
       progressSignals: progress.signals,
       progressScore: progress.score,
-      progressClass: progress.progressClass
+      progressClass: progress.progressClass,
+      explanation: buildLoopDecisionExplanation({
+        reason: "candidate_buildable_ready",
+        action: "stop",
+        nextSnapshot,
+        currentPlan,
+        nextPlan,
+        noProgressCycleStreak,
+        progress
+      })
     };
   }
   if (hasHumanGateOnlyRemaining(nextSnapshot)) {
@@ -4417,7 +4897,16 @@ function decideNextLoopAction({
       status: "completed",
       progressSignals: progress.signals,
       progressScore: progress.score,
-      progressClass: progress.progressClass
+      progressClass: progress.progressClass,
+      explanation: buildLoopDecisionExplanation({
+        reason: "human_gate_remaining",
+        action: "stop",
+        nextSnapshot,
+        currentPlan,
+        nextPlan,
+        noProgressCycleStreak,
+        progress
+      })
     };
   }
   if (currentCycleIndex >= maxCycleCount) {
@@ -4427,7 +4916,16 @@ function decideNextLoopAction({
       status: "completed",
       progressSignals: progress.signals,
       progressScore: progress.score,
-      progressClass: progress.progressClass
+      progressClass: progress.progressClass,
+      explanation: buildLoopDecisionExplanation({
+        reason: "max_cycle_reached",
+        action: "stop",
+        nextSnapshot,
+        currentPlan,
+        nextPlan,
+        noProgressCycleStreak,
+        progress
+      })
     };
   }
   if (!nextPlan || nextPlan.status !== "ready" || !Array.isArray(nextPlan.stageOrder) || nextPlan.stageOrder.length === 0) {
@@ -4445,7 +4943,16 @@ function decideNextLoopAction({
       status: "running",
       progressSignals: progress.signals,
       progressScore: progress.score,
-      progressClass: progress.progressClass
+      progressClass: progress.progressClass,
+      explanation: buildLoopDecisionExplanation({
+        reason: "progress_detected",
+        action: "continue",
+        nextSnapshot,
+        currentPlan,
+        nextPlan,
+        noProgressCycleStreak,
+        progress
+      })
     };
   }
 
@@ -4486,7 +4993,39 @@ function decideNextLoopAction({
       status: "completed",
       progressSignals: progress.signals,
       progressScore: progress.score,
-      progressClass: progress.progressClass
+      progressClass: progress.progressClass,
+      explanation: buildLoopDecisionExplanation({
+        reason: "human_gate_remaining",
+        action: "stop",
+        nextSnapshot,
+        currentPlan,
+        nextPlan,
+        noProgressCycleStreak,
+        progress
+      })
+    };
+  }
+  const humanEscalationDecision = shouldEscalateAutonomousQueueToHuman({
+    nextSnapshot,
+    noProgressCycleStreak
+  });
+  if (humanEscalationDecision?.escalate === true) {
+    return {
+      action: "stop",
+      reason: humanEscalationDecision.reason,
+      status: "completed",
+      progressSignals: progress.signals,
+      progressScore: progress.score,
+      progressClass: progress.progressClass,
+      explanation: buildLoopDecisionExplanation({
+        reason: humanEscalationDecision.reason,
+        action: "stop",
+        nextSnapshot,
+        currentPlan,
+        nextPlan,
+        noProgressCycleStreak,
+        progress
+      })
     };
   }
   if (autonomousQueueFullyStalled) {
@@ -4496,7 +5035,16 @@ function decideNextLoopAction({
       status: "completed",
       progressSignals: progress.signals,
       progressScore: progress.score,
-      progressClass: progress.progressClass
+      progressClass: progress.progressClass,
+      explanation: buildLoopDecisionExplanation({
+        reason: "autonomous_queue_stalled",
+        action: "stop",
+        nextSnapshot,
+        currentPlan,
+        nextPlan,
+        noProgressCycleStreak,
+        progress
+      })
     };
   }
   if (
@@ -4523,7 +5071,24 @@ function decideNextLoopAction({
       status: "running",
       progressSignals: progress.signals,
       progressScore: progress.score,
-      progressClass: progress.progressClass
+      progressClass: progress.progressClass,
+      explanation: buildLoopDecisionExplanation({
+        reason: canStillAutoResearch
+          ? "pending_research_budget"
+          : autoGovernanceQueueCount > 0
+            ? "pending_governance_auto_queue"
+            : candidateAutoQueueCount > 0
+              ? "pending_candidate_auto_queue"
+              : hasPendingConflictQueue
+                ? "pending_conflict_queue"
+                : "pending_evidence_queue",
+        action: "continue",
+        nextSnapshot,
+        currentPlan,
+        nextPlan,
+        noProgressCycleStreak,
+        progress
+      })
     };
   }
 
@@ -4544,7 +5109,16 @@ function decideNextLoopAction({
       status: "completed",
       progressSignals: progress.signals,
       progressScore: progress.score,
-      progressClass: progress.progressClass
+      progressClass: progress.progressClass,
+      explanation: buildLoopDecisionExplanation({
+        reason: "human_gate_remaining",
+        action: "stop",
+        nextSnapshot,
+        currentPlan,
+        nextPlan,
+        noProgressCycleStreak,
+        progress
+      })
     };
   }
 
@@ -4554,7 +5128,16 @@ function decideNextLoopAction({
     status: "completed",
     progressSignals: progress.signals,
     progressScore: progress.score,
-    progressClass: progress.progressClass
+    progressClass: progress.progressClass,
+    explanation: buildLoopDecisionExplanation({
+      reason: "autonomous_queue_exhausted",
+      action: "stop",
+      nextSnapshot,
+      currentPlan,
+      nextPlan,
+      noProgressCycleStreak,
+      progress
+    })
   };
 }
 
@@ -4855,7 +5438,8 @@ async function runOrchestrationStageSequence({
             batchSize: activeBatchSize,
             schedulingProfile: ingestionSchedulingProfile,
             priorRoundResults: roundResults,
-            workbenchIntent: stageWorkbenchIntent
+            workbenchIntent: stageWorkbenchIntent,
+            executionSteering: cycleExecutionSteering
           });
           if (agentTaskWindows.length === 0) {
             continue;
@@ -5728,6 +6312,9 @@ async function loadWorkbenchHermesOrchestrationTrace(outputDir) {
     progressSignals: Array.isArray(loopDecision?.progressSignals) ? loopDecision.progressSignals : null,
     progressScore: normalizeOptionalScore(loopDecision?.progressScore),
     progressClass: normalizeText(loopDecision?.progressClass) || null,
+    explanation: loopDecision?.explanation && typeof loopDecision.explanation === "object"
+      ? loopDecision.explanation
+      : null,
     noProgressCycleStreak: latestCyclePlan?.noProgressCycleStreak ?? null,
     stageOrder: Array.isArray(latestCyclePlan?.stageOrder) ? latestCyclePlan.stageOrder : null,
     postCycleSnapshot: latestCyclePlan?.postCycleSnapshot || null,
@@ -5766,6 +6353,9 @@ async function loadWorkbenchHermesOrchestrationTrace(outputDir) {
       remainingTaskCount: frontchainTaskBus?.summary?.remainingTaskCount ?? null,
       loopAction: normalizeText(loopDecisionSummary.action) || null,
       loopReason: normalizeText(loopDecisionSummary.reason) || null,
+      loopActionOwner: normalizeText(loopDecisionSummary.explanation?.actionOwner) || null,
+      loopHandoffMode: normalizeText(loopDecisionSummary.explanation?.handoffMode) || null,
+      loopShouldEscalateHuman: loopDecisionSummary.explanation?.shouldEscalateHuman === true,
       schedulingProfileApplied: progressSnapshot?.currentRound?.schedulingProfileApplied ?? null,
       effectiveBatchSize: progressSnapshot?.currentRound?.effectiveBatchSize ?? null,
       effectiveMaxRounds: progressSnapshot?.currentRound?.effectiveMaxRounds ?? null,
