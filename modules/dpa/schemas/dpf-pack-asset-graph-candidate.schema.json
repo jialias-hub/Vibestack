@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DPA Pack Asset Graph Candidate v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedBy",
+    "generatedAt",
+    "blueprintRef",
+    "graph",
+    "graphSummary",
+    "trustSnapshot",
+    "safetyBoundary",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "dpa_pack_asset_graph_candidate_v1"
+    },
+    "generatedBy": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "sourceMode": {
+      "type": "string"
+    },
+    "blueprintRef": {
+      "type": "object",
+      "required": [
+        "blueprintId",
+        "packId",
+        "domainKey"
+      ],
+      "properties": {
+        "blueprintId": { "type": ["string", "null"] },
+        "packId": { "type": ["string", "null"] },
+        "domainKey": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "graph": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nodeId",
+              "nodeType",
+              "label"
+            ],
+            "properties": {
+              "nodeId": { "type": "string" },
+              "nodeType": { "type": "string" },
+              "label": { "type": "string" },
+              "attributes": { "type": "object" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "edgeId",
+              "fromNodeId",
+              "toNodeId",
+              "relation"
+            ],
+            "properties": {
+              "edgeId": { "type": "string" },
+              "fromNodeId": { "type": "string" },
+              "toNodeId": { "type": "string" },
+              "relation": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "graphSummary": {
+      "type": "object"
+    },
+    "trustSnapshot": {
+      "type": "object",
+      "required": [
+        "trustState",
+        "trustedSignals",
+        "openRisks",
+        "humanReviewRequired",
+        "canProceed",
+        "nextStage",
+        "proceedCondition"
+      ],
+      "properties": {
+        "trustState": { "type": "string" },
+        "trustedSignals": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "openRisks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "humanReviewRequired": { "type": "boolean" },
+        "canProceed": { "type": "boolean" },
+        "nextStage": { "type": ["string", "null"] },
+        "proceedCondition": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "safetyBoundary": {
+      "type": "object"
+    },
+    "diagnostics": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

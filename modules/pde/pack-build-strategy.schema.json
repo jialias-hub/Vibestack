@@ -1,291 +1,1320 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "school-safety.modules.pde.pack-build-strategy.schema.v1",
-  "title": "PDE-light 建包策略合同 Schema",
+  "$id": "tad-os.modules.pde.build-strategy-draft.schema.v1",
+  "title": "PDE Build Strategy Draft Schema",
   "type": "object",
   "required": [
     "schemaVersion",
-    "moduleMode",
-    "packId",
-    "domain",
-    "inputInventoryRef",
-    "outputAudience",
-    "ruleAdmissionPolicy",
-    "planBuildOrder",
-    "plans"
+    "generatedBy",
+    "generatedAt",
+    "sourceSemanticGradingRef",
+    "decisionContract",
+    "trustLayerSummary",
+    "strategySummary",
+    "candidateDecisions",
+    "compilationStrategy",
+    "trustSnapshot",
+    "safetyBoundary",
+    "diagnostics"
   ],
   "properties": {
     "schemaVersion": {
       "type": "string",
-      "const": "pde_light_pack_build_strategy_v1"
+      "const": "pde_build_strategy_draft_v1"
     },
-    "moduleMode": {
-      "type": "string",
-      "const": "build_strategy_contract_only"
-    },
-    "packId": {
+    "generatedBy": {
       "type": "string"
     },
-    "domain": {
+    "generatedAt": {
       "type": "string"
     },
-    "inputInventoryRef": {
+    "sourceMode": {
       "type": "string"
     },
-    "outputAudience": {
-      "type": "string",
-      "enum": [
-        "dpf_only"
-      ]
-    },
-    "notes": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "ruleAdmissionPolicy": {
-      "$ref": "#/$defs/ruleAdmissionPolicy"
-    },
-    "planBuildOrder": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "enum": [
-          "timePlan",
-          "audiencePlan",
-          "generationPlan",
-          "themeRecommendationPlan",
-          "localityExpressionPlan",
-          "outputContract",
-          "draftCheckContract"
-        ]
-      }
-    },
-    "plans": {
+    "sourceSemanticGradingRef": {
       "type": "object",
       "required": [
-        "timePlan",
-        "audiencePlan",
-        "generationPlan",
-        "themeRecommendationPlan",
-        "localityExpressionPlan",
-        "outputContract",
-        "draftCheckContract"
+        "schemaVersion",
+        "gradedCandidateCount"
       ],
       "properties": {
-        "timePlan": {
-          "$ref": "#/$defs/planDefinition"
-        },
-        "audiencePlan": {
-          "$ref": "#/$defs/planDefinition"
-        },
-        "generationPlan": {
-          "$ref": "#/$defs/planDefinition"
-        },
-        "themeRecommendationPlan": {
-          "$ref": "#/$defs/planDefinition"
-        },
-        "localityExpressionPlan": {
-          "$ref": "#/$defs/planDefinition"
-        },
-        "outputContract": {
-          "$ref": "#/$defs/planDefinition"
-        },
-        "draftCheckContract": {
-          "$ref": "#/$defs/planDefinition"
-        }
-      },
-      "additionalProperties": false
-    }
-  },
-  "$defs": {
-    "ruleAdmissionPolicy": {
-      "type": "object",
-      "required": [
-        "hardConstraint",
-        "guidanceOnly",
-        "pendingHumanReview",
-        "globalExclusions"
-      ],
-      "properties": {
-        "hardConstraint": {
-          "$ref": "#/$defs/admissionBucket"
-        },
-        "guidanceOnly": {
-          "$ref": "#/$defs/admissionBucket"
-        },
-        "pendingHumanReview": {
-          "$ref": "#/$defs/admissionBucket"
-        },
-        "globalExclusions": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "additionalProperties": false
-    },
-    "admissionBucket": {
-      "type": "object",
-      "required": [
-        "allowStatuses",
-        "allowSourceTypes"
-      ],
-      "properties": {
-        "allowStatuses": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": [
-              "active_manual",
-              "legacy_manual",
-              "official_gap_baseline",
-              "inferred_gap_baseline"
-            ]
-          }
-        },
-        "allowSourceTypes": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": [
-              "manual_existing",
-              "official_web",
-              "llm_inferred"
-            ]
-          }
-        },
-        "allowPriorities": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": [
-              "P0",
-              "P1",
-              "P2",
-              "P3"
-            ]
-          }
-        },
-        "requireNeedsHumanReview": {
-          "type": "boolean"
-        },
-        "description": {
-          "type": "string"
-        }
-      },
-      "additionalProperties": false
-    },
-    "planDefinition": {
-      "type": "object",
-      "required": [
-        "planId",
-        "compilerTarget",
-        "goal",
-        "hardConstraintSelectors",
-        "guidanceSelectors",
-        "pendingReviewSelectors"
-      ],
-      "properties": {
-        "planId": {
-          "type": "string"
-        },
-        "compilerTarget": {
-          "type": "string"
-        },
-        "goal": {
-          "type": "string"
-        },
-        "hardConstraintSelectors": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ruleSelector"
-          }
-        },
-        "guidanceSelectors": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ruleSelector"
-          }
-        },
-        "pendingReviewSelectors": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ruleSelector"
-          }
-        },
-        "notes": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "additionalProperties": false
-    },
-    "ruleSelector": {
-      "type": "object",
-      "required": [
-        "matchBy",
-        "values"
-      ],
-      "properties": {
-        "matchBy": {
+        "schemaVersion": {
           "type": "string",
-          "enum": [
-            "category",
-            "rule_id",
-            "rule_id_prefix"
+          "const": "pde_semantic_grading_v1"
+        },
+        "generatedBy": {
+          "type": [
+            "string",
+            "null"
           ]
         },
-        "values": {
+        "generatedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gradingSummary": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "gradedCandidateCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceLineageSummary": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "decisionContract": {
+      "type": "object",
+      "required": [
+        "contractVersion",
+        "outputAudience",
+        "decisionMode",
+        "candidateCompilationLifecycle",
+        "canAffectPack",
+        "requiresHumanReview",
+        "decisionDimensions",
+        "queuePolicy"
+      ],
+      "properties": {
+        "contractVersion": {
+          "type": "string",
+          "const": "pde_candidate_review_decision_contract_v1"
+        },
+        "outputAudience": {
+          "type": "string",
+          "const": "dpf_only"
+        },
+        "decisionMode": {
+          "type": "string",
+          "const": "build_strategy_draft_only"
+        },
+        "candidateCompilationLifecycle": {
+          "type": "string"
+        },
+        "canAffectPack": {
+          "type": "boolean",
+          "const": false
+        },
+        "requiresHumanReview": {
+          "type": "boolean",
+          "const": true
+        },
+        "decisionDimensions": {
+          "type": "object"
+        },
+        "queuePolicy": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "policyContextSummary": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "contextCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contextIds": {
           "type": "array",
           "items": {
             "type": "string"
           }
         },
-        "statusFilter": {
+        "coverageByIntendedOutput": {
+          "type": "object"
+        },
+        "sourceRefCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidenceRefCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "trustLayerSummary": {
+      "type": "object",
+      "required": [
+        "sourceLayer",
+        "knowledgeLayer",
+        "semanticLayer",
+        "governanceLayer"
+      ],
+      "properties": {
+        "sourceLayer": {
+          "type": "object"
+        },
+        "knowledgeLayer": {
+          "type": "object"
+        },
+        "semanticLayer": {
+          "type": "object"
+        },
+        "governanceLayer": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "strategySummary": {
+      "type": "object",
+      "required": [
+        "totalReviewedCandidates",
+        "candidateCompilationCount",
+        "deferredReviewCount",
+        "blockedCount",
+        "referenceOnlyCount",
+        "targetPackAreaHintDistribution",
+        "reviewDispositionDistribution",
+        "candidateCompilationDispositionDistribution"
+      ],
+      "properties": {
+        "totalReviewedCandidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidateCompilationCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deferredReviewCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blockedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "referenceOnlyCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "targetPackAreaHintDistribution": {
+          "type": "object"
+        },
+        "reviewDispositionDistribution": {
+          "type": "object"
+        },
+        "candidateCompilationDispositionDistribution": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "compilationGate": {
+      "type": "object",
+      "required": [
+        "status",
+        "ready",
+        "reason",
+        "nextStage",
+        "proceedCondition",
+        "queueSummary",
+        "reviewReadiness",
+        "blockingReasons"
+      ],
+      "properties": {
+        "status": { "type": "string" },
+        "ready": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "nextStage": { "type": ["string", "null"] },
+        "proceedCondition": { "type": "string" },
+        "queueSummary": {
+          "type": "object",
+          "required": [
+            "totalReviewedCandidates",
+            "candidateCompilationCount",
+            "deferredReviewCount",
+            "blockedCount",
+            "referenceOnlyCount"
+          ],
+          "properties": {
+            "totalReviewedCandidates": { "type": "integer", "minimum": 0 },
+            "candidateCompilationCount": { "type": "integer", "minimum": 0 },
+            "deferredReviewCount": { "type": "integer", "minimum": 0 },
+            "blockedCount": { "type": "integer", "minimum": 0 },
+            "referenceOnlyCount": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "reviewReadiness": {
+          "type": "object",
+          "required": [
+            "evidenceReviewCount",
+            "boundaryReviewCount",
+            "conflictReviewCount",
+            "humanApprovalRequiredCount",
+            "governanceHumanDecisionCount",
+            "canAutoAdvanceToDpfCandidateCompilation"
+          ],
+          "properties": {
+            "evidenceReviewCount": { "type": "integer", "minimum": 0 },
+            "boundaryReviewCount": { "type": "integer", "minimum": 0 },
+            "conflictReviewCount": { "type": "integer", "minimum": 0 },
+            "humanApprovalRequiredCount": { "type": "integer", "minimum": 0 },
+            "governanceHumanDecisionCount": { "type": "integer", "minimum": 0 },
+            "canAutoAdvanceToDpfCandidateCompilation": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "blockingReasons": {
           "type": "array",
-          "items": {
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "candidateDecisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "decisionId",
+          "candidateId",
+          "candidateType",
+          "pdeClass",
+          "statementDigest",
+          "reviewLane",
+          "dpfEligibility",
+          "targetPackAreaHint",
+          "operationKind",
+          "approvalStatus",
+          "candidateCompilationDisposition",
+          "reviewDisposition",
+          "canEnterCandidateCompilation",
+          "mustStayInDeferredQueue",
+          "blockedFromPack",
+          "reviewRequirements",
+          "decisionTags",
+          "sourceRefs",
+          "evidenceIds",
+          "reasons",
+          "canAffectPack",
+          "requiresHumanReview"
+        ],
+        "properties": {
+          "decisionId": {
+            "type": "string"
+          },
+          "candidateId": {
+            "type": "string"
+          },
+          "candidateType": {
+            "type": "string"
+          },
+          "pdeClass": {
+            "type": "string"
+          },
+          "ruleStrength": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "statementDigest": {
+            "type": "string"
+          },
+          "authorityLevel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidenceStatus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scopeStatus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conflictStatus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewLane": {
+            "type": "string"
+          },
+          "dpfEligibility": {
+            "type": "string"
+          },
+          "recommendedDecision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "targetPackAreaHint": {
+            "type": "string"
+          },
+          "operationKind": {
+            "type": "string"
+          },
+          "approvalStatus": {
+            "type": "string"
+          },
+          "candidateCompilationDisposition": {
             "type": "string",
             "enum": [
-              "active_manual",
-              "legacy_manual",
-              "official_gap_baseline",
-              "inferred_gap_baseline"
+              "include_in_candidate_compilation",
+              "exclude_from_candidate_compilation"
             ]
-          }
-        },
-        "sourceTypeFilter": {
-          "type": "array",
-          "items": {
+          },
+          "reviewDisposition": {
             "type": "string",
             "enum": [
-              "manual_existing",
-              "official_web",
-              "llm_inferred"
+              "ready_for_pde_review",
+              "needs_evidence_review",
+              "needs_boundary_review",
+              "needs_conflict_review",
+              "rejected_from_pack",
+              "reference_only"
             ]
+          },
+          "canEnterCandidateCompilation": {
+            "type": "boolean"
+          },
+          "mustStayInDeferredQueue": {
+            "type": "boolean"
+          },
+          "blockedFromPack": {
+            "type": "boolean"
+          },
+          "reviewRequirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "decisionTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "policyContextRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "contextId": {
+                  "type": "string"
+                },
+                "categoryId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "knowledgeTier": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "usageDirective": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "matchedOutputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "contextId",
+                "categoryId",
+                "label",
+                "knowledgeTier",
+                "usageDirective",
+                "matchedOutputs"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "lifecycleRef": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "sourceCandidateId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceCandidateStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "knowledgeType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "candidateType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expressionKind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "trustState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "certificationState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lifecycleState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "adoptionReadinessState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceAuthorityTier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceAuthorityBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confidenceBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewPriorityBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidenceWeightBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewRoutingHint": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "adoptionStrategyState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "registryPresenceStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "registryPresenceReason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "consumerScopes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "knowledgeKey": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "knowledgeObjectRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "governanceQueueTags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "governanceLoopRef": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "entryId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "candidateId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "knowledgeType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "candidateType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expressionKind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "trustState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "certificationState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lifecycleState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "adoptionReadinessState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceAuthorityTier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceAuthorityBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confidenceBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewPriorityBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "adoptionStrategyState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "registryPresenceStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "currentStage": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "loopState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextAction": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextActionOwner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "automationDisposition": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "automationAction": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "eligibleForAutonomousLoop": {
+                "type": "boolean"
+              },
+              "needsHumanAfterAutomation": {
+                "type": "boolean"
+              },
+              "queueKinds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "taskRefs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "taskId": { "type": ["string", "null"] },
+                    "queueItemId": { "type": ["string", "null"] },
+                    "queueKind": { "type": ["string", "null"] },
+                    "taskType": { "type": ["string", "null"] },
+                    "taskState": { "type": ["string", "null"] },
+                    "nextActionOwner": { "type": ["string", "null"] },
+                    "queueSource": { "type": ["string", "null"] }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "taskRefCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sampleTaskRefs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "taskId": { "type": ["string", "null"] },
+                    "queueItemId": { "type": ["string", "null"] },
+                    "queueKind": { "type": ["string", "null"] },
+                    "taskType": { "type": ["string", "null"] },
+                    "taskState": { "type": ["string", "null"] }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "taskTypeDistribution": {
+                "type": "object"
+              },
+              "taskStateDistribution": {
+                "type": "object"
+              },
+              "taskNextActionOwnerDistribution": {
+                "type": "object"
+              },
+              "taskQueueSourceDistribution": {
+                "type": "object"
+              },
+              "consumerScopes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceResolution": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "conflictResolution": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "requiresHumanDecision": {
+                "type": "boolean"
+              },
+              "priority": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "projectionSource": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "projectionVersion": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "lifecycleDecisionTrace": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "hasLifecycleInput": {
+                "type": "boolean"
+              },
+              "sourceCandidateId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceCandidateStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "knowledgeType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "candidateType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expressionKind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "trustState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "certificationState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lifecycleState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "adoptionReadinessState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceAuthorityTier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceAuthorityBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confidenceBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewPriorityBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidenceWeightBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewRoutingHint": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "adoptionStrategyState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "registryPresenceStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "registryPresenceReason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "knowledgeKey": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "governanceQueueTags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "consumerScopes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "knowledgeObjectRefCount": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "governanceLoopDecisionTrace": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "hasGovernanceLoopInput": {
+                "type": "boolean"
+              },
+              "entryId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "candidateId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "knowledgeType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "candidateType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "certificationState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "adoptionReadinessState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "adoptionStrategyState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "registryPresenceStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceAuthorityTier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confidenceBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewPriorityBand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "currentStage": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "loopState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextAction": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextActionOwner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "queueKindCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "taskRefCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "autonomousEligible": {
+                "type": "boolean"
+              },
+              "needsHumanAfterAutomation": {
+                "type": "boolean"
+              },
+              "taskNextActionOwnerDistribution": {
+                "type": "object"
+              },
+              "taskQueueSourceDistribution": {
+                "type": "object"
+              },
+              "hasCanonicalTaskProjection": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {}
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {}
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "canAffectPack": {
+            "type": "boolean",
+            "const": false
+          },
+          "requiresHumanReview": {
+            "type": "boolean",
+            "const": true
           }
         },
-        "priorityFilter": {
+        "additionalProperties": false
+      }
+    },
+    "compilationStrategy": {
+      "type": "object",
+      "required": [
+        "candidateCompilationQueue",
+        "deferredReviewQueue",
+        "blockedQueue",
+        "targetPackAreaHints",
+        "dpfConsumptionHints"
+      ],
+      "properties": {
+        "candidateCompilationQueue": {
           "type": "array",
           "items": {
-            "type": "string",
-            "enum": [
-              "P0",
-              "P1",
-              "P2",
-              "P3"
-            ]
+            "type": "object",
+            "required": [
+              "decisionId",
+              "candidateId",
+              "targetPackAreaHint",
+              "pdeClass",
+              "dpfEligibility",
+              "reviewLane",
+              "approvalMode"
+            ],
+            "properties": {
+              "decisionId": { "type": "string" },
+              "candidateId": { "type": "string" },
+              "targetPackAreaHint": { "type": "string" },
+              "pdeClass": { "type": "string" },
+              "dpfEligibility": { "type": "string" },
+              "reviewLane": { "type": "string" },
+              "approvalMode": { "type": "string" }
+            },
+            "additionalProperties": false
           }
         },
-        "description": {
+        "deferredReviewQueue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "decisionId",
+              "candidateId",
+              "targetPackAreaHint",
+              "reviewDisposition",
+              "reviewRequirements"
+            ],
+            "properties": {
+              "decisionId": { "type": "string" },
+              "candidateId": { "type": "string" },
+              "targetPackAreaHint": { "type": "string" },
+              "reviewDisposition": { "type": "string" },
+              "reviewRequirements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "blockedQueue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "decisionId",
+              "candidateId",
+              "targetPackAreaHint",
+              "reviewDisposition",
+              "blockReasons"
+            ],
+            "properties": {
+              "decisionId": { "type": "string" },
+              "candidateId": { "type": "string" },
+              "targetPackAreaHint": { "type": "string" },
+              "reviewDisposition": { "type": "string" },
+              "blockReasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "targetPackAreaHints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "targetPackAreaHint",
+              "candidateCount",
+              "decisionIds",
+              "pdeClasses",
+              "note"
+            ],
+            "properties": {
+              "targetPackAreaHint": { "type": "string" },
+              "candidateCount": { "type": "integer", "minimum": 0 },
+              "decisionIds": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "pdeClasses": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "note": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "dpfConsumptionHints": {
+          "type": "object",
+          "required": [
+            "outputAudience",
+            "preferredDecisionSourceField",
+            "candidateCompilationQueueField",
+            "deferredReviewQueueField",
+            "blockedQueueField"
+          ],
+          "properties": {
+            "outputAudience": { "type": "string", "const": "dpf_only" },
+            "preferredDecisionSourceField": { "type": "string" },
+            "candidateCompilationQueueField": { "type": "string" },
+            "deferredReviewQueueField": { "type": "string" },
+            "blockedQueueField": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "trustSnapshot": {
+      "type": "object",
+      "required": [
+        "trustState",
+        "trustedSignals",
+        "openRisks",
+        "humanReviewRequired",
+        "canProceed",
+        "nextStage",
+        "proceedCondition"
+      ],
+      "properties": {
+        "trustState": {
+          "type": "string"
+        },
+        "trustedSignals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "openRisks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "humanReviewRequired": {
+          "type": "boolean"
+        },
+        "canProceed": {
+          "type": "boolean"
+        },
+        "nextStage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proceedCondition": {
           "type": "string"
         }
       },
       "additionalProperties": false
+    },
+    "safetyBoundary": {
+      "type": "object"
+    },
+    "diagnostics": {
+      "type": "object"
     }
   },
   "additionalProperties": false

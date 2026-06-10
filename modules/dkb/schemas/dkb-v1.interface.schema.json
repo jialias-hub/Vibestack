@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TAD OS DKB v1 MVP Interface",
+  "type": "object",
+  "required": ["sourceDocument", "knowledgeChunk", "retrievalResult", "pdeInputContract", "packPrdDraft"],
+  "properties": {
+    "sourceDocument": {
+      "type": "object",
+      "required": ["schemaVersion", "sourceId", "title", "sourceType", "originPath", "checksum"],
+      "properties": {
+        "schemaVersion": { "const": "tad_os_dkb_source_document_v1" },
+        "sourceId": { "type": "string" },
+        "title": { "type": "string" },
+        "sourceType": { "type": "string" },
+        "authorityLevel": { "enum": ["A", "B", "C", "D"] },
+        "originPath": { "type": "string" },
+        "relativePath": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "checksum": { "type": "string" },
+        "frontmatter": { "type": "object" },
+        "metadata": { "type": "object" }
+      }
+    },
+    "knowledgeChunk": {
+      "type": "object",
+      "required": ["schemaVersion", "chunkId", "sourceId", "text", "sourceRef"],
+      "properties": {
+        "schemaVersion": { "const": "tad_os_dkb_knowledge_chunk_v1" },
+        "chunkId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "titlePath": { "type": "array", "items": { "type": "string" } },
+        "text": { "type": "string" },
+        "summary": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "chunkType": { "type": "string" },
+        "authorityLevel": { "enum": ["A", "B", "C", "D"] },
+        "sourceRef": { "type": "object" },
+        "metadata": { "type": "object" }
+      }
+    },
+    "retrievalResult": {
+      "type": "object",
+      "required": ["schemaVersion", "query", "results"],
+      "properties": {
+        "schemaVersion": { "const": "tad_os_dkb_retrieval_result_v1" },
+        "query": { "type": "string" },
+        "filters": { "type": "object" },
+        "topK": { "type": "number" },
+        "sourceRegistryRefs": { "type": "array", "items": { "type": "object" } },
+        "evidenceRegistry": { "type": "object" },
+        "results": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "pdeInputContract": {
+      "allOf": [
+        { "$ref": "./pde-input-contract-v1.schema.json" }
+      ]
+    },
+    "packPrdDraft": {
+      "type": "object",
+      "required": ["schemaVersion", "generatedBy", "ownerLayer", "targetConsumers", "packCandidate"],
+      "properties": {
+        "schemaVersion": { "const": "tad_os_pack_prd_draft_v1" },
+        "generatedBy": { "const": "Kepler" },
+        "lifecycle": { "const": "build_time" },
+        "ownerLayer": { "const": "DKB" },
+        "targetConsumers": {
+          "type": "array",
+          "items": { "enum": ["PDE", "DPF"] }
+        },
+        "packCandidate": { "type": "object" },
+        "knowledgeInputs": { "type": "object" },
+        "pdeInput": { "type": "object" },
+        "dpfInput": { "type": "object" }
+      }
+    }
+  }
+}

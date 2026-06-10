@@ -6,10 +6,16 @@
   "main": "api/server.js",
   "scripts": {
     "start": "node api/server.js",
+    "start:workbench-worker": "node scripts/run-school-safety-v2-workbench-worker.js",
+    "hermes:mvp:setup": "python3 scripts/setup-hermes-mvp.py",
+    "hermes:mvp:start": "./scripts/run-hermes-mvp-service.sh",
     "test": "node --test",
-    "generate:region-packs": "node scripts/generate-region-packs.js",
-    "generate:dkb-candidates": "node scripts/generate-region-packs.js",
-    "import:demand-signals": "node scripts/import-activity-demand-signals.js",
-    "generate:tracewatch-next-wave": "node scripts/run-tracewatch-next-wave.js"
+    "dkb:kepler": "node scripts/run-kepler-dkb-v1.js",
+    "dkb:import-external": "node scripts/run-kepler-dkb-v1.js",
+    "import:demand-signals": "node scripts/import-activity-demand-signals.js"
+  },
+  "dependencies": {
+    "@xenova/transformers": "^2.17.2",
+    "pdf-parse": "^2.4.5"
   }
 }

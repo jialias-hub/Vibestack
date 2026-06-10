@@ -1,0 +1,353 @@
+{
+  "schemaVersion": "school_safety_scenario_registry_v1",
+  "packId": "school_safety_default_pack",
+  "maturityModel": {
+    "L0": "概念级，只能作为候选方向。",
+    "L1": "可识别级，只能进入候选集。",
+    "L2": "Pack 资产齐备，可进入受控交付。",
+    "L3": "TR 闭环通，可进入主链验收。",
+    "L4": "真实业务稳定，可作为正式业务能力。"
+  },
+  "scenarios": [
+    {
+      "scenarioId": "anti_drowning",
+      "label": "防溺水与涉水安全",
+      "maturity": "L4",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "audienceBands": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeSignals": [
+        "summer",
+        "weekend",
+        "holiday",
+        "rainy_season",
+        "waterside_activity"
+      ],
+      "runtimeSupported": true
+    },
+    {
+      "scenarioId": "anti_bullying",
+      "label": "防欺凌与同伴冲突",
+      "maturity": "L4",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "audienceBands": [
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeSignals": [
+        "term_week",
+        "return_to_school",
+        "class_meeting",
+        "weekend"
+      ],
+      "runtimeSupported": true
+    },
+    {
+      "scenarioId": "network_safety",
+      "themeId": "network_safety",
+      "label": "网络安全与线上使用提醒",
+      "displayName": "网络安全与线上使用提醒",
+      "maturity": "L3",
+      "admissionState": "ready",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "audienceBands": [
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary",
+        "senior_secondary"
+      ],
+      "timeSignals": [
+        "dismissal_window",
+        "after_school_device_use",
+        "online_social_contact"
+      ],
+      "runtimeSupported": true,
+      "source": "school_pack_v2_theme_contract",
+      "sourceRefs": [
+        "packs/school-safety-v2/index.js:createSchoolSafetyV2SelectionIndex",
+        "packs/school-safety-v2/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "scenarioId": "national_security",
+      "themeId": "national_security",
+      "label": "国家安全与信息安全提醒",
+      "displayName": "国家安全与信息安全提醒",
+      "maturity": "L3",
+      "admissionState": "ready",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "audienceBands": [
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary",
+        "senior_secondary"
+      ],
+      "timeSignals": [
+        "dismissal_window",
+        "information_sharing",
+        "classroom_social_discussion"
+      ],
+      "runtimeSupported": true,
+      "source": "school_pack_v2_theme_contract",
+      "sourceRefs": [
+        "packs/school-safety-v2/index.js:createSchoolSafetyV2SelectionIndex",
+        "packs/school-safety-v2/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "scenarioId": "mental_health",
+      "themeId": "mental_health",
+      "label": "心理健康与情绪支持",
+      "displayName": "心理健康与情绪支持",
+      "maturity": "L3",
+      "admissionState": "ready",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "audienceBands": [
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary",
+        "senior_secondary"
+      ],
+      "timeSignals": [
+        "dismissal_window",
+        "emotion_fluctuation",
+        "peer_pressure"
+      ],
+      "runtimeSupported": true,
+      "source": "school_pack_v2_theme_contract",
+      "sourceRefs": [
+        "packs/school-safety-v2/index.js:createSchoolSafetyV2SelectionIndex",
+        "packs/school-safety-v2/manual-rules/school-runtime-theme-map.v1.json"
+      ]
+    },
+    {
+      "scenarioId": "dismissal_transition_safety",
+      "label": "放学离校与接送安全",
+      "maturity": "L4",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "audienceBands": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper"
+      ],
+      "timeSignals": [
+        "dismissal_window",
+        "rainy_day",
+        "holiday_eve"
+      ],
+      "runtimeSupported": false
+    },
+    {
+      "scenarioId": "holiday_travel_safety",
+      "label": "假期与出行安全",
+      "maturity": "L3",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "holiday_30m",
+        "weekly_5m"
+      ],
+      "audienceBands": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeSignals": [
+        "dismissal_window",
+        "holiday_anchor_window",
+        "memorial_day",
+        "return_trip"
+      ],
+      "runtimeSupported": true
+    },
+    {
+      "scenarioId": "traffic_safety",
+      "label": "校门口交通与步行骑行安全",
+      "maturity": "L3",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "audienceBands": [
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeSignals": [
+        "school_commute_peak",
+        "rain_fog",
+        "monday",
+        "holiday_anchor_window"
+      ],
+      "runtimeSupported": true
+    },
+    {
+      "scenarioId": "extreme_weather_general_safety",
+      "label": "极端天气下一般安全提醒",
+      "maturity": "L3",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "audienceBands": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeSignals": [
+        "warning_status",
+        "weather_now",
+        "typhoon",
+        "thunderstorm",
+        "heatwave",
+        "holiday_anchor_window"
+      ],
+      "runtimeSupported": true
+    },
+    {
+      "scenarioId": "fire_emergency_safety",
+      "label": "消防与应急疏散",
+      "maturity": "L3",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "audienceBands": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeSignals": [
+        "dismissal_window",
+        "winter",
+        "drill_day",
+        "boarding_inspection"
+      ],
+      "runtimeSupported": true
+    },
+    {
+      "scenarioId": "activity_sports_safety",
+      "label": "课间体育与集体活动安全",
+      "maturity": "L3",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "audienceBands": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeSignals": [
+        "sports_class",
+        "school_event",
+        "break_time",
+        "holiday_anchor_window"
+      ],
+      "runtimeSupported": true
+    },
+    {
+      "scenarioId": "anti_drug_safety",
+      "label": "禁毒与可疑物品拒绝",
+      "maturity": "L2",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "audienceBands": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeSignals": [
+        "education_event_window",
+        "stranger_contact",
+        "peer_pressure",
+        "campus_daily"
+      ],
+      "runtimeSupported": true
+    },
+    {
+      "scenarioId": "food_safety",
+      "label": "食品安全与饮食卫生",
+      "maturity": "L3",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "audienceBands": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeSignals": [
+        "dismissal_window",
+        "season_change",
+        "flu_period",
+        "lunch_time",
+        "holiday_anchor_window"
+      ],
+      "runtimeSupported": true
+    },
+    {
+      "scenarioId": "home_safety",
+      "label": "居家日常安全提醒",
+      "maturity": "L3",
+      "supportedPackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "audienceBands": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeSignals": [
+        "dismissal_window",
+        "weekly_window",
+        "weekend",
+        "after_school_home",
+        "indoor_guardianship",
+        "holiday_anchor_window"
+      ],
+      "runtimeSupported": true
+    }
+  ]
+}

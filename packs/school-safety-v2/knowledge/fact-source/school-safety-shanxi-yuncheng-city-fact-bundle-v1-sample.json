@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "school_safety_shanxi_yuncheng_city_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-04",
+  "cityPackRef": "school-safety-shanxi-yuncheng-city-pack-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "140000",
+    "cityCode": "140800",
+    "cityName": "运城市",
+    "schoolStage": "primary"
+  },
+  "notes": [
+    "本样例只收运城城市层复制验证所需的最小事实，不是运城完整事实库。",
+    "本样例用于支撑城市层共用资产，后续区级子包只能在此基础上补区级差异。"
+  ],
+  "cityDynamicFactWhitelistRefs": {
+    "warning_status": "yc.warning_status.whitelist",
+    "weather_now": "yc.weather_now.whitelist",
+    "temporary_notice": "yc.temporary_notice.whitelist"
+  },
+  "cityFactBundle": [
+    {
+      "factId": "yc.route_and_crossing_order.2026",
+      "factGroup": "city_route_and_crossing_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "sourceRefs": [
+        {
+          "publisher": "运城市人民政府",
+          "title": "运城市人民政府门户网站",
+          "url": "https://www.yuncheng.gov.cn/",
+          "publishedAt": "2026-04-04"
+        }
+      ],
+      "supports": [
+        "school_route_order",
+        "public_crossing_order",
+        "holiday_public_order"
+      ],
+      "alignment": {
+        "cityPriorityProfile": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "school_route_order",
+            "guardian_following",
+            "public_crossing_order"
+          ]
+        },
+        "cityTemplateDelta": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "放学路上跟紧家长",
+            "校门口和主路口不追跑不停留",
+            "看信号灯走斑马线"
+          ]
+        },
+        "forbiddenCityDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "具体路段治理细节",
+          "部门职责分工",
+          "专项疏导安排"
+        ],
+        "expressionCandidateSignals": [
+          "放学路上跟紧家长",
+          "校门口和主路口不追跑不停留",
+          "看信号灯走斑马线"
+        ],
+        "helperOnlySignals": [
+          "运城城市层可默认强化学校周边和主路口秩序提醒。"
+        ],
+        "forbiddenInferences": [
+          "所有学校周边道路已完成治理",
+          "学校已安排专门护学岗",
+          "当前道路全部安全无风险"
+        ]
+      }
+    },
+    {
+      "factId": "yc.fire_food_and_guardianship.2026",
+      "factGroup": "city_fire_food_guardianship_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-04",
+      "sourceRefs": [
+        {
+          "publisher": "运城市教育局",
+          "title": "运城市教育局信息公开",
+          "url": "https://jyj.yuncheng.gov.cn/",
+          "publishedAt": "2026-04-04"
+        }
+      ],
+      "supports": [
+        "fire_and_food_safety_watch",
+        "teacher_guardian_coordination",
+        "holiday_guardianship_coordination"
+      ],
+      "alignment": {
+        "cityPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "fire_and_food_safety_watch",
+            "teacher_guardian_coordination",
+            "holiday_guardianship_coordination"
+          ]
+        },
+        "cityTemplateDelta": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "留意消防、食品和出行安全",
+            "留意欺凌和异常情绪",
+            "假期重点提醒要持续跟进"
+          ]
+        },
+        "forbiddenCityDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_actions",
+          "unverified_school_actions_or_contacts"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "内部管理安排",
+          "覆盖学校统计",
+          "专项整治细节"
+        ],
+        "expressionCandidateSignals": [
+          "留意消防、食品和出行安全",
+          "留意欺凌和异常情绪线索",
+          "假期重点提醒要持续跟进"
+        ],
+        "helperOnlySignals": [
+          "运城城市层可默认强化学生提醒收束语气，但不能推出学校已开展专项行动。"
+        ],
+        "forbiddenInferences": [
+          "学校已启动专项安全整治",
+          "所有学校必须开展统一活动",
+          "学校当前正在上门家访"
+        ]
+      }
+    },
+    {
+      "factId": "yc.holiday_travel_and_weather.2026",
+      "factGroup": "city_holiday_travel_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "lastVerifiedAt": "2026-04-04",
+      "sourceRefs": [
+        {
+          "publisher": "运城市人民政府",
+          "title": "运城市人民政府门户网站",
+          "url": "https://www.yuncheng.gov.cn/",
+          "publishedAt": "2026-04-04"
+        }
+      ],
+      "supports": [
+        "holiday_public_order",
+        "flood_and_fire_prevention",
+        "urban_route_safety"
+      ],
+      "alignment": {
+        "cityPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "holiday_public_order",
+            "holiday_guardianship_coordination",
+            "flood_and_fire_prevention"
+          ]
+        },
+        "cityTemplateDelta": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "节假日公共场所和出行秩序提醒",
+            "关注汛期、消防和出行安全",
+            "天气变化时及时调整路线和活动安排"
+          ]
+        },
+        "forbiddenCityDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "具体活动组织细节",
+          "节日保障流程",
+          "部门协同细节"
+        ],
+        "expressionCandidateSignals": [
+          "节假日公共场所和出行秩序提醒",
+          "关注汛期、消防和出行安全",
+          "天气变化时及时调整路线和活动安排"
+        ],
+        "helperOnlySignals": [
+          "运城城市层可默认强化节假日公共活动秩序提醒。"
+        ],
+        "forbiddenInferences": [
+          "全市学校停课",
+          "学校统一调整活动安排",
+          "学校必须启动专项安置"
+        ]
+      }
+    }
+  ]
+}

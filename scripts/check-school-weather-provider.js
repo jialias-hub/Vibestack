@@ -2,7 +2,7 @@
 
 const path = require("node:path");
 const { loadPackProfile } = require("../modules/tr/loaders");
-const { createSchoolWeatherFactProvider } = require("../packs/school-safety/providers/school-weather-fact-provider");
+const { createSchoolWeatherFactProvider } = require("../packs/school-safety-v2/providers/school-weather-fact-provider");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 
@@ -11,6 +11,9 @@ function parseArgs(argv = []) {
     districtCode: "330110",
     cityCode: null,
     provinceCode: null,
+    districtName: null,
+    cityName: null,
+    provinceName: null,
     countryCode: "CN",
     json: false
   };
@@ -24,12 +27,24 @@ function parseArgs(argv = []) {
       options.districtCode = arg.split("=")[1] || options.districtCode;
       continue;
     }
+    if (arg.startsWith("--district-name=")) {
+      options.districtName = arg.split("=")[1] || null;
+      continue;
+    }
     if (arg.startsWith("--city=")) {
       options.cityCode = arg.split("=")[1] || null;
       continue;
     }
+    if (arg.startsWith("--city-name=")) {
+      options.cityName = arg.split("=")[1] || null;
+      continue;
+    }
     if (arg.startsWith("--province=")) {
       options.provinceCode = arg.split("=")[1] || null;
+      continue;
+    }
+    if (arg.startsWith("--province-name=")) {
+      options.provinceName = arg.split("=")[1] || null;
     }
   }
 
@@ -47,6 +62,17 @@ function buildRegion({ districtCode, cityCode, provinceCode, countryCode }) {
     cityCode: normalizedCity,
     districtCode: normalizedDistrict
   };
+}
+
+function buildRegionContext(options = {}) {
+  const region = buildRegion(options);
+  return compactObject({
+    ...region,
+    provinceName: options.provinceName || null,
+    cityName: options.cityName || null,
+    districtName: options.districtName || null,
+    regionLabel: options.districtName || options.cityName || options.provinceName || null
+  });
 }
 
 function compactObject(value) {
@@ -93,6 +119,7 @@ async function runCheckSchoolWeatherProvider(options = {}) {
   const provider = createSchoolWeatherFactProvider(providerConfig, {
     env: process.env
   });
+  const regionContext = buildRegionContext(options);
   const region = buildRegion(options);
   const regionBinding = providerConfig.regionBindings?.[region.districtCode]
     || providerConfig.regionBindings?.[region.cityCode]
@@ -125,18 +152,18 @@ async function runCheckSchoolWeatherProvider(options = {}) {
   const geo = typeof provider.resolveGeoLocation === "function"
     ? await provider.resolveGeoLocation({
       region,
-      regionLabel: regionBinding?.label || regionBinding?.regionLabel || null
+      regionLabel: regionContext.regionLabel || regionBinding?.label || regionBinding?.regionLabel || null
     })
     : null;
   const weatherNow = await provider.resolveWeatherNow({
     region,
-    regionLabel: regionBinding?.label || regionBinding?.regionLabel || null,
+    regionLabel: regionContext.regionLabel || regionBinding?.label || regionBinding?.regionLabel || null,
     requestTime: new Date().toISOString(),
     timeFact: {}
   });
   const warningStatus = await provider.resolveWarningStatus({
     region,
-    regionLabel: regionBinding?.label || regionBinding?.regionLabel || null,
+    regionLabel: regionContext.regionLabel || regionBinding?.label || regionBinding?.regionLabel || null,
     requestTime: new Date().toISOString(),
     timeFact: {}
   });
@@ -145,6 +172,7 @@ async function runCheckSchoolWeatherProvider(options = {}) {
     checkedAt: new Date().toISOString(),
     status: "ok",
     region,
+    regionContext,
     config: configSummary,
     geo: summarizeProbeResult(geo),
     weatherNow: summarizeProbeResult(weatherNow),

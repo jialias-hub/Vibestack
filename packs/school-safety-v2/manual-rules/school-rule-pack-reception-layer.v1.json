@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "school_rule_pack_reception_layer_v1",
+  "packId": "school-safety",
+  "domain": "school_safety",
+  "normalizedMaterialVersion": "v1.2-normalized",
+  "sourceMaterialVersion": "v1.1-normalized",
+  "uniqueReferenceEntry": "packs/school-safety-v2/source-materials/1530/README.md",
+  "trustedForRuntime": false,
+  "sourcePaths": [
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.1-normalized/README.md",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.1-normalized/School 1530 Rule Pack v1_ Comprehensive Guide.normalized.md",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.1-normalized/学校草稿检查与运行主题映射.normalized.md",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.2-normalized/README.md",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+  ],
+  "sourceMaterialRefs": [
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.1-normalized/README.md",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.1-normalized/School 1530 Rule Pack v1_ Comprehensive Guide.normalized.md",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.1-normalized/School Pack Taxonomy Version 1.1.normalized.md",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.1-normalized/学校草稿检查与运行主题映射.normalized.md",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.2-normalized/README.md",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.2-normalized/School Scene Bundle Catalog v1.2.normalized.md"
+  ],
+  "traceOnlySourcePaths": [
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.1/",
+    "packs/school-safety-v2/source-materials/1530/doubao-rule-pack/v1.2-raw/"
+  ],
+  "referenceOnlyFields": [
+    "referenceExample",
+    "teacherLeadPoints",
+    "expressionFocus",
+    "draftCheckHints",
+    "sourceEvidenceRefs",
+    "actionPoints",
+    "parentResponsibilityPoints"
+  ],
+  "fieldNormalizationRules": [
+    {
+      "fieldName": "referenceExample",
+      "status": "reference_only",
+      "sourceAliases": [
+        "example"
+      ],
+      "compileGuard": "do_not_promote_to_runtime_contract"
+    },
+    {
+      "fieldName": "teacherLeadPoints",
+      "status": "reference_only",
+      "compileGuard": "do_not_treat_as_fixed_teacher_script"
+    },
+    {
+      "fieldName": "expressionFocus",
+      "status": "reference_only",
+      "compileGuard": "do_not_treat_as_fixed_output_tone"
+    },
+    {
+      "fieldName": "draftCheckHints",
+      "status": "reference_only",
+      "compileGuard": "do_not_treat_as_fixed_validation_text"
+    },
+    {
+      "fieldName": "sourceEvidenceRefs",
+      "status": "reference_only",
+      "compileGuard": "do_not_treat_as_runtime_evidence_binding"
+    },
+    {
+      "fieldName": "actionPoints",
+      "status": "content_candidate",
+      "compileGuard": "requires_theme_and_packkind_compilation"
+    },
+    {
+      "fieldName": "parentResponsibilityPoints",
+      "status": "content_candidate",
+      "compileGuard": "requires_delivery_mode_compilation"
+    }
+  ],
+  "fieldSemanticAnnotations": [
+    {
+      "fieldName": "packKinds",
+      "semanticRole": "rule_applicability_scope",
+      "runtimePolicy": "reference_for_future_compilation_only",
+      "forbiddenRuntimeUsage": "must_not_auto_rewrite_frontend_packkind"
+    },
+    {
+      "fieldName": "deliveryModes",
+      "semanticRole": "delivery_mode_candidates",
+      "runtimePolicy": "reference_for_future_compilation_only",
+      "forbiddenRuntimeUsage": "must_not_allow_request_time_free_switch"
+    },
+    {
+      "fieldName": "gradeBands",
+      "semanticRole": "grade_adaptation_tags",
+      "runtimePolicy": "reference_for_future_grade_compilation_only",
+      "forbiddenRuntimeUsage": "must_not_override_frontend_grade_mapping"
+    },
+    {
+      "fieldName": "applicableDateRoles",
+      "semanticRole": "calendar_matching_tags",
+      "runtimePolicy": "reference_for_future_compilation_only",
+      "forbiddenRuntimeUsage": "must_not_auto_rewrite_packkind_or_themeCategory"
+    },
+    {
+      "fieldName": "applicableWeatherRoles",
+      "semanticRole": "weather_enhancement_tags",
+      "runtimePolicy": "in_theme_enhancement_only_after_compilation",
+      "forbiddenRuntimeUsage": "must_not_switch_theme_directly"
+    },
+    {
+      "fieldName": "applicableLocalityRoles",
+      "semanticRole": "locality_profile_tags",
+      "runtimePolicy": "locality_overlay_reference_only",
+      "forbiddenRuntimeUsage": "must_not_bind_fixed_city_names"
+    },
+    {
+      "fieldName": "actionPoints",
+      "semanticRole": "content_candidate_points",
+      "runtimePolicy": "requires_scene_bundle_and_theme_compilation",
+      "forbiddenRuntimeUsage": "must_not_become_fixed_generation_copy"
+    },
+    {
+      "fieldName": "parentResponsibilityPoints",
+      "semanticRole": "audience_side_reference_points",
+      "runtimePolicy": "requires_delivery_mode_compilation",
+      "forbiddenRuntimeUsage": "must_not_become_fixed_parent_copy"
+    },
+    {
+      "fieldName": "teacherLeadPoints",
+      "semanticRole": "teacher_side_reference_points",
+      "runtimePolicy": "reference_only",
+      "forbiddenRuntimeUsage": "must_not_become_fixed_teacher_copy"
+    },
+    {
+      "fieldName": "sourceEvidenceRefs",
+      "semanticRole": "evidence_trace_hints",
+      "runtimePolicy": "reference_only",
+      "forbiddenRuntimeUsage": "must_not_become_runtime_fact_source"
+    }
+  ],
+  "citySpecificPlaceholders": [
+    "province_or_city_name",
+    "district_or_county_name",
+    "waterside_or_coastal_hint",
+    "locality_risk_hint",
+    "official_evidence_hint"
+  ],
+  "forbiddenRuntimeAssumptions": [
+    "杭州、浙江、钱塘江等显型属地词不得被视为固定运行时字段",
+    "referenceExample 不得被视为最终输出模板",
+    "teacherLeadPoints 不得被视为固定教师话术",
+    "expressionFocus 不得被视为固定生成口吻",
+    "draftCheckHints 不得被视为固定文案",
+    "sourceEvidenceRefs 不得被视为运行时事实来源",
+    "原始豆包材料与桌面附件不得直接作为运行时权威来源"
+  ],
+  "runtimeGuardrails": [
+    "运行时只能读取后续编译后的正式 Pack 工件",
+    "接收层只负责归一化和标注，不负责在线生成裁决",
+    "同一业务问题只允许一套最终运行时权威来源"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TAD OS DKB External Connector Slot v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "connectorId",
+    "connectorType",
+    "connectorOutputType",
+    "lifecycle",
+    "generatedAt",
+    "input",
+    "output",
+    "neutralKnowledgeObjects"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "tad_os_dkb_external_connector_output_v1" },
+    "connectorId": { "type": "string" },
+    "connectorType": { "type": "string" },
+    "connectorOutputType": { "const": "vault_markdown" },
+    "lifecycle": { "const": "build_time" },
+    "generatedAt": { "type": "string" },
+    "input": {
+      "type": "object",
+      "required": ["path", "sourceType", "checksum"],
+      "properties": {
+        "path": {
+          "anyOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "sourceType": { "type": "string" },
+        "checksum": { "type": "string" }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["vaultRoot", "generatedMarkdownFiles"],
+      "properties": {
+        "vaultRoot": { "type": "string" },
+        "generatedMarkdownFiles": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "neutralKnowledgeObjects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sourceType", "originPath", "originChecksum", "importedAt", "markdownPath"],
+        "properties": {
+          "sourceType": { "type": "string" },
+          "sourceUrl": { "type": "string" },
+          "originPath": { "type": "string" },
+          "originRef": { "type": "string" },
+          "originChecksum": { "type": "string" },
+          "importedAt": { "type": "string" },
+          "fetchedAt": { "type": "string" },
+          "markdownPath": { "type": "string" }
+        }
+      }
+    }
+  }
+}

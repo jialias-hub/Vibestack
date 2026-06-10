@@ -1,0 +1,553 @@
+{
+  "schemaVersion": "school_safety_education_event_calendar_v1",
+  "packId": "pack.school_safety.v2",
+  "version": "2026-05-08",
+  "timezoneDefault": "Asia/Shanghai",
+  "notes": [
+    "本目录由 school-safety-v2 Pack 自行解释，用于把通用时间上下文转换为业务 education_event fact。",
+    "runtimeSupportStatus 为 Pack 当前运行时可用性说明，不代表外部公共接口合同。"
+  ],
+  "events": [
+    {
+      "eventKey": "new_year_holiday",
+      "eventName": "元旦假期",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "fixed_month_day",
+        "month": 1,
+        "day": 1
+      },
+      "activationWindowDays": {
+        "before": 1,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "new_year_holiday",
+        "new_year_day",
+        "元旦假期",
+        "元旦"
+      ],
+      "selectionThemeScenarioId": "holiday_travel_safety",
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是元旦假期，我们今天先把假期里最容易忽视的安全要点讲清楚。",
+      "themeScenarioId": null,
+      "packKindScopes": [
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 106,
+      "openingLeadExample": "今天已经进入元旦假期了，我们先把假期里最容易忽视的安全要点讲清楚。",
+      "runtimeSupportStatus": "opening_only",
+      "modelFacingSummary": "命中元旦假期时，开头先自然点出假期已到或临近，再进入本次已选主题。"
+    },
+    {
+      "eventKey": "qingming_holiday",
+      "eventName": "清明假期",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "solar_term_qingming"
+      },
+      "activationWindowDays": {
+        "before": 1,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "qingming_holiday",
+        "qingming_festival",
+        "清明假期",
+        "清明节"
+      ],
+      "selectionThemeScenarioId": "holiday_travel_safety",
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是清明假期，我们今天先把假期出行和外出活动里最要紧的安全要点讲清楚。",
+      "themeScenarioId": null,
+      "packKindScopes": [
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 107,
+      "openingLeadExample": "今天已经进入清明假期了，我们先把假期里最要紧的安全要点讲清楚。",
+      "runtimeSupportStatus": "opening_only",
+      "modelFacingSummary": "命中清明假期时，开头先自然点出假期已到或临近，再进入本次已选主题。"
+    },
+    {
+      "eventKey": "national_student_safety_education_day",
+      "eventName": "全国中小学生安全教育日",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "last_weekday_of_month",
+        "month": 3,
+        "isoWeekday": 1
+      },
+      "activationWindowDays": {
+        "before": 0,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "national_student_safety_education_day",
+        "student_safety_education_day",
+        "safety_education_day",
+        "全国中小学生安全教育日",
+        "安全教育日"
+      ],
+      "selectionThemeScenarioId": "fire_emergency_safety",
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是全国中小学生安全教育日，我们今天先把最容易用得上的安全提醒讲清楚。",
+      "themeScenarioId": null,
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 120,
+      "openingLeadExample": "今天是全国中小学生安全教育日。",
+      "runtimeSupportStatus": "opening_only",
+      "modelFacingSummary": "当天先点明全国中小学生安全教育日，再进入本次已选安全主题。"
+    },
+    {
+      "eventKey": "national_security_education_day",
+      "eventName": "全民国家安全教育日",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "fixed_month_day",
+        "month": 4,
+        "day": 15
+      },
+      "activationWindowDays": {
+        "before": 0,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "national_security_education_day",
+        "national_security_day",
+        "security_education_day",
+        "全民国家安全教育日",
+        "国家安全教育日"
+      ],
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是4月15日全民国家安全教育日，我们今天先把哪些信息不能乱发乱拍、遇到异常情况怎么报告这些要紧的提醒讲清楚。",
+      "themeScenarioId": "national_security",
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "upper_primary",
+        "middle_school"
+      ],
+      "priority": 130,
+      "openingLeadExample": "今天是全民国家安全教育日。",
+      "runtimeSupportStatus": "theme_when_supported_otherwise_opening_only",
+      "modelFacingSummary": "命中全民国家安全教育日时，优先提醒国家安全与信息安全主题。"
+    },
+    {
+      "eventKey": "labor_day_holiday",
+      "eventName": "五一假期",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "fixed_month_day",
+        "month": 5,
+        "day": 1
+      },
+      "activationWindowDays": {
+        "before": 1,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "labor_day_holiday",
+        "labor_day",
+        "wuyi_holiday",
+        "五一假期",
+        "劳动节",
+        "五一"
+      ],
+      "selectionThemeScenarioId": "holiday_travel_safety",
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是五一假期，我们今天先把假期里最容易忽视的安全要点讲清楚。",
+      "themeScenarioId": null,
+      "packKindScopes": [
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 114,
+      "openingLeadExample": "今天已经进入五一假期了，我们先把假期里最容易忽视的安全要点讲清楚。",
+      "runtimeSupportStatus": "opening_only",
+      "modelFacingSummary": "命中五一假期时，开头先自然点出假期已到或临近，再进入本次已选主题。"
+    },
+    {
+      "eventKey": "national_disaster_prevention_day",
+      "eventName": "全国防灾减灾日",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "fixed_month_day",
+        "month": 5,
+        "day": 12
+      },
+      "activationWindowDays": {
+        "before": 0,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "national_disaster_prevention_day",
+        "disaster_prevention_day",
+        "disaster_prevention",
+        "全国防灾减灾日",
+        "防灾减灾日",
+        "防灾减灾"
+      ],
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是5月12日全国防灾减灾日，我们今天先把防灾避险里最要紧的几件事讲清楚。",
+      "themeScenarioId": "extreme_weather_general_safety",
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 118,
+      "openingLeadExample": "今天是全国防灾减灾日。",
+      "runtimeSupportStatus": "theme_when_supported_otherwise_opening_only",
+      "modelFacingSummary": "命中全国防灾减灾日时，优先提醒灾害预警、避险和极端天气下的一般安全意识。"
+    },
+    {
+      "eventKey": "dragon_boat_holiday",
+      "eventName": "端午假期",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "chinese_lunar_month_day",
+        "lunarMonth": 5,
+        "lunarDay": 5
+      },
+      "activationWindowDays": {
+        "before": 1,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "dragon_boat_holiday",
+        "dragon_boat_festival",
+        "端午假期",
+        "端午节"
+      ],
+      "selectionThemeScenarioId": "holiday_travel_safety",
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是端午假期，我们今天先把假期外出、水边和居家里最该守住的安全要点讲清楚。",
+      "themeScenarioId": null,
+      "packKindScopes": [
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 109,
+      "openingLeadExample": "今天已经进入端午假期了，我们先把假期里最该守住的安全要点讲清楚。",
+      "runtimeSupportStatus": "opening_only",
+      "modelFacingSummary": "命中端午假期时，开头先自然点出假期已到或临近，再进入本次已选主题。"
+    },
+    {
+      "eventKey": "world_food_safety_day",
+      "eventName": "世界食品安全日",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "fixed_month_day",
+        "month": 6,
+        "day": 7
+      },
+      "activationWindowDays": {
+        "before": 0,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "world_food_safety_day",
+        "food_safety_day",
+        "世界食品安全日",
+        "食品安全日"
+      ],
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是世界食品安全日，我们今天先把入口安全和卫生习惯这些最容易忽视的地方讲清楚。",
+      "themeScenarioId": "food_safety",
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 112,
+      "openingLeadExample": "今天是世界食品安全日。",
+      "runtimeSupportStatus": "theme_when_supported_otherwise_opening_only",
+      "modelFacingSummary": "命中世界食品安全日时，优先提醒入口安全、卫生习惯和不乱吃不明食物。"
+    },
+    {
+      "eventKey": "international_day_against_drug_abuse",
+      "eventName": "国际禁毒日",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "fixed_month_day",
+        "month": 6,
+        "day": 26
+      },
+      "activationWindowDays": {
+        "before": 0,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "international_day_against_drug_abuse",
+        "anti_drug_day",
+        "drug_abuse_prevention_day",
+        "国际禁毒日",
+        "禁毒日",
+        "禁毒教育"
+      ],
+      "selectionThemeScenarioId": "anti_drug_safety",
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是6月26日国际禁毒日，我们今天先把陌生人递来的可疑东西该怎么拒绝、遇到诱导时该怎么脱身讲清楚。",
+      "themeScenarioId": "anti_drug_safety",
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 108,
+      "openingLeadExample": "今天是国际禁毒日。",
+      "runtimeSupportStatus": "theme_when_supported_otherwise_opening_only",
+      "modelFacingSummary": "命中国际禁毒日时，优先提醒拒绝陌生人或同伴递来的可疑食物、饮料、药片、电子烟和不明物品，并明确遇到诱导时先拒绝、先报告。"
+    },
+    {
+      "eventKey": "mid_autumn_holiday",
+      "eventName": "中秋假期",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "chinese_lunar_month_day",
+        "lunarMonth": 8,
+        "lunarDay": 15
+      },
+      "activationWindowDays": {
+        "before": 1,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "mid_autumn_holiday",
+        "mid_autumn_festival",
+        "中秋假期",
+        "中秋节"
+      ],
+      "selectionThemeScenarioId": "holiday_travel_safety",
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是中秋假期，我们今天先把假期外出、聚集活动和居家里最容易忽视的安全要点讲清楚。",
+      "themeScenarioId": null,
+      "packKindScopes": [
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 111,
+      "openingLeadExample": "今天已经进入中秋假期了，我们先把假期里最容易忽视的安全要点讲清楚。",
+      "runtimeSupportStatus": "opening_only",
+      "modelFacingSummary": "命中中秋假期时，开头先自然点出假期已到或临近，再进入本次已选主题。"
+    },
+    {
+      "eventKey": "national_traffic_safety_day",
+      "eventName": "全国交通安全日",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "fixed_month_day",
+        "month": 12,
+        "day": 2
+      },
+      "activationWindowDays": {
+        "before": 0,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "national_traffic_safety_day",
+        "traffic_safety_day",
+        "全国交通安全日",
+        "交通安全日"
+      ],
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是12月2日全国交通安全日，我们今天先把路上最容易做错的几个动作讲清楚。",
+      "themeScenarioId": "traffic_safety",
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 116,
+      "openingLeadExample": "今天是全国交通安全日。",
+      "runtimeSupportStatus": "theme_when_supported_otherwise_opening_only",
+      "modelFacingSummary": "命中全国交通安全日时，优先提醒通行规则、观察和让行意识。"
+    },
+    {
+      "eventKey": "national_fire_safety_day",
+      "eventName": "全国消防日",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "fixed_month_day",
+        "month": 11,
+        "day": 9
+      },
+      "activationWindowDays": {
+        "before": 0,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "national_fire_safety_day",
+        "fire_safety_day",
+        "fire_day",
+        "全国消防日",
+        "消防日"
+      ],
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是11月9日全国消防日，我们今天先把最容易忽视的火源、电器和疏散提醒讲清楚。",
+      "themeScenarioId": "fire_emergency_safety",
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 117,
+      "openingLeadExample": "今天是全国消防日。",
+      "runtimeSupportStatus": "theme_when_supported_otherwise_opening_only",
+      "modelFacingSummary": "命中全国消防日时，优先提醒火灾预防、疏散和应急反应。"
+    },
+    {
+      "eventKey": "national_day_holiday",
+      "eventName": "国庆假期",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "fixed_month_day",
+        "month": 10,
+        "day": 1
+      },
+      "activationWindowDays": {
+        "before": 1,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "national_day_holiday",
+        "national_day",
+        "guoqing_holiday",
+        "国庆假期",
+        "国庆节",
+        "十一假期"
+      ],
+      "selectionThemeScenarioId": "holiday_travel_safety",
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是国庆假期，我们今天先把假期里最容易忽视的安全要点讲清楚。",
+      "themeScenarioId": null,
+      "packKindScopes": [
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "all"
+      ],
+      "priority": 119,
+      "openingLeadExample": "今天已经进入国庆假期了，我们先把假期里最容易忽视的安全要点讲清楚。",
+      "runtimeSupportStatus": "opening_only",
+      "modelFacingSummary": "命中国庆假期时，开头先自然点出假期已到或临近，再进入本次已选主题。"
+    },
+    {
+      "eventKey": "world_mental_health_day",
+      "eventName": "世界精神卫生日",
+      "regionScope": "national",
+      "dateRule": {
+        "ruleType": "fixed_month_day",
+        "month": 10,
+        "day": 10
+      },
+      "activationWindowDays": {
+        "before": 0,
+        "after": 0
+      },
+      "selectionThemeIds": [
+        "world_mental_health_day",
+        "mental_health_day",
+        "世界精神卫生日",
+        "精神卫生日",
+        "心理健康日"
+      ],
+      "selectionPreheatWindowDays": {
+        "before": 2,
+        "after": 0
+      },
+      "preheatOpeningLeadExample": "马上就是世界精神卫生日，我们今天先把情绪不舒服时该怎么开口、怎么求助讲清楚。",
+      "themeScenarioId": "mental_health",
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "upper_primary",
+        "middle_school",
+        "high_school"
+      ],
+      "priority": 110,
+      "openingLeadExample": "今天是世界精神卫生日。",
+      "runtimeSupportStatus": "theme_when_supported_otherwise_opening_only",
+      "modelFacingSummary": "命中世界精神卫生日时，优先提醒情绪表达、求助和互相尊重。"
+    }
+  ]
+}

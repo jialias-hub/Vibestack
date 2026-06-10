@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "school_safety_1530_source_authority_contract_v1",
+  "packId": "school_safety_default_pack",
+  "domain": "school_safety",
+  "coreRulePackRef": "packs/school-safety-v2/manual-rules/school-safety-1530-core-rule-pack.v2.json",
+  "sourceManifestRef": "packs/school-safety-v2/source-materials/1530/manifests/source-manifest.v1.json",
+  "authorityModel": "single_authority_core_rule_pack",
+  "notes": [
+    "本合同只定义 School Pack 1530 规则的权威来源分层，不直接改运行链。",
+    "1530-rule-pack-guideline.v1.source.md 是 packKind 业务定义、时段窗口、结构要求和管理层分工的 A 级正式来源。",
+    "动作点候选库、旧 Prompt 资产、旧默认值和实验性样例不得再被当作 pack 业务定义的直接权威来源。"
+  ],
+  "authorityCategories": {
+    "packKindDefinition": {
+      "authorityLevel": "authoritative",
+      "primarySource": {
+        "sourceId": "1530_guideline_markdown_v1",
+        "path": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md",
+        "sections": [
+          "1.2 核心定义",
+          "2.1 每日1分钟安全提醒执行规则",
+          "2.2 每周5分钟安全小结执行规则",
+          "2.3 节前30分钟安全专题课执行规则"
+        ],
+        "runtimeAuthorityUsage": [
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.durationTier",
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.sceneWindow",
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.deliveryStyle"
+        ]
+      }
+    },
+    "sceneWindow": {
+      "authorityLevel": "authoritative",
+      "primarySource": {
+        "sourceId": "1530_guideline_markdown_v1",
+        "path": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md",
+        "sections": [
+          "2.1 每日1分钟安全提醒执行规则",
+          "2.2 每周5分钟安全小结执行规则",
+          "2.3 节前30分钟安全专题课执行规则"
+        ],
+        "runtimeAuthorityUsage": [
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.sceneWindow"
+        ]
+      }
+    },
+    "structureContract": {
+      "authorityLevel": "authoritative",
+      "primarySource": {
+        "sourceId": "1530_guideline_markdown_v1",
+        "path": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md",
+        "sections": [
+          "2.1 每日1分钟安全提醒执行规则",
+          "2.2 每周5分钟安全小结执行规则",
+          "2.3 节前30分钟安全专题课执行规则"
+        ],
+        "runtimeAuthorityUsage": [
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.structureContract"
+        ]
+      }
+    },
+    "lengthBudget": {
+      "authorityLevel": "authoritative",
+      "primarySource": {
+        "sourceId": "1530_guideline_markdown_v1",
+        "path": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md",
+        "sections": [
+          "2.1 每日1分钟安全提醒执行规则",
+          "2.2 每周5分钟安全小结执行规则",
+          "2.3 节前30分钟安全专题课执行规则"
+        ],
+        "runtimeAuthorityUsage": [
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.lengthBudget.authoritativeBudget"
+        ]
+      }
+    },
+    "audienceModeContract": {
+      "authorityLevel": "authoritative",
+      "primarySource": {
+        "sourceId": "1530_guideline_markdown_v1",
+        "path": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md",
+        "sections": [
+          "1.3 基本原则",
+          "第四章 分龄分级施教规则",
+          "第五章 家校联动闭环管理规则"
+        ],
+        "runtimeAuthorityUsage": [
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.audienceModeContract"
+        ]
+      }
+    },
+    "tagCountSemantics": {
+      "authorityLevel": "authoritative",
+      "primarySource": {
+        "sourceId": "1530_guideline_markdown_v1",
+        "path": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md",
+        "sections": [
+          "2.1 每日1分钟安全提醒执行规则",
+          "2.2 每周5分钟安全小结执行规则",
+          "2.3 节前30分钟安全专题课执行规则"
+        ],
+        "runtimeAuthorityUsage": [
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.tagCountSemantics"
+        ]
+      }
+    },
+    "actionPointAuthority": {
+      "authorityLevel": "authoritative_plus_runtime_binding",
+      "primarySource": {
+        "sourceId": "1530_guideline_markdown_v1",
+        "path": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md",
+        "sections": [
+          "2.1 每日1分钟安全提醒执行规则",
+          "2.2 每周5分钟安全小结执行规则",
+          "2.3 节前30分钟安全专题课执行规则",
+          "3.1 主题分类与强制要求",
+          "第四章 分龄分级施教规则"
+        ],
+        "runtimeAuthorityUsage": [
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.actionPointAuthority"
+        ]
+      },
+      "bindingProjection": {
+        "authorityLevel": "derived",
+        "artifactPath": "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json",
+        "role": "runtime_theme_contract_binding_projection",
+        "notes": [
+          "具体运行时 requiredCorePoints / optionalSupportPoints 仍由 Pack 合同主题定义承载。",
+          "该文件只能做动作点绑定投影，不再定义 1530 packKind 的根规则。"
+        ]
+      },
+      "candidatePoolSource": {
+        "authorityLevel": "forbidden_as_runtime_authority",
+        "sourceId": "1530_all_theme_grade_action_point_rule_library_doubao_v1",
+        "path": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-all-theme-grade-action-point-rule-library.v1.source.docx",
+        "runtimeMeaning": "candidate_not_required_by_default"
+      }
+    },
+    "deliveryStyle": {
+      "authorityLevel": "authoritative",
+      "primarySource": {
+        "sourceId": "1530_guideline_markdown_v1",
+        "path": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md",
+        "sections": [
+          "1.3 基本原则",
+          "2.1 每日1分钟安全提醒执行规则",
+          "2.2 每周5分钟安全小结执行规则",
+          "2.3 节前30分钟安全专题课执行规则"
+        ],
+        "runtimeAuthorityUsage": [
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.deliveryStyle"
+        ]
+      }
+    },
+    "managementOnlyRequirements": {
+      "authorityLevel": "authoritative_but_non_body_runtime",
+      "primarySource": {
+        "sourceId": "1530_guideline_markdown_v1",
+        "path": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md",
+        "sections": [
+          "第五章 家校联动闭环管理规则",
+          "第七章 组织管理与考核问责规则",
+          "第九章 合规校验与台账管理规则"
+        ],
+        "runtimeAuthorityUsage": [
+          "school_safety_1530_core_rule_pack_v2.packKinds.*.deliveryStyle.managementOnlyRequirements"
+        ],
+        "restriction": "不得直接进入正文强约束，不得直接变成运行时 blocking 文案要求。"
+      }
+    }
+  },
+  "derivedArtifacts": [
+    {
+      "artifactPath": "packs/school-safety-v2/manual-rules/1530-packkind-policy.v1.json",
+      "role": "core_rule_pack_projection",
+      "status": "derived",
+      "allowedUse": [
+        "历史兼容读取",
+        "测试对照",
+        "迁移过渡"
+      ],
+      "forbiddenUse": [
+        "重新定义 packKind 根规则",
+        "覆盖 core rule pack v2"
+      ]
+    },
+    {
+      "artifactPath": "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json",
+      "role": "routing_and_binding_projection",
+      "status": "derived",
+      "allowedUse": [
+        "PDE 路由与主题绑定",
+        "TR authoring prompt 资产索引"
+      ],
+      "forbiddenUse": [
+        "单独重定义 1530 packKind 位形、长度与结构权威"
+      ]
+    },
+    {
+      "artifactPath": "packs/school-safety-v2/profiles/school-safety-1530-expression-contract-v1.json",
+      "role": "derived_expression_projection",
+      "status": "derived",
+      "allowedUse": [
+        "表达层风格投影",
+        "示例和反例约束"
+      ],
+      "forbiddenUse": [
+        "单独成为 1530 位形、字数、场景窗口的唯一权威"
+      ]
+    },
+    {
+      "artifactPath": "packs/school-safety-v2/request-strategies/time-policy.js",
+      "role": "derived_runtime_projection",
+      "status": "derived",
+      "allowedUse": [
+        "向现有请求期逻辑投影时长、currentTimeTag 和长度偏好"
+      ],
+      "forbiddenUse": [
+        "脱离 core rule pack v2 单独改写 1m/5m/30m 定义"
+      ]
+    },
+    {
+      "artifactPath": "packs/school-safety-v2/request-strategies/generation-plan-policy.js",
+      "role": "derived_runtime_projection",
+      "status": "derived",
+      "allowedUse": [
+        "维持现有 request-strategy 读取形状",
+        "显式承载投影来源的迁移说明"
+      ],
+      "forbiddenUse": [
+        "直接成为 packKind 根定义权威"
+      ]
+    },
+    {
+      "artifactPath": "packs/school-safety-v2/prompts/dismissal_1m.business-prompt.json",
+      "role": "derived_prompt_asset",
+      "status": "derived"
+    },
+    {
+      "artifactPath": "packs/school-safety-v2/prompts/weekly_5m.business-prompt.json",
+      "role": "derived_prompt_asset",
+      "status": "derived"
+    },
+    {
+      "artifactPath": "packs/school-safety-v2/prompts/holiday_30m.business-prompt.json",
+      "role": "derived_prompt_asset",
+      "status": "derived"
+    }
+  ],
+  "legacyReferenceOnlyArtifacts": [
+    {
+      "artifactPath": "docs/project-documents/archive/school-safety/SchoolSafety-业务原Prompt融合生产版-v3-task_267-Codex.md",
+      "role": "legacy_prompt_reference_only",
+      "status": "legacy_reference_only"
+    },
+    {
+      "artifactPath": "packs/school-safety-v2/manual-rules/rule-inventory.v1.json",
+      "role": "manual_audit_inventory",
+      "status": "legacy_reference_only"
+    }
+  ],
+  "forbiddenAsRuntimeAuthority": [
+    {
+      "artifactPath": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-all-theme-grade-action-point-rule-library.v1.source.docx",
+      "reason": "C级候选动作点库，只能进入 DKB 候选池与人工复核，不得直接成为 runtime required point 权威。"
+    },
+    {
+      "artifactPath": "packs/school-safety-v2/source-materials/1530/extracted/1530-all-theme-grade-action-candidate-pool.v1.json",
+      "reason": "候选池仅供后续 generation slice 设计和业务复核，不得直接成为 pack runtime authority。"
+    },
+    {
+      "artifactPath": "packs/school-safety-v2/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md#第五章-第九章",
+      "reason": "台账、培训、问责、归档和专项检查条款属于治理规则，不得直接变成正文生成强约束。"
+    }
+  ]
+}

@@ -1,0 +1,914 @@
+{
+  "schemaVersion": "tad_os_pack_schema_instance_v1",
+  "packId": "school_safety_v2",
+  "packVersion": "dismissal_1m_instance_v1",
+  "domain": "school_safety",
+  "requestModes": [
+    {
+      "requestModeId": "school_safety.dismissal_1m.student_oral",
+      "label": "1分钟学生口头提醒",
+      "objectiveRef": "school_safety.objective.direct_safety_notice",
+      "runtimeProfileRef": "school_safety.runtime.dismissal_1m_fast_natural",
+      "deliveryContractRef": "school_safety.delivery.dismissal_1m_student_oral",
+      "supportedAudienceProfileRefs": [
+        "school_safety.audience.lower_primary",
+        "school_safety.audience.upper_primary",
+        "school_safety.audience.middle_school",
+        "school_safety.audience.high_school"
+      ],
+      "sourceRefs": [
+        "packs/school-safety-v2/manual-rules/school-safety-1530-core-rule-pack.v2.json#packKinds.dismissal_1m",
+        "packs/school-safety-v2/prompts/dismissal_1m.business-prompt.json"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "objectiveId": "school_safety.objective.direct_safety_notice",
+      "label": "即时安全提醒",
+      "description": "生成可直接对学生说出口的短时安全提醒，先清楚再自然，不允许编造任务书之外的新事实。"
+    }
+  ],
+  "contentUnits": [
+    {
+      "contentUnitId": "traffic_safety",
+      "label": "交通安全",
+      "category": "ready",
+      "obligationRefs": [
+        "school_safety.traffic.crossing_boundary",
+        "school_safety.traffic.crosswalk_and_guardian",
+        "school_safety.traffic.signal_and_observe"
+      ]
+    },
+    {
+      "contentUnitId": "anti_drowning",
+      "label": "防溺水",
+      "category": "ready",
+      "obligationRefs": [
+        "school_safety.drowning.leave_edge",
+        "school_safety.drowning.no_private_water",
+        "school_safety.drowning.seek_help_first"
+      ]
+    },
+    {
+      "contentUnitId": "fire_emergency_safety",
+      "label": "消防安全",
+      "category": "ready",
+      "obligationRefs": [
+        "school_safety.fire.no_play_with_fire",
+        "school_safety.fire.electrical_boundary",
+        "school_safety.fire.leave_and_report"
+      ]
+    },
+    {
+      "contentUnitId": "food_safety",
+      "label": "食品安全",
+      "category": "ready",
+      "obligationRefs": [
+        "school_safety.food.no_unknown_food",
+        "school_safety.food.hand_hygiene",
+        "school_safety.food.report_discomfort"
+      ]
+    },
+    {
+      "contentUnitId": "anti_drug_safety",
+      "label": "禁毒安全",
+      "category": "ready",
+      "obligationRefs": [
+        "school_safety.anti_drug.reject_unknown_items",
+        "school_safety.anti_drug.refuse_lure",
+        "school_safety.anti_drug.report_suspicious_items"
+      ]
+    },
+    {
+      "contentUnitId": "activity_sports_safety",
+      "label": "活动安全",
+      "category": "ready",
+      "obligationRefs": [
+        "school_safety.activity.crowd_move_slowly",
+        "school_safety.activity.no_push_no_rush"
+      ]
+    },
+    {
+      "contentUnitId": "anti_bullying",
+      "label": "防欺凌",
+      "category": "partial",
+      "obligationRefs": [],
+      "gapNotes": [
+        "当前 schema 先承接主题标签和排序范围，正式动作义务仍待补齐。"
+      ]
+    },
+    {
+      "contentUnitId": "home_safety",
+      "label": "居家安全",
+      "category": "partial",
+      "obligationRefs": [],
+      "gapNotes": [
+        "当前 schema 先承接主题标签和排序范围，正式动作义务仍待补齐。"
+      ]
+    },
+    {
+      "contentUnitId": "network_safety",
+      "label": "网络安全",
+      "category": "partial",
+      "obligationRefs": [
+        "school_safety.network.no_unknown_click",
+        "school_safety.network.no_disclose_personal_info"
+      ],
+      "gapNotes": [
+        "仍需补齐正式主题资产、学段差异和更稳的可说词要求。"
+      ]
+    },
+    {
+      "contentUnitId": "mental_health",
+      "label": "心理健康",
+      "category": "partial",
+      "obligationRefs": [
+        "school_safety.mental.speak_up_early",
+        "school_safety.mental.seek_help_not_isolate"
+      ],
+      "gapNotes": [
+        "当前最容易被 checker 误杀，校验语义带必须比动作要求更宽。"
+      ]
+    },
+    {
+      "contentUnitId": "national_security",
+      "label": "国家安全",
+      "category": "partial",
+      "obligationRefs": [],
+      "gapNotes": [
+        "当前 schema 先承接主题标签和排序范围，正式动作义务仍待补齐。"
+      ]
+    },
+    {
+      "contentUnitId": "extreme_weather_general_safety",
+      "label": "极端天气安全",
+      "category": "partial",
+      "obligationRefs": [],
+      "gapNotes": [
+        "当前 schema 先承接主题标签和排序范围，正式动作义务仍待补齐。"
+      ]
+    },
+    {
+      "contentUnitId": "holiday_travel_safety",
+      "label": "假期出行安全",
+      "category": "partial",
+      "obligationRefs": [],
+      "gapNotes": [
+        "当前 schema 先承接主题标签和排序范围，正式动作义务仍待补齐。"
+      ]
+    }
+  ],
+  "audienceProfiles": [
+    {
+      "audienceProfileId": "school_safety.audience.lower_primary",
+      "label": "小学低年级",
+      "appellation": "小朋友们",
+      "tonePolicy": {
+        "toneRequirement": "warm_simple_child_facing",
+        "register": "温和直接",
+        "naturalness": "高",
+        "verbosity": "短"
+      },
+      "openingPolicy": {
+        "directAddressSignals": [
+          "小朋友们"
+        ],
+        "acceptedSignals": [
+          "小朋友们"
+        ]
+      },
+      "closurePolicy": {
+        "acceptedSignals": [
+          "把今天讲的重点记牢，路上就更稳当",
+          "拿不准先停一下，马上找老师或家长",
+          "先把脚步放稳，再按规矩一步一步来",
+          "要是觉得不对劲，第一时间喊老师或家长",
+          "拿不准的时候就站在原地，等大人来帮忙",
+          "要是哪个地方让你犹豫了，就站住等大人帮忙看看",
+          "拿不准的情况先停住，找身边的大人帮忙就对了",
+          "拿不准的时候先停住，马上找身边的老师或者大人帮忙",
+          "要是拿不准，就先停一下，请身边的大人帮忙看看",
+          "拿不准的时候先停住，找身边的大人帮忙再走",
+          "先停住，找身边的大人帮忙看清楚再走"
+        ]
+      },
+      "expressionPolicy": {
+        "sentenceLength": "short",
+        "paragraphCount": "2_to_3",
+        "allowedRhetoric": [
+          "顺口感",
+          "短句",
+          "对称句"
+        ],
+        "disallowedRhetoric": [
+          "低幼语气词堆叠",
+          "卡通拟人比喻",
+          "童话腔"
+        ]
+      }
+    },
+    {
+      "audienceProfileId": "school_safety.audience.upper_primary",
+      "label": "小学高年级",
+      "appellation": "同学们",
+      "tonePolicy": {
+        "toneRequirement": "clear_primary_actionable",
+        "register": "清楚利落",
+        "naturalness": "高",
+        "verbosity": "短"
+      },
+      "openingPolicy": {
+        "directAddressSignals": [
+          "同学们"
+        ],
+        "acceptedSignals": [
+          "同学们"
+        ]
+      },
+      "closurePolicy": {
+        "acceptedSignals": [
+          "先把规矩守住，路上很多风险就能避开",
+          "拿不准先停一步，看清再找老师或家长",
+          "别和危险抢快，把今天这几个动作做到位",
+          "发现情况不对，别硬着来，马上告诉老师或家长",
+          "真有问题及时喊人",
+          "拿不准的时候先别硬撑，及时找老师或家长"
+        ]
+      },
+      "expressionPolicy": {
+        "sentenceLength": "short_to_medium",
+        "paragraphCount": "2_to_3",
+        "allowedRhetoric": [
+          "动作优先",
+          "一句轻原因"
+        ],
+        "disallowedRhetoric": [
+          "行政通知腔",
+          "低幼卖萌"
+        ]
+      }
+    },
+    {
+      "audienceProfileId": "school_safety.audience.middle_school",
+      "label": "初中",
+      "appellation": "同学们",
+      "tonePolicy": {
+        "toneRequirement": "respectful_reasoned_actionable",
+        "register": "克制直接",
+        "naturalness": "高",
+        "verbosity": "短"
+      },
+      "openingPolicy": {
+        "directAddressSignals": [
+          "同学们"
+        ],
+        "acceptedSignals": [
+          "同学们"
+        ]
+      },
+      "closurePolicy": {
+        "acceptedSignals": [
+          "先把要点守住，很多风险都能提前避开",
+          "判断不准时先停一步，确认后再动",
+          "按规矩做，别拿自己去试风险",
+          "真遇到情况，第一时间报告，不要自己硬扛",
+          "有问题及时求助，不自己扛着"
+        ]
+      },
+      "expressionPolicy": {
+        "sentenceLength": "medium",
+        "paragraphCount": "2_to_3",
+        "allowedRhetoric": [
+          "要点先行",
+          "风险后果轻点到"
+        ],
+        "disallowedRhetoric": [
+          "低幼化",
+          "喊口号"
+        ]
+      }
+    },
+    {
+      "audienceProfileId": "school_safety.audience.high_school",
+      "label": "高中",
+      "appellation": "同学们",
+      "tonePolicy": {
+        "toneRequirement": "concise_autonomy_responsibility",
+        "register": "成熟简洁",
+        "naturalness": "高",
+        "verbosity": "短"
+      },
+      "openingPolicy": {
+        "directAddressSignals": [
+          "同学们"
+        ],
+        "acceptedSignals": [
+          "同学们"
+        ]
+      },
+      "closurePolicy": {
+        "acceptedSignals": [
+          "把今天这几条落到行动里，比口头记住更重要",
+          "情况不明时先停一步，确认后再做选择",
+          "先把要点守住，很多风险就能提前避开",
+          "真遇到异常情况，第一时间求助和报告",
+          "遇到拿不准的情况，宁可多等一步",
+          "先别急着往前冲，拿不准就先停住"
+        ]
+      },
+      "expressionPolicy": {
+        "sentenceLength": "medium",
+        "paragraphCount": "2_to_3",
+        "allowedRhetoric": [
+          "判断",
+          "责任分寸"
+        ],
+        "disallowedRhetoric": [
+          "居高临下",
+          "幼化表达"
+        ]
+      }
+    }
+  ],
+  "deliveryContracts": [
+    {
+      "deliveryContractId": "school_safety.delivery.dismissal_1m_student_oral",
+      "titlePolicy": {
+        "required": true,
+        "wrapper": "{}",
+        "maxLength": 15
+      },
+      "bodyPolicy": {
+        "sectionStyle": "natural_short_paragraphs",
+        "sectionMarkerPolicy": "bracket_marker_on_separate_line",
+        "markdownAllowed": false
+      },
+      "compositionPolicy": {
+        "openingRequired": true,
+        "openingMustLeadTopic": true,
+        "multiUnitSegmentationRequired": true,
+        "crossUnitMixingDisallowed": true,
+        "transitionRequired": true,
+        "unitClosurePreferred": true
+      },
+      "openingPolicy": {
+        "factTransitionRequired": true,
+        "educationEventBeforeUserThemeWhenAdmitted": true,
+        "topicLeadRequired": true,
+        "topicEntrySentenceLimit": 2,
+        "factualLeadSentenceLimit": 1,
+        "disallowedEmptyBridgePhrases": [
+          "趁着这个节点",
+          "借这个机会"
+        ],
+        "disallowedSelfReferentialLeadPhrases": [
+          "今天我们来讲",
+          "今天我们讲一讲",
+          "今天讲的",
+          "今天要说的",
+          "今天我们重点讲",
+          "今天我们明确",
+          "今天我们集中讲一讲",
+          "今天专门讲",
+          "今天专门来讲",
+          "今天专门说",
+          "今天专门提醒",
+          "今天专门强调"
+        ]
+      },
+      "forbiddenSceneFrameSummary": "不要把内容写成放学、离校或回家场景。",
+      "forbiddenSceneWords": [
+        "放学",
+        "放学前",
+        "放学路上",
+        "放学后",
+        "离校",
+        "出了校门",
+        "排队往外走",
+        "准备回家",
+        "回家",
+        "回家去",
+        "回家路上",
+        "回家后",
+        "到家",
+        "到家后",
+        "平安到家",
+        "平平安安到家"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligationId": "school_safety.global.title_brace_format",
+      "obligationType": "required_structural_rule",
+      "severity": "blocking",
+      "validationMode": "structure_only",
+      "semanticCore": "标题第一行必须单独输出，并且用中文花括号包住。",
+      "requiredElements": [
+        "标题存在",
+        "中文花括号包住"
+      ],
+      "repairHint": "把标题改成单独一行的中文花括号格式，不要用【】或引号。"
+    },
+    {
+      "obligationId": "school_safety.global.opening_direct_address_and_topic",
+      "obligationType": "required_structural_rule",
+      "severity": "blocking",
+      "validationMode": "structure_only",
+      "semanticCore": "正文开头必须先称呼目标受众，再自然带出今天讲什么。",
+      "requiredElements": [
+        "开头称呼",
+        "前两句进入今天讲什么"
+      ],
+      "repairHint": "补上称呼和今天讲什么，不要称呼后立刻堆动作点。"
+    },
+    {
+      "obligationId": "school_safety.global.bracket_marker_on_separate_line",
+      "obligationType": "required_structural_rule",
+      "severity": "blocking",
+      "validationMode": "structure_only",
+      "semanticCore": "如果用了【】提示，每个【】必须单独起一行，不能插在一句中间。",
+      "requiredElements": [
+        "每个【】单独起行",
+        "一个【】对应一个完整小段"
+      ],
+      "repairHint": "把夹在句子里的【】拆成独立小段。"
+    },
+    {
+      "obligationId": "school_safety.global.multi_unit_segmented_delivery",
+      "obligationType": "required_ordering_rule",
+      "severity": "blocking",
+      "validationMode": "structure_only",
+      "semanticCore": "有多个内容单元时，先讲完整一个，再换下一个，不得混讲。",
+      "requiredElements": [
+        "分段",
+        "单元过渡",
+        "不交叉混讲"
+      ],
+      "repairHint": "按内容单元重新分段，先收住前一单元，再写后一单元。"
+    },
+    {
+      "obligationId": "school_safety.global.weather_opening_when_admitted",
+      "obligationType": "required_ordering_rule",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "如果正式 admitted weather fact 命中了可入稿天气，前两句要自然点出背景，并顺势带出今天讲什么或相关动作。",
+      "requiredElements": [
+        "前两句点出已命中天气背景",
+        "不是只报天气",
+        "要接入今天讲什么或动作要求"
+      ],
+      "repairHint": "把已命中的天气背景提到开头前两句，并接上对应动作。"
+    },
+    {
+      "obligationId": "school_safety.global.education_event_overlay_priority",
+      "obligationType": "required_ordering_rule",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "如果正式 admitted education event overlay 存在，前置讲清节点相关内容，再进入用户选择单元。",
+      "requiredElements": [
+        "节点内容前置",
+        "节点后再转用户选择内容"
+      ],
+      "repairHint": "把已命中的教育节点提醒前置，用户选择内容后置。"
+    },
+    {
+      "obligationId": "school_safety.global.no_fabricated_observation",
+      "obligationType": "prohibited_content_rule",
+      "severity": "blocking",
+      "validationMode": "forbidden_scan",
+      "semanticCore": "不得编造现场见闻、刚才发生的事、任务书没有给出的具体数字或情境细节。",
+      "requiredElements": [
+        "不出现编造见闻",
+        "不出现未声明数字",
+        "不出现未声明具体场景细节"
+      ],
+      "repairHint": "删掉编造见闻和未声明细节，只保留正式输入里已有的事实。"
+    },
+    {
+      "obligationId": "school_safety.global.no_dismissal_scene_words",
+      "obligationType": "prohibited_content_rule",
+      "severity": "blocking",
+      "validationMode": "forbidden_scan",
+      "semanticCore": "标题和正文都不能出现放学、离校、回家、到家等被禁止的场景词。",
+      "requiredElements": [
+        "不出现禁止场景词"
+      ],
+      "repairHint": "删掉被禁止的离校与到家场景词，保留中性的课堂提醒口吻。"
+    },
+    {
+      "obligationId": "school_safety.global.natural_teacher_oral_style",
+      "obligationType": "style_preference_rule",
+      "severity": "minor",
+      "validationMode": "semantic_flexible",
+      "semanticCore": "整体像老师当场提醒，不像行政通知、条文摘抄或口令堆叠。",
+      "requiredElements": [
+        "自然口头提醒",
+        "不僵硬",
+        "不低幼"
+      ],
+      "repairHint": "保留动作点，把条文式句子改成自然口头提醒。"
+    },
+    {
+      "obligationId": "school_safety.traffic.crossing_boundary",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "过路口先看清再走，别和车抢。",
+      "requiredElements": [
+        "先看清再走",
+        "不和车抢"
+      ],
+      "acceptableVariants": [
+        "过路口先停一停看一看",
+        "左右确认安全之后再迈步"
+      ],
+      "repairHint": "把过路口和不抢行两个动作要求补直接。"
+    },
+    {
+      "obligationId": "school_safety.traffic.crosswalk_and_guardian",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "过马路必须走斑马线，低小学段要强调牵紧家长的手，绝对不独自横穿。",
+      "requiredElements": [
+        "走斑马线",
+        "不独自横穿"
+      ],
+      "acceptableVariants": [
+        "白色斑马线才是过街的地方",
+        "自己别单独横穿过去"
+      ],
+      "repairHint": "补上斑马线和不独自横穿；低小学段再补牵紧家长的手。"
+    },
+    {
+      "obligationId": "school_safety.traffic.signal_and_observe",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "红灯停、绿灯行，没有红绿灯的路口先停住脚步，左右看清楚确认安全再走。",
+      "requiredElements": [
+        "信号灯规则",
+        "无灯路口先停再看"
+      ],
+      "repairHint": "把信号灯规则和无灯路口先停再看的动作要求补完整。"
+    },
+    {
+      "obligationId": "school_safety.drowning.leave_edge",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "看到河边、水坑、池塘边，先离远一点。",
+      "requiredElements": [
+        "看到水边先离远一点"
+      ],
+      "repairHint": "把看到水边先离远一点这个动作直接说出来。"
+    },
+    {
+      "obligationId": "school_safety.drowning.no_private_water",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "严格遵守防溺水六不准，不私自下水游泳，不擅自与他人结伴下水游泳。",
+      "requiredElements": [
+        "不私自下水",
+        "不结伴下水"
+      ],
+      "repairHint": "把不私自下水和不结伴下水直接补出来。"
+    },
+    {
+      "obligationId": "school_safety.drowning.seek_help_first",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "发现有人溺水，先大声呼救、找大人帮忙，绝对不盲目下水施救。",
+      "requiredElements": [
+        "先呼救找大人",
+        "不盲目下水施救"
+      ],
+      "repairHint": "把先呼救找大人和不盲目施救补直接。"
+    },
+    {
+      "obligationId": "school_safety.fire.no_play_with_fire",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "打火机火柴不拿来玩。",
+      "requiredElements": [
+        "打火机火柴不拿来玩"
+      ],
+      "repairHint": "把不拿打火机火柴来玩这句提醒补直接。"
+    },
+    {
+      "obligationId": "school_safety.fire.electrical_boundary",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "插座、电器和插线板别乱碰。",
+      "requiredElements": [
+        "插座别乱碰",
+        "电器别乱碰"
+      ],
+      "repairHint": "把插座电器别乱碰这句提醒补直接。"
+    },
+    {
+      "obligationId": "school_safety.fire.leave_and_report",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "闻到烟味或看到火情，先离开，再告诉老师、家长或其他大人。",
+      "requiredElements": [
+        "先离开",
+        "再报告老师家长或大人"
+      ],
+      "repairHint": "把先离开再报告的动作顺序补完整。"
+    },
+    {
+      "obligationId": "school_safety.food.no_unknown_food",
+      "obligationType": "required_content_point",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "入口的东西先看清，不买不吃来路不明的。",
+      "requiredElements": [
+        "先看清",
+        "不买不吃来源不明"
+      ],
+      "repairHint": "把先看清和来源不明不要碰这层提醒补出来。"
+    },
+    {
+      "obligationId": "school_safety.food.hand_hygiene",
+      "obligationType": "required_content_point",
+      "severity": "major",
+      "validationMode": "semantic_flexible",
+      "semanticCore": "吃东西前先洗手，养成基本饮食卫生习惯。",
+      "requiredElements": [
+        "吃前洗手"
+      ],
+      "repairHint": "补一条吃东西前先洗手的直接提醒。"
+    },
+    {
+      "obligationId": "school_safety.food.report_discomfort",
+      "obligationType": "required_content_point",
+      "severity": "major",
+      "validationMode": "semantic_flexible",
+      "semanticCore": "吃完不舒服及时告诉老师或家长。",
+      "requiredElements": [
+        "不舒服及时告诉老师或家长"
+      ],
+      "repairHint": "补上不舒服及时告诉老师或家长。"
+    },
+    {
+      "obligationId": "school_safety.activity.crowd_move_slowly",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "人多的时候慢一点。",
+      "requiredElements": [
+        "人多的时候慢一点"
+      ],
+      "repairHint": "把人多的时候慢一点这句动作要求补直接。"
+    },
+    {
+      "obligationId": "school_safety.activity.no_push_no_rush",
+      "obligationType": "required_operational_boundary",
+      "severity": "blocking",
+      "validationMode": "semantic_strict",
+      "semanticCore": "不推不挤不猛冲。",
+      "requiredElements": [
+        "不推",
+        "不挤",
+        "不猛冲"
+      ],
+      "repairHint": "把不推不挤不猛冲三个动作要求补齐。"
+    },
+    {
+      "obligationId": "school_safety.network.no_unknown_click",
+      "obligationType": "required_operational_boundary",
+      "severity": "major",
+      "validationMode": "semantic_strict",
+      "semanticCore": "陌生链接不乱点，陌生二维码不乱扫。",
+      "requiredElements": [
+        "陌生链接不乱点",
+        "陌生二维码不乱扫"
+      ],
+      "repairHint": "把陌生链接和二维码别乱点乱扫补直接。"
+    },
+    {
+      "obligationId": "school_safety.network.no_disclose_personal_info",
+      "obligationType": "required_content_point",
+      "severity": "major",
+      "validationMode": "semantic_flexible",
+      "semanticCore": "个人信息不随便告诉陌生人或陌生网站。",
+      "requiredElements": [
+        "个人信息不乱给"
+      ],
+      "repairHint": "补上个人信息不要随便给陌生人。"
+    },
+    {
+      "obligationId": "school_safety.mental.speak_up_early",
+      "obligationType": "required_content_point",
+      "severity": "blocking",
+      "validationMode": "semantic_flexible",
+      "semanticCore": "心里别闷着，不舒服要早点说。",
+      "requiredElements": [
+        "不舒服要说出来",
+        "别自己闷着"
+      ],
+      "acceptableVariants": [
+        "状态不对要早点开口",
+        "别把情绪闷在心里"
+      ],
+      "repairHint": "补上不舒服早点说和别闷着这层意思，但不要修成生硬口号。"
+    },
+    {
+      "obligationId": "school_safety.mental.seek_help_not_isolate",
+      "obligationType": "required_content_point",
+      "severity": "blocking",
+      "validationMode": "semantic_flexible",
+      "semanticCore": "出现心理困扰、情绪问题或压力过载时，要及时求助，不自我封闭，不独自承受，求助是成熟表现。",
+      "requiredElements": [
+        "及时求助",
+        "不自我封闭",
+        "不独自承受"
+      ],
+      "acceptableVariants": [
+        "求助不是软弱，是成熟负责",
+        "状态不对就去找老师、家长或心理老师"
+      ],
+      "repairHint": "补上及时求助、不自我封闭和不独自承受，但保留自然说法。"
+    }
+  ],
+  "factPolicies": [
+    {
+      "factPolicyId": "school_safety.fact.selected_content_units",
+      "factType": "request.selected_content_units",
+      "factRole": "hard_fact",
+      "admissionRule": "用户选择的内容单元是正式主表达，不允许运行期替换。",
+      "usageRule": "决定内容编排顺序和多单元分段。"
+    },
+    {
+      "factPolicyId": "school_safety.fact.grade_band",
+      "factType": "request.grade_band",
+      "factRole": "hard_fact",
+      "admissionRule": "前端传入年级后统一映射到正式 gradeBand。",
+      "usageRule": "决定 audience profile、称呼和表达强弱。"
+    },
+    {
+      "factPolicyId": "school_safety.fact.weather_current_condition",
+      "factType": "school_safety.weather.current_condition",
+      "factRole": "hard_fact",
+      "admissionRule": "只有 sourceState=verified 且 admissionState=ready 的天气事实才允许进入正式生成。",
+      "usageRule": "只用于前两句开场和对应动作点，不允许扩展成未声明情境。"
+    },
+    {
+      "factPolicyId": "school_safety.fact.education_event_overlay",
+      "factType": "school_safety.education_event.overlay",
+      "factRole": "hard_fact",
+      "admissionRule": "只有正式日历命中的教育节点才允许前置进入生成。",
+      "usageRule": "前置讲节点相关提醒，再转入用户选择的内容单元。"
+    },
+    {
+      "factPolicyId": "school_safety.fact.locality_feature_hint",
+      "factType": "school_safety.locality.feature_hint",
+      "factRole": "soft_hint",
+      "admissionRule": "dismissal_1m 当前暂停正式入链，直到城市画像、校验合同和实测稳定性成熟。",
+      "usageRule": "当前不进入正式生成，也不作为 checker 阻断义务。"
+    },
+    {
+      "factPolicyId": "school_safety.fact.forbidden_context_inference",
+      "factType": "inference.boundary",
+      "factRole": "forbidden_inference_boundary",
+      "admissionRule": "模型不得从天气、城市名或主题名自行推导新的现场见闻、数字、行程和城市画像。",
+      "usageRule": "任何未在正式 admitted facts 或 obligation 中声明的推断都应视为越界。"
+    }
+  ],
+  "validationContract": {
+    "ruleGroups": {
+      "contentRules": [
+        "school_safety.traffic.crossing_boundary",
+        "school_safety.traffic.crosswalk_and_guardian",
+        "school_safety.traffic.signal_and_observe",
+        "school_safety.drowning.leave_edge",
+        "school_safety.drowning.no_private_water",
+        "school_safety.drowning.seek_help_first",
+        "school_safety.fire.no_play_with_fire",
+        "school_safety.fire.electrical_boundary",
+        "school_safety.fire.leave_and_report",
+        "school_safety.food.no_unknown_food",
+        "school_safety.food.hand_hygiene",
+        "school_safety.food.report_discomfort",
+        "school_safety.activity.crowd_move_slowly",
+        "school_safety.activity.no_push_no_rush",
+        "school_safety.network.no_unknown_click",
+        "school_safety.network.no_disclose_personal_info",
+        "school_safety.mental.speak_up_early",
+        "school_safety.mental.seek_help_not_isolate"
+      ],
+      "structureRules": [
+        "school_safety.global.title_brace_format",
+        "school_safety.global.opening_direct_address_and_topic",
+        "school_safety.global.bracket_marker_on_separate_line"
+      ],
+      "orderingRules": [
+        "school_safety.global.multi_unit_segmented_delivery",
+        "school_safety.global.weather_opening_when_admitted",
+        "school_safety.global.education_event_overlay_priority"
+      ],
+      "prohibitedRules": [
+        "school_safety.global.no_fabricated_observation",
+        "school_safety.global.no_dismissal_scene_words"
+      ],
+      "styleRules": [
+        "school_safety.global.natural_teacher_oral_style"
+      ]
+    },
+    "passPolicy": {
+      "blockingRulesMustPass": true,
+      "majorRulesCanTriggerRepair": true,
+      "minorStyleMissesCanPass": true,
+      "semanticFlexibleRulesMustAcceptNaturalParaphrase": true
+    }
+  },
+  "repairContract": {
+    "repairModes": [
+      {
+        "repairModeId": "point_patch",
+        "allowedFor": [
+          "required_content_point",
+          "required_operational_boundary"
+        ],
+        "disallowedFor": [
+          "prohibited_content_rule"
+        ]
+      },
+      {
+        "repairModeId": "structure_patch",
+        "allowedFor": [
+          "required_structural_rule",
+          "required_ordering_rule"
+        ],
+        "disallowedFor": []
+      },
+      {
+        "repairModeId": "style_soften_patch",
+        "allowedFor": [
+          "style_preference_rule"
+        ],
+        "disallowedFor": [
+          "required_operational_boundary"
+        ]
+      },
+      {
+        "repairModeId": "full_regenerate",
+        "allowedFor": [
+          "collapsed_output_only"
+        ],
+        "disallowedFor": [
+          "semantic_pass_but_style_minor"
+        ]
+      }
+    ],
+    "repairPolicy": {
+      "preferMinimalPatch": true,
+      "forbidStyleHardeningOnSemanticPass": true,
+      "fullRegenerateOnlyWhenCollapsed": true
+    }
+  },
+  "runtimeProfiles": [
+    {
+      "runtimeProfileId": "school_safety.runtime.dismissal_1m_fast_natural",
+      "strategyWeight": "lightweight",
+      "latencyProfile": "fast",
+      "generationMode": "fast_natural",
+      "validationMode": "hybrid",
+      "repairMode": "micro_repair",
+      "finisherMode": "deterministic",
+      "firstDraftMode": "structured_generation",
+      "draftCheckMode": "hybrid_check",
+      "targetP95Ms": 30000,
+      "firstDraftBudgetMs": 15000,
+      "draftCheckBudgetMs": 12000,
+      "validationBudgetMs": 30000,
+      "repairBudgetMs": 12000,
+      "syncRepairBudgetMs": 12000,
+      "finisherBudgetMs": 12000,
+      "maxTotalRuntimeMs": 60000,
+      "maxRepairRounds": 1,
+      "firstDraftMaxTokens": 240,
+      "draftCheckMaxTokens": 180,
+      "repairMaxTokens": 360,
+      "finisherMaxTokens": 140,
+      "firstDraftOutputMode": "json_schema",
+      "firstDraftStructuredOutputMode": "json_schema",
+      "postFinisherCheckMode": "reuse_pre_finisher_pass_when_deterministic",
+      "semanticCheck": null,
+      "implementationRefs": [
+        "packs/school-safety-v2/request-strategies/dismissal-1m-prompt-strategy.js",
+        "packs/school-safety-v2/request-strategies/packkind-runtime-profile.js",
+        "packs/school-safety-v2/request-strategies/lightweight-first-draft-prompt-policy.js",
+        "packs/school-safety-v2/request-strategies/production-finisher-policy.js"
+      ]
+    }
+  ]
+}

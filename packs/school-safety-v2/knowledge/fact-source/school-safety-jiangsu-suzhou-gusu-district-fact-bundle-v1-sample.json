@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "school_safety_jiangsu_suzhou_gusu_district_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-07",
+  "districtDeltaRef": "school-safety-jiangsu-suzhou-gusu-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "320000",
+    "cityCode": "320500",
+    "districtCode": "320508",
+    "districtName": "姑苏区",
+    "schoolStage": "primary"
+  },
+  "notes": [
+    "本样例只收苏州姑苏区复制验证所需的最小区级差异事实，不是姑苏完整事实库。",
+    "本样例继续复用江苏省级与苏州城市层，不改 TR，不补姑苏特有动态推断。"
+  ],
+  "ampereWiringContract": {
+    "loadOrderPosition": 4,
+    "consumeAs": "bounded_district_fact_bundle",
+    "mustLoadAfter": [
+      "cityPriorityProfile",
+      "cityFactBundle",
+      "cityTemplateDelta",
+      "districtPriorityProfile"
+    ],
+    "mustLoadBefore": [
+      "districtTemplateDelta"
+    ],
+    "hardRules": [
+      "expressionCandidateSignals 只做区级表达候选，不得直接下推成学校动作结论。",
+      "helperOnlySignals 只允许进入排序、偏好或 trace，不直接进入成稿。",
+      "命中 forbiddenInferences 时必须阻断越权推断。"
+    ]
+  },
+  "districtFactBundle": [
+    {
+      "factId": "gsu.old_city_bridge_and_lane_order.2026",
+      "factGroup": "district_old_city_bridge_basis",
+      "factType": "temporary_notice",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-07",
+      "source": {
+        "publisher": "姑苏区人民政府",
+        "title": "姑苏区人民政府门户网站",
+        "url": "https://www.gusu.gov.cn/",
+        "publishedAt": "2026-04-07"
+      },
+      "supports": [
+        "route_order",
+        "school_pickup_and_dropoff_order",
+        "holiday_transport_order"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "bridge_lane_watch",
+            "old_city_order",
+            "garden_scenic_peak"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "古桥台阶慢一点",
+            "老街窄路不追跑",
+            "园林古街错峰出行"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "district_specific_old_city_orders_as_city_defaults"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "具体疏导时段",
+          "现场保障部署细节",
+          "重点桥巷管理安排"
+        ],
+        "expressionCandidateSignals": [
+          "古桥台阶慢一点",
+          "老街窄路不追跑",
+          "园林古街错峰出行"
+        ],
+        "helperOnlySignals": [
+          "景区周边人流",
+          "老街巷口秩序导向",
+          "古桥台阶慢行提醒"
+        ],
+        "forbiddenInferences": [
+          "默认写成学校护学岗",
+          "全区景区统一停办",
+          "学校统一接送安排"
+        ]
+      }
+    },
+    {
+      "factId": "gsu.canal_edge_and_water_watch.2026",
+      "factGroup": "district_canal_edge_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "lastVerifiedAt": "2026-04-07",
+      "sourceRefs": [
+        {
+          "publisher": "苏州市人民政府",
+          "title": "苏州市人民政府门户网站",
+          "url": "https://www.suzhou.gov.cn/",
+          "publishedAt": "2026-04-07"
+        },
+        {
+          "publisher": "姑苏区人民政府",
+          "title": "姑苏区人民政府门户网站",
+          "url": "https://www.gusu.gov.cn/",
+          "publishedAt": "2026-04-07"
+        }
+      ],
+      "supports": [
+        "canal_edge_watch",
+        "canal_and_bridge_safety",
+        "old_city_order"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "canal_edge_watch",
+            "old_city_order",
+            "canal_and_bridge_safety"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "dismissal_1m",
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "河道边不停留",
+            "古桥河道边和老街巷口都不逗留",
+            "桥边河道边不嬉闹"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "sz.city.delta.bridge_lane_route_order",
+          "district_specific_old_city_orders_as_city_defaults"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "重点河道点位明细",
+          "沿河巡查安排",
+          "临水设施细节"
+        ],
+        "expressionCandidateSignals": [
+          "河道边不停留",
+          "古桥河道边和老街巷口都不逗留",
+          "桥边河道边不嬉闹"
+        ],
+        "helperOnlySignals": [
+          "河道驳岸附近提醒",
+          "临水石阶",
+          "古桥桥面湿滑风险"
+        ],
+        "forbiddenInferences": [
+          "全区停课",
+          "学校统一转移",
+          "已发布具体封控通知",
+          "学校必须启动专项安置"
+        ]
+      }
+    },
+    {
+      "factId": "gsu.education_guardianship_and_signal_watch.2026",
+      "factGroup": "district_education_guardianship_basis",
+      "factType": "regional_governance_basis",
+      "factState": "publication_verified",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "lastVerifiedAt": "2026-04-07",
+      "source": {
+        "publisher": "姑苏区教育体育和文化旅游委员会",
+        "title": "姑苏区教育体育和文化旅游委员会公开信息",
+        "url": "https://www.gusu.gov.cn/",
+        "publishedAt": "2026-04-07"
+      },
+      "supports": [
+        "teacher_guardian_coordination",
+        "holiday_guardianship_coordination",
+        "school_expression_boundary"
+      ],
+      "alignment": {
+        "districtPriorityProfile": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "priorityKeys": [
+            "teacher_guardian_coordination",
+            "holiday_guardianship_coordination"
+          ]
+        },
+        "districtTemplateDelta": {
+          "packKinds": [
+            "weekly_5m",
+            "holiday_30m"
+          ],
+          "preferredSignals": [
+            "留意去向和异常线索",
+            "古桥河道和景区出行的注意点要讲清楚"
+          ]
+        },
+        "forbiddenDistrictDownscopeRefs": [
+          "official_meta_rules",
+          "platform_guardrails",
+          "unverified_local_contacts_or_actions"
+        ]
+      },
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "教育系统内部安排",
+          "覆盖学校统计",
+          "工作流程细节"
+        ],
+        "expressionCandidateSignals": [
+          "留意去向和异常线索",
+          "古桥河道和景区出行的注意点要讲清楚"
+        ],
+        "helperOnlySignals": [
+          "教育治理主体分工",
+          "学生提醒收束只作区级补点",
+          "老城区学校周边秩序导向"
+        ],
+        "forbiddenInferences": [
+          "推出全区统一班主任职责",
+          "擅自补学校联系人",
+          "学校已统一开展专项整治"
+        ]
+      }
+    }
+  ]
+}

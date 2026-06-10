@@ -1,0 +1,1059 @@
+{
+  "schemaVersion": "school_pack_1530_packkind_policy_v1",
+  "generatedAt": "2026-04-16T22:30:00+08:00",
+  "policyStatus": "frozen_for_pack_consumption",
+  "packId": "school-safety",
+  "domain": "school_safety",
+  "sourceGuideRefs": [
+    "external-original:1530安全教育规则包（Rule Pack）指导纲要.md",
+    "external-original:IMG_7447.PNG",
+    "external-original:IMG_7448.PNG",
+    "external-original:IMG_7449.PNG",
+    "external-original:IMG_7450.PNG",
+    "external-original:IMG_7451.PNG",
+    "external-original:IMG_7452.PNG",
+    "external-original:IMG_7453.PNG",
+    "external-original:IMG_7454.PNG"
+  ],
+  "manualRuleInventoryRef": "packs/school-safety-v2/manual-rules/rule-inventory.v1.json",
+  "notes": [
+    "本文件只定义 School Pack 可消费的 1530 机器规则，不改请求期代码，不改 TR。",
+    "本文件固定的是 PackKind 位形、主题动作要求、学段适配、属地表达、天气角色、受众模式和 draft-check 检查口径。",
+    "执行台账、教师培训、回执回收、家访覆盖等要求只作为未来执行管理模块的规则来源，不直接进入正文生成强约束。"
+  ],
+  "packKindPolicies": {
+    "dismissal_1m": {
+      "packKind": "dismissal_1m",
+      "positioning": "每日放学前最后一分钟的单主风险即时提醒",
+      "executionWindow": "daily_dismissal_last_minute",
+      "goal": "实现每日一警示，让学生离校前只记住一个主风险场景和最多三个动作要求",
+      "themeCount": {
+        "min": 1,
+        "max": 1
+      },
+      "maxCoreActionPoints": 3,
+      "targetWordCount": 180,
+      "maxWordCount": 200,
+      "wordCountTolerancePercent": 0,
+      "requiredModules": [
+        "当日主风险提示",
+        "学生可立即执行的动作要求",
+        "放学离校或家校承接收束"
+      ],
+      "optionalModules": [
+        "低年级集体复述提示",
+        "当日即时天气或路况背景"
+      ],
+      "structureContract": [
+        "正文只围绕一个主风险场景展开，不并列多个独立主题",
+        "每条动作要求必须是学生离校后马上可执行或必须避免的行为",
+        "最后一句可转到家长群同步，但不得把正文改写成工作通知"
+      ],
+      "toneContract": [
+        "像老师放学前面对学生的短提醒",
+        "短句、直白、可复述",
+        "可以警示，但不能恐吓",
+        "不得出现公文腔、总结腔、开会腔"
+      ],
+      "forbiddenPatterns": [
+        "因为 tagCount=3 或 4 就扩成 3 个或 4 个独立主题",
+        "讲空泛大道理或泛泛复盘",
+        "照搬制度原文或政策段落",
+        "要求学生承担超出年龄能力的应急救援责任"
+      ],
+      "homeSchoolBoundary": [
+        "允许把同一提醒同步到家长群",
+        "不得把放学前 1 分钟正文写成家长打卡任务",
+        "不得把学校离校提醒责任完全转给家长"
+      ],
+      "managementOnlyRequirements": [
+        "当日班级安全日志记录",
+        "执行时间与执行人员留痕",
+        "现场见证和异常情况记录"
+      ]
+    },
+    "weekly_5m": {
+      "packKind": "weekly_5m",
+      "positioning": "每周五放学前的周度重点安全提醒，默认展开5条重点，必要时按实际主题数扩展",
+      "executionWindow": "weekly_friday_dismissal_window",
+      "goal": "围绕本周最该盯住的风险，默认讲清5条重点；若正式主题超过5个，则按实际主题数逐条展开，每条都要说明危险在哪和做法",
+      "themeCount": {
+        "min": 5,
+        "max": 5
+      },
+      "maxCoreActionPoints": 5,
+      "targetWordCount": 500,
+      "wordCountTolerancePercent": 10,
+      "requiredModules": [
+        "开场引题",
+        "重点要点展开",
+        "整体收束"
+      ],
+      "optionalModules": [
+        "学生承诺或互动提问",
+        "与当天事实或周末安排相关的补充提醒"
+      ],
+      "structureContract": [
+        "正文默认按 5 条重点展开，若正式主题超过 5 个，则按实际主题数逐条展开",
+        "每条重点都要有危险在哪和正确做法，允许适当解释但不能只喊口号",
+        "结尾回到一句整体收束，但不能变成家长任务清单或群通知"
+      ],
+      "toneContract": [
+        "像班主任做一段周度重点提醒",
+        "自然、完整、有指导性",
+        "不写成工作总结、栏目播报或周报"
+      ],
+      "forbiddenPatterns": [
+        "只有单一主题长篇展开",
+        "少于 5 个重点却无明确压缩理由",
+        "只有口号，没有具体动作要求",
+        "只对家长发号施令，不保留学生动作主线"
+      ],
+      "homeSchoolBoundary": [
+        "正文主体只面向学生提醒",
+        "不得把家长监护重点写成正式正文主线",
+        "不得要求频繁截图打卡或提交无关材料"
+      ],
+      "managementOnlyRequirements": [
+        "班主任工作手册记录",
+        "班会记录留存"
+      ]
+    },
+    "holiday_30m": {
+      "packKind": "holiday_30m",
+      "positioning": "假前 30 分钟系统性专题安全教育，默认展开 7 条安全要点",
+      "executionWindow": "holiday_anchor_window",
+      "goal": "围绕本次正式安全要点完成假前风险警示、行为规范、应急处置和整体收束提醒",
+      "themeCount": {
+        "min": 7,
+        "max": 7
+      },
+      "maxCoreActionPoints": 7,
+      "targetWordCount": 1000,
+      "wordCountTolerancePercent": 10,
+      "requiredModules": [
+        "风险警示",
+        "行为规范",
+        "应急处置",
+        "整体收束"
+      ],
+      "optionalModules": [
+        "脱敏案例警示",
+        "应急技能科普",
+        "心理健康引导",
+        "假期作息规范"
+      ],
+      "structureContract": [
+        "必须覆盖四个核心模块，不得只堆空泛提醒",
+        "默认按 7 条安全要点逐条展开；每条至少讲到高风险情境、哪些不能做和正确做法，必要时补一句应急处置或求助",
+        "可分段、可模块化，但不能写成制度转发稿"
+      ],
+      "toneContract": [
+        "像假前专题班会提醒",
+        "系统、稳重、有说服力",
+        "保留老师对学生的专题提醒口吻，不写成行政通知"
+      ],
+      "forbiddenPatterns": [
+        "默认基线少于 7 条安全要点",
+        "超过正式安全要点数量却静默截断",
+        "照搬上级文件原文",
+        "没有应急处置内容",
+        "只讲学校要求，不讲学生可执行动作",
+        "使用具体涉生事故细节、图片或恐吓式描写"
+      ],
+      "homeSchoolBoundary": [
+        "正文主体只面向学生专题提醒",
+        "允许管理模块单独承载告知书、家长会等动作，但不要求把台账动作写进正文",
+        "不得把学校假期安全管理责任改写成家长任务清单"
+      ],
+      "managementOnlyRequirements": [
+        "假期安全告知书发放与签字回收",
+        "特殊群体电话家访",
+        "影像资料、课件、备案记录"
+      ]
+    }
+  },
+  "tagCountInterpretation": {
+    "dismissal_1m": {
+      "semanticMeaning": "action_point_count",
+      "mustNotBeInterpretedAs": [
+        "parallel_theme_count",
+        "independent_topic_count"
+      ],
+      "runtimeImplication": [
+        "dismissal_1m 只允许一个主风险场景",
+        "tagCount 只能扩展动作点数量，不能扩成多个并列主题",
+        "当外部标签数高于 3 时，仍要先压缩到一个主风险场景内的最多三个动作点"
+      ],
+      "draftCheckImplication": [
+        "正文出现多个独立主题时判定主题数不合规",
+        "正文超过三个动作点时判定动作要求超额",
+        "正文只有口号没有动作要求时判定 action_point_count 未兑现"
+      ]
+    },
+    "weekly_5m": {
+      "semanticMeaning": "theme_count",
+      "overflowSelectionPolicy": "follow_selected_theme_count",
+      "mustNotBeInterpretedAs": [
+        "sentence_count",
+        "action_point_count"
+      ],
+      "runtimeImplication": [
+        "weekly_5m 的 tagCount 代表本次周度重点提醒要覆盖的主题数",
+        "默认按 5 个重点组织；当正式主题数超过 5 个时，按实际主题数扩展"
+      ],
+      "draftCheckImplication": [
+        "主题少于 5 时直接判定重点数量不合规",
+        "只要正式主题超过 5 个，就按实际主题数核对覆盖，不允许静默截断",
+        "每个主题都必须落到危险在哪和正确做法，不能只做概括性复盘"
+      ]
+    },
+    "holiday_30m": {
+      "semanticMeaning": "action_point_count",
+      "overflowSelectionPolicy": "follow_selected_theme_count",
+      "mustNotBeInterpretedAs": [
+        "paragraph_count",
+        "generic_topic_count_without_action_detail"
+      ],
+      "runtimeImplication": [
+        "holiday_30m 的 tagCount 代表本次专题要展开的正式安全要点数量",
+        "默认按 7 条安全要点展开；如果正式安全要点超过 7 条，就按实际数量扩展"
+      ],
+      "draftCheckImplication": [
+        "默认基线少于 7 条安全要点时直接判定不合规",
+        "结构齐全但缺行为规范、应急处置或整体收束任一核心模块，仍判定不通过"
+      ]
+    }
+  },
+  "themeActionBoundaryCatalog": [
+    {
+      "themeId": "traffic_safety",
+      "displayName": "交通安全",
+      "guideThemeLabel": "交通",
+      "applicablePackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "coreRiskFocus": [
+        "过街秩序",
+        "接送点停靠安全",
+        "骑行与乘车规范",
+        "校门口与路口观察"
+      ],
+      "allowedActionSemantics": [
+        "看灯停走",
+        "走斑马线",
+        "不追逐打闹过马路",
+        "乘车系好安全带",
+        "不把头手伸出车窗"
+      ],
+      "forbiddenOverreach": [
+        "要求学生指挥交通",
+        "堆砌交通法规条文",
+        "使用具体事故细节恐吓"
+      ],
+      "minimumExpressionShape": [
+        "高风险场景",
+        "禁止行为",
+        "正确做法"
+      ],
+      "gradeBiasNotes": [
+        "低段强调过路和乘车动作",
+        "高段可加入骑行责任和路口判断"
+      ]
+    },
+    {
+      "themeId": "fire_emergency_safety",
+      "displayName": "消防安全",
+      "guideThemeLabel": "消防",
+      "applicablePackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "coreRiskFocus": [
+        "火源电源管理",
+        "烟雾逃生",
+        "报警求助",
+        "假期居家用火用电"
+      ],
+      "allowedActionSemantics": [
+        "不玩火",
+        "发现起火先远离并求助",
+        "不乘电梯逃生",
+        "用湿毛巾捂住口鼻低姿撤离"
+      ],
+      "forbiddenOverreach": [
+        "要求学生扑灭超出能力范围的火灾",
+        "把消防课写成制度宣读",
+        "描述血腥火灾后果"
+      ],
+      "minimumExpressionShape": [
+        "高风险情境",
+        "行为要求",
+        "求助或撤离做法"
+      ],
+      "gradeBiasNotes": [
+        "低段以不玩火和及时呼救为主",
+        "初高中可加入基础逃生顺序"
+      ]
+    },
+    {
+      "themeId": "food_safety",
+      "displayName": "食品安全",
+      "guideThemeLabel": "食品",
+      "applicablePackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "coreRiskFocus": [
+        "三无食品",
+        "变质食物",
+        "路边摊风险",
+        "个人饮食卫生"
+      ],
+      "allowedActionSemantics": [
+        "不买来历不明食品",
+        "不吃变质过期食物",
+        "饭前便后洗手",
+        "身体不适及时告诉大人"
+      ],
+      "forbiddenOverreach": [
+        "让学生自行判断复杂食品添加剂风险",
+        "照搬食品监管术语",
+        "夸大个别食物传言"
+      ],
+      "minimumExpressionShape": [
+        "风险来源",
+        "禁止行为",
+        "正确卫生做法"
+      ],
+      "gradeBiasNotes": [
+        "低段强调不乱吃和洗手",
+        "高段可加入标签识别与冷链常识"
+      ]
+    },
+    {
+      "themeId": "anti_drowning",
+      "displayName": "防溺水安全",
+      "guideThemeLabel": "防溺水",
+      "applicablePackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "coreRiskFocus": [
+        "野外水域远离",
+        "结伴和监护",
+        "落水求助",
+        "不盲目施救"
+      ],
+      "allowedActionSemantics": [
+        "不私自下水",
+        "不靠近危险水边",
+        "发现险情先呼救找大人",
+        "在家长监护下活动"
+      ],
+      "forbiddenOverreach": [
+        "要求学生下水救人",
+        "把防溺水写成抽象说教",
+        "用个案细节制造恐惧"
+      ],
+      "minimumExpressionShape": [
+        "危险场景",
+        "禁止行为",
+        "正确求助做法"
+      ],
+      "gradeBiasNotes": [
+        "低段重点是远离和找大人",
+        "高段可加入同伴互相提醒与不逞强"
+      ]
+    },
+    {
+      "themeId": "network_safety",
+      "displayName": "网络安全",
+      "guideThemeLabel": "网络",
+      "applicablePackKinds": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "coreRiskFocus": [
+        "网络沉迷",
+        "陌生链接与诈骗",
+        "隐私泄露",
+        "不良信息"
+      ],
+      "allowedActionSemantics": [
+        "不点陌生链接",
+        "不泄露账号和验证码",
+        "不随意添加陌生网友",
+        "遇到异常先告诉老师家长"
+      ],
+      "forbiddenOverreach": [
+        "用复杂网络技术概念堆砌",
+        "让低龄学生承担自查取证责任",
+        "把网络安全写成纪律处分公告"
+      ],
+      "minimumExpressionShape": [
+        "高风险场景",
+        "禁止操作",
+        "求助路径"
+      ],
+      "gradeBiasNotes": [
+        "低段只讲最基础的陌生链接和隐私保护",
+        "初高中可补充电信诈骗与平台账号责任"
+      ]
+    },
+    {
+      "themeId": "campus_safety",
+      "displayName": "校园安全",
+      "guideThemeLabel": "校园",
+      "applicablePackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "coreRiskFocus": [
+        "课间秩序",
+        "防欺凌",
+        "防踩踏",
+        "校内规则要求"
+      ],
+      "allowedActionSemantics": [
+        "不推搡拥挤",
+        "不围观起哄",
+        "遇到欺凌及时报告老师",
+        "楼道靠右慢行"
+      ],
+      "forbiddenOverreach": [
+        "让学生自行处理欺凌冲突",
+        "公开渲染冲突细节",
+        "把校园安全等同于单一纪律通报"
+      ],
+      "minimumExpressionShape": [
+        "场景提醒",
+        "禁止动作",
+        "正确报告或避险方式"
+      ],
+      "gradeBiasNotes": [
+        "低段强调秩序和求助",
+        "高段可加入社交分寸与法治意识"
+      ]
+    },
+    {
+      "themeId": "natural_disaster_safety",
+      "displayName": "自然灾害安全",
+      "guideThemeLabel": "自然灾害",
+      "applicablePackKinds": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "coreRiskFocus": [
+        "暴雨雷电",
+        "高温",
+        "台风",
+        "地质灾害"
+      ],
+      "allowedActionSemantics": [
+        "雷雨天不在树下停留",
+        "高温时减少暴晒并及时补水",
+        "暴雨天远离积水和排水口",
+        "山区注意滑坡落石预警"
+      ],
+      "forbiddenOverreach": [
+        "无天气信号时强行把天气写成主线",
+        "把一般天气趋势说成官方预警结论",
+        "杜撰属地灾害信息"
+      ],
+      "minimumExpressionShape": [
+        "天气或灾害信号",
+        "避险动作",
+        "出行调整或求助路径"
+      ],
+      "gradeBiasNotes": [
+        "低段强调远离危险环境和找大人",
+        "高段可加入路线调整和自我防护"
+      ]
+    },
+    {
+      "themeId": "mental_health",
+      "displayName": "心理健康",
+      "guideThemeLabel": "心理健康",
+      "applicablePackKinds": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "coreRiskFocus": [
+        "情绪识别",
+        "同伴支持",
+        "压力表达",
+        "求助意识"
+      ],
+      "allowedActionSemantics": [
+        "情绪难受时主动找可信大人沟通",
+        "不嘲笑同学情绪反应",
+        "遇到持续困扰及时求助老师家长"
+      ],
+      "forbiddenOverreach": [
+        "进行心理诊断或贴标签",
+        "用极端事件细节进行警示",
+        "把心理健康写成训话"
+      ],
+      "minimumExpressionShape": [
+        "情绪或压力场景",
+        "可行求助动作",
+        "支持性表达"
+      ],
+      "gradeBiasNotes": [
+        "低段以情绪表达和找老师家长为主",
+        "初高中可加入压力管理和同伴支持"
+      ]
+    }
+  ],
+  "gradeAdaptationPolicy": [
+    {
+      "gradeBand": "kindergarten",
+      "displayName": "幼儿园",
+      "riskFocus": [
+        "接送安全",
+        "防走失",
+        "防磕碰",
+        "防误食",
+        "居家基础安全"
+      ],
+      "languageRequirements": [
+        "具象化",
+        "口语化",
+        "短句",
+        "单句不超过 10 个字"
+      ],
+      "mustDo": [
+        "只讲身边能看见的场景",
+        "以正向动作引导为主",
+        "dismissal_1m 只保留 1 个动作要求"
+      ],
+      "mustAvoid": [
+        "复杂风险原理",
+        "负面清单堆砌",
+        "恐吓式表达"
+      ],
+      "packKindLimits": {
+        "dismissal_1m": {
+          "maxThemes": 1,
+          "maxActionPoints": 1,
+          "deliveryPreference": [
+            "童趣短句",
+            "老师直接口头提醒"
+          ]
+        },
+        "weekly_5m": {
+          "maxThemes": 3,
+          "maxActionPoints": 3,
+          "deliveryPreference": [
+            "简单互动",
+            "儿歌化或节奏化表达"
+          ]
+        },
+        "holiday_30m": {
+          "maxThemes": 5,
+          "maxActionPoints": 5,
+          "deliveryPreference": [
+            "情景模拟",
+            "动画化叙述"
+          ]
+        }
+      }
+    },
+    {
+      "gradeBand": "primary_low",
+      "displayName": "小学低段",
+      "riskFocus": [
+        "交通安全",
+        "防溺水",
+        "防拐骗",
+        "居家安全",
+        "食品安全"
+      ],
+      "languageRequirements": [
+        "简单直白",
+        "短句为主",
+        "多用正面引导"
+      ],
+      "mustDo": [
+        "每个主题至少给一个简单动作指引",
+        "围绕校园、家庭、上下学路途场景",
+        "对学生直接说话"
+      ],
+      "mustAvoid": [
+        "专业术语堆砌",
+        "复杂法律词汇",
+        "超出能力范围的应急处置要求"
+      ],
+      "packKindLimits": {
+        "dismissal_1m": {
+          "maxThemes": 1,
+          "maxActionPoints": 3,
+          "deliveryPreference": [
+            "老师口头提醒",
+            "可复述短句"
+          ]
+        },
+        "weekly_5m": {
+          "maxThemes": 5,
+          "maxActionPoints": 5,
+          "deliveryPreference": [
+            "重点逐条展开",
+            "动作要求说清楚"
+          ]
+        },
+        "holiday_30m": {
+          "maxThemes": 6,
+          "maxActionPoints": 6,
+          "deliveryPreference": [
+            "案例动画",
+            "互动问答"
+          ]
+        }
+      }
+    },
+    {
+      "gradeBand": "primary_high",
+      "displayName": "小学高段",
+      "riskFocus": [
+        "交通安全",
+        "防溺水",
+        "防欺凌",
+        "网络安全",
+        "消防安全"
+      ],
+      "languageRequirements": [
+        "严肃易懂",
+        "逻辑清晰",
+        "可加入简单责任意识"
+      ],
+      "mustDo": [
+        "明确危险在哪和正确做法",
+        "可以加入基础应急处置",
+        "结合学生独立活动增多的特点"
+      ],
+      "mustAvoid": [
+        "过度恐吓",
+        "成人化训话",
+        "空泛说教"
+      ],
+      "packKindLimits": {
+        "dismissal_1m": {
+          "maxThemes": 1,
+          "maxActionPoints": 3,
+          "deliveryPreference": [
+            "动作要求清楚",
+            "可加入一句责任提醒"
+          ]
+        },
+        "weekly_5m": {
+          "maxThemes": 5,
+          "maxActionPoints": 5,
+          "deliveryPreference": [
+            "复盘+周末主题结合",
+            "家校提醒自然出现"
+          ]
+        },
+        "holiday_30m": {
+          "maxThemes": 7,
+          "maxActionPoints": 7,
+          "deliveryPreference": [
+            "情景模拟",
+            "小组讨论"
+          ]
+        }
+      }
+    },
+    {
+      "gradeBand": "junior_secondary",
+      "displayName": "初中",
+      "riskFocus": [
+        "交通安全",
+        "防欺凌",
+        "防性侵基础防护",
+        "网络安全",
+        "防诈骗",
+        "心理健康"
+      ],
+      "languageRequirements": [
+        "理性客观",
+        "逻辑严谨",
+        "可适度加入责任后果"
+      ],
+      "mustDo": [
+        "强化自我保护能力",
+        "可加入基础法治常识",
+        "系统讲清求助路径"
+      ],
+      "mustAvoid": [
+        "贴标签",
+        "渲染极端案例",
+        "把求助写成羞耻事件"
+      ],
+      "packKindLimits": {
+        "dismissal_1m": {
+          "maxThemes": 1,
+          "maxActionPoints": 3,
+          "deliveryPreference": [
+            "简明提醒",
+            "突出后果分寸"
+          ]
+        },
+        "weekly_5m": {
+          "maxThemes": 5,
+          "maxActionPoints": 5,
+          "deliveryPreference": [
+            "问题复盘明确",
+            "周末高风险主题更完整"
+          ]
+        },
+        "holiday_30m": {
+          "maxThemes": 7,
+          "maxActionPoints": 7,
+          "deliveryPreference": [
+            "案例分析",
+            "法治与责任结合"
+          ]
+        }
+      }
+    },
+    {
+      "gradeBand": "senior_secondary",
+      "displayName": "高中",
+      "riskFocus": [
+        "交通安全",
+        "网络安全",
+        "心理健康",
+        "防诈骗",
+        "社会实践安全",
+        "实验室基础风险"
+      ],
+      "languageRequirements": [
+        "庄重正式",
+        "有深度但不过度行政化",
+        "强调理性决策"
+      ],
+      "mustDo": [
+        "强调法律责任和风险预判",
+        "覆盖社会实践与离校后场景",
+        "保留老师对学生的提醒感"
+      ],
+      "mustAvoid": [
+        "纯制度宣读",
+        "夸张危言耸听",
+        "把学校责任完全退给家庭或学生"
+      ],
+      "packKindLimits": {
+        "dismissal_1m": {
+          "maxThemes": 1,
+          "maxActionPoints": 3,
+          "deliveryPreference": [
+            "重点提醒",
+            "更清晰的后果与判断"
+          ]
+        },
+        "weekly_5m": {
+          "maxThemes": 5,
+          "maxActionPoints": 5,
+          "deliveryPreference": [
+            "周度问题归纳",
+            "周末高风险主题提醒"
+          ]
+        },
+        "holiday_30m": {
+          "maxThemes": 7,
+          "maxActionPoints": 7,
+          "deliveryPreference": [
+            "专题研讨",
+            "专家讲解可作为辅助"
+          ]
+        }
+      }
+    }
+  ],
+  "localityExpressionPolicy": {
+    "allowedLocalityTypes": [
+      "near_water",
+      "mountain",
+      "urban",
+      "rural"
+    ],
+    "allowedMentionForms": [
+      "临水区域",
+      "山区路段",
+      "城区路口和小区周边",
+      "农村道路和田间地头",
+      "本地近期高发场景",
+      "结合本地天气和出行环境"
+    ],
+    "primaryLineConditions": [
+      "已确定的主题与属地差异高度一致，例如临水地区的防溺水、山区的地质灾害、城区的交通秩序",
+      "没有更高优先级的 P0 或 P1 动态风险覆盖主风险",
+      "属地差异会直接改变学生动作要求，而不只是补充背景"
+    ],
+    "backgroundConditions": [
+      "packKind 和主主题已经确定",
+      "属地只用于补充环境差异、出行特点、季节窗口",
+      "属地信息不足以单独决定主主题时"
+    ],
+    "forbiddenPractices": [
+      "编造具体地名、街道名、校名或事故地点",
+      "把属地画像直接当成弱泛请求下的默认主主题拍板器",
+      "机械堆砌地名而没有行为要求差异",
+      "把属地风险写成 TAD OS 通用常量"
+    ],
+    "managementOnlyRules": [
+      "属地近 1 年涉生事故主题必须上浮",
+      "地方治理专项检查表",
+      "学校安全办属地台账要求"
+    ]
+  },
+  "weatherRolePolicy": {
+    "priorityLayers": [
+      {
+        "priority": "P0",
+        "signalTypes": [
+          "red_orange_warning",
+          "temporary_school_closure_notice",
+          "holiday_window",
+          "special_campaign_window"
+        ],
+        "allowedInfluence": [
+          "可直接覆盖默认主题",
+          "可锁定主主题和 packKind 方向",
+          "必须进入生成 Prompt 和 draft-check"
+        ],
+        "forbiddenInfluence": [
+          "不得被 P2/P3 普通主题覆盖",
+          "不得交给 LLM 重新裁定真假"
+        ]
+      },
+      {
+        "priority": "P1",
+        "signalTypes": [
+          "yellow_weather_warning",
+          "desensitized_local_incident_notice",
+          "regional_rectification_notice"
+        ],
+        "allowedInfluence": [
+          "可上升为核心主题",
+          "当日 1 分钟和当周 5 分钟应优先纳入",
+          "可改变正文主风险顺序"
+        ],
+        "forbiddenInfluence": [
+          "不得越权写成已经停课或政策已生效结论",
+          "不得替代事实层来源描述"
+        ]
+      },
+      {
+        "priority": "P2",
+        "signalTypes": [
+          "blue_weather_warning",
+          "locality_risk_baseline",
+          "seasonal_high_risk"
+        ],
+        "allowedInfluence": [
+          "默认作为背景或补充主题",
+          "无更高优先级信号时可升级为主主题"
+        ],
+        "forbiddenInfluence": [
+          "有 P0/P1 时不得抢占主主题",
+          "不得写成官方预警已生效的断言"
+        ]
+      },
+      {
+        "priority": "P3",
+        "signalTypes": [
+          "general_campus_safety",
+          "daily_behavior_norm"
+        ],
+        "allowedInfluence": [
+          "仅作兜底主题",
+          "无 P0-P2 时才可作为主提醒"
+        ],
+        "forbiddenInfluence": [
+          "不得压过任何已验证动态风险"
+        ]
+      }
+    ],
+    "noSignalRule": "没有天气或动态风险信号时，不强行写天气，不制造预警语义。",
+    "defaultGuardrails": [
+      "天气现象可以表达，官方预警结论必须来自已验证动态事实",
+      "天气为背景时，正文重点仍应放在学生行为要求",
+      "天气为主线时，必须明确出行动作和避险动作"
+    ]
+  },
+  "audienceModePolicy": [
+    {
+      "mode": "student_announcement",
+      "positioning": "面向学生的现场宣讲正文",
+      "whenToUse": [
+        "dismissal_1m 默认模式",
+        "weekly_5m 班内宣讲主正文",
+        "holiday_30m 课堂专题讲解"
+      ],
+      "mustContain": [
+        "直接对学生说的动作要求",
+        "学生立刻能执行的正确做法",
+        "必要时的求助路径"
+      ],
+      "mustAvoid": [
+        "工作汇报式表述",
+        "长篇制度条款",
+        "把家长任务写进学生现场正文主体"
+      ]
+    },
+    {
+      "mode": "parent_group_sync",
+      "positioning": "家长群同步版说明",
+      "whenToUse": [
+        "每日 1 分钟后的群内同步"
+      ],
+      "mustContain": [
+        "本次提醒主题",
+        "家长配合关注点",
+        "不增加负担的协同提醒"
+      ],
+      "mustAvoid": [
+        "要求频繁打卡",
+        "要求提交无关截图",
+        "把学校管理责任全部转给家长"
+      ]
+    },
+    {
+      "mode": "student_action_parent_followup",
+      "positioning": "学生动作提醒加家长承接的混合稿",
+      "whenToUse": [
+        "仅作为兼容说明保留，不作为 weekly_5m 或 holiday_30m 的正式正文模式"
+      ],
+      "mustContain": [
+        "先写学生行为要求",
+        "学生动作主线不能丢",
+        "学校仍承担提醒和教育责任"
+      ],
+      "mustAvoid": [
+        "只写家长责任，不写学生动作",
+        "把混合稿写成家长任务清单",
+        "行政通知语气"
+      ]
+    }
+  ],
+  "draftCheckPolicyMatrix": {
+    "commonChecks": [
+      "时段匹配",
+      "主题数合规",
+      "动作要求",
+      "学段适配",
+      "属地可见",
+      "天气角色",
+      "整体收束",
+      "语气",
+      "合规红线"
+    ],
+    "byPackKind": {
+      "dismissal_1m": {
+        "requiredChecks": [
+          "只能有一个主风险场景",
+          "动作要求不超过 3 个",
+          "正文控制在 200 字以内",
+          "不得出现复盘段和专题模块段",
+          "如有天气，只能是主风险背景或已验证主风险，不得空写预警"
+        ],
+        "highSeverityFailures": [
+          "多主题并列",
+          "无动作要求",
+          "公文腔明显",
+          "把家长群同步写成打卡任务"
+        ],
+        "manualReviewTriggers": [
+          "属地差异表达过强但缺少已知属地类型支撑",
+          "天气语义接近官方预警结论但事实来源不清"
+        ]
+      },
+      "weekly_5m": {
+        "requiredChecks": [
+          "默认必须展开 5 条重点；若正式主题超过 5 个，则按实际主题数展开",
+          "正文约 500 字，允许上下浮动 10%",
+          "每个主题至少有危险在哪和正确做法"
+        ],
+        "highSeverityFailures": [
+          "重点数量少于正式主题数量",
+          "静默截断正式主题",
+          "只有总结没有学生动作要求"
+        ],
+        "manualReviewTriggers": [
+          "心理健康主题表达接近诊断或危机干预术语",
+          "属地重点与本周主题组合存在明显不自然跳跃"
+        ]
+      },
+      "holiday_30m": {
+        "requiredChecks": [
+          "必须包含风险警示、行为规范、应急处置、整体收束四大模块",
+          "默认按 7 条安全要点展开；若正式要点更多，则按实际数量展开",
+          "正文约 1000 字，允许上下浮动 10%",
+          "允许模块化与分段，但不得写成制度转发稿",
+          "可提管理动作存在，但不能把全部执行台账动作塞入正文"
+        ],
+        "highSeverityFailures": [
+          "缺应急处置",
+          "缺整体收束",
+          "主题堆砌无结构",
+          "使用具体事故细节或恐吓式表达"
+        ],
+        "manualReviewTriggers": [
+          "假期主题超过 7 个但试图以段落拆分绕过限制",
+          "执行管理事项与正文提醒混杂"
+        ]
+      }
+    }
+  },
+  "runtimeConsumptionHints": {
+    "generationPrompt": [
+      "packKindPolicies 三个位形的结构、字数、覆盖数量和语气合同",
+      "tagCountInterpretation 的固定语义",
+      "themeActionBoundaryCatalog 的行为要求表达要求",
+      "gradeAdaptationPolicy 的分龄语言要求",
+      "audienceModePolicy 的学生稿与兼容同步稿使用范围",
+      "weatherRolePolicy 中已验证天气信号的正文角色约束",
+      "localityExpressionPolicy 中允许作为背景或主线的属地表达范围"
+    ],
+    "pmaRecommendation": [
+      "packKindPolicies 的时间窗口定位与主题数量上限",
+      "weatherRolePolicy 的 P0-P3 优先级解释",
+      "tagCountInterpretation 的位形语义解释",
+      "localityExpressionPolicy 的主线条件和背景条件",
+      "不得读取 managementOnlyRequirements 作为实时主题拍板规则"
+    ],
+    "dpfCompilation": [
+      "packKindPolicies 全量编译为位形合同",
+      "themeActionBoundaryCatalog 编译为主题动作骨架",
+      "gradeAdaptationPolicy 编译为学段表达策略",
+      "localityExpressionPolicy 编译为属地表达策略",
+      "weatherRolePolicy 编译为动态风险角色策略",
+      "audienceModePolicy 编译为受众模式策略",
+      "draftCheckPolicyMatrix 编译为检查矩阵"
+    ],
+    "draftCheck": [
+      "draftCheckPolicyMatrix 全量规则",
+      "tagCountInterpretation 的主题数与动作点判断",
+      "weatherRolePolicy 的天气主线与背景判断",
+      "localityExpressionPolicy 的属地可见与过度推断判断",
+      "audienceModePolicy 的家长负担与责任转移禁区判断"
+    ],
+    "futureExecutionManagementOnly": [
+      "班级安全日志和班会记录",
+      "家长群截图留存",
+      "告知书回执 100% 回收",
+      "特殊群体电话家访",
+      "影像资料与学校安全办备案",
+      "教师培训、绩效考核、问责规则"
+    ]
+  }
+}

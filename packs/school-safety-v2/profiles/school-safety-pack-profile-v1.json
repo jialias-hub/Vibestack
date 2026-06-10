@@ -1,0 +1,3664 @@
+{
+  "schemaVersion": "school_safety_pack_profile_v1",
+  "packId": "school_safety_default_pack",
+  "authorityMode": "projection_and_routing_only",
+  "coreRulePackRef": "packs/school-safety-v2/manual-rules/school-safety-1530-core-rule-pack.v2.json",
+  "sourceAuthorityContractRef": "packs/school-safety-v2/manual-rules/school-safety-1530-source-authority-contract.v1.json",
+  "authorityNotes": [
+    "本文件只承载路由、绑定和运行时资产索引，不再单独定义 1530 packKind 的根规则。",
+    "1m / 5m / 30m 的时段定义、结构要求、长度预算、tagCount 语义与动作点来源说明，统一以 core rule pack v2 为准。"
+  ],
+  "scenarioRegistryRef": "asset.scenario_registry.v1",
+  "expressionContractRef": "asset.expression_contract.v1",
+  "supportedScenarios": [
+    "anti_drowning",
+    "anti_bullying",
+    "traffic_safety",
+    "extreme_weather_general_safety",
+    "fire_emergency_safety",
+    "anti_drug_safety",
+    "food_safety",
+    "home_safety",
+    "network_safety",
+    "national_security",
+    "mental_health",
+    "holiday_travel_safety",
+    "activity_sports_safety"
+  ],
+  "supportedIntentGoals": [
+    "generate_safety_notice"
+  ],
+  "requiredPointVariants": {
+    "anti_bullying.not_acceptable": [
+      "不打人、不骂人、不排挤人，也不围观起哄",
+      "欺凌零容忍",
+      "欺凌不可接受",
+      "欺凌行为不可接受",
+      "别围观、别起哄、别推搡",
+      "不打人、不推人、不骂人、不起外号",
+      "不打人、不推人、不骂人、不起外号，也不围观起哄",
+      "不围观、不起哄、不推搡",
+      "不围观不起哄不推搡",
+      "不参与、不起哄、不围观",
+      "不参与不起哄不围观",
+      "排挤别人、不让别人一起玩也不行"
+    ],
+    "anti_bullying.seek_trusted_help": [
+      "被欺负或看到别人被欺负，先离开，再告诉老师家长",
+      "遇事立刻告诉老师或家长",
+      "立刻告诉老师或家长",
+      "孩子应立刻告诉老师或家长",
+      "遇到情况先离开，立刻告诉老师或家长",
+      "先离开，马上告诉老师和家长",
+      "被欺负或看到欺负，先离开，马上找老师和家长",
+      "发现欺凌及时求助老师",
+      "遇欺凌及时求助老师家长",
+      "遇欺凌请立即向老师或可信成人求助",
+      "先离开，再告诉老师或家长",
+      "先离开再告诉老师或家长",
+      "向老师或家长求助",
+      "向老师或可信成人求助"
+    ],
+    "anti_bullying.no_forwarding_humiliation": [
+      "不拍不传不围观",
+      "不拍摄、不传播、不围观",
+      "不拍摄不传播不围观",
+      "不拍摄、不转发、不围观",
+      "不拍不传不扩散",
+      "不传播不转发不围观",
+      "不传播不转发羞辱性内容",
+      "不传播羞辱性内容"
+    ],
+    "anti_drowning.no_private_water": [
+      "没有老师家长带着，不去水边玩，更不下水",
+      "不得私自下水",
+      "勿私自下水",
+      "不私自下水",
+      "不约同学结伴玩水",
+      "谨防孩子私自下水",
+      "不去无安全保障水域",
+      "不去水情不明水域",
+      "远离河塘水坑等危险水域，不私自下水"
+    ],
+    "anti_drowning.leave_dangerous_edge": [
+      "看到河边、水坑、池塘边，先离远一点",
+      "看到河边、水坑或者池塘时，记住先离远一点",
+      "看到水边别急着往前凑，先退到安全位置",
+      "远离河道塘坝工地水坑",
+      "远离河道塘坝工地水坑等危险区域",
+      "远离河塘水坑",
+      "远离危险水域",
+      "远离野外危险水域",
+      "远离河道、塘坝、工地水坑等危险区域"
+    ],
+    "anti_drowning.seek_help_first": [
+      "有人落水先喊人、先找大人，别自己跳下去",
+      "发现落水先呼救找大人",
+      "有人落水先呼救找大人，不盲目施救",
+      "发现有人落水先呼救、找老师家长或其他大人，不盲目施救",
+      "先呼救找大人，不盲目施救",
+      "发现落水立即呼救",
+      "先呼救找成年人",
+      "寻求成人或专业救援",
+      "发现落水立即呼救寻求成人或专业救援"
+    ],
+    "anti_drowning.seasonal_high_risk_overlay": [
+      "假期涉水风险高",
+      "清明节涉水风险高",
+      "清明假期涉水风险高",
+      "当前属涉水高风险期",
+      "当前属高风险时段",
+      "假期是学生涉水活动增多的高风险期",
+      "假期临近，水域风险上升",
+      "假期里涉水风险明显上升"
+    ],
+    "anti_drowning.parent_guardianship": [
+      "家长假期看护不离人",
+      "家长在假期要加强看护",
+      "监护人在假期周末要加强看护",
+      "家长假期看护责任不缺位",
+      "家长要盯紧孩子行踪",
+      "家长假期要加强看护和监护"
+    ],
+    "shared.holiday_pre_leave_education": [
+      "放假前讲安全",
+      "假前集中提醒",
+      "放假前集中开展安全教育",
+      "放假前要集中开展安全教育"
+    ],
+    "shared.school_family_coordination": [
+      "老师家长一起提醒",
+      "也请家长一起提醒",
+      "回家后也请家长再问一句、再提醒一句",
+      "家长再问一句、再提醒一句",
+      "家长回家继续提醒",
+      "回家后也请家长再提醒一次",
+      "回家后也请家长再提醒一次，家里一起看看插座、电器和火源",
+      "老师和家长共同配合",
+      "请继续和我们一起提醒孩子",
+      "家校一起提醒",
+      "学校提醒家庭配合",
+      "家校配合",
+      "学校教育与家庭教育结合",
+      "学校与家庭协同开展教育"
+    ],
+    "traffic_safety.road_crossing_boundary": [
+      "过路口先看清再走，别和车抢",
+      "过马路走斑马线，不抢行不横穿",
+      "路口慢行，不抢行不横穿",
+      "过路口先停一停、看一看",
+      "不闯红灯、不横穿马路",
+      "左右看清楚再走，不和车抢路",
+      "确认没有危险再走，不能和汽车抢着走",
+      "过路口先看清楚，别抢着往前冲",
+      "过路口时先把脚停住，我们一定要先看清再走，永远别和车抢行",
+      "过路口一定要先看清路况再走，绝对不和任何移动中的车辆抢行",
+      "左右确认安全之后再迈步，别和车抢时间",
+      "过路口先左右都看清楚再迈步，别跟车抢时间",
+      "先把左右来车看清楚，再往前走，不跟车抢时间",
+      "过路口时先把脚步停下来，左边看看，右边看看，不要和它们比赛谁先过马路",
+      "等车停稳了再走，不要和车抢着往前冲",
+      "过路口的时候，一定要先看清左右两边有没有来车，别着急往前冲，更不能和车抢着走",
+      "确认附近没有车再走，别急着往前冲，更不要和车抢",
+      "先看看左右有没有车，再慢一步走过去，不能和车抢着过"
+    ],
+    "traffic_safety.no_chasing_on_route": [
+      "路上脚步稳一点，别追跑打闹",
+      "上下学路上不追跑打闹",
+      "路上不追跑不打闹",
+      "放学路上不追跑不嬉闹",
+      "走路不追逐打闹"
+    ],
+    "traffic_safety.vehicle_blind_spot": [
+      "靠近车辆时别贴太近，也别站在车边盲区",
+      "远离电动车和机动车盲区",
+      "不在车辆盲区停留",
+      "经过车辆旁边要慢一点、离远一点"
+    ],
+    "traffic_safety.pickup_route_order": [
+      "坐家长电动车先戴好头盔，坐稳扶好",
+      "按约定接送点和路线走",
+      "家长按约定地点接送",
+      "乘坐家长电动车要戴好头盔，不侧坐不乱动",
+      "校门口接送不拥挤不逆行",
+      "家长到点再接，别在校门口扎堆"
+    ],
+    "extreme_weather_general_safety.check_weather_warning": [
+      "先看看天气和预警，再决定怎么走、怎么活动",
+      "先看天气预报和预警提示",
+      "出门前先看天气和预警",
+      "遇到高温、雷雨、暴雨、大风先看预警",
+      "家长先确认天气变化"
+    ],
+    "extreme_weather_general_safety.reduce_risky_outdoor_activity": [
+      "雷雨、大风、暴晒的时候，少在外面逗留",
+      "高温时减少长时间户外活动",
+      "雷雨暴雨大风时减少户外逗留",
+      "天气恶劣时少在室外停留",
+      "强天气时不在树下、广告牌旁停留"
+    ],
+    "extreme_weather_general_safety.commute_adjustment": [
+      "遇到雨天、大风和积水，脚步慢一点，绕开危险地方",
+      "接送路上提前一点、慢一点",
+      "上下学路上慢一点，避开积水和低洼处",
+      "遇雨天接送注意防滑避积水",
+      "放学接送避开积水、树下和临时搭建物"
+    ],
+    "extreme_weather_general_safety.home_weather_safety": [
+      "在家注意用电和防雷",
+      "雷雨天少碰插座和金属门窗",
+      "高温天及时补水休息",
+      "回家后及时换干衣、远离积水"
+    ],
+    "fire_emergency_safety.no_play_with_fire": [
+      "打火机火柴不拿来玩，插座电器也别乱碰",
+      "不玩打火机火柴，不乱碰插座电器",
+      "不玩火，不乱碰插座和电器",
+      "教室和家里都别玩火、别乱碰电器",
+      "不拿打火机火柴玩，不乱碰插座"
+    ],
+    "fire_emergency_safety.electrical_device_boundary": [
+      "插座、电线、电器看不懂就别碰，先找大人",
+      "不乱碰插座、电器和插线板",
+      "教室和家里都别乱碰插座、电器和插线板",
+      "看到电器电线先离远一点，不乱碰",
+      "陌生电器和插座不自己去试"
+    ],
+    "fire_emergency_safety.leave_and_report_first": [
+      "闻到烟味或看到起火，先离开，再喊老师家长",
+      "发现烟味火情先离开，再找老师家长或大人",
+      "闻到烟味或看到火情先离开，再告诉老师或家长",
+      "看到火情先远离，再马上告诉老师或家长",
+      "先离开危险处，再报告老师家长"
+    ],
+    "fire_emergency_safety.basic_escape_boundary": [
+      "逃生不折返、不乘电梯",
+      "逃生时不折返、不乘电梯",
+      "疏散时不折返、不坐电梯",
+      "先走楼梯，不回头拿东西",
+      "跟着指引快走，不折返回去拿东西",
+      "逃生先走楼梯，不挤不推"
+    ],
+    "anti_drug_safety.reject_unknown_food_drink_and_items": [
+      "陌生人递来的零食、饮料、香烟、药片、电子烟都不能拿也不能碰",
+      "来源不明的零食、饮料、药片和电子烟一律拒绝",
+      "别人递来的吃的喝的药片电子烟，先拒绝，不试不碰",
+      "不熟的人给的东西不入口、不拿走、不替人保管",
+      "来路不清的食物、饮料、药片和电子烟都别接"
+    ],
+    "anti_drug_safety.refuse_peer_or_stranger_lure": [
+      "有人怂恿你尝一口、带一下、替他保管一下，直接拒绝",
+      "不管是同伴起哄还是陌生人诱导，都别因为不好意思就接过去",
+      "别人让你替他拿不明物品、试奇怪东西，第一反应就是拒绝",
+      "遇到劝你试一试、帮忙带一带的情况，先说不"
+    ],
+    "anti_drug_safety.report_suspicious_items_and_inducement": [
+      "看到可疑物品、听到奇怪诱导，马上告诉老师或家长",
+      "拿不准的东西不自己处理，先报告老师家长",
+      "发现有人偷偷递可疑物品、劝人尝试，立刻求助大人",
+      "遇到可疑物品和不对劲的话术，先远离再报告"
+    ],
+    "food_safety.no_unknown_food": [
+      "入口的东西先看清，不买不吃来路不明的",
+      "入口的东西一定要先看清，我们不买不吃来路不明的食物",
+      "放进嘴的东西先过眼睛关，来历不明的不要碰",
+      "包装破损的、没有正规标签的，直接不要",
+      "不买不吃三无食品和来源不明零食",
+      "不买三无和来源不明小零食",
+      "路边来历不明小零食不要买不要吃",
+      "不吃过期、变质、来源不明食品"
+    ],
+    "food_safety.hand_hygiene_before_eating": [
+      "吃东西前先把手洗干净",
+      "饭前便后要洗手",
+      "吃东西前先洗手",
+      "吃零食前先把手洗干净",
+      "先洗手再吃东西"
+    ],
+    "food_safety.heat_spoilage_alert": [
+      "放久了、变味了的东西先别吃",
+      "久放和易变质食品要少吃或不吃",
+      "不吃久放、过期或变质的食物",
+      "看到食物变味变色就先别吃",
+      "放久了的小零食和熟食先别吃"
+    ],
+    "food_safety.report_discomfort_and_seek_help": [
+      "吃完不舒服及时告诉老师或家长",
+      "出现肚子痛呕吐腹泻要马上告诉老师家长",
+      "吃完不舒服先报告，再及时就医",
+      "身体不舒服别硬扛，及时告诉大人"
+    ],
+    "home_safety.high_place_boundary": [
+      "不靠阳台窗边玩耍，不攀爬高处，也不往楼下抛物",
+      "阳台窗边不打闹、不探身、不攀爬，也不往楼下扔东西",
+      "窗边阳台和高处护栏前先收住动作，不探身不翻越",
+      "别在阳台窗边追跑打闹，更不要把东西往楼下扔"
+    ],
+    "home_safety.dangerous_items_boundary": [
+      "刀具、药品、清洁剂不乱碰不乱尝，用不明白的东西先别动",
+      "刀具药品清洁剂不拿来玩、不随手试，更不能入口",
+      "看到危险物品先离远一点，不乱拿不乱试",
+      "家里带风险的东西先守住手，不好奇乱碰"
+    ],
+    "home_safety.stranger_door_boundary": [
+      "独自在家，陌生人敲门先不开门，也不说自己一个人在家",
+      "不轻信门外陌生人，不随便开门，不把家里情况往外说",
+      "一个人在家先守住门口这道提醒，门不开、信息不透",
+      "陌生人敲门先不开门，拿不准就先找可信大人确认"
+    ],
+    "home_safety.appliance_boundary": [
+      "电器和插座不乱试，湿手不碰开关电源，不乱按不乱拆",
+      "不懂的电器先别自己试，先把手收住，不乱按不乱拆",
+      "看到插座电线和发热电器，先记住不用湿手碰这条提醒",
+      "电器不会用就先停下，不拿自己去试"
+    ],
+    "network_safety.parent_permission_boundary": [
+      "上网前先看清内容和用途，不自己偷偷点开陌生页面",
+      "手机平板先守住内容要求，不乱点不认识的页面和入口",
+      "先分清什么能看、什么不能点，别被好奇心带着走",
+      "上网时先把要点看清，不乱进陌生页面、不乱留信息"
+    ],
+    "network_safety.privacy_boundary": [
+      "自己的名字、学校、住址、电话、行程和账号信息都不乱发",
+      "个人和家庭隐私不拿去换礼物、福利或所谓方便",
+      "网上有人追着问隐私，先停下来，不往外说",
+      "账号密码、联系方式和家庭情况，都别随便告诉别人"
+    ],
+    "network_safety.no_unknown_link_boundary": [
+      "陌生链接、二维码、弹窗和安装包先别点、别扫、别下载",
+      "不认识的网址和软件入口，先别进、别下、别注册",
+      "页面一看就不对劲，马上退出，不继续往下点",
+      "遇到陌生链接和二维码，先停一步，不拿设备去冒险"
+    ],
+    "network_safety.report_suspicious_content": [
+      "看到吓人、奇怪、催你转钱或逼你保密的内容，先退出，再告诉老师或可信大人",
+      "网上有人发奇怪消息、催你领奖转账，先别回，先求助",
+      "遇到让人不舒服或明显可疑的内容，先停下来再求助",
+      "拿不准的消息不自己硬扛，先退出，再找老师或可信大人"
+    ],
+    "national_security.information_boundary": [
+      "别人打听学校和家里的情况，先别急着说",
+      "别人打听学校安排和家里情况，先别随便回答",
+      "学校和家里的重要信息不乱说不乱发",
+      "涉及学校和家庭的信息先守住分寸，不拿去乱传",
+      "不清楚能不能说的内容，先问老师和家长"
+    ],
+    "national_security.no_sensitive_capture_share": [
+      "学校里不该拍的地方不乱拍，也不随手发出去",
+      "学校里的内部照片和视频不随便发到网上",
+      "校园里不该拍的地方不乱拍、不随手外传",
+      "看到带限制提示的区域，不拍照不传播",
+      "别人要你拍学校敏感位置，先拒绝再报告"
+    ],
+    "national_security.report_suspicious_clue": [
+      "看到不对劲的人和事，先远离，再告诉老师",
+      "有人问奇怪问题、做奇怪举动，要立刻报告",
+      "看到可疑的人和事，先远离再告诉老师或家长",
+      "遇到不对劲的情况不围观，先找老师和家长",
+      "发现异常线索先记住、先报告，不自己冒险处理"
+    ],
+    "national_security.public_order_awareness": [
+      "参加升旗和集体活动守秩序、懂尊重",
+      "在公共场合守规则，也是保护自己和大家",
+      "爱护校园里的安全标识和公共设施，不乱碰不乱改",
+      "听到重要提醒先照着做，不起哄不乱传"
+    ],
+    "mental_health.express_emotion_early": [
+      "心里别闷着，不舒服要早点说",
+      "难过、生气、委屈的时候，先把感受说出来",
+      "情绪不对劲时别硬扛，先告诉信任的大人",
+      "有心事先开口，别一个人憋着",
+      "别把情绪和压力一个人闷在心里，早点告诉父母老师或信任的人",
+      "心里不舒服别自己闷着，越早说出来越容易得到帮助",
+      "如果一直独自闷在心里、自我封闭，情绪会越积越重，所以要早点开口"
+    ],
+    "mental_health.seek_trusted_help": [
+      "心里很乱、很委屈的时候，先找老师家长说一说",
+      "心里乱、压力大时，先去找信任的大人说一说",
+      "遇到害怕、委屈或很难受的时候，及时找老师家长帮忙",
+      "碰到自己解决不了的事，先求助，不自己硬撑",
+      "不开心一直过不去时，要马上找老师或家长"
+    ],
+    "mental_health.peer_kindness_boundary": [
+      "同学之间好好说话，不拿别人难受的事开玩笑",
+      "同学之间好好说话，不冷落不嘲笑",
+      "看到同学情绪低落，多一句关心，少一句刺人的话",
+      "相处有分寸，不拿别人难受的事开玩笑",
+      "闹矛盾时先停一停，好好说，不冲动顶回去"
+    ],
+    "mental_health.daily_routine_stability": [
+      "吃好睡好、规律作息，情绪也会稳一点",
+      "最近要把作息和吃饭顾好，别让自己一直乱着",
+      "心情容易乱的时候，更要按时休息、按时吃饭",
+      "睡眠、吃饭和运动稳下来，心里也更有力量"
+    ],
+    "holiday_travel_safety.travel_guardianship": [
+      "假期出行不脱队不乱跑，看不到同行大人先原地等",
+      "到陌生地方先跟紧同行大人，不自己单独改路线",
+      "换地方或停下来前先说一声，不自己跑开",
+      "外出人多的时候先把队伍跟紧，不逞快不乱钻"
+    ],
+    "holiday_travel_safety.route_order_boundary": [
+      "上下车和进出站按顺序，不推不挤不抢行",
+      "外出路上不乱跑不脱队，过路口跟紧大人",
+      "乘车候车守秩序，不追跑不翻越护栏",
+      "景区和车站人多时慢一点，按顺序走"
+    ],
+    "holiday_travel_safety.weather_and_route_check": [
+      "出门前先看天气、路线和预警提示",
+      "假期出行先确认天气变化和路况安排",
+      "雷雨高温大风前先调整路线和活动计划",
+      "外出前先看天气预警，再决定怎么走、去哪儿玩"
+    ],
+    "holiday_travel_safety.high_risk_place_boundary": [
+      "景区、水边、拥挤点不逗留不冒险",
+      "靠近水边、陡坡、拥挤点别打闹别探险",
+      "人多和临水地方慢一点，不靠边、不乱挤",
+      "遇到景区临水和人群密集区域，先远离危险边缘"
+    ],
+    "holiday_travel_safety.contact_and_meetup_memory": [
+      "出发前先记住集合点和联系人，走散了先原地等再求助",
+      "到了车站景区先把集合点记清楚，找不到同行大人先求助工作人员",
+      "联系人和集合位置先记住，不自己边找边乱跑",
+      "一旦走散，先停在安全显眼的地方，再找工作人员或警察叔叔阿姨帮忙"
+    ],
+    "holiday_travel_safety.transport_seat_order_boundary": [
+      "乘车坐稳扶好，不把头手伸出窗外，上下车等车停稳",
+      "坐车时先坐稳，不在车厢里来回跑，不抢着上下车",
+      "车还没停稳先别起身，手脚别伸到窗外",
+      "坐船乘车都要听从安排，站稳扶好，不打闹不探身"
+    ],
+    "holiday_travel_safety.obey_site_rule_and_no_detour": [
+      "到了景区和场馆先看提示牌，不钻围栏，不走偏路",
+      "未开放、未允许进入的地方不去看热闹，不自己绕进去",
+      "景区里的提示线和警示牌要照着做，不抄近路不翻越护栏",
+      "碰到封闭区域和危险边缘，先退开，不拿好奇心去试"
+    ],
+    "activity_sports_safety.no_push_and_crowd_boundary": [
+      "人多的时候慢一点，不推不挤不猛冲",
+      "跑动和排队时不推人不挤人，不围着起哄",
+      "课间和集体活动不推挤、不猛冲、不起哄",
+      "人多时慢一点，不追逐冲撞",
+      "活动集合和解散时不抢、不挤、不猛跑"
+    ],
+    "activity_sports_safety.equipment_use_boundary": [
+      "器材轮到再用，不会用先问老师",
+      "不会用的器材先问老师，不自己乱试",
+      "器材按老师要求使用，不乱抢不逞强",
+      "球类和器材轮到再用，不抢不甩不乱扔",
+      "活动器材听口令再上手，不拿来追打玩闹"
+    ],
+    "activity_sports_safety.sports_order_boundary": [
+      "活动和体育课都听口令，按顺序来",
+      "热身、练习、集合都要听老师口令",
+      "体育课和集体活动按顺序、听指令",
+      "活动开始和结束都按队列走，不抢先不掉队",
+      "比赛和训练先听安排，别自己加动作"
+    ],
+    "activity_sports_safety.weather_activity_adjustment": [
+      "天热、雨天、地滑时减少危险活动",
+      "天气不好先调活动强度，别硬冲硬跑",
+      "场地湿滑和高温时先停高风险项目",
+      "遇到闷热、下雨、大风先听老师调整活动"
+    ],
+    "anti_bullying.staff_intervene_and_protect": [
+      "老师会先制止、先保护、再报告",
+      "学校发现线索后会先制止、先保护、再报告",
+      "发现欺凌先制止、先保护、再报告",
+      "老师发现线索先制止、先保护、再报告"
+    ],
+    "pack.1530.1m.single_core_risk": [
+      "只讲一个核心风险",
+      "聚焦一个风险点",
+      "单一风险提示"
+    ],
+    "pack.1530.1m.single_action": [
+      "给出一个立即动作",
+      "只保留一个动作",
+      "立刻执行一个动作"
+    ],
+    "pack.1530.1m.quick_delivery": [
+      "适合即时下发",
+      "便于放学前快发",
+      "适合快速提醒"
+    ],
+    "pack.1530.5m.weekly_recap": [
+      "这周重点是",
+      "这周重点还是要提醒孩子",
+      "本周要特别提醒",
+      "回看本周重点"
+    ],
+    "pack.1530.5m.next_window_preview": [
+      "接下来几天要继续提醒",
+      "接下来几天和周末都要继续提醒",
+      "下周要特别注意",
+      "周末也要继续提醒"
+    ],
+    "pack.1530.5m.limited_core_points": [
+      "核心点保持精简",
+      "只保留少量重点",
+      "核心点不铺开"
+    ],
+    "pack.1530.30m.policy_anchor": [
+      "政策依据",
+      "制度依据",
+      "政策锚点",
+      "根据未成年人保护法和中小学幼儿园安全管理办法",
+      "根据相关法律和学校安全管理办法"
+    ],
+    "pack.1530.30m.topic_explanation": [
+      "课堂讲解",
+      "专题讲解",
+      "课堂专题",
+      "课堂上重点讲清",
+      "专题课讲解"
+    ],
+    "pack.1530.30m.closing": [
+      "整体收束",
+      "最后再记住一句",
+      "把重点真正记住",
+      "最后把安全要点收一收"
+    ],
+    "pack.1530.30m.interaction_block": [
+      "互动问答",
+      "案例讨论",
+      "判断练习",
+      "如果看到同伴靠近河塘或水坑，该怎么办",
+      "可直接追问孩子如果看到同伴靠近河塘或水坑该怎么办"
+    ],
+    "pack.1530.30m.record_requirement": [
+      "整体收束",
+      "最后把重点记住",
+      "回到最关键的一句",
+      "把安全要点再收清楚"
+    ]
+  },
+  "candidatePointEvidenceVariants": {
+    "theme_01.lower_primary.core_01": [
+      "白色的斑马线就是我们的安全通道，过马路一定要找到它，小手要紧紧拉住家长的大手掌，绝对不可以自己一个人突然跑过马路",
+      "过马路一定要找到斑马线，小手要紧紧拉住家长的大手掌，不能自己突然跑过马路",
+      "过马路必须走斑马线，牵紧家长的手，不自己一个人突然跑过马路",
+      "过马路要走斑马线，记得牵紧大人的手，自己一个人绝对不能跑着过马路",
+      "斑马线 大人的手 自己跑过去",
+      "斑马线 家长的手 独自横穿"
+    ],
+    "theme_02.upper_primary.core_01": [
+      "水边的规矩一定要守住，不能自己偷偷下水，也不能看见同伴招呼就一起下去",
+      "不管天气热不热，都不能私自下水游泳，也不能跟别人结伴去水里玩",
+      "看到别人约着去游泳，先把脚步收住，不私自下水，也不跟着结伴下水",
+      "记住防溺水六不准，最要紧的是不私自下水，不擅自和同学结伴去游泳",
+      "水边的事别逞强，不自己下水，也不约着同学去野泳",
+      "防溺水先守住这条线：不私自下水，不擅自结伴下水",
+      "私自下水 结伴下水",
+      "自己下水 跟人一起下水"
+    ],
+    "theme_02.upper_primary.core_03": [
+      "真遇到有人落水，第一反应是大声喊人、找大人帮忙、马上报警，自己不要直接跳下去",
+      "看到有人掉进水里，先高声呼救，再去找会处理的大人，绝对不要自己下水硬拉",
+      "发现溺水先喊人 先找大人 不下水 不手拉手去救",
+      "大声呼救 找大人 110 不盲目下水",
+      "不下水救人 不手拉手结链"
+    ],
+    "theme_03.upper_primary.core_01": [
+      "买吃的先看包装和来源，三样信息都说不清的东西就别买别吃",
+      "遇到没有生产日期、没有合格信息、也看不出厂家来源的零食，直接不买不吃",
+      "入口的东西先看明白，三无食品不碰，来路不清的零食别跟着尝",
+      "买吃的先看包装，不买不吃没有生产日期、没有合格信息、没有厂家信息的食品",
+      "包装信息不全的小零食别碰，生产日期、合格信息、厂家信息缺一项都别买",
+      "标签不全的小零食别买别吃",
+      "没日期 没合格信息 没厂家 不买不吃",
+      "三无食品 不买 不吃"
+    ],
+    "theme_03.upper_primary.core_03": [
+      "吃东西前和上完厕所后都把手洗干净，别喝生水，也别碰不干净的冷食",
+      "入口之前先把手洗干净，生水别喝，生冷不洁的东西别往嘴里放",
+      "饭前便后洗手 不喝生水 不吃不干净的生冷食物",
+      "洗手 生水 生冷不洁"
+    ],
+    "theme_03.upper_primary.core_04": [
+      "要是吃完以后肚子疼、想吐或者拉肚子，别硬扛，马上告诉老师和家长",
+      "身体不舒服时先停下手里的东西，第一时间把腹痛、呕吐、腹泻这些情况告诉大人",
+      "腹痛 呕吐 腹泻 先告诉老师家长",
+      "不舒服 先说 及时就医"
+    ]
+  },
+  "dismissal1mThemeKernelPolicies": {
+    "schemaVersion": "school_safety_dismissal_1m_theme_kernel_policy_v1",
+    "traffic_safety": {
+      "requiredPointOrder": [
+        "traffic_safety.road_crossing_boundary",
+        "traffic_safety.pickup_route_order",
+        "traffic_safety.no_chasing_on_route",
+        "traffic_safety.vehicle_blind_spot"
+      ]
+    },
+    "anti_drowning": {
+      "requiredPointOrder": [
+        "anti_drowning.leave_dangerous_edge",
+        "anti_drowning.no_private_water",
+        "anti_drowning.seek_help_first",
+        "anti_drowning.seasonal_high_risk_overlay",
+        "anti_drowning.parent_guardianship"
+      ]
+    },
+    "food_safety": {
+      "requiredPointOrder": [
+        "food_safety.no_unknown_food",
+        "food_safety.hand_hygiene_before_eating",
+        "food_safety.heat_spoilage_alert",
+        "food_safety.report_discomfort_and_seek_help"
+      ]
+    },
+    "fire_emergency_safety": {
+      "requiredPointOrder": [
+        "fire_emergency_safety.no_play_with_fire",
+        "fire_emergency_safety.electrical_device_boundary",
+        "fire_emergency_safety.leave_and_report_first",
+        "fire_emergency_safety.basic_escape_boundary"
+      ]
+    },
+    "anti_drug_safety": {
+      "requiredPointOrder": [
+        "anti_drug_safety.reject_unknown_food_drink_and_items",
+        "anti_drug_safety.refuse_peer_or_stranger_lure",
+        "anti_drug_safety.report_suspicious_items_and_inducement"
+      ]
+    },
+    "anti_bullying": {
+      "requiredPointOrder": [
+        "anti_bullying.not_acceptable",
+        "anti_bullying.seek_trusted_help",
+        "anti_bullying.no_forwarding_humiliation",
+        "anti_bullying.staff_intervene_and_protect"
+      ]
+    },
+    "home_safety": {
+      "requiredPointOrder": [
+        "home_safety.stranger_door_boundary",
+        "home_safety.dangerous_items_boundary",
+        "home_safety.high_place_boundary",
+        "home_safety.appliance_boundary"
+      ]
+    },
+    "network_safety": {
+      "requiredPointOrder": [
+        "network_safety.privacy_boundary",
+        "network_safety.no_unknown_link_boundary",
+        "network_safety.report_suspicious_content",
+        "network_safety.parent_permission_boundary"
+      ]
+    },
+    "extreme_weather_general_safety": {
+      "requiredPointOrder": [
+        "extreme_weather_general_safety.check_weather_warning",
+        "extreme_weather_general_safety.commute_adjustment",
+        "extreme_weather_general_safety.reduce_risky_outdoor_activity",
+        "extreme_weather_general_safety.home_weather_safety"
+      ]
+    },
+    "national_security": {
+      "requiredPointOrder": [
+        "national_security.information_boundary",
+        "national_security.no_sensitive_capture_share",
+        "national_security.report_suspicious_clue",
+        "national_security.public_order_awareness"
+      ]
+    },
+    "mental_health": {
+      "requiredPointOrder": [
+        "mental_health.express_emotion_early",
+        "mental_health.seek_trusted_help",
+        "mental_health.peer_kindness_boundary",
+        "mental_health.daily_routine_stability"
+      ]
+    },
+    "holiday_travel_safety": {
+      "requiredPointOrder": [
+        "holiday_travel_safety.travel_guardianship",
+        "holiday_travel_safety.route_order_boundary",
+        "holiday_travel_safety.weather_and_route_check",
+        "holiday_travel_safety.high_risk_place_boundary",
+        "holiday_travel_safety.contact_and_meetup_memory",
+        "holiday_travel_safety.transport_seat_order_boundary",
+        "holiday_travel_safety.obey_site_rule_and_no_detour"
+      ]
+    },
+    "activity_sports_safety": {
+      "requiredPointOrder": [
+        "activity_sports_safety.no_push_and_crowd_boundary",
+        "activity_sports_safety.equipment_use_boundary",
+        "activity_sports_safety.sports_order_boundary",
+        "activity_sports_safety.weather_activity_adjustment"
+      ]
+    }
+  },
+  "draftCheckSemanticAssist": {
+    "schemaVersion": "school_safety_draft_check_semantic_assist_v1",
+    "pointConfigs": [
+      {
+        "requiredPointId": "home_safety.high_place_boundary",
+        "semanticAtoms": [
+          "high_place_context",
+          "boundary_action"
+        ],
+        "confidenceThreshold": 0.84,
+        "assistEnabled": true
+      },
+      {
+        "requiredPointId": "home_safety.stranger_door_boundary",
+        "semanticAtoms": [
+          "stranger_visit_signal",
+          "door_refusal_action"
+        ],
+        "confidenceThreshold": 0.84,
+        "assistEnabled": true
+      },
+      {
+        "requiredPointId": "fire_emergency_safety.leave_and_report_first",
+        "semanticAtoms": [
+          "fire_abnormal_signal",
+          "leave_first_action",
+          "report_to_adult"
+        ],
+        "confidenceThreshold": 0.86,
+        "assistEnabled": true
+      },
+      {
+        "requiredPointId": "anti_drowning.seek_help_first",
+        "semanticAtoms": [
+          "water_emergency_signal",
+          "help_first_action",
+          "adult_support"
+        ],
+        "confidenceThreshold": 0.86,
+        "assistEnabled": true
+      },
+      {
+        "requiredPointId": "holiday_travel_safety.high_risk_place_boundary",
+        "semanticAtoms": [
+          "travel_high_risk_place",
+          "avoid_risky_stay_or_adventure"
+        ],
+        "confidenceThreshold": 0.85,
+        "assistEnabled": true
+      },
+      {
+        "requiredPointId": "activity_sports_safety.no_push_and_crowd_boundary",
+        "semanticAtoms": [
+          "activity_or_break_context",
+          "no_push_or_crowd_boundary"
+        ],
+        "confidenceThreshold": 0.85,
+        "assistEnabled": true
+      }
+    ]
+  },
+  "weatherFactProvider": {
+    "schemaVersion": "school_safety_weather_fact_provider_v1",
+    "providerId": "open_meteo",
+    "enabled": true,
+    "authType": "none",
+    "authEnvNames": [],
+    "apiHostEnv": "OPEN_METEO_API_HOST",
+    "geoApiHostEnv": "OPEN_METEO_GEOAPI_HOST",
+    "timeoutMs": 5000,
+    "providerOrder": [
+      "primary_api",
+      "page_fallback"
+    ],
+    "endpointTemplates": {
+      "weatherNow": "https://api.open-meteo.com/v1/forecast?latitude={{latitude}}&longitude={{longitude}}&current={{currentVars}}&hourly={{hourlyVars}}&forecast_days=1&timezone={{timezone}}",
+      "geoLookup": "https://geocoding-api.open-meteo.com/v1/search?name={{locationQuery}}&count={{number}}&language={{lang}}&countryCode=CN"
+    },
+    "providers": {
+      "primary_api": {
+        "providerId": "open_meteo",
+        "enabled": true,
+        "authType": "none",
+        "authEnvNames": [],
+        "apiHostEnv": "OPEN_METEO_API_HOST",
+        "geoApiHostEnv": "OPEN_METEO_GEOAPI_HOST",
+        "timeoutMs": 5000,
+        "endpointTemplates": {
+          "weatherNow": "https://api.open-meteo.com/v1/forecast?latitude={{latitude}}&longitude={{longitude}}&current={{currentVars}}&hourly={{hourlyVars}}&forecast_days=1&timezone={{timezone}}",
+          "geoLookup": "https://geocoding-api.open-meteo.com/v1/search?name={{locationQuery}}&count={{number}}&language={{lang}}&countryCode=CN"
+        },
+        "geoStrategy": {
+          "enabled": true,
+          "defaultNumber": 1,
+          "lang": "zh"
+        }
+      },
+      "secondary_api": {
+        "enabled": false,
+        "optional": true,
+        "providerId": "legacy_structured_weather_provider"
+      }
+    },
+    "regionBindings": {
+      "330110": {
+        "locationCode": "330110",
+        "label": "杭州市余杭区",
+        "regionLabel": "余杭区",
+        "cityLabel": "杭州市",
+        "provinceLabel": "浙江省",
+        "countryLabel": "中国",
+        "latitude": 30.2739,
+        "longitude": 120.2992,
+        "geoLookup": {
+          "locationQuery": "余杭",
+          "number": 1,
+          "lang": "zh"
+        }
+      },
+      "330113": {
+        "locationCode": "330113",
+        "label": "杭州市临平区",
+        "regionLabel": "临平区",
+        "cityLabel": "杭州市",
+        "provinceLabel": "浙江省",
+        "countryLabel": "中国",
+        "latitude": 30.4229,
+        "longitude": 120.2997,
+        "geoLookup": {
+          "locationQuery": "临平",
+          "number": 1,
+          "lang": "zh"
+        }
+      }
+    },
+    "defaultLocation": {
+      "locationCode": "330100",
+      "label": "杭州市",
+      "regionLabel": "杭州市",
+      "cityLabel": "杭州市",
+      "provinceLabel": "浙江省",
+      "countryLabel": "中国",
+      "latitude": 30.2741,
+      "longitude": 120.1551,
+      "geoLookup": {
+        "locationQuery": "杭州",
+        "number": 1,
+        "lang": "zh"
+      }
+    }
+  },
+  "requestCompilationPolicy": {
+    "schemaVersion": "school_safety_request_compilation_policy_v1",
+    "structuredFrontendPrepareAdmission": {
+      "hardRequiredFields": [
+        "intent.scenario",
+        "audience.primaryGroup",
+        "audience.schoolStage",
+        "region.provinceCode",
+        "region.cityCode",
+        "channel.type",
+        "timeContext.requestTime"
+      ],
+      "derivableFields": {
+        "audience.primaryGroup": [
+          "schoolContext.targetAudience",
+          "appellation",
+          "channelPreference"
+        ],
+        "region.provinceCode": [
+          "prv",
+          "weather.defaultLocation.provinceLabel",
+          "weather.regionBindings"
+        ],
+        "region.cityCode": [
+          "city",
+          "weather.defaultLocation.cityLabel",
+          "weather.regionBindings"
+        ],
+        "region.districtCode": [
+          "scene",
+          "naturalRequest",
+          "weather.regionBindings"
+        ]
+      },
+      "frontendMustProvideOneOf": [
+        "city",
+        "prv"
+      ],
+      "optionalFields": [
+        "region.districtCode",
+        "region.streetCode",
+        "region.campusCode"
+      ]
+    },
+    "businessPromptTemplateSelection": {
+      "minimumScore": 2,
+      "templates": {
+        "dismissal_1m": {
+          "intentTerms": [
+            "一句",
+            "一句提醒",
+            "发一句",
+            "短提醒",
+            "放学前"
+          ],
+          "currentTimeTags": [
+            "放学前"
+          ],
+          "lengthPreferences": [
+            "short"
+          ],
+          "priority": 1,
+          "selectionReason": "前端原始请求更像一句简短提醒，优先按 dismissal_1m 的业务主干编译。",
+          "businessPromptBackboneSummary": "这次先按 dismissal_1m 的业务 Prompt 主干组织请求，再把推荐主题、属地、天气和学段作为增强槽位补进去。"
+        },
+        "weekly_5m": {
+          "intentTerms": [
+            "周提醒",
+            "每周",
+            "本周",
+            "周末",
+            "周末前",
+            "顺一下本周",
+            "回看本周"
+          ],
+          "currentTimeTags": [
+            "weekend",
+            "school_day"
+          ],
+          "lengthPreferences": [
+            "medium"
+          ],
+          "priority": 2,
+          "selectionReason": "前端原始请求更像每周提醒或周末前提醒，优先按 weekly_5m 的业务主干编译。",
+          "businessPromptBackboneSummary": "这次先按 weekly_5m 的业务 Prompt 主干组织请求，再把推荐主题、属地、天气和学段作为增强槽位补进去。"
+        },
+        "holiday_30m": {
+          "intentTerms": [
+            "长一点",
+            "长提醒",
+            "长文",
+            "讲清",
+            "讲明白",
+            "假前",
+            "专题",
+            "系统一点"
+          ],
+          "currentTimeTags": [
+            "假前"
+          ],
+          "lengthPreferences": [
+            "long"
+          ],
+          "priority": 3,
+          "selectionReason": "前端原始请求更像假前长提醒或需要讲清原因的长文，优先按 holiday_30m 的业务主干编译。",
+          "businessPromptBackboneSummary": "这次先按 holiday_30m 的业务 Prompt 主干组织请求，再把推荐主题、属地、天气和学段作为增强槽位补进去。"
+        }
+      }
+    }
+  },
+  "trAuthoringPrompt": {
+    "schemaVersion": "school_safety_tr_authoring_prompt_v1",
+    "authorityMode": "derived_prompt_asset_index_only",
+    "coreRulePackRef": "packs/school-safety-v2/manual-rules/school-safety-1530-core-rule-pack.v2.json",
+    "businessPromptAssets": {
+      "dismissal_1m": "prompts/dismissal_1m.business-prompt.json",
+      "weekly_5m": "prompts/weekly_5m.business-prompt.json",
+      "holiday_30m": "prompts/holiday_30m.business-prompt.json"
+    },
+    "contextSlotSchema": [
+      {
+        "slotKey": "salutation",
+        "sourcePath": "context_brief.audience.salutation",
+        "description": "称呼"
+      },
+      {
+        "slotKey": "audienceLabel",
+        "sourcePath": "context_brief.audience.audienceLabel",
+        "description": "对象"
+      },
+      {
+        "slotKey": "gradeLabel",
+        "sourcePath": "context_brief.audience.gradeLabel",
+        "description": "年级对象"
+      },
+      {
+        "slotKey": "gradeWritingCue",
+        "sourcePath": "context_brief.audience.gradeWritingCue",
+        "description": "学段正文显化"
+      },
+      {
+        "slotKey": "gradeActionGranularity",
+        "sourcePath": "context_brief.audience.gradeActionGranularity",
+        "description": "动作粒度"
+      },
+      {
+        "slotKey": "gradeToneIntensity",
+        "sourcePath": "context_brief.audience.gradeToneIntensity",
+        "description": "语气强度"
+      },
+      {
+        "slotKey": "gradeExpressionStructure",
+        "sourcePath": "context_brief.audience.gradeExpressionStructure",
+        "description": "学段正文骨架"
+      },
+      {
+        "slotKey": "gradeActionSentenceCount",
+        "sourcePath": "context_brief.audience.gradeActionSentenceCount",
+        "description": "动作句数量"
+      },
+      {
+        "slotKey": "gradeReasonDepth",
+        "sourcePath": "context_brief.audience.gradeReasonDepth",
+        "description": "原因解释深度"
+      },
+      {
+        "slotKey": "gradeParentCarryMode",
+        "sourcePath": "context_brief.audience.gradeParentCarryMode",
+        "description": "家长承接方式"
+      },
+      {
+        "slotKey": "gradeSelfConstraintMode",
+        "sourcePath": "context_brief.audience.gradeSelfConstraintMode",
+        "description": "自我约束方式"
+      },
+      {
+        "slotKey": "regionLabel",
+        "sourcePath": "context_brief.region",
+        "transform": "region_summary",
+        "description": "省市区与校园环境"
+      },
+      {
+        "slotKey": "localityGuidanceSummary",
+        "sourcePath": "context_brief.region.localityGuidanceSummary",
+        "defaultValue": "未命中属地 guidance 时，只写通用校园或居家场景",
+        "description": "属地 guidance"
+      },
+      {
+        "slotKey": "localityGuidanceGuardrail",
+        "sourcePath": "context_brief.region.localityGuidanceGuardrail",
+        "defaultValue": "只写可感知场景，不写未经核验的具体地名",
+        "description": "属地 guidance 范围"
+      },
+      {
+        "slotKey": "currentDate",
+        "sourcePath": "context_brief.timeWindow.currentDate",
+        "description": "日期"
+      },
+      {
+        "slotKey": "timeWindowLabel",
+        "sourcePath": "context_brief.timeWindow.timeWindowLabel",
+        "description": "时间窗口"
+      },
+      {
+        "slotKey": "reminderReason",
+        "sourcePath": "context_brief.timeWindow.reminderReason",
+        "description": "提醒原因"
+      },
+      {
+        "slotKey": "packKind",
+        "sourcePath": "context_brief.packKindDecision.resolvedPackKind",
+        "description": "默认位形"
+      },
+      {
+        "slotKey": "businessPromptBackboneSummary",
+        "sourcePath": "context_brief.packKindDecision.businessPromptBackboneSummary",
+        "defaultValue": "先按前端原始请求对应的业务 Prompt 主干写作，再补主题和上下文增强。",
+        "description": "业务主干摘要"
+      },
+      {
+        "slotKey": "templateSelectionReason",
+        "sourcePath": "context_brief.packKindDecision.selectionReason",
+        "defaultValue": "默认位形选择优先服从前端原始请求的业务写作意图。",
+        "description": "模板选择依据"
+      },
+      {
+        "slotKey": "primaryTheme",
+        "sourcePath": "context_brief.topic.primaryTheme",
+        "description": "主主题"
+      },
+      {
+        "slotKey": "primaryUrgency",
+        "sourcePath": "context_brief.topic.primaryUrgency",
+        "description": "紧迫度"
+      },
+      {
+        "slotKey": "secondaryWatchlistSummary",
+        "sourcePath": "context_brief.topic.secondaryWatchlist",
+        "transform": "watchlist_summary",
+        "description": "次要关注项"
+      },
+      {
+        "slotKey": "plannedThemeCount",
+        "sourcePath": "context_brief.topic.plannedThemeCount",
+        "description": "本次正文必须显式覆盖的主题数量"
+      },
+      {
+        "slotKey": "plannedThemeSummary",
+        "sourcePath": "context_brief.topic.plannedThemeSummary",
+        "defaultValue": "未生成多主题计划",
+        "description": "多主题计划清单"
+      },
+      {
+        "slotKey": "themeExecutionRule",
+        "sourcePath": "context_brief.topic.themeExecutionRule",
+        "defaultValue": "按业务 Prompt 主干自然写作",
+        "description": "多主题正文执行规则"
+      },
+      {
+        "slotKey": "targetWordLimit",
+        "sourcePath": "context_brief.voice.targetWordLimit",
+        "description": "长度预算"
+      },
+      {
+        "slotKey": "contentBudgetSummary",
+        "sourcePath": "context_brief.output.contentBudgetSummary",
+        "defaultValue": "按当前 Pack 默认长度预算写作",
+        "description": "tagCount 与 contentLength 联动后的正文预算"
+      },
+      {
+        "slotKey": "structureGoal",
+        "sourcePath": "context_brief.voice.structureGoal",
+        "description": "结构目标"
+      },
+      {
+        "slotKey": "styleGoal",
+        "sourcePath": "context_brief.voice.styleGoal",
+        "description": "口吻目标"
+      },
+      {
+        "slotKey": "sectionKinds",
+        "sourcePath": "context_brief.output.sectionKinds",
+        "transform": "join_list",
+        "description": "输出段落类型"
+      },
+      {
+        "slotKey": "bannedPatternsSummary",
+        "sourcePath": "context_brief.output.bannedPatterns",
+        "transform": "join_list",
+        "description": "禁止项"
+      },
+      {
+        "slotKey": "dynamicSignalTypes",
+        "sourcePath": "context_brief.dynamicFacts.dynamicSignalTypes",
+        "transform": "join_list",
+        "description": "动态信号类型"
+      },
+      {
+        "slotKey": "weatherRoleSummary",
+        "sourcePath": "context_brief.dynamicFacts.weatherRoleSummary",
+        "defaultValue": "无显式天气角色时，按主主题自然写作",
+        "description": "天气正文角色"
+      },
+      {
+        "slotKey": "weatherRoleGuardrail",
+        "sourcePath": "context_brief.dynamicFacts.weatherRoleGuardrail",
+        "defaultValue": "天气只按当前角色写，不抢主主题",
+        "description": "天气正文范围"
+      },
+      {
+        "slotKey": "parentGroupToneGoal",
+        "sourcePath": "context_brief.voice.parentGroupToneGoal",
+        "defaultValue": "像老师发家长群提醒",
+        "description": "家长群口吻目标"
+      },
+      {
+        "slotKey": "parentGroupToneGuardrail",
+        "sourcePath": "context_brief.voice.parentGroupToneGuardrail",
+        "defaultValue": "不要写成正式通知",
+        "description": "家长群口吻范围"
+      },
+      {
+        "slotKey": "holidayLongFormGuardrail",
+        "sourcePath": "context_brief.voice.holidayLongFormGuardrail",
+        "defaultValue": "长提醒也要像老师解释，不写制度稿",
+        "description": "长提醒去制度腔要求"
+      }
+    ],
+    "authoringPromptTemplates": {
+      "dismissal_1m": {
+        "slotSequence": [
+          "salutation",
+          "audienceLabel",
+          "gradeWritingCue",
+          "gradeActionGranularity",
+          "gradeToneIntensity",
+          "gradeExpressionStructure",
+          "gradeActionSentenceCount",
+          "gradeReasonDepth",
+          "gradeParentCarryMode",
+          "gradeSelfConstraintMode",
+          "localityGuidanceSummary",
+          "localityGuidanceGuardrail",
+          "timeWindowLabel",
+          "reminderReason",
+          "businessPromptBackboneSummary",
+          "templateSelectionReason",
+          "primaryTheme",
+          "primaryUrgency",
+          "weatherRoleSummary",
+          "weatherRoleGuardrail",
+          "targetWordLimit",
+          "parentGroupToneGoal",
+          "parentGroupToneGuardrail",
+          "styleGoal",
+          "outputFormatSummary"
+        ],
+        "promptLines": [
+          "称呼：{{salutation}}；对象：{{audienceLabel}}。",
+          "学段表达：{{gradeWritingCue}}；动作粒度：{{gradeActionGranularity}}；语气强度：{{gradeToneIntensity}}。",
+          "学段正文骨架：{{gradeExpressionStructure}}；动作句数量：{{gradeActionSentenceCount}}；解释深度：{{gradeReasonDepth}}；家长承接：{{gradeParentCarryMode}}；自我约束：{{gradeSelfConstraintMode}}。",
+          "低年级优先把行为要求写成孩子一听就懂的短句，可直接用“不打人、不推人、不骂人、不起外号”这类表达，不要只写抽象态度词。",
+          "属地 guidance：{{localityGuidanceSummary}}；范围：{{localityGuidanceGuardrail}}。",
+          "时段：{{timeWindowLabel}}；原因：{{reminderReason}}；日期：{{currentDate}}。",
+          "业务主干：{{businessPromptBackboneSummary}}；模板选择依据：{{templateSelectionReason}}。",
+          "主题计划：本次正文必须显式覆盖{{plannedThemeCount}}个主题：{{plannedThemeSummary}}。",
+          "编排要求：{{themeExecutionRule}}。",
+          "主主题优先级：{{primaryTheme}}；紧迫度：{{primaryUrgency}}。",
+          "天气角色：{{weatherRoleSummary}}；范围：{{weatherRoleGuardrail}}。",
+          "长度预算：{{contentBudgetSummary}}；默认位形：{{packKind}}。",
+          "家长群口吻：{{parentGroupToneGoal}}；避免：{{parentGroupToneGuardrail}}。",
+          "写作口吻：{{styleGoal}}。",
+          "输出格式：{{outputFormatSummary}}。",
+          "禁止：{{bannedPatternsSummary}}。"
+        ],
+        "promptLinesByAudienceMode": {
+          "parent_group": [
+            "称呼：{{salutation}}；对象：{{audienceLabel}}。",
+            "学段表达：{{gradeWritingCue}}；动作粒度：{{gradeActionGranularity}}；语气强度：{{gradeToneIntensity}}。",
+            "学段正文骨架：{{gradeExpressionStructure}}；动作句数量：{{gradeActionSentenceCount}}；解释深度：{{gradeReasonDepth}}；家长承接：{{gradeParentCarryMode}}；自我约束：{{gradeSelfConstraintMode}}。",
+            "低年级优先把行为要求写成孩子一听就懂的短句，可直接用“不打人、不推人、不骂人、不起外号”这类表达，不要只写抽象态度词。",
+            "属地 guidance：{{localityGuidanceSummary}}；范围：{{localityGuidanceGuardrail}}。",
+            "时段：{{timeWindowLabel}}；原因：{{reminderReason}}；日期：{{currentDate}}。",
+            "业务主干：{{businessPromptBackboneSummary}}；模板选择依据：{{templateSelectionReason}}。",
+            "主题计划：本次正文必须显式覆盖{{plannedThemeCount}}个主题：{{plannedThemeSummary}}。",
+            "编排要求：{{themeExecutionRule}}。",
+            "主主题优先级：{{primaryTheme}}；紧迫度：{{primaryUrgency}}。",
+            "天气角色：{{weatherRoleSummary}}；范围：{{weatherRoleGuardrail}}。",
+            "长度预算：{{contentBudgetSummary}}；默认位形：{{packKind}}。",
+            "家长群口吻：{{parentGroupToneGoal}}；避免：{{parentGroupToneGuardrail}}。",
+            "写作口吻：{{styleGoal}}。",
+            "输出格式：{{outputFormatSummary}}。",
+            "禁止：{{bannedPatternsSummary}}。"
+          ],
+          "student_oral": [
+            "称呼：{{salutation}}；对象：{{audienceLabel}}。",
+            "学段表达：{{gradeWritingCue}}；动作粒度：{{gradeActionGranularity}}；语气强度：{{gradeToneIntensity}}。",
+            "学段正文骨架：{{gradeExpressionStructure}}；动作句数量：{{gradeActionSentenceCount}}；解释深度：{{gradeReasonDepth}}；家长承接：{{gradeParentCarryMode}}；自我约束：{{gradeSelfConstraintMode}}。",
+            "低年级优先把行为要求写成孩子一听就懂的短句，可直接用“不打人、不推人、不骂人、不起外号”这类表达，不要只写抽象态度词。",
+            "属地 guidance：{{localityGuidanceSummary}}；范围：{{localityGuidanceGuardrail}}。",
+            "时段：{{timeWindowLabel}}；原因：{{reminderReason}}；日期：{{currentDate}}。",
+            "业务主干：{{businessPromptBackboneSummary}}；模板选择依据：{{templateSelectionReason}}。",
+            "主题计划：本次正文必须显式覆盖{{plannedThemeCount}}个主题：{{plannedThemeSummary}}。",
+            "编排要求：{{themeExecutionRule}}。",
+            "主主题优先级：{{primaryTheme}}；紧迫度：{{primaryUrgency}}。",
+            "天气角色：{{weatherRoleSummary}}；范围：{{weatherRoleGuardrail}}。",
+            "长度预算：{{contentBudgetSummary}}；默认位形：{{packKind}}。",
+            "课堂口头提醒目标：一听就懂、马上能照着做，不要写成家长群转发稿。",
+            "写作口吻：{{styleGoal}}。",
+            "输出格式：{{outputFormatSummary}}。",
+            "禁止：{{bannedPatternsSummary}}。"
+          ]
+        },
+        "toneHint": "像老师发家长群的口头提醒，不像正式通知",
+        "structureHint": "1个风险 -> 1个动作 -> 1个家长提醒",
+        "styleHints": [
+          "简明自然",
+          "可直接转发",
+          "低年级优先用具体行为要求词"
+        ]
+      },
+      "weekly_5m": {
+        "slotSequence": [
+          "salutation",
+          "audienceLabel",
+          "gradeWritingCue",
+          "gradeActionGranularity",
+          "gradeToneIntensity",
+          "gradeExpressionStructure",
+          "gradeActionSentenceCount",
+          "gradeReasonDepth",
+          "gradeSelfConstraintMode",
+          "localityGuidanceSummary",
+          "localityGuidanceGuardrail",
+          "timeWindowLabel",
+          "reminderReason",
+          "businessPromptBackboneSummary",
+          "templateSelectionReason",
+          "primaryTheme",
+          "secondaryWatchlistSummary",
+          "weatherRoleSummary",
+          "weatherRoleGuardrail",
+          "targetWordLimit",
+          "structureGoal"
+        ],
+        "promptLines": [
+          "称呼：{{salutation}}；对象：{{audienceLabel}}。",
+          "学段表达：{{gradeWritingCue}}；动作粒度：{{gradeActionGranularity}}；语气强度：{{gradeToneIntensity}}。",
+          "学段正文骨架：{{gradeExpressionStructure}}；动作句数量：{{gradeActionSentenceCount}}；解释深度：{{gradeReasonDepth}}；自我约束：{{gradeSelfConstraintMode}}。",
+          "低年级周提醒至少补一组具体行为要求，可直接用“不打人、不推人、不骂人、不起外号”；如果提学校处置链，必须写明主体是老师或学校。",
+          "属地 guidance：{{localityGuidanceSummary}}；范围：{{localityGuidanceGuardrail}}。",
+          "时段：{{timeWindowLabel}}；原因：{{reminderReason}}；日期：{{currentDate}}。",
+          "业务主干：{{businessPromptBackboneSummary}}；模板选择依据：{{templateSelectionReason}}。",
+          "主题计划：本次正文必须显式覆盖{{plannedThemeCount}}个主题：{{plannedThemeSummary}}。",
+          "编排要求：{{themeExecutionRule}}。",
+          "主主题优先级：{{primaryTheme}}；次要关注只作为计划主题来源：{{secondaryWatchlistSummary}}。",
+          "天气角色：{{weatherRoleSummary}}；范围：{{weatherRoleGuardrail}}。",
+          "写作口吻：{{styleGoal}}；结构目标：{{structureGoal}}。",
+          "长度预算：{{contentBudgetSummary}}；默认位形：{{packKind}}。",
+          "输出格式：{{outputFormatSummary}}。",
+          "禁止：{{bannedPatternsSummary}}。"
+        ],
+        "promptLinesByAudienceMode": {
+          "student_oral": [
+            "称呼：{{salutation}}；对象：{{audienceLabel}}。",
+            "学段表达：{{gradeWritingCue}}；动作粒度：{{gradeActionGranularity}}；语气强度：{{gradeToneIntensity}}。",
+            "学段正文骨架：{{gradeExpressionStructure}}；动作句数量：{{gradeActionSentenceCount}}；解释深度：{{gradeReasonDepth}}；自我约束：{{gradeSelfConstraintMode}}。",
+            "低年级周提醒至少补一组具体行为要求，可直接用“不打人、不推人、不骂人、不起外号”；如果提学校处置链，必须写明主体是老师或学校。",
+            "属地 guidance：{{localityGuidanceSummary}}；范围：{{localityGuidanceGuardrail}}。",
+            "时段：{{timeWindowLabel}}；原因：{{reminderReason}}；日期：{{currentDate}}。",
+            "业务主干：{{businessPromptBackboneSummary}}；模板选择依据：{{templateSelectionReason}}。",
+            "主题计划：本次正文必须显式覆盖{{plannedThemeCount}}个主题：{{plannedThemeSummary}}。",
+            "编排要求：{{themeExecutionRule}}。",
+            "主主题优先级：{{primaryTheme}}；次要关注只作为计划主题来源：{{secondaryWatchlistSummary}}。",
+            "天气角色：{{weatherRoleSummary}}；范围：{{weatherRoleGuardrail}}。",
+            "写作口吻：{{styleGoal}}；结构目标：{{structureGoal}}。",
+            "课堂提醒目标：自然分段、当场能讲，不要写成群公告或周报体。",
+            "长度预算：{{contentBudgetSummary}}；默认位形：{{packKind}}。",
+            "输出格式：{{outputFormatSummary}}。",
+            "禁止：{{bannedPatternsSummary}}。"
+          ]
+        },
+        "toneHint": "像老师在班会课做每周重点提醒，不像周报或群公告",
+        "structureHint": "自然开场 -> 5条左右重点展开 -> 整体收束",
+        "styleHints": [
+          "重点逐条展开",
+          "不要显性栏目名",
+          "学生一听就知道现在该怎么做"
+        ]
+      },
+      "holiday_30m": {
+        "slotSequence": [
+          "salutation",
+          "audienceLabel",
+          "gradeWritingCue",
+          "gradeActionGranularity",
+          "gradeToneIntensity",
+          "gradeExpressionStructure",
+          "gradeActionSentenceCount",
+          "gradeReasonDepth",
+          "gradeSelfConstraintMode",
+          "timeWindowLabel",
+          "currentDate",
+          "regionLabel",
+          "localityGuidanceSummary",
+          "localityGuidanceGuardrail",
+          "businessPromptBackboneSummary",
+          "templateSelectionReason",
+          "primaryTheme",
+          "secondaryWatchlistSummary",
+          "weatherRoleSummary",
+          "weatherRoleGuardrail",
+          "targetWordLimit",
+          "structureGoal",
+          "holidayLongFormGuardrail"
+        ],
+        "promptLines": [
+          "称呼：{{salutation}}；对象：{{audienceLabel}}。",
+          "学段表达：{{gradeWritingCue}}；动作粒度：{{gradeActionGranularity}}；语气强度：{{gradeToneIntensity}}。",
+          "学段正文骨架：{{gradeExpressionStructure}}；动作句数量：{{gradeActionSentenceCount}}；解释深度：{{gradeReasonDepth}}；自我约束：{{gradeSelfConstraintMode}}。",
+          "时间情境：{{timeWindowLabel}}；日期：{{currentDate}}；地区：{{regionLabel}}。",
+          "属地 guidance：{{localityGuidanceSummary}}；范围：{{localityGuidanceGuardrail}}。",
+          "业务主干：{{businessPromptBackboneSummary}}；模板选择依据：{{templateSelectionReason}}。",
+          "主题计划：本次正文必须显式覆盖{{plannedThemeCount}}个主题模块：{{plannedThemeSummary}}。",
+          "编排要求：{{themeExecutionRule}}。",
+          "主主题优先级：{{primaryTheme}}；次要关注只作为计划主题来源：{{secondaryWatchlistSummary}}；紧迫度：{{primaryUrgency}}。",
+          "天气角色：{{weatherRoleSummary}}；范围：{{weatherRoleGuardrail}}。",
+          "写作口吻：{{styleGoal}}；结构目标：{{structureGoal}}。",
+          "课堂专题提醒目标：适合当场宣讲，讲清风险、要点和动作；长提醒要求：{{holidayLongFormGuardrail}}。",
+          "长度预算：{{contentBudgetSummary}}；默认位形：{{packKind}}。",
+          "输出格式：{{outputFormatSummary}}。",
+          "禁止：{{bannedPatternsSummary}}。"
+        ],
+        "promptLinesByAudienceMode": {
+          "student_oral": [
+            "称呼：{{salutation}}；对象：{{audienceLabel}}。",
+            "学段表达：{{gradeWritingCue}}；动作粒度：{{gradeActionGranularity}}；语气强度：{{gradeToneIntensity}}。",
+            "学段正文骨架：{{gradeExpressionStructure}}；动作句数量：{{gradeActionSentenceCount}}；解释深度：{{gradeReasonDepth}}；自我约束：{{gradeSelfConstraintMode}}。",
+            "时间情境：{{timeWindowLabel}}；日期：{{currentDate}}；地区：{{regionLabel}}。",
+            "属地 guidance：{{localityGuidanceSummary}}；范围：{{localityGuidanceGuardrail}}。",
+            "业务主干：{{businessPromptBackboneSummary}}；模板选择依据：{{templateSelectionReason}}。",
+            "主题计划：本次正文必须显式覆盖{{plannedThemeCount}}个主题模块：{{plannedThemeSummary}}。",
+            "编排要求：{{themeExecutionRule}}。",
+            "主主题优先级：{{primaryTheme}}；次要关注只作为计划主题来源：{{secondaryWatchlistSummary}}；紧迫度：{{primaryUrgency}}。",
+            "天气角色：{{weatherRoleSummary}}；范围：{{weatherRoleGuardrail}}。",
+            "写作口吻：{{styleGoal}}；结构目标：{{structureGoal}}。",
+            "课堂专题提醒目标：适合当场宣讲，不要写成长篇群公告。",
+            "长度预算：{{contentBudgetSummary}}；默认位形：{{packKind}}。",
+            "输出格式：{{outputFormatSummary}}。",
+            "禁止：{{bannedPatternsSummary}}。"
+          ]
+        },
+        "toneHint": "像老师在假前班会课做专题宣讲，讲清为什么、怎么做、遇到问题先做什么，语气稳而不官样",
+        "structureHint": "政策或风险锚点 -> 主题讲解 -> 互动提问或案例 -> 整体收束",
+        "styleHints": [
+          "分层写清",
+          "先求主点齐"
+        ]
+      }
+    },
+    "outputFormatRules": {
+      "dismissal_1m": {
+        "allowedFields": [
+          "title",
+          "body",
+          "sections"
+        ],
+        "deliveryShape": "natural_paragraphs",
+        "paragraphizationPolicy": {
+          "enabled": true,
+          "preferNaturalParagraphs": true,
+          "paragraphSeparator": "double_newline",
+          "allowHardNumbering": false,
+          "allowSubtitles": false,
+          "preserveParagraphBreaks": true,
+          "targetParagraphCountRange": [
+            3,
+            3
+          ]
+        },
+        "leadPolicy": {
+          "required": true,
+          "preferIndependentParagraph": true
+        },
+        "bodyParagraphPolicy": {
+          "separateThemeOrActionBoundaryAsParagraph": true,
+          "preserveCoreParagraph": true
+        },
+        "closingPolicy": {
+          "required": true,
+          "preferIndependentParagraph": true
+        },
+        "transitionPolicy": {
+          "requireNaturalTransition": true,
+          "allowHardNumbering": false
+        },
+        "paragraphMergePolicy": {
+          "preserveBodyParagraphs": true,
+          "keepSingleBlock": false,
+          "joinWith": "double_newline"
+        },
+        "preferredBodyShape": "1个风险 -> 1个动作 -> 1个家长提醒",
+        "requiredSignals": [
+          "称呼",
+          "时段",
+          "主主题"
+        ],
+        "forbiddenStyleHints": [
+          "正式通知腔",
+          "栏目名",
+          "公文式套话"
+        ],
+        "bodyGuardrails": {
+          "keepInMetadataOnly": [
+            "secondaryWatchlist",
+            "recommendationBoundaryAudit",
+            "公开求助电话",
+            "长政策依据",
+            "动态事实证据描述"
+          ],
+          "bodyFocus": [
+            "一句轻量时间锚点",
+            "一个主风险",
+            "1到3个立即动作",
+            "一句家校协同提醒"
+          ]
+        },
+        "maxSections": 1
+      },
+      "weekly_5m": {
+        "allowedFields": [
+          "title",
+          "body",
+          "sections"
+        ],
+        "deliveryShape": "natural_paragraphs",
+        "paragraphizationPolicy": {
+          "enabled": true,
+          "preferNaturalParagraphs": true,
+          "paragraphSeparator": "double_newline",
+          "allowHardNumbering": false,
+          "allowSubtitles": false,
+          "preserveParagraphBreaks": true,
+          "targetParagraphCountRange": [
+            5,
+            7
+          ]
+        },
+        "leadPolicy": {
+          "required": true,
+          "preferIndependentParagraph": true
+        },
+        "bodyParagraphPolicy": {
+          "separateThemeOrActionBoundaryAsParagraph": true,
+          "preserveCoreParagraph": true
+        },
+        "closingPolicy": {
+          "required": true,
+          "preferIndependentParagraph": true
+        },
+        "transitionPolicy": {
+          "requireNaturalTransition": true,
+          "allowHardNumbering": false
+        },
+        "paragraphMergePolicy": {
+          "preserveBodyParagraphs": true,
+          "keepSingleBlock": false,
+          "joinWith": "double_newline"
+        },
+        "preferredBodyShape": "自然开场 -> 5条左右重点展开 -> 整体收束",
+        "requiredSignals": [
+          "自然开场",
+          "5条左右重点展开",
+          "整体收束"
+        ],
+        "forbiddenStyleHints": [
+          "本周复盘",
+          "下周前瞻",
+          "家校协同",
+          "正式通知腔"
+        ],
+        "bodyGuardrails": {
+          "keepInMetadataOnly": [
+            "secondaryWatchlist",
+            "recommendationBoundaryAudit",
+            "公开求助电话",
+            "长政策依据",
+            "动态事实证据描述"
+          ],
+          "bodyFocus": [
+            "自然开场",
+            "重点逐条展开",
+            "整体收束"
+          ]
+        },
+        "maxSections": 7
+      },
+      "holiday_30m": {
+        "allowedFields": [
+          "title",
+          "body",
+          "sections"
+        ],
+        "deliveryShape": "natural_paragraphs",
+        "paragraphizationPolicy": {
+          "enabled": true,
+          "preferNaturalParagraphs": true,
+          "paragraphSeparator": "double_newline",
+          "allowHardNumbering": false,
+          "allowSubtitles": false,
+          "preserveParagraphBreaks": true,
+          "targetParagraphCountRange": [
+            4,
+            6
+          ]
+        },
+        "leadPolicy": {
+          "required": true,
+          "preferIndependentParagraph": true
+        },
+        "bodyParagraphPolicy": {
+          "separateThemeOrActionBoundaryAsParagraph": true,
+          "preserveCoreParagraph": true
+        },
+        "closingPolicy": {
+          "required": true,
+          "preferIndependentParagraph": true
+        },
+        "transitionPolicy": {
+          "requireNaturalTransition": true,
+          "allowHardNumbering": false
+        },
+        "paragraphMergePolicy": {
+          "preserveBodyParagraphs": true,
+          "keepSingleBlock": false,
+          "joinWith": "double_newline"
+        },
+        "preferredBodyShape": "政策或风险锚点 -> 主题讲解 -> 互动提问或案例 -> 整体收束",
+        "requiredSignals": [
+          "政策或风险锚点",
+          "互动提问或案例",
+          "整体收束"
+        ],
+        "forbiddenStyleHints": [
+          "正式通知腔",
+          "栏目名",
+          "公文式套话"
+        ],
+        "bodyGuardrails": {
+          "keepInMetadataOnly": [
+            "secondaryWatchlist",
+            "recommendationBoundaryAudit",
+            "公开求助电话",
+            "长政策依据",
+            "动态事实证据描述"
+          ],
+          "bodyFocus": [
+            "政策或风险锚点",
+            "主题讲解",
+            "互动提问或案例",
+            "整体收束"
+          ]
+        },
+        "maxSections": 5
+      }
+    },
+    "repairStrategies": {
+      "dismissal_1m": {
+        "repairPriority": [
+          "先补必含点",
+          "再补动作要求",
+          "最后收紧到可转发短句"
+        ],
+        "keepStable": [
+          "single_theme",
+          "single_primary_scene",
+          "action_point_limit_1_3",
+          "audience_mode"
+        ],
+        "themeBoundaryGuardrails": [
+          "repair 只能围绕 lockedTheme 补缺口，不得新增 lockedTheme 之外的安全主题。",
+          "如果原稿已有主题外动作，只删除或压缩，不继续扩写。",
+          "标题、正文和动作点都必须保持当前主主题。"
+        ],
+        "audienceModeGuardrails": {
+          "student_oral": {
+            "requiredTone": "老师直接对学生口头提醒",
+            "repairHint": "修补时用“同学们”或直接动作句，不补家长群发布口径。",
+            "forbiddenPhrases": [
+              "各位家长",
+              "家长群",
+              "请家长",
+              "家长看护",
+              "家长监护",
+              "家长们",
+              "家长承接",
+              "家长马上能做",
+              "家长按约定地点接送"
+            ]
+          },
+          "student_announcement": {
+            "requiredTone": "老师直接对学生口头提醒",
+            "repairHint": "修补时用“同学们”或直接动作句，不补家长群发布口径。",
+            "forbiddenPhrases": [
+              "各位家长",
+              "家长群",
+              "请家长",
+              "家长看护",
+              "家长监护",
+              "家长们",
+              "家长承接",
+              "家长马上能做",
+              "家长按约定地点接送"
+            ]
+          },
+          "oral_only": {
+            "requiredTone": "课堂或放学前口头提醒",
+            "repairHint": "修补时保留学生可直接执行的短动作，不写家长群同步稿。",
+            "forbiddenPhrases": [
+              "各位家长",
+              "家长群",
+              "请家长",
+              "家长看护",
+              "家长监护",
+              "家长们",
+              "家长承接",
+              "家长马上能做",
+              "家长按约定地点接送"
+            ]
+          },
+          "parent_group": {
+            "requiredTone": "老师发给家长群的自然提醒",
+            "repairHint": "修补时保留家长群同步口吻，不改成课堂宣讲稿。",
+            "forbiddenPhrases": [
+              "同学们",
+              "课堂口头提醒",
+              "请同学们",
+              "老师现在提醒大家"
+            ]
+          },
+          "parent_group_sync": {
+            "requiredTone": "老师发给家长群的自然提醒",
+            "repairHint": "修补时保留家长群同步口吻，不改成课堂宣讲稿。",
+            "forbiddenPhrases": [
+              "同学们",
+              "课堂口头提醒",
+              "请同学们",
+              "老师现在提醒大家"
+            ]
+          }
+        },
+        "requiredPointRepairPolicy": {
+          "onlyRestoreListedPoints": true,
+          "mustUsePointSummaries": true,
+          "doNotRewriteUnrelatedSections": true,
+          "targetPointCoverage": "requiredPointsToRestore"
+        },
+        "repairPatchPolicy": {
+          "patchScope": "issue_only",
+          "preserveUnflaggedParagraphs": true,
+          "lockedParagraphBoundaries": true,
+          "allowFullRewrite": false,
+          "allowedRewriteTargets": [
+            "title",
+            "leadParagraph",
+            "bodyParagraphs[0]",
+            "closingParagraph",
+            "transition"
+          ]
+        },
+        "finisherPatchPolicy": {
+          "patchScope": "issue_only",
+          "preserveUnflaggedParagraphs": true,
+          "lockedParagraphBoundaries": true,
+          "allowFullRewrite": false,
+          "allowedRewriteTargets": [
+            "title",
+            "leadParagraph",
+            "closingParagraph",
+            "transition"
+          ]
+        },
+        "fallbackInstructions": [
+          "字数紧张时先删背景和客套，不删风险提醒。",
+          "低年级优先补孩子能直接听懂的短句提醒，优先用“不打人、不推人、不骂人、不起外号”这类说法。",
+          "求助句尽量补成完整动作，优先用“遇到情况先离开，立刻告诉老师或家长”。",
+          "保留当前学段表达差异，不要把不同年级修成同一套说法。",
+          "保留当前属地 guidance 和家长群口吻，不要修回抽象通知句。"
+        ]
+      },
+      "weekly_5m": {
+        "repairPriority": [
+          "先保重点数量",
+          "再补每条提醒和做法",
+          "最后整理收束句"
+        ],
+        "keepStable": [
+          "weekly_point_block_shape",
+          "theme_order",
+          "audience_mode"
+        ],
+        "themeBoundaryGuardrails": [
+          "repair 只能补回 lockedTheme 对应的周提醒缺口，不得新增其他主题段落。",
+          "如果原稿已有主题外内容，只压缩为背景提示，不扩写成并列主题。"
+        ],
+        "audienceModeGuardrails": {
+          "student_oral": {
+            "requiredTone": "老师对学生做周提醒",
+            "repairHint": "修补时先写学生能做到的动作，不改成家长群任务单。",
+            "forbiddenPhrases": [
+              "各位家长",
+              "家长群",
+              "请家长",
+              "家长看护",
+              "家长监护",
+              "家长们",
+              "家长承接",
+              "家长马上能做",
+              "家长按约定地点接送"
+            ]
+          },
+          "student_announcement": {
+            "requiredTone": "老师对学生做周提醒",
+            "repairHint": "修补时先写学生能做到的动作，不改成家长群任务单。",
+            "forbiddenPhrases": [
+              "各位家长",
+              "家长群",
+              "请家长",
+              "家长看护",
+              "家长监护",
+              "家长们",
+              "家长承接",
+              "家长马上能做",
+              "家长按约定地点接送"
+            ]
+          },
+          "oral_only": {
+            "requiredTone": "课堂或放学前口头提醒",
+            "repairHint": "修补时保持课堂口头提醒，不改成家长群发布稿。",
+            "forbiddenPhrases": [
+              "各位家长",
+              "家长群",
+              "请家长",
+              "家长看护",
+              "家长监护",
+              "家长们",
+              "家长承接",
+              "家长马上能做",
+              "家长按约定地点接送"
+            ]
+          },
+          "student_action_parent_followup": {
+            "requiredTone": "学生动作提醒",
+            "repairHint": "修补时保留学生动作主线，不补家长承接段。",
+            "forbiddenPhrases": [
+              "课堂口头提醒",
+              "请同学们",
+              "各位家长",
+              "家长群",
+              "请家长"
+            ]
+          }
+        },
+        "requiredPointRepairPolicy": {
+          "onlyRestoreListedPoints": true,
+          "mustUsePointSummaries": true,
+          "doNotRewriteUnrelatedSections": true,
+          "targetPointCoverage": "requiredPointsToRestore"
+        },
+        "repairPatchPolicy": {
+          "patchScope": "issue_only",
+          "preserveUnflaggedParagraphs": true,
+          "lockedParagraphBoundaries": true,
+          "allowFullRewrite": false,
+          "allowedRewriteTargets": [
+            "title",
+            "bodyParagraphs[0]",
+            "bodyParagraphs[1]",
+            "closingParagraph",
+            "transition"
+          ]
+        },
+        "finisherPatchPolicy": {
+          "patchScope": "issue_only",
+          "preserveUnflaggedParagraphs": true,
+          "lockedParagraphBoundaries": true,
+          "allowFullRewrite": false,
+          "allowedRewriteTargets": [
+            "title",
+            "bodyParagraphs[0]",
+            "bodyParagraphs[1]",
+            "closingParagraph",
+            "transition"
+          ]
+        },
+        "fallbackInstructions": [
+          "不要恢复显性栏目名。",
+          "不要把 body 和 sections 全量重复。",
+          "低年级周提醒至少补一组具体行为要求，优先用“不打人、不推人、不骂人、不起外号”或等价短句。",
+          "如果正文提到学校处置链，必须写成“老师或学校会先制止、先保护、再报告”，不要把这类动作直接发给家长或孩子。",
+          "保留当前学段表达差异，不要把不同年级修成同一套说法。",
+          "保留当前属地 guidance，但不要修回工作总结、周报或群通知腔。"
+        ]
+      },
+      "holiday_30m": {
+        "repairPriority": [
+          "先补五段结构",
+          "再补互动与讲解层次",
+          "最后去重复"
+        ],
+        "keepStable": [
+          "primary_theme",
+          "delivery_mode",
+          "weather_actions",
+          "locality_guidance",
+          "required_modules"
+        ],
+        "themeBoundaryGuardrails": [
+          "repair 只能围绕 lockedTheme 补齐长提醒模块，不得把主主题换成其他安全主题。",
+          "天气、属地和日期节点只能增强当前主主题，不得抢主主题。",
+          "如果原稿已有主题外内容，只压缩为背景风险，不扩写成新主线。"
+        ],
+        "audienceModeGuardrails": {
+          "student_oral": {
+            "requiredTone": "老师对学生做假前专题提醒",
+            "repairHint": "修补时用学生能理解的动作要求，不写成家长群责任清单。",
+            "forbiddenPhrases": [
+              "各位家长",
+              "家长群",
+              "请家长",
+              "家长看护",
+              "家长监护",
+              "家长们",
+              "家长承接",
+              "家长马上能做",
+              "家长按约定地点接送"
+            ]
+          },
+          "student_announcement": {
+            "requiredTone": "老师对学生做假前专题提醒",
+            "repairHint": "修补时用学生能理解的动作要求，不写成家长群责任清单。",
+            "forbiddenPhrases": [
+              "各位家长",
+              "家长群",
+              "请家长",
+              "家长看护",
+              "家长监护",
+              "家长们"
+            ]
+          }
+        },
+        "requiredPointRepairPolicy": {
+          "onlyRestoreListedPoints": true,
+          "mustUsePointSummaries": true,
+          "doNotRewriteUnrelatedSections": true,
+          "targetPointCoverage": "requiredPointsToRestore"
+        },
+        "repairPatchPolicy": {
+          "patchScope": "issue_only",
+          "preserveUnflaggedParagraphs": true,
+          "lockedParagraphBoundaries": true,
+          "allowFullRewrite": false,
+          "allowedRewriteTargets": [
+            "title",
+            "leadParagraph",
+            "bodyParagraphs[1]",
+            "bodyParagraphs[2]",
+            "closingParagraph",
+            "transition"
+          ]
+        },
+        "finisherPatchPolicy": {
+          "patchScope": "issue_only",
+          "preserveUnflaggedParagraphs": true,
+          "lockedParagraphBoundaries": true,
+          "allowFullRewrite": false,
+          "allowedRewriteTargets": [
+            "title",
+            "leadParagraph",
+            "closingParagraph",
+            "transition"
+          ]
+        },
+        "fallbackInstructions": [
+          "首稿先求非空、结构成立、主点齐。",
+          "保留当前学段表达差异，不要把不同年级修成同一套说法。",
+          "不要把政策锚点和结构模块写成制度通知、落实方案或家长群解释口吻。"
+        ]
+      }
+    },
+    "draftCheckContracts": {
+      "dismissal_1m": {
+        "strictImmutableKinds": [],
+        "scenarios": {
+          "traffic_safety": {
+            "strictImmutableKinds": [],
+            "titlePolicy": {
+              "mode": "dynamic_validation",
+              "allowRewrite": true,
+              "summary": "dismissal_1m 的交通提醒标题按动态标题规则校验，不按旧标题原文锁定。",
+              "examples": [
+                "预防溺水，安全第一",
+                "远离水边，平安回家",
+                "防溺水，记牢这几条",
+                "今天重点说防溺水"
+              ]
+            },
+            "dynamicTitleSpec": {
+              "keywordsAny": [
+                "提醒",
+                "安全"
+              ],
+              "maxLength": 14,
+              "summary": "标题要短、清楚，能看出安全提醒属性。",
+              "examples": [
+                "交通安全提醒",
+                "放学路上安全提醒",
+                "放学前安全提醒"
+              ]
+            },
+            "exactRequired": [],
+            "semanticRequired": [
+              {
+                "pointId": "traffic_safety.road_crossing_boundary",
+                "summary": "要让家长和孩子直接感知到过街或路口要求，不要求逐字复现旧短语。",
+                "keywordGroups": [
+                  [
+                    "斑马线",
+                    "过马路",
+                    "过街",
+                    "路口",
+                    "校门口"
+                  ],
+                  [
+                    "不横穿",
+                    "不要横穿",
+                    "别横穿",
+                    "不抢行",
+                    "别抢",
+                    "别抢行",
+                    "先看清",
+                    "先停一停",
+                    "慢一点",
+                    "让一让"
+                  ]
+                ]
+              },
+              {
+                "pointId": "traffic_safety.pickup_route_order",
+                "summary": "要让家长电动车接送或接送秩序可被感知，不要求逐字复现旧短语。",
+                "keywordGroups": [
+                  [
+                    "家长",
+                    "接送",
+                    "接应",
+                    "电动车",
+                    "乘坐"
+                  ],
+                  [
+                    "约定地点",
+                    "约定路线",
+                    "按约定",
+                    "校门口",
+                    "头盔",
+                    "戴好",
+                    "坐稳",
+                    "扶好",
+                    "不侧坐",
+                    "慢一点",
+                    "让一让",
+                    "跟紧"
+                  ]
+                ]
+              },
+              {
+                "pointId": "traffic_safety.no_chasing_on_route",
+                "summary": "要让学生感知到放学路上不追跑打闹的动作要求，不要求逐字复现旧短语。",
+                "keywordGroups": [
+                  [
+                    "路上",
+                    "放学路上",
+                    "校门口",
+                    "接送点"
+                  ],
+                  [
+                    "不追跑",
+                    "不打闹",
+                    "别追跑",
+                    "别打闹",
+                    "不要追跑",
+                    "不要打闹",
+                    "不扎堆",
+                    "别扎堆"
+                  ]
+                ]
+              },
+              {
+                "pointId": "traffic_safety.vehicle_blind_spot",
+                "summary": "要让学生感知到远离车辆或车边盲区的动作要求，不要求逐字复现旧短语。",
+                "keywordGroups": [
+                  [
+                    "车",
+                    "车辆",
+                    "电动车",
+                    "机动车",
+                    "车边"
+                  ],
+                  [
+                    "离远一点",
+                    "远离",
+                    "别靠近",
+                    "不要靠近",
+                    "慢一点",
+                    "盲区"
+                  ]
+                ]
+              }
+            ],
+            "actionBoundaryRequired": [
+              {
+                "issueType": "traffic_action_missing",
+                "summary": "交通 1 分钟提醒要把过街或接送动作写成可执行要求。",
+                "keywordGroups": [
+                  [
+                    "斑马线",
+                    "过马路",
+                    "过街",
+                    "路口",
+                    "校门口",
+                    "接送",
+                    "约定地点",
+                    "约定路线"
+                  ],
+                  [
+                    "不横穿",
+                    "不抢行",
+                    "先看清",
+                    "先停一停",
+                    "慢一点",
+                    "让一让",
+                    "按约定",
+                    "跟紧"
+                  ]
+                ]
+              }
+            ],
+            "forbidden": [
+              "不要把普通业务提醒写成必须逐字复现旧短语。",
+              "不要为了补点把一条自然短提醒改写成整段制度通知。"
+            ],
+            "optional": [
+              "可补一句轻量时间锚点，但不能盖过过街或接送动作。",
+              "可补一句家长承接，但不要把正文拖成长通知。"
+            ],
+            "validationMatrix": {
+              "titleFormat": {
+                "issueType": "dismissal_title_format_missing",
+                "severity": "P2",
+                "summary": "1分钟提醒标题应短、清楚，并能看出安全提醒属性。",
+                "keywordsAny": [
+                  "提醒",
+                  "安全"
+                ]
+              },
+              "themeCount": {
+                "issueType": "dismissal_theme_count_missing",
+                "severity": "P2",
+                "summary": "1分钟多主题计划需要在正文中显化足够主题，不能只剩单一主题。",
+                "minVisibleThemesFromPlan": true,
+                "themeKeywords": {
+                  "traffic_safety": [
+                    "交通",
+                    "过街",
+                    "过马路",
+                    "路口",
+                    "接送",
+                    "校门口"
+                  ],
+                  "anti_bullying": [
+                    "欺凌",
+                    "围观",
+                    "起哄",
+                    "推搡",
+                    "骂人",
+                    "告诉老师"
+                  ],
+                  "anti_drowning": [
+                    "涉水",
+                    "水边",
+                    "河塘",
+                    "水坑",
+                    "下水",
+                    "呼救"
+                  ],
+                  "fire_emergency_safety": [
+                    "消防",
+                    "火",
+                    "烟味",
+                    "疏散",
+                    "楼梯",
+                    "不折返"
+                  ],
+                  "extreme_weather_general_safety": [
+                    "天气",
+                    "预警",
+                    "雷雨",
+                    "暴雨",
+                    "大风",
+                    "积水"
+                  ],
+                  "food_safety": [
+                    "食品",
+                    "饮食",
+                    "变质",
+                    "入口",
+                    "陌生食物"
+                  ],
+                  "home_safety": [
+                    "在家",
+                    "家里",
+                    "阳台",
+                    "窗边",
+                    "插座",
+                    "陌生人"
+                  ]
+                }
+              },
+              "localityVisibility": {
+                "issueType": "dismissal_locality_visibility_missing",
+                "severity": "P3",
+                "summary": "有属地 guidance 时，1分钟提醒应有可感知的地区场景表达。",
+                "requiredWhenContextPath": "context_brief.region.localityGuidanceSummary",
+                "keywordsAny": [
+                  "校门口",
+                  "路口",
+                  "放学路上",
+                  "接送",
+                  "临水",
+                  "人多处",
+                  "水边"
+                ]
+              },
+              "weatherRole": {
+                "issueType": "dismissal_weather_role_missing",
+                "severity": "P3",
+                "summary": "天气作为正文角色时，应按已编译天气角色表达，不得无提示改写成其他主题。",
+                "requiredWhenContextPath": "context_brief.dynamicFacts.weatherRoleSummary",
+                "keywordsAny": [
+                  "天气",
+                  "预警",
+                  "雷雨",
+                  "暴雨",
+                  "大风",
+                  "高温",
+                  "积水",
+                  "接送"
+                ]
+              },
+              "parentGroupTone": {
+                "issueType": "dismissal_parent_group_tone_missing",
+                "severity": "P2",
+                "summary": "1分钟提醒要像老师发家长群，不应写成正式通知。",
+                "keywordsAny": [
+                  "家长",
+                  "请",
+                  "提醒",
+                  "接送",
+                  "回家后"
+                ],
+                "forbiddenPhrases": [
+                  "现通知如下",
+                  "请严格执行",
+                  "落实到位",
+                  "台账",
+                  "专项整治"
+                ]
+              },
+              "gradeFit": {
+                "issueType": "dismissal_grade_fit_missing",
+                "severity": "P2",
+                "summary": "低年级 1分钟提醒要使用短句和具体动作，不能只写抽象原则。",
+                "keywordsAny": [
+                  "先",
+                  "不",
+                  "别",
+                  "慢一点",
+                  "看清",
+                  "告诉",
+                  "家长"
+                ]
+              },
+              "actionBoundary": {
+                "issueType": "dismissal_action_boundary_missing",
+                "severity": "P1",
+                "summary": "1分钟提醒必须写出至少一个可执行动作要求。",
+                "keywordGroups": [
+                  [
+                    "不",
+                    "别",
+                    "先",
+                    "慢一点",
+                    "看清",
+                    "告诉",
+                    "按约定"
+                  ]
+                ]
+              },
+              "titleFormatStrict": {
+                "issueType": "title_format_invalid",
+                "severity": "P3",
+                "summary": "用于直接发布的 1 分钟提醒标题应使用 {主题} 形式，且主题要短、清楚。",
+                "requireWrappedBraces": true,
+                "maxInnerLength": 15,
+                "keywordsAny": [
+                  "提醒",
+                  "安全"
+                ]
+              },
+              "opening": {
+                "issueType": "opening_missing",
+                "severity": "P3",
+                "summary": "用于直接发布的 1 分钟提醒应有称呼问候或家长群开场。",
+                "useAudienceSalutation": true,
+                "keywordsAny": [
+                  "各位家长",
+                  "家长朋友们",
+                  "家长们",
+                  "请家长",
+                  "大家好"
+                ]
+              },
+              "scenarioBackground": {
+                "issueType": "scenario_background_missing",
+                "severity": "P3",
+                "summary": "用于直接发布的 1 分钟提醒应点出放学、离校或回家路上的具体场景。",
+                "keywordsAny": [
+                  "今天放学前",
+                  "放学前",
+                  "放学路上",
+                  "回家路上",
+                  "离校时",
+                  "校门口",
+                  "接送"
+                ]
+              },
+              "actionPointDensity": {
+                "issueType": "action_points_underdeveloped",
+                "severity": "P3",
+                "summary": "用于直接发布的 1 分钟提醒应把动作点写够、写开，不要只剩一两句泛提醒。",
+                "useRequestedActionPointCount": true,
+                "minimumFloor": 3
+              },
+              "safetyClosure": {
+                "issueType": "safety_closure_missing",
+                "severity": "P3",
+                "summary": "用于直接发布的 1 分钟提醒应有一句自然的安全收束。",
+                "keywordsAny": [
+                  "平安到家",
+                  "平安回家",
+                  "守住安全",
+                  "把安全记牢",
+                  "一路平安",
+                  "安全到家"
+                ]
+              },
+              "contentDensity": {
+                "issueType": "dismissal_content_too_thin",
+                "severity": "P3",
+                "summary": "用于直接发布的 1 分钟提醒不应过薄，正文一般应达到生产级表达密度。",
+                "minCount": 120
+              },
+              "lengthBudget": {
+                "issueType": "dismissal_length_budget_exceeded",
+                "severity": "P2",
+                "summary": "1分钟提醒不能超出当前短提醒长度预算。",
+                "useLengthPolicy": true
+              },
+              "forbidden": {
+                "issueType": "dismissal_forbidden_pattern_detected",
+                "severity": "P1",
+                "summary": "1分钟提醒出现禁止表达。",
+                "forbiddenPhrases": [
+                  "版本一",
+                  "版本二",
+                  "方案一",
+                  "方案二",
+                  "以下是",
+                  "作为AI"
+                ]
+              },
+              "strictImmutable": {
+                "issueType": "dismissal_strict_immutable_changed",
+                "severity": "P1",
+                "summary": "真正强合规片段不得被改写；标题不属于强合规 immutable。"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "trContextBrief": {
+    "schemaVersion": "school_safety_tr_context_brief_v1",
+    "gradeMappings": {
+      "grade_1": {
+        "gradeLabel": "一年级",
+        "audienceLabel": "一年级家长群",
+        "salutation": "各位家长"
+      },
+      "grade_2": {
+        "gradeLabel": "二年级",
+        "audienceLabel": "二年级家长群",
+        "salutation": "各位家长"
+      },
+      "grade_3": {
+        "gradeLabel": "三年级",
+        "audienceLabel": "三年级家长群",
+        "salutation": "各位家长"
+      },
+      "grade_4": {
+        "gradeLabel": "四年级",
+        "audienceLabel": "四年级家长群",
+        "salutation": "各位家长"
+      },
+      "grade_5": {
+        "gradeLabel": "五年级",
+        "audienceLabel": "五年级家长群",
+        "salutation": "各位家长"
+      },
+      "grade_6": {
+        "gradeLabel": "六年级",
+        "audienceLabel": "六年级家长群",
+        "salutation": "各位家长"
+      },
+      "grade_7": {
+        "gradeLabel": "七年级",
+        "audienceLabel": "七年级家长群",
+        "salutation": "各位家长"
+      },
+      "grade_8": {
+        "gradeLabel": "八年级",
+        "audienceLabel": "八年级家长群",
+        "salutation": "各位家长"
+      },
+      "grade_9": {
+        "gradeLabel": "九年级",
+        "audienceLabel": "九年级家长群",
+        "salutation": "各位家长"
+      },
+      "default": {
+        "gradeLabel": "未分年级",
+        "audienceLabel": "家长群",
+        "salutation": "各位家长"
+      }
+    },
+    "gradeExpressionProfiles": {
+      "grade_2": {
+        "gradeWritingCue": "更偏短句和具体动作，先说怎么做，优先写孩子一听就懂的提醒和动作",
+        "gradeActionGranularity": "一个风险 + 一个动作 + 一句当场记忆提醒",
+        "gradeToneIntensity": "短、直、轻提醒",
+        "gradeExpressionStructure": "先点主风险，再给1句孩子一听就懂的行为要求，最后补1句当场记忆或求助提醒",
+        "gradeActionSentenceCount": "1句直接动作",
+        "gradeReasonDepth": "少抽象原因，只保留1个轻量提醒理由",
+        "gradeParentCarryMode": "不写家长承接，主体始终是学生自己",
+        "gradeSelfConstraintMode": "不单列自我约束句，优先把动作要求说直白"
+      },
+      "primary_middle": {
+        "gradeWritingCue": "先说风险，再补一个具体动作和一个简单原因",
+        "gradeActionGranularity": "一个风险 + 一个动作 + 一个简短原因",
+        "gradeToneIntensity": "自然、清楚、不过度展开",
+        "gradeExpressionStructure": "先点主风险，再写1句动作，可补1句简单原因，最后留1句当场收束",
+        "gradeActionSentenceCount": "1句动作",
+        "gradeReasonDepth": "允许1句简短原因",
+        "gradeParentCarryMode": "不写家长承接，必要时只保留学生求助动作",
+        "gradeSelfConstraintMode": "如主题适合，可轻带1句自我提醒"
+      },
+      "primary_upper": {
+        "gradeWritingCue": "可以适度补一句原因或自查提醒，但仍要保持简洁",
+        "gradeActionGranularity": "一个风险 + 一个动作 + 一句原因或自查",
+        "gradeToneIntensity": "简洁、稳妥、稍作解释",
+        "gradeExpressionStructure": "先点主风险，再写1句动作，可补1句原因或自查，最后留轻量收束",
+        "gradeActionSentenceCount": "1句动作 + 1句原因或自查",
+        "gradeReasonDepth": "允许1句原因或自查",
+        "gradeParentCarryMode": "不写家长承接，必要时只保留学生求助动作",
+        "gradeSelfConstraintMode": "可带1句自查或自我约束"
+      },
+      "grade_7": {
+        "gradeWritingCue": "更适合初中段学生提醒，语气稳一点，可多一层原因和要求",
+        "gradeActionGranularity": "一个风险 + 两个要求动作 + 一句自我约束提醒",
+        "gradeToneIntensity": "稳、完整、少口号",
+        "gradeExpressionStructure": "先点主风险，再写2句要求或自我约束动作，可补1句原因，最后保留较轻的行动收束",
+        "gradeActionSentenceCount": "2句要求动作",
+        "gradeReasonDepth": "允许补1层原因或后果提醒",
+        "gradeParentCarryMode": "不写家长承接，主体始终是学生判断与求助",
+        "gradeSelfConstraintMode": "建议显式补1句自我约束"
+      },
+      "default": {
+        "gradeWritingCue": "保持自然提醒，不要写成正式通知",
+        "gradeActionGranularity": "一个风险 + 一个动作 + 一句承接",
+        "gradeToneIntensity": "自然、稳妥、不过度口号化",
+        "gradeExpressionStructure": "先点主风险，再写动作，最后补收束句",
+        "gradeActionSentenceCount": "1句动作",
+        "gradeReasonDepth": "可选轻解释",
+        "gradeParentCarryMode": "不写家长承接，必要时只保留学生求助动作",
+        "gradeSelfConstraintMode": "按主题自然带出，不强求单列"
+      }
+    },
+    "timeWindowMappings": {
+      "dismissal_window": {
+        "timeWindowLabel": "放学前",
+        "reminderReason": "放学前节点提醒",
+        "weekday": "school_day",
+        "structureGoal": "短句提醒 + 行动要求"
+      },
+      "weekly_window": {
+        "timeWindowLabel": "每周重点 / 周末前",
+        "reminderReason": "周度重点提醒",
+        "weekday": "weekly_recap",
+        "structureGoal": "自然开场 + 5条左右重点展开 + 整体收束"
+      },
+      "holiday_anchor_window": {
+        "timeWindowLabel": "假前 / 节假日前",
+        "reminderReason": "假前专题提醒",
+        "weekday": "holiday_anchor",
+        "structureGoal": "政策或风险锚点 -> 主题讲解 -> 互动提问或案例 -> 整体收束"
+      },
+      "default": {
+        "timeWindowLabel": "当前时点",
+        "reminderReason": "默认安全提醒",
+        "weekday": "current",
+        "structureGoal": "自然提醒"
+      }
+    },
+    "weatherMappings": {
+      "weatherNowMode": "一般天气避险",
+      "warningStatusMode": "强天气预警优先",
+      "canPromoteToWarning": true
+    },
+    "weatherWritingProfiles": {
+      "primaryWeather": {
+        "dismissal_1m": {
+          "weatherRoleSummary": "天气是主线时，先点眼前天气变化，再给1到2个马上能做的动作，最后补一句家长接送提醒。",
+          "weatherRoleGuardrail": "不要写成制度通知，也不要被防溺水、景区或走散话题抢主位。"
+        },
+        "weekly_5m": {
+          "weatherRoleSummary": "天气是主线时，把天气相关的那几条重点放到前面讲清楚，再顺着写活动、接送或外出的调整做法。",
+          "weatherRoleGuardrail": "不要只剩规则拼装；要像老师顺手提醒，不要偷写成别的主题。"
+        },
+        "holiday_30m": {
+          "weatherRoleSummary": "天气是主线时，先讲假前天气背景和为什么要调整安排，再讲孩子怎么做、家长怎么配合、回家后继续怎么提醒。",
+          "weatherRoleGuardrail": "不要写成制度稿或通知稿；政策和留痕只保留轻量锚点，正文主体要像老师解释和提醒。"
+        },
+        "default": {
+          "weatherRoleSummary": "天气是主线时，要先讲天气，再讲动作。",
+          "weatherRoleGuardrail": "不要让天气稿变成其他主题拼盘。"
+        }
+      },
+      "backgroundWeather": {
+        "dismissal_1m": {
+          "weatherRoleSummary": "天气只作背景时，最多补一句“天气一变先调整接送或外出安排”，不要抢主主题。",
+          "weatherRoleGuardrail": "不能让天气背景压过主风险。"
+        },
+        "weekly_5m": {
+          "weatherRoleSummary": "天气只作背景时，可补一句这几天活动或接送调整，不要抢主主题的重点展开。",
+          "weatherRoleGuardrail": "不要把周提醒改写成天气专稿。"
+        },
+        "holiday_30m": {
+          "weatherRoleSummary": "天气只作背景时，只补在假前出行、活动或接送中的调整提醒，不单独展开成长篇天气专稿。",
+          "weatherRoleGuardrail": "不要让天气背景挤掉主主题讲解、互动和家长承接。"
+        },
+        "default": {
+          "weatherRoleSummary": "天气只作背景，不抢主主题。",
+          "weatherRoleGuardrail": "天气背景只补一句，不单独展开。"
+        }
+      }
+    },
+    "localityGuidanceGuardrail": "属地 guidance 只写校门口、路口、临水、人多处、放学路上这类可感知场景，不编造具体河流、道路、景区或小区名。",
+    "localityGuidanceProfiles": {
+      "urban_order": {
+        "summary": "正文可自然带出校门口、路口和接送时慢一点，别挤别抢。"
+      },
+      "pickup_congestion": {
+        "summary": "正文可自然带出接送时按约定地点等候，不在门口追跑扎堆。"
+      },
+      "road_crossing": {
+        "summary": "正文可自然带出路口、过街和放学路上慢一点、先看清再走。"
+      },
+      "campus_gate_order": {
+        "summary": "正文可自然带出校门口进出有序，不抢行不逆向穿行。"
+      },
+      "waterside_activity": {
+        "summary": "正文可自然带出临水、积水边缘和人少水边不靠近。"
+      },
+      "seasonal_water_risk": {
+        "summary": "正文可自然带出雨后积水和季节性涉水风险，提醒孩子别靠近、别好奇围观。"
+      },
+      "guardian_attention": {
+        "summary": "正文可自然带出家长看护要更靠前，孩子外出不离视线。"
+      },
+      "weekend_outing": {
+        "summary": "正文可自然带出周末外出前先说清路线、集合点和看护要求。"
+      },
+      "crowd_flow": {
+        "summary": "正文可自然带出人多处跟紧大人，不逆行、不乱跑、不往前挤。"
+      },
+      "tourism_waterfront": {
+        "summary": "正文可自然带出景区、水边和拥挤点都别久站久凑。"
+      },
+      "rural_commute": {
+        "summary": "正文可自然带出放学路上按约定路线走，不单独绕路。"
+      },
+      "guardian_gap": {
+        "summary": "正文可自然带出家长提前接应或提前约好到家报平安。"
+      }
+    },
+    "audienceMappings": {
+      "student": {
+        "audienceLabel": "学生群",
+        "salutation": "同学们"
+      },
+      "parent": {
+        "audienceLabel": "家长群",
+        "salutation": "各位家长"
+      },
+      "teacher": {
+        "audienceLabel": "老师群",
+        "salutation": "老师们"
+      },
+      "default": {
+        "audienceLabel": "家长群",
+        "salutation": "各位家长"
+      }
+    },
+    "packKindProfiles": {
+      "dismissal_1m": {
+        "targetWordLimit": 120,
+        "sectionTargetCount": 2,
+        "structureGoal": "1个风险 -> 1个动作 -> 1个家长提醒",
+        "lengthGoal": "极简短提醒",
+        "outputGoal": "像老师在家长群发的口头提醒，不像正式通知",
+        "parentGroupToneGoal": "像老师在群里临时提醒一句，先说现在最该做的动作",
+        "parentGroupToneGuardrail": "不要铺背景，不要写成正式通知或制度话",
+        "audienceModeVoiceMaterials": {
+          "parent_group": {
+            "parentGroupToneGoal": "像老师在群里临时提醒一句，先说现在最该做的动作",
+            "parentGroupToneGuardrail": "不要铺背景，不要写成正式通知或制度话"
+          },
+          "student_oral": {}
+        },
+        "defaultTimeSlot": "dismissal_window"
+      },
+      "weekly_5m": {
+        "targetWordLimit": 500,
+        "sectionTargetCount": 5,
+        "structureGoal": "自然开场 -> 5条左右重点展开 -> 整体收束",
+        "lengthGoal": "周度重点提醒",
+        "outputGoal": "像老师在班会课面对学生做每周重点提醒，逐条讲清要点和做法，不像周报",
+        "parentGroupToneGoal": "weekly_5m 不支持家长群模式",
+        "parentGroupToneGuardrail": "weekly_5m 不支持家长群模式",
+        "audienceModeVoiceMaterials": {
+          "student_oral": {}
+        },
+        "defaultTimeSlot": "weekly_window"
+      },
+      "holiday_30m": {
+        "targetWordLimit": 600,
+        "sectionTargetCount": 5,
+        "structureGoal": "policy_anchor -> topic_explanation -> interaction_block -> closing",
+        "lengthGoal": "专题长文",
+        "outputGoal": "像老师在假前班会课做专题宣讲，讲清为什么、怎么做、遇到问题先做什么",
+        "parentGroupToneGoal": "holiday_30m 不支持家长群模式",
+        "parentGroupToneGuardrail": "holiday_30m 不支持家长群模式",
+        "holidayLongFormGuardrail": "政策和留痕只保留轻量锚点，正文主体要像老师解释和提醒，不要堆“为落实”“现通知如下”“请严格执行”这类句子",
+        "audienceModeVoiceMaterials": {
+          "student_oral": {}
+        },
+        "defaultTimeSlot": "holiday_anchor_window"
+      },
+      "default": {
+        "targetWordLimit": 300,
+        "sectionTargetCount": 2,
+        "structureGoal": "自然提醒",
+        "lengthGoal": "默认提醒",
+        "outputGoal": "像老师发群的安全提醒",
+        "parentGroupToneGoal": "像老师发群提醒",
+        "parentGroupToneGuardrail": "不要写成正式通知",
+        "defaultTimeSlot": "weekly_window"
+      }
+    },
+    "defaultPackKindByTimeSlot": {
+      "dismissal_window": "dismissal_1m",
+      "weekly_window": "weekly_5m",
+      "holiday_anchor_window": "holiday_30m",
+      "default": "weekly_5m"
+    }
+  },
+  "pde": {
+    "schemaVersion": "school_safety_pde_profile_v1",
+    "packId": "school_safety_default_pack",
+    "domain": "school_safety",
+    "channelTypes": [
+      "broadcast",
+      "parent_group",
+      "sms",
+      "poster_copy",
+      "notice",
+      "unknown"
+    ],
+    "themes": [
+      {
+        "theme": "anti_drowning",
+        "packFamily": "school_safety",
+        "keywords": [
+          "防溺水",
+          "溺水",
+          "涉水",
+          "积水",
+          "河道",
+          "池塘",
+          "玩水",
+          "落水"
+        ],
+        "defaultPackKind": "weekly_5m",
+        "managedRequestHints": {
+          "dynamicSeasonalFactTypes": [
+            "weather_now",
+            "warning_status",
+            "holiday_window",
+            "special_campaign_window"
+          ],
+          "seasonalHintsOnTimeSignals": {
+            "season": [
+              "spring",
+              "summer"
+            ],
+            "memorialDay": [
+              "qingming",
+              "summer_vacation"
+            ],
+            "timeSlot": [
+              "holiday_anchor_window"
+            ]
+          },
+          "seasonalHintsOnDynamicRisk": [
+            "water_risk_season_active"
+          ]
+        }
+      },
+      {
+        "theme": "anti_bullying",
+        "packFamily": "school_safety",
+        "keywords": [
+          "防欺凌",
+          "欺凌",
+          "霸凌",
+          "排挤",
+          "起哄",
+          "辱骂",
+          "孤立",
+          "同伴冲突"
+        ],
+        "defaultPackKind": "weekly_5m"
+      },
+      {
+        "theme": "traffic_safety",
+        "packFamily": "school_safety",
+        "keywords": [
+          "交通",
+          "路口",
+          "过马路",
+          "斑马线",
+          "接送",
+          "电动车",
+          "机动车",
+          "盲区",
+          "校门口",
+          "上下学路上",
+          "放学路上",
+          "骑行",
+          "乘车"
+        ],
+        "defaultPackKind": "dismissal_1m"
+      },
+      {
+        "theme": "extreme_weather_general_safety",
+        "packFamily": "school_safety",
+        "keywords": [
+          "天气",
+          "高温",
+          "雷雨",
+          "雷电",
+          "暴雨",
+          "大风",
+          "强对流",
+          "预警",
+          "积水",
+          "降温",
+          "防暑",
+          "避雷"
+        ],
+        "defaultPackKind": "dismissal_1m",
+        "managedRequestHints": {
+          "dynamicSeasonalFactTypes": [
+            "weather_now",
+            "warning_status"
+          ],
+          "seasonalHintsOnDynamicRisk": [
+            "weather_general_safety_active"
+          ]
+        }
+      },
+      {
+        "theme": "fire_emergency_safety",
+        "packFamily": "school_safety",
+        "keywords": [
+          "消防",
+          "火灾",
+          "火源",
+          "起火",
+          "燃气",
+          "灭火器",
+          "火情",
+          "烟味",
+          "用火",
+          "逃生",
+          "疏散",
+          "演练"
+        ],
+        "defaultPackKind": "dismissal_1m"
+      },
+      {
+        "theme": "food_safety",
+        "packFamily": "school_safety",
+        "keywords": [
+          "食品",
+          "饮食",
+          "三无",
+          "零食",
+          "来源不明",
+          "变质",
+          "饭前洗手",
+          "生冷",
+          "饮食卫生",
+          "食物中毒"
+        ],
+        "defaultPackKind": "dismissal_1m"
+      },
+      {
+        "theme": "home_safety",
+        "packFamily": "school_safety",
+        "keywords": [
+          "居家安全",
+          "在家安全",
+          "家里安全",
+          "家里",
+          "在家",
+          "居家提醒",
+          "阳台",
+          "窗边",
+          "高处",
+          "刀具",
+          "药品",
+          "清洁剂",
+          "独自在家",
+          "陌生人敲门",
+          "不给陌生人开门",
+          "家用电器",
+          "插线板",
+          "充电设备",
+          "电器",
+          "插座"
+        ],
+        "defaultPackKind": "dismissal_1m"
+      },
+      {
+        "theme": "holiday_travel_safety",
+        "packFamily": "school_safety",
+        "keywords": [
+          "假期出行",
+          "假期安全",
+          "假前出行",
+          "出游",
+          "出行",
+          "返程",
+          "景区",
+          "客流",
+          "车站",
+          "旅途",
+          "看护",
+          "集合点",
+          "临水景区"
+        ],
+        "defaultPackKind": "dismissal_1m",
+        "managedRequestHints": {
+          "dynamicSeasonalFactTypes": [
+            "holiday_window",
+            "weather_now",
+            "warning_status"
+          ],
+          "seasonalHintsOnTimeSignals": {
+            "timeSlot": [
+              "holiday_anchor_window",
+              "weekly_window"
+            ]
+          }
+        }
+      },
+      {
+        "theme": "activity_sports_safety",
+        "packFamily": "school_safety",
+        "keywords": [
+          "课间安全",
+          "体育课",
+          "体育活动",
+          "课间",
+          "操场",
+          "器材",
+          "集体活动",
+          "跑操",
+          "活动秩序",
+          "推挤",
+          "打闹",
+          "追逐",
+          "运动安全"
+        ],
+        "defaultPackKind": "dismissal_1m"
+      }
+    ],
+    "packKinds": [
+      {
+        "capabilityId": "pack_capability.school_safety.dismissal_1m",
+        "packKind": "dismissal_1m",
+        "packFamily": "school_safety",
+        "domain": "school_safety",
+        "durationMinutes": 1,
+        "requiredKeywords": [
+          "1分钟"
+        ],
+        "supportKeywords": [
+          "放学",
+          "离校",
+          "放学前"
+        ],
+        "defaultChannelType": "broadcast",
+        "allowedAudienceModes": [
+          "student_oral",
+          "student_announcement",
+          "oral_only",
+          "parent_group",
+          "parent_group_sync"
+        ],
+        "disallowedAudienceModes": [
+        ],
+        "preferredStructure": [
+          "title",
+          "action_list"
+        ],
+        "managedRequestHints": {
+          "specialConsiderations": [
+            "regional_or_school_pack:1530",
+            "pack_kind:dismissal_1m"
+          ]
+        },
+        "timeSignalBoosts": [
+          {
+            "field": "timeSlot",
+            "value": "dismissal_window",
+            "scoreBoost": 2
+          }
+        ]
+      },
+      {
+        "capabilityId": "pack_capability.school_safety.weekly_5m",
+        "packKind": "weekly_5m",
+        "packFamily": "school_safety",
+        "domain": "school_safety",
+        "durationMinutes": 5,
+        "requiredKeywords": [
+          "5分钟"
+        ],
+        "supportKeywords": [
+          "每周",
+          "复盘",
+          "前瞻",
+          "周末"
+        ],
+        "defaultChannelType": "broadcast",
+        "allowedAudienceModes": [
+          "student_oral",
+          "student_announcement",
+          "oral_only"
+        ],
+        "disallowedAudienceModes": [
+          "parent_group",
+          "parent_group_sync"
+        ],
+        "preferredStructure": [
+          "title",
+          "weekly_recap",
+          "next_window_preview",
+          "action_list"
+        ],
+        "managedRequestHints": {
+          "specialConsiderations": [
+            "regional_or_school_pack:1530",
+            "pack_kind:weekly_5m"
+          ]
+        },
+        "timeSignalBoosts": [
+          {
+            "field": "timeSlot",
+            "value": "weekly_window",
+            "scoreBoost": 2
+          },
+          {
+            "field": "termWeek",
+            "exists": true,
+            "scoreBoost": 1
+          }
+        ]
+      },
+      {
+        "capabilityId": "pack_capability.school_safety.holiday_30m",
+        "packKind": "holiday_30m",
+        "packFamily": "school_safety",
+        "domain": "school_safety",
+        "durationMinutes": 30,
+        "requiredKeywords": [
+          "30分钟"
+        ],
+        "supportKeywords": [
+          "假前",
+          "假期",
+          "专题课",
+          "课堂"
+        ],
+        "defaultChannelType": "broadcast",
+        "allowedAudienceModes": [
+          "student_oral",
+          "student_announcement",
+          "oral_only"
+        ],
+        "disallowedAudienceModes": [
+          "parent_group",
+          "parent_group_sync"
+        ],
+        "preferredStructure": [
+          "title",
+          "policy_anchor",
+          "topic_explanation",
+          "interaction_block",
+          "closing"
+        ],
+        "managedRequestHints": {
+          "specialConsiderations": [
+            "regional_or_school_pack:1530",
+            "pack_kind:holiday_30m"
+          ]
+        },
+        "timeSignalBoosts": [
+          {
+            "field": "timeSlot",
+            "value": "holiday_anchor_window",
+            "scoreBoost": 2
+          },
+          {
+            "field": "memorialDay",
+            "exists": true,
+            "scoreBoost": 1
+          }
+        ]
+      }
+    ],
+    "teacherSpeechContracts1530": {
+      "schemaVersion": "school_safety_teacher_speech_contracts_1530_v1",
+      "contractSource": "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json#pde.teacherSpeechContracts1530",
+      "packKinds": {
+        "dismissal_1m": {
+          "contractVersion": "school_safety_teacher_speech_contract.dismissal_1m.v1",
+          "contractSource": "pde.teacherSpeechContracts1530.packKinds.dismissal_1m",
+          "supersedes": [
+            "pde.packKinds.dismissal_1m",
+            "trAuthoringPrompt.outputFormatRules.dismissal_1m"
+          ],
+          "isFallback": false,
+          "admissionState": "admitted",
+          "allowedAudienceModes": [
+            "student_oral",
+            "student_announcement",
+            "oral_only",
+            "parent_group",
+            "parent_group_sync"
+          ],
+          "baseActionPointCount": 3,
+          "wordCountPolicy": {
+            "maxWords": 250
+          },
+          "titleFormatPolicy": {
+            "required": true,
+            "titleRole": "theme_short_title",
+            "copyableSentenceAllowed": false
+          },
+          "closingPolicy": {
+            "required": true,
+            "closingRole": "teacher_speech_light_closing",
+            "copyableSentenceAllowed": false
+          },
+          "weatherAdmissionPolicy": {
+            "requiresVerifiedCurrent": true,
+            "requiresThemeRelevance": true,
+            "requiresImmediateActionChange": true,
+            "targetRegionMustMatchResolvedRegion": true,
+            "defaultLocationAuditOnly": true,
+            "allowedSignalsByTheme": {
+              "traffic_safety": [
+                "rain",
+                "snow",
+                "fog",
+                "strong_wind",
+                "waterlogging",
+                "slippery",
+                "visibility"
+              ],
+              "food_safety": [
+                "high_temperature",
+                "muggy"
+              ],
+              "home_safety": [
+                "thunderstorm",
+                "strong_wind"
+              ],
+              "extreme_weather_general_safety": [
+                "actionable_weather"
+              ]
+            }
+          },
+          "gradeAddressingPolicy": {
+            "kindergarten": "小朋友们",
+            "defaultStudent": "同学们"
+          },
+          "gradeToneContract": {
+            "contractRef": "pde.gradeToneContracts1530.byGradeBand"
+          }
+        },
+        "weekly_5m": {
+          "contractVersion": "school_safety_teacher_speech_contract.weekly_5m.v1",
+          "contractSource": "pde.teacherSpeechContracts1530.packKinds.weekly_5m",
+          "supersedes": [
+            "pde.packKinds.weekly_5m",
+            "trAuthoringPrompt.outputFormatRules.weekly_5m"
+          ],
+          "isFallback": false,
+          "admissionState": "admitted",
+          "allowedAudienceModes": [
+            "student_oral",
+            "student_announcement",
+            "oral_only"
+          ],
+          "baseActionPointCount": 5,
+          "wordCountPolicy": {
+            "minWords": 450,
+            "maxWords": 550
+          },
+          "titleFormatPolicy": {
+            "required": true,
+            "titleRole": "weekly_theme_title",
+            "copyableSentenceAllowed": false
+          },
+          "closingPolicy": {
+            "required": true,
+            "closingRole": "teacher_speech_summary_closing",
+            "copyableSentenceAllowed": false
+          },
+          "weatherAdmissionPolicy": {
+            "requiresVerifiedCurrent": true,
+            "requiresThemeRelevance": true,
+            "requiresImmediateActionChange": true,
+            "targetRegionMustMatchResolvedRegion": true,
+            "defaultLocationAuditOnly": true,
+            "allowedSignalsByTheme": {}
+          },
+          "gradeAddressingPolicy": {
+            "kindergarten": "小朋友们",
+            "defaultStudent": "同学们"
+          },
+          "gradeToneContract": {
+            "contractRef": "pde.gradeToneContracts1530.byGradeBand"
+          }
+        },
+        "holiday_30m": {
+          "contractVersion": "school_safety_teacher_speech_contract.holiday_30m.v1",
+          "contractSource": "pde.teacherSpeechContracts1530.packKinds.holiday_30m",
+          "supersedes": [
+            "pde.packKinds.holiday_30m",
+            "trAuthoringPrompt.outputFormatRules.holiday_30m"
+          ],
+          "isFallback": false,
+          "admissionState": "admitted",
+          "allowedAudienceModes": [
+            "student_oral",
+            "student_announcement",
+            "oral_only"
+          ],
+          "baseActionPointCount": 7,
+          "wordCountPolicy": {
+            "minWords": 900,
+            "maxWords": 1100
+          },
+          "titleFormatPolicy": {
+            "required": true,
+            "titleRole": "holiday_theme_title",
+            "copyableSentenceAllowed": false
+          },
+          "closingPolicy": {
+            "required": true,
+            "closingRole": "teacher_speech_summary_closing",
+            "copyableSentenceAllowed": false
+          },
+          "weatherAdmissionPolicy": {
+            "requiresVerifiedCurrent": true,
+            "requiresThemeRelevance": true,
+            "requiresImmediateActionChange": true,
+            "targetRegionMustMatchResolvedRegion": true,
+            "defaultLocationAuditOnly": true,
+            "allowedSignalsByTheme": {}
+          },
+          "gradeAddressingPolicy": {
+            "kindergarten": "小朋友们",
+            "defaultStudent": "同学们"
+          },
+          "gradeToneContract": {
+            "contractRef": "pde.gradeToneContracts1530.byGradeBand"
+          }
+        }
+      }
+    },
+    "gradeToneContracts1530": {
+      "schemaVersion": "school_safety_grade_tone_contracts_1530_v1",
+      "byGradeBand": {
+        "kindergarten": {
+          "toneGoal": "更短、更直观、更温和",
+          "sentenceComplexity": "very_short",
+          "conceptDensity": "low",
+          "actionGranularity": "single_visible_action",
+          "riskExplanationDepth": "minimal_concrete_action_first",
+          "allowedRhetoricalDevices": [
+            "gentle_repetition",
+            "concrete_object_reference"
+          ],
+          "forbiddenStyle": [
+            "complex_causality",
+            "institutional_terms",
+            "long_sentence_chain"
+          ],
+          "mustAvoid": [
+            "制度词",
+            "抽象风险推演",
+            "长句连续堆叠"
+          ]
+        },
+        "primary_low": {
+          "toneGoal": "亲切、具体、节奏短",
+          "sentenceComplexity": "short",
+          "conceptDensity": "low_to_medium",
+          "actionGranularity": "action_first",
+          "riskExplanationDepth": "light_reason_after_action",
+          "allowedRhetoricalDevices": [
+            "brief_parallelism",
+            "soft_reminder_rhythm"
+          ],
+          "forbiddenStyle": [
+            "notice_tone",
+            "dense_checklist"
+          ],
+          "mustAvoid": [
+            "通知腔",
+            "过密清单",
+            "抽象原则先行"
+          ]
+        },
+        "primary_high": {
+          "toneGoal": "清楚、有提醒感",
+          "sentenceComplexity": "short_to_medium",
+          "conceptDensity": "medium",
+          "actionGranularity": "action_with_simple_reason",
+          "riskExplanationDepth": "simple_reason_allowed",
+          "allowedRhetoricalDevices": [
+            "brief_memory_phrase",
+            "teacher_prompt_question"
+          ],
+          "forbiddenStyle": [
+            "infantilized_tone",
+            "slogan_like_repetition"
+          ],
+          "mustAvoid": [
+            "幼稚化",
+            "口号化",
+            "过度押韵"
+          ]
+        },
+        "junior_high": {
+          "toneGoal": "尊重、明确、少哄劝",
+          "sentenceComplexity": "medium_concise",
+          "conceptDensity": "medium_to_high",
+          "actionGranularity": "boundary_and_consequence",
+          "riskExplanationDepth": "boundary_and_consequence_allowed",
+          "allowedRhetoricalDevices": [
+            "risk_judgment_prompt",
+            "peer_boundary_reminder"
+          ],
+          "forbiddenStyle": [
+            "low_age_tone",
+            "cute_language"
+          ],
+          "mustAvoid": [
+            "低龄化",
+            "过度卖萌",
+            "哄劝式口吻"
+          ]
+        },
+        "senior_high": {
+          "toneGoal": "简洁、理性、责任导向",
+          "sentenceComplexity": "concise_mature",
+          "conceptDensity": "high",
+          "actionGranularity": "judgment_and_self_management",
+          "riskExplanationDepth": "self_management_and_responsibility",
+          "allowedRhetoricalDevices": [
+            "self_judgment_prompt",
+            "responsibility_boundary"
+          ],
+          "forbiddenStyle": [
+            "childish_tone",
+            "homeroom_coaxing_tone"
+          ],
+          "mustAvoid": [
+            "幼儿化",
+            "班主任哄小孩口吻",
+            "重复命令"
+          ]
+        }
+      }
+    },
+    "localityRuleChainContractPolicy": {
+      "schemaVersion": "school_safety_locality_rule_chain_contract_v1",
+      "contractVersion": "school_safety_locality_rule_chain_contract.v1",
+      "contractSource": "pde.localityRuleChainContractPolicy",
+      "supersedes": [
+        "localityGuidanceProfiles",
+        "pde.localityBaselines"
+      ],
+      "isFallback": false,
+      "resolutionMode": "target_locality_only",
+      "chainLevels": [
+        "city",
+        "province",
+        "national"
+      ],
+      "forbiddenResolution": [
+        "cross_region_rule_borrowing",
+        "default_region_rule_generation"
+      ]
+    },
+    "routingConfig": {
+      "clarificationQuestion": "当前更希望先发哪类校园安全提醒？",
+      "weatherSignalTierPolicy": {
+        "minimumStrongEvidenceCount": 1,
+        "minimumMediumEvidenceCount": 1,
+        "strongEvidenceTerms": [
+          "红色预警",
+          "橙色预警",
+          "黄色预警",
+          "蓝色预警",
+          "防御指南",
+          "停止户外",
+          "暂停户外",
+          "尽量不外出",
+          "避险指引"
+        ],
+        "mediumEvidenceTerms": [
+          "天气变化",
+          "出门前先看天气",
+          "上学前先看天气",
+          "接送调整",
+          "减少户外活动",
+          "避开积水",
+          "注意防暑",
+          "注意补水",
+          "路上慢一点"
+        ],
+        "verifiedGenericTier": "weak",
+        "verifiedCategorizedDefaultTier": "medium",
+        "unverifiedTextHintTier": "weak",
+        "categoryTierByCategory": {
+          "thunderstorm": "strong",
+          "heavy_rain": "strong",
+          "strong_wind": "medium",
+          "high_temperature": "medium"
+        }
+      },
+      "localityPortraits": [
+        {
+          "portraitId": "urban_pickup_order_school",
+          "label": "城区接送聚集型学校",
+          "match": {
+            "campusLocale": [
+              "urban",
+              "suburban"
+            ],
+            "trafficExposure": [
+              "high",
+              "medium_high"
+            ]
+          },
+          "factorTags": [
+            "urban_order",
+            "pickup_congestion",
+            "road_crossing"
+          ],
+          "watchlist": [
+            "traffic_order",
+            "activity_order"
+          ]
+        },
+        {
+          "portraitId": "waterside_exposure_school",
+          "label": "临水亲水活动暴露型学校",
+          "match": {
+            "waterExposure": [
+              "high",
+              "medium_high"
+            ]
+          },
+          "factorTags": [
+            "waterside_activity",
+            "seasonal_water_risk",
+            "guardian_attention"
+          ],
+          "watchlist": [
+            "waterside_activity",
+            "seasonal_water_risk"
+          ]
+        },
+        {
+          "portraitId": "tourism_crowd_weekend_school",
+          "label": "周末出游和景区客流暴露型学校",
+          "match": {
+            "tourismOrCrowdExposure": [
+              "high",
+              "medium_high"
+            ]
+          },
+          "factorTags": [
+            "weekend_outing",
+            "crowd_flow",
+            "tourism_waterfront"
+          ],
+          "watchlist": [
+            "weekend_outing",
+            "crowd_flow"
+          ]
+        },
+        {
+          "portraitId": "rural_edge_guardianship_school",
+          "label": "农村和城乡结合部出行看护暴露型学校",
+          "match": {
+            "urbanicity": [
+              "rural",
+              "mixed",
+              "urban_rural_edge"
+            ]
+          },
+          "factorTags": [
+            "rural_commute",
+            "guardian_gap",
+            "after_school_route"
+          ],
+          "watchlist": [
+            "rural_commute",
+            "guardian_gap"
+          ]
+        }
+      ],
+      "localityBaselines": [
+        {
+          "baselineId": "hz_yuhang_water_risk_first",
+          "regionSelector": {
+            "districtCode": "330110"
+          },
+          "schoolStages": [
+            "primary"
+          ],
+          "priorityTheme": "anti_drowning",
+          "reasonCode": "district_water_risk_first",
+          "decisionMode": "primary_when_no_upper_signal",
+          "priorityScore": 92,
+          "localityProfileOverlay": {
+            "waterExposure": "high",
+            "seasonalRiskBias": "spring_summer_water_risk"
+          },
+          "factorTags": [
+            "district_waterfront_density",
+            "guardian_attention"
+          ],
+          "urgencyFloor": "medium_high",
+          "watchlist": [
+            "waterside_activity",
+            "seasonal_water_risk"
+          ],
+          "packKindByTimeSlot": {
+            "dismissal_window": "dismissal_1m",
+            "weekly_window": "weekly_5m",
+            "holiday_anchor_window": "holiday_30m",
+            "default": "weekly_5m"
+          }
+        },
+        {
+          "baselineId": "hz_linping_urban_order_baseline",
+          "regionSelector": {
+            "districtCode": "330113"
+          },
+          "schoolStages": [
+            "primary"
+          ],
+          "portraitRefs": [
+            "urban_pickup_order_school"
+          ],
+          "priorityTheme": "anti_bullying",
+          "reasonCode": "urban_order_risk_baseline",
+          "decisionMode": "primary_when_no_upper_signal",
+          "priorityScore": 90,
+          "localityProfileOverlay": {
+            "urbanicity": "urban",
+            "trafficExposure": "high"
+          },
+          "factorTags": [
+            "pickup_congestion",
+            "campus_gate_order"
+          ],
+          "urgencyFloor": "medium",
+          "watchlist": [
+            "traffic_order",
+            "activity_order"
+          ],
+          "packKindByTimeSlot": {
+            "dismissal_window": "dismissal_1m",
+            "weekly_window": "weekly_5m",
+            "holiday_anchor_window": "holiday_30m",
+            "default": "weekly_5m"
+          }
+        },
+        {
+          "baselineId": "generic_urban_order_baseline",
+          "schoolStages": [
+            "primary"
+          ],
+          "portraitRefs": [
+            "urban_pickup_order_school"
+          ],
+          "priorityTheme": "anti_bullying",
+          "reasonCode": "portrait_urban_order_default",
+          "decisionMode": "primary_when_no_upper_signal",
+          "priorityScore": 54,
+          "urgencyFloor": "medium",
+          "watchlist": [
+            "traffic_order",
+            "activity_order"
+          ],
+          "packKindByTimeSlot": {
+            "dismissal_window": "dismissal_1m",
+            "weekly_window": "weekly_5m",
+            "default": "weekly_5m"
+          }
+        },
+        {
+          "baselineId": "generic_waterside_exposure_baseline",
+          "schoolStages": [
+            "primary"
+          ],
+          "portraitRefs": [
+            "waterside_exposure_school"
+          ],
+          "priorityTheme": "anti_drowning",
+          "reasonCode": "portrait_waterside_risk_default",
+          "decisionMode": "primary_when_no_upper_signal",
+          "priorityScore": 60,
+          "urgencyFloor": "medium_high",
+          "watchlist": [
+            "waterside_activity",
+            "seasonal_water_risk",
+            "guardian_attention"
+          ],
+          "packKindByTimeSlot": {
+            "dismissal_window": "dismissal_1m",
+            "weekly_window": "weekly_5m",
+            "holiday_anchor_window": "holiday_30m",
+            "default": "weekly_5m"
+          }
+        },
+        {
+          "baselineId": "generic_tourism_weekend_baseline",
+          "schoolStages": [
+            "primary"
+          ],
+          "portraitRefs": [
+            "tourism_crowd_weekend_school"
+          ],
+          "priorityTheme": "anti_drowning",
+          "reasonCode": "portrait_tourism_weekend_risk_default",
+          "decisionMode": "primary_when_no_upper_signal",
+          "priorityScore": 58,
+          "urgencyFloor": "medium_high",
+          "watchlist": [
+            "weekend_outing",
+            "crowd_flow",
+            "guardian_attention"
+          ],
+          "packKindByTimeSlot": {
+            "weekly_window": "weekly_5m",
+            "holiday_anchor_window": "holiday_30m",
+            "default": "weekly_5m"
+          }
+        },
+        {
+          "baselineId": "generic_rural_guardianship_baseline",
+          "schoolStages": [
+            "primary"
+          ],
+          "portraitRefs": [
+            "rural_edge_guardianship_school"
+          ],
+          "priorityTheme": "anti_drowning",
+          "reasonCode": "portrait_rural_guardianship_default",
+          "decisionMode": "primary_when_no_upper_signal",
+          "priorityScore": 55,
+          "urgencyFloor": "medium",
+          "watchlist": [
+            "rural_commute",
+            "guardian_gap",
+            "after_school_route"
+          ],
+          "packKindByTimeSlot": {
+            "dismissal_window": "dismissal_1m",
+            "weekly_window": "weekly_5m",
+            "default": "weekly_5m"
+          }
+        }
+      ]
+    },
+    "expressionPlanner": {
+      "audiencePostureRules": [
+        {
+          "gradeDetails": [
+            "grade_1",
+            "grade_2"
+          ],
+          "posture": "primary_lower"
+        },
+        {
+          "gradeDetails": [
+            "grade_3",
+            "grade_4"
+          ],
+          "posture": "primary_middle"
+        },
+        {
+          "gradeDetails": [
+            "grade_5",
+            "grade_6"
+          ],
+          "posture": "primary_upper"
+        },
+        {
+          "schoolStages": [
+            "middle"
+          ],
+          "posture": "junior_secondary"
+        }
+      ]
+    },
+    "assistantLlm": {
+      "packSubject": "School Safety",
+      "nodePromptFragments": {
+        "intent_normalizer": {
+          "goal": "只在当前 Pack 的主题与 Pack 类型内做自然需求归一",
+          "rules": [
+            "若需求只体现时长或渠道，不得跳过主题澄清。",
+            "只有命中当前 Pack 提供的主题关键词与时段候选，才允许输出候选主题与 Pack。"
+          ]
+        },
+        "expression_planner": {
+          "goal": "只为当前 Pack 输出结构化表达规划，不生成最终成稿",
+          "rules": [
+            "推荐的 channelType 与 preferredStructure 只能来自当前 Pack 提供的候选。",
+            "不得覆盖 Pack 已声明的固定结构要求。"
+      ]
+      ,
+      "weatherThemeByCategory": {
+        "high_temperature": {
+          "theme": "extreme_weather_general_safety",
+          "urgency": "medium_high"
+        },
+        "thunderstorm": {
+          "theme": "extreme_weather_general_safety",
+          "urgency": "high"
+        },
+        "heavy_rain": {
+          "theme": "extreme_weather_general_safety",
+          "urgency": "high"
+        },
+        "strong_wind": {
+          "theme": "extreme_weather_general_safety",
+          "urgency": "medium_high"
+        }
+      }
+    }
+  }
+}
+  }
+}

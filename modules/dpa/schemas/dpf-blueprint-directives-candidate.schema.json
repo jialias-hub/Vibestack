@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DPA Blueprint Directives Candidate v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedBy",
+    "generatedAt",
+    "packIdentityHints",
+    "suggestedDirectives",
+    "hintCollections",
+    "safetyBoundary",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "dpa_blueprint_directives_candidate_v1"
+    },
+    "generatedBy": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "sourceMode": {
+      "type": "string"
+    },
+    "packIdentityHints": {
+      "type": "object"
+    },
+    "suggestedDirectives": {
+      "type": "object"
+    },
+    "hintCollections": {
+      "type": "object"
+    },
+    "safetyBoundary": {
+      "type": "object"
+    },
+    "diagnostics": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

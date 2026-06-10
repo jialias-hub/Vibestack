@@ -1,0 +1,2059 @@
+{
+  "schemaVersion": "school_safety_dismissal_1m_student_oral_theme_contract_v2_draft",
+  "contractVersion": "v2-draft-task_090",
+  "contractSource": "Verdo decision draft",
+  "isFallback": false,
+  "packId": "school-safety",
+  "packKind": "dismissal_1m",
+  "audienceMode": "student_oral",
+  "cityScope": {
+    "mode": "no_deep_locality",
+    "policy": "locality_may_filter_or_enhance_only_when_compiled; locality anchors must not change theme"
+  },
+  "themeAliases": {
+    "psychological_health": "mental_health",
+    "disaster_prevention": "extreme_weather_general_safety",
+    "network_security": "network_safety",
+    "cyber_safety": "network_safety",
+    "fire_safety": "fire_emergency_safety",
+    "drowning_prevention": "anti_drowning",
+    "bullying_prevention": "anti_bullying"
+  },
+  "globalStudentOralPolicy": {
+    "studentIsPrimaryActor": true,
+    "parentResponsibilityTransferAllowed": false,
+    "adultHelpChannelAllowed": true,
+    "adultHelpChannelPolicy": "only_as_student_action_when_danger_or_discomfort_exists",
+    "forbiddenParentTransferPhrases": [
+      "direct_parent_address",
+      "parent_execution_request",
+      "family_followup_transfer",
+      "pickup_guardianship_assignment",
+      "school_family_coordination_as_main_body"
+    ],
+    "nonTrafficSceneAnchorPolicy": {
+      "forbidTrafficAnchorsByDefault": true,
+      "trafficAnchors": [
+        "road_intersection",
+        "zebra_crossing",
+        "crossing_road",
+        "pickup_point",
+        "school_gate_pickup"
+      ],
+      "allowOnlyWhen": [
+        "themeId_is_traffic_safety",
+        "compiled_weather_or_locality_contract_explicitly_allows_route_anchor_without_changing_theme"
+      ]
+    }
+  },
+  "nodeCardPrimaryRepairCoveragePolicy": {
+    "llmRepairAllowedWhenContractMissing": false,
+    "repairContractCoverageStatusValues": [
+      "covered",
+      "missing",
+      "not_applicable"
+    ],
+    "missingContractFields": {
+      "repairContractCoverageStatus": "missing",
+      "contractMissingInNodeCardPrimary": true,
+      "repairSkippedReason": "restricted_partial_repair_contract_missing"
+    },
+    "finalStatusWhenUsableDraftExists": "restricted_contract_missing_preserve_draft",
+    "finalStatusWhenNoUsableDraftExists": "explicit_failure_contract_missing",
+    "legacyCompatibilityPathFalseIsHealthy": false,
+    "healthRequires": [
+      "node_card_primary",
+      "repairContractCoverageStatus=covered",
+      "themePatchProfilePresent=true",
+      "coreActionSemanticLocksPresent=true"
+    ]
+  },
+  "commonRepairPatchProfile": {
+    "preserveTitleFormat": true,
+    "preserveLockedTheme": true,
+    "preserveLockedAudience": true,
+    "preserveCoreActionSemantics": true,
+    "forbidWholeRewrite": true,
+    "forbidSummaryCompression": true,
+    "forbidNewAudienceResponsibility": true,
+    "allowedPatchOperations": [
+      "title_format_patch_without_semantic_change",
+      "sentence_level_trim",
+      "duplicate_clause_removal",
+      "local_audience_leak_phrase_patch",
+      "local_style_tightening",
+      "ending_line_rewrite_with_same_theme_and_audience",
+      "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+    ],
+    "forbiddenPatchOperations": [
+      "full_body_rewrite",
+      "blank_then_regenerate",
+      "change_title_theme",
+      "change_lockedTheme",
+      "change_lockedAudienceMode",
+      "add_new_required_point",
+      "drop_existing_required_point_identity",
+      "replace_core_action_semantics",
+      "cross_theme_action_injection",
+      "parent_responsibility_transfer_injection",
+      "use_default_theme_fallback",
+      "use_default_audience_fallback",
+      "use_generic_shared_repair_fallback"
+    ]
+  },
+  "themeContracts": [
+    {
+      "themeId": "traffic_safety",
+      "displayTitle": "交通安全",
+      "admissionStatus": "active",
+      "unsupportedReason": "",
+      "maxActionPoints": 3,
+      "studentExecutableActions": [
+        {
+          "pointId": "traffic_safety.road_crossing_boundary",
+          "semanticFamily": "road_crossing_boundary",
+          "coreMeaning": "过路口或过马路前先停下观察，确认安全后再通过。",
+          "evidenceSlots": [
+            "road_scene",
+            "observe_before_crossing",
+            "safe_crossing_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "road_scene",
+              "过马路",
+              "过街",
+              "路口",
+              "斑马线"
+            ],
+            [
+              "observe_before_crossing",
+              "先停一停",
+              "先看清",
+              "左右观察"
+            ],
+            [
+              "safe_crossing_action",
+              "确认安全再走",
+              "绿灯再走",
+              "安全后通过"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "只说注意交通安全",
+            "只说路上小心"
+          ]
+        },
+        {
+          "pointId": "traffic_safety.no_chasing_on_route",
+          "semanticFamily": "route_order",
+          "coreMeaning": "放学路上不追跑、不打闹、不扎堆。",
+          "evidenceSlots": [
+            "route_scene",
+            "no_chasing_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "route_scene",
+              "放学路上",
+              "离校路上",
+              "回家路上"
+            ],
+            [
+              "no_chasing_action",
+              "不追跑",
+              "不打闹",
+              "不扎堆",
+              "脚步稳一点"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "只说不要乱跑"
+          ]
+        },
+        {
+          "pointId": "traffic_safety.vehicle_or_pickup_boundary",
+          "semanticFamily": "vehicle_and_pickup_order",
+          "coreMeaning": "靠近车辆、校门口或接送点时保持距离，按既定路线有序离校。",
+          "evidenceSlots": [
+            "vehicle_or_pickup_scene",
+            "distance_or_order_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "vehicle_or_pickup_scene",
+              "车辆旁",
+              "车边",
+              "校门口",
+              "接送点"
+            ],
+            [
+              "distance_or_order_action",
+              "离远一点",
+              "不靠近盲区",
+              "按路线走",
+              "有序离校"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "把家长接送写成家长责任主句",
+            "只说听家长安排"
+          ]
+        }
+      ],
+      "forbiddenCrossThemeDomains": [
+        "food_safety",
+        "anti_drowning",
+        "fire_emergency_safety",
+        "anti_bullying",
+        "home_safety",
+        "network_safety",
+        "national_security",
+        "mental_health"
+      ],
+      "allowedSceneAnchors": [
+        "dismissal_before_classroom",
+        "road_intersection",
+        "zebra_crossing",
+        "school_gate_order",
+        "pickup_route_order"
+      ],
+      "forbiddenSceneAnchors": [
+        "canteen_food_purchase",
+        "home_balcony_window",
+        "waterside_play",
+        "online_chat_room",
+        "bullying_conflict_scene"
+      ],
+      "audienceResponsibilityPolicy": {
+        "studentIsPrimaryActor": true,
+        "parentResponsibilityTransferAllowed": false,
+        "allowedAdultHelpPhrases": [
+          "ask_teacher_or_trusted_adult_when_route_order_breaks"
+        ],
+        "forbiddenParentTransferPhrases": [
+          "家长按约定地点接送",
+          "请家长提醒",
+          "回家后请家长监督"
+        ]
+      },
+      "repairPatchProfile": {
+        "preserveTitleFormat": true,
+        "preserveLockedTheme": true,
+        "preserveLockedAudience": true,
+        "preserveCoreActionSemantics": true,
+        "forbidWholeRewrite": true,
+        "forbidSummaryCompression": true,
+        "forbidNewAudienceResponsibility": true,
+        "allowedPatchOperations": [
+          "title_format_patch_without_semantic_change",
+          "sentence_level_trim",
+          "duplicate_clause_removal",
+          "local_audience_leak_phrase_patch",
+          "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+        ],
+        "forbiddenPatchOperations": [
+          "full_body_rewrite",
+          "blank_then_regenerate",
+          "change_lockedTheme",
+          "change_lockedAudienceMode",
+          "replace_core_action_semantics",
+          "parent_responsibility_transfer_injection"
+        ]
+      },
+      "titlePolicy": {
+        "format": "brace_theme_label",
+        "example": "{交通安全提醒}",
+        "examples": [
+          "{路上慢一点，安全记心间}",
+          "{上下学路上记安全}",
+          "{交通安全，记牢这几条}",
+          "{今天重点说交通安全}"
+        ]
+      },
+      "openingPolicy": {
+        "requiredScene": "放学前",
+        "allowedOpenings": [
+          "dismissal_before_single_theme_anchor",
+          "teacher_to_students_direct_scene"
+        ],
+        "forbiddenOpenings": [
+          "parent_group_address",
+          "multi_theme_summary",
+          "administrative_notice_opening"
+        ]
+      },
+      "closurePolicy": {
+        "mustHaveSafetyClosure": true,
+        "allowedClosures": [
+          "student_safe_home_closure",
+          "same_theme_action_recap"
+        ],
+        "forbiddenClosures": [
+          "parent_supervision_assignment",
+          "family_followup_transfer",
+          "new_theme_closure"
+        ]
+      }
+    },
+    {
+      "themeId": "food_safety",
+      "displayTitle": "食品安全",
+      "admissionStatus": "active",
+      "unsupportedReason": "",
+      "maxActionPoints": 3,
+      "studentExecutableActions": [
+        {
+          "pointId": "food_safety.no_unknown_food",
+          "semanticFamily": "unknown_or_unqualified_food_refusal",
+          "coreMeaning": "来源不清、三无或包装信息不明的食品不买不吃。",
+          "evidenceSlots": [
+            "food_source_risk",
+            "refuse_to_buy_or_eat"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "food_source_risk",
+              "三无",
+              "来源不清",
+              "来源不明",
+              "来源说不清",
+              "来路不明",
+              "不知道哪里来",
+              "包装信息不明"
+            ],
+            [
+              "refuse_to_buy_or_eat",
+              "不买",
+              "不能买",
+              "不吃",
+              "不买不吃",
+              "不乱吃",
+              "不入口"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "只说注意饮食卫生",
+            "只说少吃零食"
+          ]
+        },
+        {
+          "pointId": "food_safety.hygiene_and_spoilage_boundary",
+          "semanticFamily": "clean_hands_and_spoilage_refusal",
+          "coreMeaning": "吃东西前注意手部卫生，过期、久放、变味或变质的食品不入口。",
+          "evidenceSlots": [
+            "hand_hygiene_before_eating",
+            "spoilage_or_expiry_risk",
+            "refuse_to_eat"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "hand_hygiene_before_eating",
+              "饭前洗手",
+              "吃东西前洗手",
+              "吃东西前先洗手",
+              "先把手洗干净",
+              "手洗干净再吃"
+            ],
+            [
+              "spoilage_or_expiry_risk",
+              "过期",
+              "久放",
+              "放太久",
+              "变味",
+              "味道不对",
+              "闻着味道不对",
+              "变质",
+              "不新鲜"
+            ],
+            [
+              "refuse_to_eat",
+              "不吃",
+              "不能吃",
+              "先别吃",
+              "不要入口"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "把天气热默认写成食品变质事实",
+            "只说吃干净食品"
+          ]
+        },
+        {
+          "pointId": "food_safety.report_discomfort_and_seek_help",
+          "semanticFamily": "discomfort_help_channel",
+          "coreMeaning": "吃后不舒服或发现问题食品时及时告诉老师、家长或可信大人。",
+          "evidenceSlots": [
+            "discomfort_signal",
+            "student_report_action",
+            "adult_help_channel"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "discomfort_signal",
+              "肚子疼",
+              "想吐",
+              "不舒服",
+              "吃坏了"
+            ],
+            [
+              "student_report_action",
+              "马上说",
+              "及时告诉",
+              "先报告"
+            ],
+            [
+              "adult_help_channel",
+              "老师",
+              "家长",
+              "可信大人"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "让家长负责检查所有食品",
+            "把报告动作改成家长监督责任"
+          ]
+        }
+      ],
+      "forbiddenCrossThemeDomains": [
+        "traffic_safety",
+        "anti_drowning",
+        "fire_emergency_safety",
+        "anti_bullying",
+        "home_safety",
+        "network_safety",
+        "national_security",
+        "mental_health",
+        "extreme_weather_general_safety"
+      ],
+      "allowedSceneAnchors": [
+        "dismissal_before_classroom",
+        "after_school_snack_choice",
+        "food_purchase_or_eating_moment"
+      ],
+      "forbiddenSceneAnchors": [
+        "road_intersection",
+        "zebra_crossing",
+        "crossing_road",
+        "pickup_point",
+        "school_gate_pickup",
+        "waterside_play",
+        "home_balcony_window"
+      ],
+      "audienceResponsibilityPolicy": {
+        "studentIsPrimaryActor": true,
+        "parentResponsibilityTransferAllowed": false,
+        "allowedAdultHelpPhrases": [
+          "tell_teacher_parent_or_trusted_adult_when_discomfort_exists"
+        ],
+        "forbiddenParentTransferPhrases": [
+          "请家长检查食品",
+          "回家后请家长监督",
+          "家长要配合把关"
+        ]
+      },
+      "repairPatchProfile": {
+        "preserveTitleFormat": true,
+        "preserveLockedTheme": true,
+        "preserveLockedAudience": true,
+        "preserveCoreActionSemantics": true,
+        "forbidWholeRewrite": true,
+        "forbidSummaryCompression": true,
+        "forbidNewAudienceResponsibility": true,
+        "allowedPatchOperations": [
+          "title_format_patch_without_semantic_change",
+          "sentence_level_trim",
+          "duplicate_clause_removal",
+          "local_audience_leak_phrase_patch",
+          "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+        ],
+        "forbiddenPatchOperations": [
+          "full_body_rewrite",
+          "blank_then_regenerate",
+          "change_lockedTheme",
+          "cross_theme_action_injection",
+          "parent_responsibility_transfer_injection",
+          "default_weather_food_spoilage_injection"
+        ]
+      },
+      "titlePolicy": {
+        "format": "brace_theme_label",
+        "example": "{食品安全提醒}"
+      },
+      "openingPolicy": {
+        "requiredScene": "放学前",
+        "allowedOpenings": [
+          "dismissal_before_single_theme_anchor",
+          "teacher_to_students_direct_scene"
+        ],
+        "forbiddenOpenings": [
+          "parent_group_address",
+          "traffic_route_opening",
+          "multi_theme_summary"
+        ]
+      },
+      "closurePolicy": {
+        "mustHaveSafetyClosure": true,
+        "allowedClosures": [
+          "same_theme_action_recap",
+          "student_self_protection_closure"
+        ],
+        "forbiddenClosures": [
+          "parent_supervision_assignment",
+          "traffic_safe_home_closure",
+          "new_theme_closure"
+        ]
+      }
+    },
+    {
+      "themeId": "anti_drowning",
+      "displayTitle": "防溺水安全",
+      "admissionStatus": "active",
+      "unsupportedReason": "",
+      "maxActionPoints": 3,
+      "studentExecutableActions": [
+        {
+          "pointId": "anti_drowning.no_private_water",
+          "semanticFamily": "no_private_water_access",
+          "coreMeaning": "不私自到水边、水库、河塘、池塘等危险水域玩耍或下水。",
+          "evidenceSlots": [
+            "water_area_scene",
+            "no_private_access_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "water_area_scene",
+              "水边",
+              "河边",
+              "池塘",
+              "水库",
+              "沟渠"
+            ],
+            [
+              "no_private_access_action",
+              "不私自去",
+              "不靠近玩",
+              "不下水",
+              "离远一点"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "只说注意安全",
+            "要求学生巡查水域"
+          ]
+        },
+        {
+          "pointId": "anti_drowning.leave_dangerous_edge",
+          "semanticFamily": "leave_waterside_edge",
+          "coreMeaning": "看到湿滑、水深不明或无人看护的水边先离开。",
+          "evidenceSlots": [
+            "dangerous_water_edge",
+            "leave_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "dangerous_water_edge",
+              "湿滑",
+              "水深不明",
+              "无人看护",
+              "危险水边"
+            ],
+            [
+              "leave_action",
+              "先离开",
+              "绕开",
+              "不靠近",
+              "往安全处走"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "把水域风险改成交通风险"
+          ]
+        },
+        {
+          "pointId": "anti_drowning.seek_help_first",
+          "semanticFamily": "help_without_blind_rescue",
+          "coreMeaning": "发现同伴涉水危险时先呼救找老师或大人，不盲目下水施救。",
+          "evidenceSlots": [
+            "water_danger_signal",
+            "seek_adult_help",
+            "no_blind_rescue"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "water_danger_signal",
+              "有人落水",
+              "同伴靠近危险水边",
+              "涉水危险"
+            ],
+            [
+              "seek_adult_help",
+              "先呼救",
+              "先喊老师",
+              "喊老师或大人",
+              "找老师",
+              "找大人",
+              "找老师或大人",
+              "找老师或大人帮忙",
+              "老师或大人帮忙",
+              "报警求助"
+            ],
+            [
+              "no_blind_rescue",
+              "不自己下水",
+              "不盲目施救",
+              "不逞强救人"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "要求学生下水救人",
+            "只说互相帮助"
+          ]
+        }
+      ],
+      "forbiddenCrossThemeDomains": [
+        "traffic_safety",
+        "food_safety",
+        "fire_emergency_safety",
+        "anti_bullying",
+        "home_safety",
+        "network_safety",
+        "national_security",
+        "mental_health"
+      ],
+      "allowedSceneAnchors": [
+        "dismissal_before_classroom",
+        "waterside_route_risk",
+        "after_school_no_private_water"
+      ],
+      "forbiddenSceneAnchors": [
+        "road_intersection",
+        "zebra_crossing",
+        "crossing_road",
+        "pickup_point",
+        "school_gate_pickup",
+        "food_purchase_or_eating_moment",
+        "home_balcony_window"
+      ],
+      "audienceResponsibilityPolicy": {
+        "studentIsPrimaryActor": true,
+        "parentResponsibilityTransferAllowed": false,
+        "allowedAdultHelpPhrases": [
+          "seek_teacher_or_trusted_adult_when_water_danger_exists"
+        ],
+        "forbiddenParentTransferPhrases": [
+          "请家长看护",
+          "家长要全程陪同",
+          "回家后请家长监督"
+        ]
+      },
+      "repairPatchProfile": {
+        "preserveTitleFormat": true,
+        "preserveLockedTheme": true,
+        "preserveLockedAudience": true,
+        "preserveCoreActionSemantics": true,
+        "forbidWholeRewrite": true,
+        "forbidSummaryCompression": true,
+        "forbidNewAudienceResponsibility": true,
+        "allowedPatchOperations": [
+          "title_format_patch_without_semantic_change",
+          "sentence_level_trim",
+          "duplicate_clause_removal",
+          "local_audience_leak_phrase_patch",
+          "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+        ],
+        "forbiddenPatchOperations": [
+          "full_body_rewrite",
+          "cross_theme_action_injection",
+          "traffic_scene_injection",
+          "parent_responsibility_transfer_injection",
+          "student_rescue_responsibility_injection"
+        ]
+      },
+      "titlePolicy": {
+        "format": "brace_theme_label",
+        "example": "{防溺水安全提醒}",
+        "examples": [
+          "{预防溺水，安全第一}",
+          "{远离水边，平安回家}",
+          "{防溺水，记牢这几条}",
+          "{今天重点说防溺水}"
+        ]
+      },
+      "openingPolicy": {
+        "requiredScene": "放学前",
+        "allowedOpenings": [
+          "dismissal_before_single_theme_anchor",
+          "water_risk_single_theme_anchor"
+        ],
+        "forbiddenOpenings": [
+          "traffic_route_opening",
+          "parent_group_address",
+          "holiday_long_form_opening"
+        ]
+      },
+      "closurePolicy": {
+        "mustHaveSafetyClosure": true,
+        "allowedClosures": [
+          "same_theme_action_recap",
+          "seek_help_not_rescue_closure"
+        ],
+        "forbiddenClosures": [
+          "parent_guardianship_assignment",
+          "traffic_safe_home_closure",
+          "new_theme_closure"
+        ]
+      }
+    },
+    {
+      "themeId": "fire_emergency_safety",
+      "displayTitle": "消防安全",
+      "admissionStatus": "active",
+      "unsupportedReason": "",
+      "maxActionPoints": 3,
+      "studentExecutableActions": [
+        {
+          "pointId": "fire_emergency_safety.no_play_with_fire_or_electric",
+          "semanticFamily": "fire_and_electric_boundary",
+          "coreMeaning": "不玩火，不乱碰插座、电器、打火机等火电危险物。",
+          "evidenceSlots": [
+            "fire_or_electric_item",
+            "no_touch_or_play_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "fire_or_electric_item",
+              "火",
+              "打火机",
+              "插座",
+              "电器",
+              "电线"
+            ],
+            [
+              "no_touch_or_play_action",
+              "不玩",
+              "不乱碰",
+              "不乱开",
+              "离远一点"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "只说注意消防安全"
+          ]
+        },
+        {
+          "pointId": "fire_emergency_safety.leave_and_report_first",
+          "semanticFamily": "leave_and_seek_help",
+          "coreMeaning": "闻到烟味、看到火情时先离开危险点，再告诉老师或可信大人。",
+          "evidenceSlots": [
+            "fire_signal",
+            "leave_or_escape",
+            "seek_help"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "fire_signal",
+              "烟味",
+              "看到烟",
+              "起火",
+              "火情"
+            ],
+            [
+              "leave_or_escape",
+              "先离开",
+              "先撤离",
+              "远离起火点"
+            ],
+            [
+              "seek_help",
+              "告诉老师",
+              "找大人",
+              "呼救",
+              "报警"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "要求学生灭火",
+            "只说保持镇定"
+          ]
+        },
+        {
+          "pointId": "fire_emergency_safety.basic_escape_boundary",
+          "semanticFamily": "escape_without_lift_or_return",
+          "coreMeaning": "需要撤离时走安全通道，不乘电梯，不折返拿东西。",
+          "evidenceSlots": [
+            "escape_route",
+            "no_lift",
+            "no_return"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "escape_route",
+              "走楼梯",
+              "走安全通道",
+              "跟着老师撤离"
+            ],
+            [
+              "no_lift",
+              "不坐电梯",
+              "不乘电梯"
+            ],
+            [
+              "no_return",
+              "不折返",
+              "不回去拿东西"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "把消防逃生改成家庭电器检查"
+          ]
+        }
+      ],
+      "forbiddenCrossThemeDomains": [
+        "traffic_safety",
+        "food_safety",
+        "anti_drowning",
+        "anti_bullying",
+        "network_safety",
+        "national_security",
+        "mental_health"
+      ],
+      "allowedSceneAnchors": [
+        "dismissal_before_classroom",
+        "fire_or_smoke_signal",
+        "home_fire_electric_boundary"
+      ],
+      "forbiddenSceneAnchors": [
+        "road_intersection",
+        "zebra_crossing",
+        "crossing_road",
+        "pickup_point",
+        "school_gate_pickup",
+        "waterside_play",
+        "food_purchase_or_eating_moment"
+      ],
+      "audienceResponsibilityPolicy": {
+        "studentIsPrimaryActor": true,
+        "parentResponsibilityTransferAllowed": false,
+        "allowedAdultHelpPhrases": [
+          "seek_teacher_parent_or_trusted_adult_when_fire_signal_exists"
+        ],
+        "forbiddenParentTransferPhrases": [
+          "请家长检查电器",
+          "回家后请家长监督",
+          "家长要配合排查"
+        ]
+      },
+      "repairPatchProfile": {
+        "preserveTitleFormat": true,
+        "preserveLockedTheme": true,
+        "preserveLockedAudience": true,
+        "preserveCoreActionSemantics": true,
+        "forbidWholeRewrite": true,
+        "forbidSummaryCompression": true,
+        "forbidNewAudienceResponsibility": true,
+        "allowedPatchOperations": [
+          "title_format_patch_without_semantic_change",
+          "sentence_level_trim",
+          "duplicate_clause_removal",
+          "local_audience_leak_phrase_patch",
+          "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+        ],
+        "forbiddenPatchOperations": [
+          "full_body_rewrite",
+          "cross_theme_action_injection",
+          "traffic_scene_injection",
+          "parent_responsibility_transfer_injection",
+          "student_firefighting_responsibility_injection"
+        ]
+      },
+      "titlePolicy": {
+        "format": "brace_theme_label",
+        "example": "{消防安全提醒}"
+      },
+      "openingPolicy": {
+        "requiredScene": "放学前",
+        "allowedOpenings": [
+          "dismissal_before_single_theme_anchor",
+          "fire_boundary_single_theme_anchor"
+        ],
+        "forbiddenOpenings": [
+          "traffic_route_opening",
+          "parent_group_address",
+          "policy_notice_opening"
+        ]
+      },
+      "closurePolicy": {
+        "mustHaveSafetyClosure": true,
+        "allowedClosures": [
+          "same_theme_action_recap",
+          "leave_and_seek_help_closure"
+        ],
+        "forbiddenClosures": [
+          "parent_home_check_assignment",
+          "traffic_safe_home_closure",
+          "new_theme_closure"
+        ]
+      }
+    },
+    {
+      "themeId": "anti_bullying",
+      "displayTitle": "防欺凌安全",
+      "admissionStatus": "restricted",
+      "unsupportedReason": "仅在用户显式选择、校内风险线索或 Pack 已准入该主题时进入 1 分钟学生口头提醒；不得扩成处置流程课。",
+      "maxActionPoints": 3,
+      "studentExecutableActions": [
+        {
+          "pointId": "anti_bullying.not_acceptable",
+          "semanticFamily": "bullying_not_acceptable",
+          "coreMeaning": "推搡、辱骂、威胁、孤立或起哄都不是可以接受的玩笑。",
+          "evidenceSlots": [
+            "bullying_behavior_boundary",
+            "not_acceptable_judgment"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "bullying_behavior_boundary",
+              "推搡",
+              "辱骂",
+              "威胁",
+              "起哄",
+              "围堵",
+              "孤立"
+            ],
+            [
+              "not_acceptable_judgment",
+              "不是玩笑",
+              "不能做",
+              "不可以接受",
+              "要停下来"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "只说同学之间要友爱",
+            "把学校处置动作写成学生责任"
+          ]
+        },
+        {
+          "pointId": "anti_bullying.no_forwarding_humiliation",
+          "semanticFamily": "no_onlooking_or_spreading",
+          "coreMeaning": "看到欺凌、羞辱图片或嘲笑内容时不围观、不起哄、不转发。",
+          "evidenceSlots": [
+            "humiliation_or_bullying_content",
+            "no_spread_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "humiliation_or_bullying_content",
+              "欺凌",
+              "羞辱",
+              "嘲笑",
+              "难堪内容",
+              "偷拍视频"
+            ],
+            [
+              "no_spread_action",
+              "不围观",
+              "不起哄",
+              "不转发",
+              "不传播"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "只说文明上网",
+            "把防欺凌改成网络安全主题"
+          ]
+        },
+        {
+          "pointId": "anti_bullying.seek_trusted_help",
+          "semanticFamily": "leave_and_report",
+          "coreMeaning": "遇到欺凌或被威胁时先离开危险位置，及时告诉老师、家长或可信大人。",
+          "evidenceSlots": [
+            "bullying_or_threat_signal",
+            "leave_danger_scene",
+            "seek_trusted_help"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "bullying_or_threat_signal",
+              "被威胁",
+              "被欺负",
+              "看到同学被欺负",
+              "有人拦住"
+            ],
+            [
+              "leave_danger_scene",
+              "先离开",
+              "不硬扛",
+              "去安全处"
+            ],
+            [
+              "seek_trusted_help",
+              "告诉老师",
+              "告诉家长",
+              "找可信大人"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "要求学生自行处理欺凌事件",
+            "要求学生调解双方"
+          ]
+        }
+      ],
+      "forbiddenCrossThemeDomains": [
+        "traffic_safety",
+        "food_safety",
+        "anti_drowning",
+        "fire_emergency_safety",
+        "home_safety",
+        "national_security",
+        "extreme_weather_general_safety"
+      ],
+      "allowedSceneAnchors": [
+        "dismissal_before_classroom",
+        "school_day_peer_boundary",
+        "online_humiliation_content_when_current_theme"
+      ],
+      "forbiddenSceneAnchors": [
+        "road_intersection",
+        "zebra_crossing",
+        "crossing_road",
+        "pickup_point",
+        "school_gate_pickup",
+        "food_purchase_or_eating_moment",
+        "waterside_play"
+      ],
+      "audienceResponsibilityPolicy": {
+        "studentIsPrimaryActor": true,
+        "parentResponsibilityTransferAllowed": false,
+        "allowedAdultHelpPhrases": [
+          "seek_teacher_parent_or_trusted_adult_when_bullying_or_threat_exists"
+        ],
+        "forbiddenParentTransferPhrases": [
+          "请家长监督孩子交友",
+          "家长要配合处理",
+          "回家后让家长继续提醒"
+        ]
+      },
+      "repairPatchProfile": {
+        "preserveTitleFormat": true,
+        "preserveLockedTheme": true,
+        "preserveLockedAudience": true,
+        "preserveCoreActionSemantics": true,
+        "forbidWholeRewrite": true,
+        "forbidSummaryCompression": true,
+        "forbidNewAudienceResponsibility": true,
+        "allowedPatchOperations": [
+          "title_format_patch_without_semantic_change",
+          "sentence_level_trim",
+          "duplicate_clause_removal",
+          "local_audience_leak_phrase_patch",
+          "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+        ],
+        "forbiddenPatchOperations": [
+          "full_body_rewrite",
+          "cross_theme_action_injection",
+          "traffic_scene_injection",
+          "parent_responsibility_transfer_injection",
+          "school_discipline_process_injection"
+        ]
+      },
+      "titlePolicy": {
+        "format": "brace_theme_label",
+        "example": "{防欺凌安全提醒}"
+      },
+      "openingPolicy": {
+        "requiredScene": "放学前",
+        "allowedOpenings": [
+          "dismissal_before_single_theme_anchor",
+          "peer_boundary_single_theme_anchor"
+        ],
+        "forbiddenOpenings": [
+          "case_story_opening",
+          "parent_group_address",
+          "traffic_route_opening"
+        ]
+      },
+      "closurePolicy": {
+        "mustHaveSafetyClosure": true,
+        "allowedClosures": [
+          "same_theme_action_recap",
+          "seek_trusted_help_closure"
+        ],
+        "forbiddenClosures": [
+          "parent_supervision_assignment",
+          "school_punishment_process_closure",
+          "new_theme_closure"
+        ]
+      }
+    },
+    {
+      "themeId": "home_safety",
+      "displayTitle": "居家安全",
+      "admissionStatus": "active",
+      "unsupportedReason": "",
+      "maxActionPoints": 3,
+      "studentExecutableActions": [
+        {
+          "pointId": "home_safety.high_place_boundary",
+          "semanticFamily": "high_place_window_boundary",
+          "coreMeaning": "回到家后不在阳台、窗边、高处探身、攀爬或凑近。",
+          "evidenceSlots": [
+            "home_high_place_scene",
+            "no_climb_or_lean_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "home_high_place_scene",
+              "阳台",
+              "窗边",
+              "护栏边",
+              "高处",
+              "临窗"
+            ],
+            [
+              "no_climb_or_lean_action",
+              "不探身",
+              "不攀爬",
+              "不靠近",
+              "别凑过去"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "只说回家注意安全",
+            "把居家高处风险改成交通路口风险"
+          ]
+        },
+        {
+          "pointId": "home_safety.dangerous_items_boundary",
+          "semanticFamily": "dangerous_items_boundary",
+          "coreMeaning": "刀具、药品、清洁剂等危险物品不乱碰、不乱拿。",
+          "evidenceSlots": [
+            "dangerous_home_items",
+            "no_touch_or_take_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "dangerous_home_items",
+              "刀具",
+              "药品",
+              "清洁剂",
+              "消毒液",
+              "危险物品"
+            ],
+            [
+              "no_touch_or_take_action",
+              "不乱碰",
+              "不乱拿",
+              "离远一点",
+              "先问大人"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "要求家长收好危险物品作为正文主句"
+          ]
+        },
+        {
+          "pointId": "home_safety.stranger_or_appliance_boundary",
+          "semanticFamily": "stranger_and_appliance_boundary",
+          "coreMeaning": "独自在家不给陌生人开门，不会用的电器先问可信大人。",
+          "evidenceSlots": [
+            "stranger_or_appliance_scene",
+            "student_boundary_action",
+            "adult_help_channel"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "stranger_or_appliance_scene",
+              "陌生人敲门",
+              "门铃",
+              "电器",
+              "插座"
+            ],
+            [
+              "student_boundary_action",
+              "不开门",
+              "不乱用",
+              "先别碰"
+            ],
+            [
+              "adult_help_channel",
+              "问家长",
+              "问可信大人",
+              "告诉老师"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "把主题写成长篇家庭监护课",
+            "要求家长全程看护作为正文主表达"
+          ]
+        }
+      ],
+      "forbiddenCrossThemeDomains": [
+        "traffic_safety",
+        "food_safety",
+        "anti_drowning",
+        "fire_emergency_safety",
+        "anti_bullying",
+        "network_safety",
+        "national_security",
+        "mental_health",
+        "extreme_weather_general_safety"
+      ],
+      "allowedSceneAnchors": [
+        "dismissal_before_classroom",
+        "after_school_home_boundary",
+        "home_window_balcony_items_or_door"
+      ],
+      "forbiddenSceneAnchors": [
+        "road_intersection",
+        "zebra_crossing",
+        "crossing_road",
+        "pickup_point",
+        "school_gate_pickup",
+        "food_purchase_or_eating_moment",
+        "waterside_play"
+      ],
+      "audienceResponsibilityPolicy": {
+        "studentIsPrimaryActor": true,
+        "parentResponsibilityTransferAllowed": false,
+        "allowedAdultHelpPhrases": [
+          "ask_parent_or_trusted_adult_when_home_danger_exists"
+        ],
+        "forbiddenParentTransferPhrases": [
+          "请家长监督",
+          "家长要配合看护",
+          "回家后让家长检查"
+        ]
+      },
+      "repairPatchProfile": {
+        "preserveTitleFormat": true,
+        "preserveLockedTheme": true,
+        "preserveLockedAudience": true,
+        "preserveCoreActionSemantics": true,
+        "forbidWholeRewrite": true,
+        "forbidSummaryCompression": true,
+        "forbidNewAudienceResponsibility": true,
+        "allowedPatchOperations": [
+          "title_format_patch_without_semantic_change",
+          "sentence_level_trim",
+          "duplicate_clause_removal",
+          "local_audience_leak_phrase_patch",
+          "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+        ],
+        "forbiddenPatchOperations": [
+          "full_body_rewrite",
+          "cross_theme_action_injection",
+          "traffic_scene_injection",
+          "parent_responsibility_transfer_injection",
+          "home_guardianship_long_lesson_injection"
+        ]
+      },
+      "titlePolicy": {
+        "format": "brace_theme_label",
+        "example": "{居家安全提醒}"
+      },
+      "openingPolicy": {
+        "requiredScene": "放学前",
+        "allowedOpenings": [
+          "dismissal_before_single_theme_anchor",
+          "after_school_home_boundary_anchor"
+        ],
+        "forbiddenOpenings": [
+          "traffic_route_opening",
+          "parent_group_address",
+          "family_guardianship_lesson_opening"
+        ]
+      },
+      "closurePolicy": {
+        "mustHaveSafetyClosure": true,
+        "allowedClosures": [
+          "same_theme_action_recap",
+          "ask_adult_when_home_danger_exists_closure"
+        ],
+        "forbiddenClosures": [
+          "parent_supervision_assignment",
+          "traffic_safe_home_closure",
+          "new_theme_closure"
+        ]
+      }
+    },
+    {
+      "themeId": "network_safety",
+      "displayTitle": "网络安全",
+      "admissionStatus": "restricted",
+      "unsupportedReason": "当前旧资产存在 network_security / network_safety 命名差异；v2 统一 canonical themeId 为 network_safety，仅在显式主题选择或 Pack 已补最小动作合同后进入 1 分钟学生口头提醒。",
+      "maxActionPoints": 3,
+      "studentExecutableActions": [
+        {
+          "pointId": "network_safety.personal_information_boundary",
+          "semanticFamily": "personal_information_protection",
+          "coreMeaning": "不随便把姓名、电话、住址、学校班级、验证码等个人信息发给陌生人或陌生链接。",
+          "evidenceSlots": [
+            "personal_information_kind",
+            "unknown_receiver_or_link",
+            "no_share_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "personal_information_kind",
+              "姓名",
+              "电话",
+              "住址",
+              "学校班级",
+              "验证码",
+              "个人信息"
+            ],
+            [
+              "unknown_receiver_or_link",
+              "陌生人",
+              "陌生链接",
+              "陌生群",
+              "不认识的账号"
+            ],
+            [
+              "no_share_action",
+              "不发",
+              "不告诉",
+              "不填写",
+              "不随便点"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "只说文明上网",
+            "把网络安全改成防欺凌"
+          ]
+        },
+        {
+          "pointId": "network_safety.no_unknown_link_or_transfer",
+          "semanticFamily": "unknown_link_and_fraud_boundary",
+          "coreMeaning": "不点陌生链接，不轻信中奖、转账、送装备、送皮肤等诱导信息。",
+          "evidenceSlots": [
+            "unknown_link_or_fraud_signal",
+            "refuse_click_or_transfer_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "unknown_link_or_fraud_signal",
+              "陌生链接",
+              "中奖",
+              "转账",
+              "送装备",
+              "送皮肤",
+              "验证码"
+            ],
+            [
+              "refuse_click_or_transfer_action",
+              "不点",
+              "不信",
+              "不转账",
+              "先问大人"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "要求家长监管手机作为正文主句"
+          ]
+        },
+        {
+          "pointId": "network_safety.no_harmful_forwarding",
+          "semanticFamily": "no_harmful_forwarding",
+          "coreMeaning": "不转发未经确认、伤害他人或可疑的信息，遇到不安内容及时找可信大人。",
+          "evidenceSlots": [
+            "suspicious_or_harmful_content",
+            "no_forward_action",
+            "seek_trusted_help"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "suspicious_or_harmful_content",
+              "可疑信息",
+              "伤害同学的内容",
+              "不确定真假",
+              "让人害怕的内容"
+            ],
+            [
+              "no_forward_action",
+              "不转发",
+              "不传播",
+              "先停下"
+            ],
+            [
+              "seek_trusted_help",
+              "问老师",
+              "问家长",
+              "找可信大人"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "把求助通道改成家长监督责任"
+          ]
+        }
+      ],
+      "forbiddenCrossThemeDomains": [
+        "traffic_safety",
+        "food_safety",
+        "anti_drowning",
+        "fire_emergency_safety",
+        "home_safety",
+        "national_security",
+        "extreme_weather_general_safety"
+      ],
+      "allowedSceneAnchors": [
+        "dismissal_before_classroom",
+        "after_school_online_use_boundary",
+        "unknown_link_or_message"
+      ],
+      "forbiddenSceneAnchors": [
+        "road_intersection",
+        "zebra_crossing",
+        "crossing_road",
+        "pickup_point",
+        "school_gate_pickup",
+        "food_purchase_or_eating_moment",
+        "waterside_play"
+      ],
+      "audienceResponsibilityPolicy": {
+        "studentIsPrimaryActor": true,
+        "parentResponsibilityTransferAllowed": false,
+        "allowedAdultHelpPhrases": [
+          "ask_parent_teacher_or_trusted_adult_when_online_risk_exists"
+        ],
+        "forbiddenParentTransferPhrases": [
+          "请家长监督手机",
+          "回家后请家长检查",
+          "家长要配合管理网络"
+        ]
+      },
+      "repairPatchProfile": {
+        "preserveTitleFormat": true,
+        "preserveLockedTheme": true,
+        "preserveLockedAudience": true,
+        "preserveCoreActionSemantics": true,
+        "forbidWholeRewrite": true,
+        "forbidSummaryCompression": true,
+        "forbidNewAudienceResponsibility": true,
+        "allowedPatchOperations": [
+          "title_format_patch_without_semantic_change",
+          "sentence_level_trim",
+          "duplicate_clause_removal",
+          "local_audience_leak_phrase_patch",
+          "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+        ],
+        "forbiddenPatchOperations": [
+          "full_body_rewrite",
+          "cross_theme_action_injection",
+          "traffic_scene_injection",
+          "parent_responsibility_transfer_injection",
+          "cyber_policy_long_lesson_injection"
+        ]
+      },
+      "titlePolicy": {
+        "format": "brace_theme_label",
+        "example": "{网络安全提醒}"
+      },
+      "openingPolicy": {
+        "requiredScene": "放学前",
+        "allowedOpenings": [
+          "dismissal_before_single_theme_anchor",
+          "after_school_online_boundary_anchor"
+        ],
+        "forbiddenOpenings": [
+          "parent_group_address",
+          "traffic_route_opening",
+          "policy_notice_opening"
+        ]
+      },
+      "closurePolicy": {
+        "mustHaveSafetyClosure": true,
+        "allowedClosures": [
+          "same_theme_action_recap",
+          "ask_adult_when_online_risk_exists_closure"
+        ],
+        "forbiddenClosures": [
+          "parent_supervision_assignment",
+          "traffic_safe_home_closure",
+          "new_theme_closure"
+        ]
+      }
+    },
+    {
+      "themeId": "national_security",
+      "displayTitle": "国家安全教育",
+      "admissionStatus": "restricted",
+      "unsupportedReason": "不适合作为低年段泛化主题自动进入 1 分钟提醒；仅在显式主题选择、年段适配合同存在、且表达压到学生可执行边界时进入。",
+      "maxActionPoints": 3,
+      "studentExecutableActions": [
+        {
+          "pointId": "national_security.no_sensitive_photo_or_share",
+          "semanticFamily": "sensitive_information_boundary",
+          "coreMeaning": "不随意拍摄、发布或转发可能涉及敏感区域、证件、内部信息的内容。",
+          "evidenceSlots": [
+            "sensitive_info_or_place_signal",
+            "no_photo_or_share_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "sensitive_info_or_place_signal",
+              "敏感区域",
+              "证件信息",
+              "内部信息",
+              "不该公开的内容"
+            ],
+            [
+              "no_photo_or_share_action",
+              "不乱拍",
+              "不发布",
+              "不转发",
+              "先问老师"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "讲总体国家安全观概念",
+            "堆政策术语"
+          ]
+        },
+        {
+          "pointId": "national_security.no_suspicious_info_spread",
+          "semanticFamily": "suspicious_information_no_spread",
+          "coreMeaning": "遇到来源不明、煽动性或可疑信息时不传播、不跟风。",
+          "evidenceSlots": [
+            "suspicious_info_signal",
+            "no_spread_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "suspicious_info_signal",
+              "来源不明",
+              "可疑信息",
+              "让人跟风转发",
+              "不确定真假"
+            ],
+            [
+              "no_spread_action",
+              "不传播",
+              "不转发",
+              "不跟风",
+              "先停下"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "把国家安全改成网络安全泛提醒"
+          ]
+        },
+        {
+          "pointId": "national_security.ask_teacher_when_unsure",
+          "semanticFamily": "ask_teacher_when_uncertain",
+          "coreMeaning": "拿不准能不能拍、能不能发、能不能转时先问老师或可信大人。",
+          "evidenceSlots": [
+            "uncertain_action_context",
+            "ask_trusted_adult"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "uncertain_action_context",
+              "拿不准",
+              "不知道能不能发",
+              "不确定能不能拍",
+              "不确定能不能转"
+            ],
+            [
+              "ask_trusted_adult",
+              "先问老师",
+              "先问可信大人",
+              "先别发"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "要求学生判断国家安全事件",
+            "要求学生举报或侦查"
+          ]
+        }
+      ],
+      "forbiddenCrossThemeDomains": [
+        "traffic_safety",
+        "food_safety",
+        "anti_drowning",
+        "fire_emergency_safety",
+        "anti_bullying",
+        "home_safety",
+        "mental_health",
+        "extreme_weather_general_safety"
+      ],
+      "allowedSceneAnchors": [
+        "dismissal_before_classroom",
+        "photo_share_or_forward_boundary",
+        "uncertain_information_boundary"
+      ],
+      "forbiddenSceneAnchors": [
+        "road_intersection",
+        "zebra_crossing",
+        "crossing_road",
+        "pickup_point",
+        "school_gate_pickup",
+        "food_purchase_or_eating_moment",
+        "waterside_play",
+        "policy_lecture_scene"
+      ],
+      "audienceResponsibilityPolicy": {
+        "studentIsPrimaryActor": true,
+        "parentResponsibilityTransferAllowed": false,
+        "allowedAdultHelpPhrases": [
+          "ask_teacher_or_trusted_adult_when_unsure"
+        ],
+        "forbiddenParentTransferPhrases": [
+          "请家长监督转发",
+          "回家后请家长讲国家安全",
+          "家长要配合检查手机"
+        ]
+      },
+      "repairPatchProfile": {
+        "preserveTitleFormat": true,
+        "preserveLockedTheme": true,
+        "preserveLockedAudience": true,
+        "preserveCoreActionSemantics": true,
+        "forbidWholeRewrite": true,
+        "forbidSummaryCompression": true,
+        "forbidNewAudienceResponsibility": true,
+        "allowedPatchOperations": [
+          "title_format_patch_without_semantic_change",
+          "sentence_level_trim",
+          "duplicate_clause_removal",
+          "local_audience_leak_phrase_patch",
+          "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+        ],
+        "forbiddenPatchOperations": [
+          "full_body_rewrite",
+          "cross_theme_action_injection",
+          "traffic_scene_injection",
+          "parent_responsibility_transfer_injection",
+          "policy_lecture_injection",
+          "student_investigation_responsibility_injection"
+        ]
+      },
+      "titlePolicy": {
+        "format": "brace_theme_label",
+        "example": "{国家安全提醒}"
+      },
+      "openingPolicy": {
+        "requiredScene": "放学前",
+        "allowedOpenings": [
+          "dismissal_before_single_theme_anchor",
+          "simple_information_boundary_anchor"
+        ],
+        "forbiddenOpenings": [
+          "policy_definition_opening",
+          "parent_group_address",
+          "traffic_route_opening"
+        ]
+      },
+      "closurePolicy": {
+        "mustHaveSafetyClosure": true,
+        "allowedClosures": [
+          "same_theme_action_recap",
+          "ask_teacher_when_unsure_closure"
+        ],
+        "forbiddenClosures": [
+          "parent_supervision_assignment",
+          "policy_slogan_closure",
+          "new_theme_closure"
+        ]
+      }
+    },
+    {
+      "themeId": "mental_health",
+      "displayTitle": "心理健康",
+      "admissionStatus": "restricted",
+      "unsupportedReason": "仅允许做支持性、求助型、非诊断表达；不得危机渲染、医学化判断或转成家长监督责任。",
+      "maxActionPoints": 3,
+      "studentExecutableActions": [
+        {
+          "pointId": "mental_health.name_and_notice_feeling",
+          "semanticFamily": "notice_and_name_feeling",
+          "coreMeaning": "感觉难过、紧张、害怕或压力大时，先承认这种感受，不用硬扛。",
+          "evidenceSlots": [
+            "feeling_signal",
+            "no_self_blame_or_hard_carry"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "feeling_signal",
+              "难过",
+              "紧张",
+              "害怕",
+              "压力大",
+              "心里堵"
+            ],
+            [
+              "no_self_blame_or_hard_carry",
+              "不用硬扛",
+              "可以说出来",
+              "先停一停",
+              "不是丢脸"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "医学诊断",
+            "危机渲染",
+            "只说保持阳光"
+          ]
+        },
+        {
+          "pointId": "mental_health.seek_trusted_help",
+          "semanticFamily": "trusted_help_channel",
+          "coreMeaning": "遇到持续不舒服或解决不了的情绪困扰时，找老师、家长或可信大人说。",
+          "evidenceSlots": [
+            "distress_or_unresolved_signal",
+            "seek_trusted_help"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "distress_or_unresolved_signal",
+              "一直不舒服",
+              "解决不了",
+              "很难受",
+              "不敢说",
+              "撑不住"
+            ],
+            [
+              "seek_trusted_help",
+              "找老师",
+              "找家长",
+              "找可信大人",
+              "主动说出来"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "把求助通道改成家长监督责任",
+            "要求同学自行心理辅导"
+          ]
+        },
+        {
+          "pointId": "mental_health.pause_before_conflict",
+          "semanticFamily": "pause_and_safe_expression",
+          "coreMeaning": "情绪上来时先停一停，不用伤害自己、伤害别人或在网上发泄。",
+          "evidenceSlots": [
+            "strong_emotion_signal",
+            "pause_action",
+            "no_harm_or_harmful_post"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "strong_emotion_signal",
+              "生气",
+              "委屈",
+              "很冲动",
+              "情绪上来"
+            ],
+            [
+              "pause_action",
+              "先停一停",
+              "先离开一下",
+              "先深呼吸",
+              "先找人说"
+            ],
+            [
+              "no_harm_or_harmful_post",
+              "不伤害自己",
+              "不伤害别人",
+              "不乱发泄",
+              "不在网上攻击"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "把心理健康改成防欺凌主题",
+            "把情绪表达写成纪律训话"
+          ]
+        }
+      ],
+      "forbiddenCrossThemeDomains": [
+        "traffic_safety",
+        "food_safety",
+        "anti_drowning",
+        "fire_emergency_safety",
+        "home_safety",
+        "national_security",
+        "extreme_weather_general_safety"
+      ],
+      "allowedSceneAnchors": [
+        "dismissal_before_classroom",
+        "emotion_support_boundary",
+        "trusted_help_channel"
+      ],
+      "forbiddenSceneAnchors": [
+        "road_intersection",
+        "zebra_crossing",
+        "crossing_road",
+        "pickup_point",
+        "school_gate_pickup",
+        "food_purchase_or_eating_moment",
+        "waterside_play",
+        "clinical_diagnosis_scene"
+      ],
+      "audienceResponsibilityPolicy": {
+        "studentIsPrimaryActor": true,
+        "parentResponsibilityTransferAllowed": false,
+        "allowedAdultHelpPhrases": [
+          "seek_teacher_parent_or_trusted_adult_when_distress_exists"
+        ],
+        "forbiddenParentTransferPhrases": [
+          "请家长监督情绪",
+          "回家后请家长多观察",
+          "家长要负责疏导"
+        ]
+      },
+      "repairPatchProfile": {
+        "preserveTitleFormat": true,
+        "preserveLockedTheme": true,
+        "preserveLockedAudience": true,
+        "preserveCoreActionSemantics": true,
+        "forbidWholeRewrite": true,
+        "forbidSummaryCompression": true,
+        "forbidNewAudienceResponsibility": true,
+        "allowedPatchOperations": [
+          "title_format_patch_without_semantic_change",
+          "sentence_level_trim",
+          "duplicate_clause_removal",
+          "local_audience_leak_phrase_patch",
+          "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+        ],
+        "forbiddenPatchOperations": [
+          "full_body_rewrite",
+          "cross_theme_action_injection",
+          "traffic_scene_injection",
+          "parent_responsibility_transfer_injection",
+          "clinical_or_crisis_inference_injection"
+        ]
+      },
+      "titlePolicy": {
+        "format": "brace_theme_label",
+        "example": "{心理健康提醒}"
+      },
+      "openingPolicy": {
+        "requiredScene": "放学前",
+        "allowedOpenings": [
+          "dismissal_before_single_theme_anchor",
+          "supportive_feeling_boundary_anchor"
+        ],
+        "forbiddenOpenings": [
+          "clinical_diagnosis_opening",
+          "parent_group_address",
+          "traffic_route_opening"
+        ]
+      },
+      "closurePolicy": {
+        "mustHaveSafetyClosure": true,
+        "allowedClosures": [
+          "same_theme_action_recap",
+          "trusted_help_channel_closure"
+        ],
+        "forbiddenClosures": [
+          "parent_supervision_assignment",
+          "medicalized_closure",
+          "new_theme_closure"
+        ]
+      }
+    },
+    {
+      "themeId": "extreme_weather_general_safety",
+      "displayTitle": "极端天气安全",
+      "admissionStatus": "restricted",
+      "unsupportedReason": "必须有已准入天气事实、预警事实或用户显式选择；不得把未核验天气写成已发生事实，也不得借天气回填交通骨架。",
+      "maxActionPoints": 3,
+      "studentExecutableActions": [
+        {
+          "pointId": "extreme_weather_general_safety.check_weather_warning",
+          "semanticFamily": "verified_weather_warning_awareness",
+          "coreMeaning": "听老师提醒或看已确认的天气预警，知道今天是否需要调整行动。",
+          "evidenceSlots": [
+            "admitted_weather_fact",
+            "warning_awareness_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "admitted_weather_fact",
+              "已准入天气事实",
+              "已核验预警",
+              "老师提醒的天气",
+              "天气预警",
+              "天气和预警"
+            ],
+            [
+              "warning_awareness_action",
+              "听提醒",
+              "留意天气",
+              "先留意天气",
+              "看预警",
+              "看天气预警",
+              "知道要慢一点",
+              "知道要避开危险"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "默认写今天下雨",
+            "默认写天热",
+            "默认写暴雨"
+          ]
+        },
+        {
+          "pointId": "extreme_weather_general_safety.reduce_risky_outdoor_activity",
+          "semanticFamily": "reduce_weather_exposure",
+          "coreMeaning": "雷雨、大风、高温或强降雨等天气下减少危险户外停留，先到安全处。",
+          "evidenceSlots": [
+            "admitted_weather_risk",
+            "reduce_exposure_action",
+            "safe_place_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "admitted_weather_risk",
+              "雷雨",
+              "大风",
+              "高温",
+              "强降雨",
+              "积水"
+            ],
+            [
+              "reduce_exposure_action",
+              "少停留",
+              "不逗留",
+              "先躲避",
+              "尽快到安全处"
+            ],
+            [
+              "safe_place_action",
+              "进室内",
+              "到安全地方",
+              "听老师安排"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "把天气安全改成交通路口提醒"
+          ]
+        },
+        {
+          "pointId": "extreme_weather_general_safety.avoid_weather_hazards",
+          "semanticFamily": "avoid_weather_specific_hazards",
+          "coreMeaning": "避开积水、低洼处、树下、广告牌边等天气危险点。",
+          "evidenceSlots": [
+            "weather_hazard_scene",
+            "avoidance_action"
+          ],
+          "acceptableParaphraseGroups": [
+            [
+              "weather_hazard_scene",
+              "积水",
+              "低洼积水",
+              "积水低洼处",
+              "低洼处",
+              "树下",
+              "广告牌",
+              "临时搭建物"
+            ],
+            [
+              "avoidance_action",
+              "绕开",
+              "绕开低洼积水",
+              "绕开积水低洼处",
+              "别靠近",
+              "不要停留",
+              "离远一点"
+            ]
+          ],
+          "forbiddenSubstitutions": [
+            "默认补斑马线或接送点",
+            "使用属地未准入的地点"
+          ]
+        }
+      ],
+      "forbiddenCrossThemeDomains": [
+        "traffic_safety",
+        "food_safety",
+        "anti_drowning",
+        "fire_emergency_safety",
+        "anti_bullying",
+        "home_safety",
+        "network_safety",
+        "national_security",
+        "mental_health"
+      ],
+      "allowedSceneAnchors": [
+        "dismissal_before_classroom",
+        "verified_weather_warning",
+        "weather_hazard_avoidance"
+      ],
+      "forbiddenSceneAnchors": [
+        "road_intersection",
+        "zebra_crossing",
+        "crossing_road",
+        "pickup_point",
+        "school_gate_pickup",
+        "food_purchase_or_eating_moment",
+        "unverified_local_disaster_site"
+      ],
+      "audienceResponsibilityPolicy": {
+        "studentIsPrimaryActor": true,
+        "parentResponsibilityTransferAllowed": false,
+        "allowedAdultHelpPhrases": [
+          "follow_teacher_or_trusted_adult_when_weather_risk_exists"
+        ],
+        "forbiddenParentTransferPhrases": [
+          "请家长接送",
+          "回家后请家长监督",
+          "家长要配合看天气"
+        ]
+      },
+      "repairPatchProfile": {
+        "preserveTitleFormat": true,
+        "preserveLockedTheme": true,
+        "preserveLockedAudience": true,
+        "preserveCoreActionSemantics": true,
+        "forbidWholeRewrite": true,
+        "forbidSummaryCompression": true,
+        "forbidNewAudienceResponsibility": true,
+        "allowedPatchOperations": [
+          "title_format_patch_without_semantic_change",
+          "sentence_level_trim",
+          "duplicate_clause_removal",
+          "local_audience_leak_phrase_patch",
+          "issue_scoped_required_point_phrase_patch_when_point_contract_ready"
+        ],
+        "forbiddenPatchOperations": [
+          "full_body_rewrite",
+          "cross_theme_action_injection",
+          "traffic_scene_injection",
+          "parent_responsibility_transfer_injection",
+          "unverified_weather_fact_injection",
+          "unverified_locality_anchor_injection"
+        ]
+      },
+      "titlePolicy": {
+        "format": "brace_theme_label",
+        "example": "{极端天气安全提醒}"
+      },
+      "openingPolicy": {
+        "requiredScene": "放学前",
+        "allowedOpenings": [
+          "dismissal_before_single_theme_anchor",
+          "verified_weather_fact_anchor"
+        ],
+        "forbiddenOpenings": [
+          "unverified_weather_claim",
+          "traffic_route_opening",
+          "parent_group_address"
+        ]
+      },
+      "closurePolicy": {
+        "mustHaveSafetyClosure": true,
+        "allowedClosures": [
+          "same_theme_action_recap",
+          "weather_hazard_avoidance_closure"
+        ],
+        "forbiddenClosures": [
+          "parent_pickup_assignment",
+          "traffic_safe_home_closure",
+          "new_theme_closure"
+        ]
+      }
+    }
+  ]
+}

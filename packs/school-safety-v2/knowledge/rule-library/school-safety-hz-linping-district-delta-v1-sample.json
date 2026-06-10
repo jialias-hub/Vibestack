@@ -1,0 +1,327 @@
+{
+  "packVersion": "v1",
+  "cityPackRef": "school-safety-hz-city-pack-v1",
+  "districtDeltaId": "school-safety-hz-linping-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330100",
+    "districtCode": "330113",
+    "districtName": "临平区",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "hz_city_pack",
+      "districtPriorityProfile",
+      "districtFactBundle",
+      "districtTemplateDelta",
+      "districtRegressionBundle"
+    ],
+    "applyRules": {
+      "districtPriorityProfile": "只允许改变临平层的主题排序、默认强调顺序与是否提升为区县优先项，不得直接生成新规则、新模板或新事实。",
+      "districtTemplateDelta": "只允许改变表达偏好与避免信号，不得改写杭州层1530结构、场景主规则或事实裁决。",
+      "stayAtCityLayer": "必须继续继承杭州层，不允许在临平层复制或重写。",
+      "forbiddenDistrictDownscope": "若实现命中禁止下沉项，应直接阻断构建或在验收中判失败。"
+    }
+  },
+  "districtPriorityProfile": {
+    "deltaMode": "priority_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "districtCode": "330113"
+    },
+    "mustInheritFromCity": [
+      "hz.1530.common_structure",
+      "hz.weekly_5m.recap_and_preview",
+      "hz.holiday_30m.topic_frame",
+      "hz.anti_bullying.core_rules"
+    ],
+    "forbiddenOverrides": [
+      "不得把 anti_drowning 提升为临平长期区县主主题",
+      "不得制造临平特有 anti_bullying 主规则",
+      "不得把余杭水域优先结构改写成临平默认 priority"
+    ],
+    "notes": [
+      "临平层优先补节假日祭扫秩序、城市道路交通与集中活动组织提醒",
+      "临平层不默认把 anti_drowning 提升为长期区县主主题",
+      "anti_bullying 继续主要复用全国底座和杭州层"
+    ],
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "follow_guardians",
+        "traffic_order",
+        "avoid_crowding"
+      ],
+      "weekly_5m": [
+        "traffic_order",
+        "activity_order"
+      ],
+      "holiday_30m": [
+        "qingming_crowd_order",
+        "holiday_traffic_safety",
+        "medical_help_awareness"
+      ]
+    }
+  },
+  "districtFactBundle": [
+    {
+      "factId": "lp.qingming.emergency_plan.2025",
+      "factType": "temporary_notice",
+      "sourceScope": "district",
+      "sourceUrl": "https://www.linping.gov.cn/art/2025/5/27/art_1229522424_4357957.html",
+      "sourcePublishedAt": "2025-05-27",
+      "usage": [
+        "holiday_30m"
+      ],
+      "supports": [
+        "fire_risk",
+        "traffic_accident_risk",
+        "crowd_stampede_risk",
+        "medical_emergency_risk"
+      ]
+    },
+    {
+      "factId": "lp.flood.control.center.2025",
+      "factType": "weather_now",
+      "sourceScope": "district",
+      "sourceUrl": "https://www.linping.gov.cn/art/2025/4/16/art_1229863619_39798.html",
+      "sourcePublishedAt": "2025-04-16",
+      "usage": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "supports": [
+        "flood_control_responsibility",
+        "urban_flood_focus"
+      ]
+    },
+    {
+      "factId": "lp.emergency.plan.2025",
+      "factType": "temporary_notice",
+      "sourceScope": "district",
+      "sourceUrl": "https://www.linping.gov.cn/art/2025/4/1/art_1229592696_4342800.html",
+      "sourcePublishedAt": "2025-04-01",
+      "usage": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "supports": [
+        "safety_publicity_campaigns",
+        "disaster_prevention",
+        "traffic_and_activity_order"
+      ]
+    },
+    {
+      "factId": "lp.primary.school.subject.2025",
+      "factType": "school_private_info",
+      "sourceScope": "district",
+      "sourceUrl": "https://www.linping.gov.cn/art/2025/4/16/art_1229863619_39596.html",
+      "sourcePublishedAt": "2025-04-16",
+      "usage": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "supports": [
+        "primary_school_exists",
+        "education_bureau_binding"
+      ]
+    },
+    {
+      "factId": "lp.education.support.center.2025",
+      "factType": "temporary_notice",
+      "sourceScope": "district",
+      "sourceUrl": "https://www.linping.gov.cn/art/2025/4/16/art_1229863619_39582.html",
+      "sourcePublishedAt": "2025-04-16",
+      "usage": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "supports": [
+        "school_safety_guidance",
+        "district_education_support"
+      ]
+    },
+    {
+      "factId": "lp.traffic.control.notice.2025",
+      "factType": "temporary_notice",
+      "sourceScope": "district",
+      "sourceUrl": "https://www.linping.gov.cn/art/2025/6/18/art_1229594546_4363724.html",
+      "sourcePublishedAt": "2025-06-18",
+      "usage": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "supports": [
+        "exam_traffic_control",
+        "urban_school_traffic_order"
+      ]
+    }
+  ],
+  "districtTemplateDelta": {
+    "deltaMode": "expression_only",
+    "inheritFromCityFrames": {
+      "dismissal_1m": "hz.frame.dismissal_1m.v1",
+      "weekly_5m": "hz.frame.weekly_5m.v1",
+      "holiday_30m": "hz.frame.holiday_30m.v1"
+    },
+    "forbiddenTemplateMoves": [
+      "不得借模板差异重写杭州层1530骨架",
+      "不得借模板差异新增区县规则义务",
+      "不得把余杭式水域优先话术写成临平默认文案",
+      "不得凭空制造临平特有 anti_bullying 口径"
+    ],
+    "dismissal_1m": {
+      "preferredSignals": [
+        "跟紧家长",
+        "遵守交通秩序",
+        "不拥挤不围观"
+      ],
+      "avoidSignals": [
+        "默认突出水域风险"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "活动秩序提醒",
+        "城区交通秩序提醒"
+      ],
+      "avoidSignals": [
+        "制造临平特有 anti_bullying 主规则"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "文明祭扫秩序",
+        "交通组织",
+        "突发身体不适及时求助"
+      ],
+      "avoidSignals": [
+        "照搬余杭式水域优先结构"
+      ]
+    }
+  },
+  "stayAtCityLayer": [
+    {
+      "assetKey": "hz.1530.common_structure",
+      "reason": "杭州全市可共用的 1/5/30 结构不应在临平层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "hz.anti_bullying.core_rules",
+      "reason": "anti_bullying 主规则框架继续由全国底座、浙江层与杭州层承接。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "hz.dynamic_fact_rules",
+      "reason": "杭州级动态事实规则与白名单属于城市共用资产，不应拆进临平 priority 或 template delta。",
+      "consumedBy": [
+        "Fact Steward",
+        "Ampere"
+      ]
+    },
+    {
+      "assetKey": "hz.shared_family_school_skeleton",
+      "reason": "学生提醒收束骨架属于杭州层通用结构，临平只能补表达，不得改主框架。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "hz.shared_template_frames",
+      "reason": "holiday_30m / weekly_5m / dismissal_1m 的杭州模板骨架必须继续继承。",
+      "consumedBy": [
+        "Ampere"
+      ]
+    }
+  ],
+  "forbiddenDistrictDownscope": [
+    {
+      "forbiddenKey": "official_meta_rules",
+      "blockMode": "hard_block",
+      "reason": "国家、省、市共用硬规则不得在临平层重写或放宽。"
+    },
+    {
+      "forbiddenKey": "platform_guardrails",
+      "blockMode": "hard_block",
+      "reason": "平台护栏不能下沉后被区县层改写。"
+    },
+    {
+      "forbiddenKey": "hz.1530.common_structure",
+      "blockMode": "hard_block",
+      "reason": "杭州全市通用1530结构必须留在杭州层。"
+    },
+    {
+      "forbiddenKey": "hz.anti_bullying.core_rules",
+      "blockMode": "hard_block",
+      "reason": "临平层不得凭空制造区县特有 anti_bullying 主规则。"
+    },
+    {
+      "forbiddenKey": "yh.water_priority_defaults",
+      "blockMode": "hard_block",
+      "reason": "不得把余杭水域优先结构机械照搬到临平。"
+    },
+    {
+      "forbiddenKey": "unverified_local_contacts_or_actions",
+      "blockMode": "hard_block",
+      "reason": "未核验电话、联系人、学校动作结论不得借区县差异资产注入。"
+    }
+  ],
+  "districtRegressionBundle": [
+    {
+      "sampleId": "lp_holiday_30m_qingming_parent",
+      "packKind": "holiday_30m",
+      "scene": "anti_drowning",
+      "assertions": [
+        "体现祭扫秩序与交通组织",
+        "不得退化成余杭式水域优先稿"
+      ]
+    },
+    {
+      "sampleId": "lp_dismissal_1m_holiday_leave",
+      "packKind": "dismissal_1m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保持超短提醒",
+        "体现跟家长、交通秩序、不拥挤"
+      ]
+    },
+    {
+      "sampleId": "lp_weekly_5m_activity_order",
+      "packKind": "weekly_5m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保留复盘加前瞻",
+        "只轻量补活动秩序提醒"
+      ]
+    },
+    {
+      "sampleId": "lp_weekly_5m_bullying_common_rule",
+      "packKind": "weekly_5m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "主要复用杭州层与全国底座",
+        "不凭空制造区县特有欺凌规则"
+      ]
+    }
+  ]
+}

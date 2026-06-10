@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "school_safety_jiangsu_province_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-04",
+  "provincePackRef": "school-safety-jiangsu-province-overlay-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "320000",
+    "provinceName": "江苏省",
+    "schoolStage": "primary"
+  },
+  "provinceDynamicFactWhitelistRefs": {
+    "warning_status": "js.warning_status.whitelist",
+    "weather_now": "js.weather_now.whitelist",
+    "temporary_notice": "js.temporary_notice.whitelist"
+  },
+  "provinceFactBundle": [
+    {
+      "factId": "js.pre_holiday_campus_check.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "supports": [
+        "site_hazard_watch",
+        "policy_anchor"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "检查安排细节"
+        ],
+        "expressionCandidateSignals": [
+          "节假日前把校园和出行安全再提醒一遍",
+          "重点场所和常走路线都要多留意"
+        ],
+        "helperOnlySignals": [
+          "江苏层强调节前检查导向，但不推出学校已完成整改。"
+        ],
+        "forbiddenInferences": [
+          "学校已完成统一检查整改"
+        ]
+      }
+    },
+    {
+      "factId": "js.traffic_food_fire_watch.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "supports": [
+        "traffic_and_food_safety",
+        "traffic_watch"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "专项检查和部门协同细节"
+        ],
+        "expressionCandidateSignals": [
+          "上下学和假期出行守秩序",
+          "注意食品、消防和日常安全"
+        ],
+        "helperOnlySignals": [
+          "只作为江苏层共用安全导向。"
+        ],
+        "forbiddenInferences": [
+          "学校当前已启动专项行动"
+        ]
+      }
+    },
+    {
+      "factId": "js.guardian_school_coordination.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "supports": [
+        "teacher_guardian_coordination",
+        "holiday_guardianship_coordination"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "内部协同安排"
+        ],
+        "expressionCandidateSignals": [
+          "把安全要点一遍遍提醒到位",
+          "放学后和假期里都不要放松提醒"
+        ],
+        "helperOnlySignals": [
+          "江苏层可以强化学生提醒收束语气。"
+        ],
+        "forbiddenInferences": [
+          "学校当前已开展家访"
+        ]
+      }
+    }
+  ]
+}

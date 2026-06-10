@@ -1,310 +1,135 @@
+"use strict";
+
 const http = require("node:http");
 const path = require("node:path");
+const { sendJson } = require("./http-utils");
 const {
-  loadRuleLibrary,
-  loadFactSource,
-  loadTimeFactSource,
-  loadDynamicFactPack,
-  loadDistrictDelta,
-  loadDistrictFactBundle,
-  loadCityPackAssets,
-  loadDistrictPackAssets
-} = require("../modules/tr/loaders");
-const { getPackRegistry } = require("../modules/tr/pack-registry");
-const { createLlmNodeRouter } = require("../modules/tr/llm-node-router");
-const { validatePrepareRequest, validateDraftCheckRequest } = require("../modules/tr/contracts");
-const { prepareSession, runTrustedRuntimeMainChain } = require("../modules/tr/orchestrator");
-const { runDraftCheck } = require("../modules/tr/draft-checker");
-const { prefetchSemanticAssistRuntime } = require("../modules/tr/draft-check-semantic-assist-runtime");
-const { createSessionStore } = require("../modules/tr/session-store");
-const { createTimeFactNetworkVerifier } = require("../modules/tr/time-fact-network-verifier");
-const { createSchoolWeatherFactProvider } = require("../packs/school-safety/providers/school-weather-fact-provider");
-const { createDynamicFactDetector } = require("../modules/tr/dynamic-fact-detector");
-const { createRecommendationAdapter } = require("../modules/pma/recommendation-adapter");
-const { getDashboardData, getDocumentPreview } = require("../modules/tr/dashboard-data");
-const { renderDashboardShell, renderDocumentPage } = require("./dashboard-view");
-const { renderPlaygroundShell } = require("./playground-view");
+  createRuntimeV2Dependencies,
+  handleRuntimeV2Route
+} = require("./runtime-v2-routes");
+const {
+  createSchoolSafetyRuntimeWorkbenchDependencies,
+  handleSchoolSafetyRuntimeWorkbenchRoute
+} = require("./school-safety-runtime-workbench-routes");
+const {
+  createBuildtimeDependencies,
+  handleBuildtimeRoute
+} = require("./buildtime-routes");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..");
-const PORT = Number(process.env.SCHOOL_SAFETY_API_PORT || process.env.PORT || 4310);
-const HOST = process.env.SCHOOL_SAFETY_API_HOST || "127.0.0.1";
+const PORT = Number(process.env.TAD_OS_RUNTIME_API_PORT || process.env.PORT || 4310);
+const HOST = process.env.TAD_OS_RUNTIME_API_HOST || "127.0.0.1";
 
-function sendJson(response, statusCode, payload) {
-  response.writeHead(statusCode, {
-    "Content-Type": "application/json; charset=utf-8"
-  });
-  response.end(JSON.stringify(payload, null, 2));
+function routeRequiresRuntimeDependencies(requestUrl, method) {
+  return method === "POST" && [
+    "/api/v0/prepare",
+    "/api/v0/run-main-chain"
+  ].includes(requestUrl.pathname);
 }
 
-function sendHtml(response, statusCode, html) {
-  response.writeHead(statusCode, {
-    "Content-Type": "text/html; charset=utf-8"
-  });
-  response.end(html);
+function routeRequiresSchoolWorkbenchDependencies(requestUrl, method) {
+  if (method === "POST" && [
+    "/api/v0/school-safety-v2/workbench/run",
+    "/api/v0/school-safety-v2/workbench/run-async",
+    "/api/v0/school-safety-v2/workbench/jobs/run-next",
+    "/api/v0/pack-rules/workbench/run-preview",
+    "/api/v0/school-safety-v2/workbench/save-result"
+  ].includes(requestUrl.pathname)) {
+    return true;
+  }
+
+  return method === "GET" && [
+    "/api/v0/school-safety-v2/workbench/jobs",
+    "/api/v0/school-safety-v2/workbench/runtime-state"
+  ].includes(requestUrl.pathname);
 }
 
-function collectRequestBody(request) {
-  return new Promise((resolve, reject) => {
-    const chunks = [];
-
-    request.on("data", (chunk) => {
-      chunks.push(chunk);
-    });
-
-    request.on("end", () => {
-      const body = Buffer.concat(chunks).toString("utf8");
-      resolve(body ? JSON.parse(body) : {});
-    });
-
-    request.on("error", reject);
-  });
+function isSchoolWorkbenchRoute(requestUrl) {
+  return [
+    "/school-safety-v2-workbench",
+    "/api/v0/school-safety-v2/workbench/run",
+    "/api/v0/school-safety-v2/workbench/run-async",
+    "/api/v0/school-safety-v2/workbench/jobs",
+    "/api/v0/school-safety-v2/workbench/runtime-state",
+    "/api/v0/school-safety-v2/workbench/jobs/run-next",
+    "/api/v0/pack-rules/workbench/run-preview",
+    "/api/v0/school-safety-v2/workbench/save-result"
+  ].includes(requestUrl.pathname);
 }
 
 function createApp(overrides = {}) {
-  const packRegistry = getPackRegistry(PROJECT_ROOT);
-  const packBundle = packRegistry.getActivePack();
-  const dependencies = {
-    packRegistry,
-    packBundle,
-    llmNodeRouter: createLlmNodeRouter({ packBundle }),
-    capabilityRegistry: packBundle.capabilityRegistry,
-    ruleLibrary: loadRuleLibrary(PROJECT_ROOT, {
-      extraFileNames: ["school-safety-1530-pack-rules-v1-sample.json"]
-    }),
-    factSource: loadFactSource(PROJECT_ROOT),
-    timeFactSource: loadTimeFactSource(PROJECT_ROOT),
-    dynamicFactPack: loadDynamicFactPack(PROJECT_ROOT),
-    cityPackAssets: loadCityPackAssets(PROJECT_ROOT),
-    districtPackAssets: loadDistrictPackAssets(PROJECT_ROOT),
-    districtDelta: loadDistrictDelta(PROJECT_ROOT),
-    districtFactBundle: loadDistrictFactBundle(PROJECT_ROOT),
-    sessionStore: createSessionStore(),
-    dynamicFactDetector: createDynamicFactDetector(),
-    recommendationAdapter: createRecommendationAdapter({
-      packBundle
-    })
-  };
-
-  dependencies.weatherFactProvider = packBundle.packProfile?.weatherFactProvider
-    ? createSchoolWeatherFactProvider(packBundle.packProfile.weatherFactProvider)
-    : null;
-  dependencies.timeFactNetworkVerifier = createTimeFactNetworkVerifier({
-    weatherFactProvider: dependencies.weatherFactProvider
+  let runtimeDependencies = null;
+  let schoolWorkbenchDependencies = null;
+  const buildtimeDependencies = createBuildtimeDependencies({
+    projectRoot: PROJECT_ROOT,
+    dkbAgent: overrides.dkbAgent || null,
+    frontchainAgent: overrides.frontchainAgent || null,
+    tadNativeClient: overrides.tadNativeClient || null,
+    hermesClient: overrides.hermesClient || null,
+    connectorClients: overrides.connectorClients || null,
+    connectorClientBindings: overrides.connectorClientBindings || null,
+    env: overrides.env || process.env,
+    fetchFn: overrides.fetchFn || globalThis.fetch
   });
-
-  for (const [key, value] of Object.entries(overrides)) {
-    dependencies[key] = value;
-  }
-
-  if (!Object.prototype.hasOwnProperty.call(overrides, "timeFactNetworkVerifier")) {
-    dependencies.timeFactNetworkVerifier = createTimeFactNetworkVerifier({
-      weatherFactProvider: dependencies.weatherFactProvider
-    });
-  }
 
   return http.createServer(async (request, response) => {
     const requestUrl = new URL(request.url, `http://${request.headers.host || `${HOST}:${PORT}`}`);
-    const pathname = requestUrl.pathname;
+    const needsRuntimeDependencies = routeRequiresRuntimeDependencies(requestUrl, request.method);
+    const needsSchoolWorkbenchDependencies = routeRequiresSchoolWorkbenchDependencies(requestUrl, request.method);
 
-    if (request.method === "GET" && pathname === "/health") {
-      sendJson(response, 200, {
-        status: "ok",
-        service: "tad-os-runtime",
-        host: HOST,
-        port: PORT,
-        timestamp: new Date().toISOString()
-      });
-      return;
-    }
-
-    if (request.method === "GET" && pathname === "/dashboard") {
-      sendHtml(response, 200, renderDashboardShell());
-      return;
-    }
-
-    if (request.method === "GET" && pathname === "/playground") {
-      sendHtml(response, 200, renderPlaygroundShell());
-      return;
-    }
-
-    if (request.method === "GET" && pathname === "/dashboard/document") {
+    if (needsRuntimeDependencies && !runtimeDependencies) {
       try {
-        const relativePath = requestUrl.searchParams.get("path");
-
-        if (!relativePath) {
-          sendJson(response, 400, {
-            error: "missing_document_path"
-          });
-          return;
-        }
-
-        const documentPayload = getDocumentPreview(PROJECT_ROOT, relativePath);
-        sendHtml(response, 200, renderDocumentPage(documentPayload));
+        runtimeDependencies = createRuntimeV2Dependencies(overrides);
       } catch (error) {
-        sendJson(response, 404, {
-          error: error.message
-        });
-      }
-      return;
-    }
-
-    if (request.method === "GET" && pathname === "/api/v0/dashboard") {
-      sendJson(response, 200, getDashboardData(PROJECT_ROOT));
-      return;
-    }
-
-    if (request.method === "GET" && pathname === "/api/v0/dashboard/document") {
-      try {
-        const relativePath = requestUrl.searchParams.get("path");
-
-        if (!relativePath) {
-          sendJson(response, 400, {
-            error: "missing_document_path"
-          });
-          return;
-        }
-
-        sendJson(response, 200, getDocumentPreview(PROJECT_ROOT, relativePath));
-      } catch (error) {
-        sendJson(response, 404, {
-          error: error.message
-        });
-      }
-      return;
-    }
-
-    if (request.method === "POST" && pathname === "/api/v0/prepare") {
-      try {
-        const payload = await collectRequestBody(request);
-        const errors = validatePrepareRequest(payload);
-
-        if (errors.length > 0) {
-          sendJson(response, 400, {
-            error: "invalid_request_contract",
-            details: errors
-          });
-          return;
-        }
-
-        const result = await prepareSession(payload, dependencies);
-        sendJson(response, 200, result.response);
-      } catch (error) {
-        sendJson(response, 400, {
-          error: "bad_request",
+        sendJson(response, 500, {
+          error: "runtime_v2_dependencies_not_configured",
           details: [error.message]
         });
+        return;
       }
+    }
+
+    if (needsSchoolWorkbenchDependencies && !schoolWorkbenchDependencies) {
+      try {
+        schoolWorkbenchDependencies = createSchoolSafetyRuntimeWorkbenchDependencies(overrides);
+      } catch (error) {
+        sendJson(response, 500, {
+          error: "school_workbench_dependencies_not_configured",
+          details: [error.message]
+        });
+        return;
+      }
+    }
+
+    if (isSchoolWorkbenchRoute(requestUrl) && await handleSchoolSafetyRuntimeWorkbenchRoute({
+      request,
+      response,
+      requestUrl,
+      dependencies: schoolWorkbenchDependencies || {},
+      host: HOST,
+      port: PORT
+    })) {
       return;
     }
 
-    if (request.method === "POST" && pathname === "/api/v0/recommend-and-prepare") {
-      try {
-        const payload = await collectRequestBody(request);
-        const errors = dependencies.recommendationAdapter.validateInput(payload);
-
-        if (errors.length > 0) {
-          sendJson(response, 400, {
-            error: "invalid_recommendation_input_contract",
-            details: errors
-          });
-          return;
-        }
-
-        const result = await dependencies.recommendationAdapter.recommendAndPrepare(payload, dependencies);
-        sendJson(response, 200, result);
-      } catch (error) {
-        sendJson(response, 400, {
-          error: "bad_request",
-          details: [error.message]
-        });
-      }
+    if (await handleRuntimeV2Route({
+      request,
+      response,
+      requestUrl,
+      dependencies: runtimeDependencies || {},
+      host: HOST,
+      port: PORT
+    })) {
       return;
     }
 
-    if (request.method === "POST" && pathname === "/api/v0/draft-check") {
-      try {
-        const payload = await collectRequestBody(request);
-        const errors = validateDraftCheckRequest(payload);
-
-        if (errors.length > 0) {
-          sendJson(response, 400, {
-            error: "invalid_draft_check_contract",
-            details: errors
-          });
-          return;
-        }
-
-        const handoffLookup = dependencies.sessionStore.getHandoffForDraftCheck(payload.request_meta);
-        if (!handoffLookup.ok) {
-          sendJson(response, handoffLookup.code === "handoff_context_mismatch" ? 409 : 404, {
-            error: handoffLookup.code,
-            details: handoffLookup.details
-          });
-          return;
-        }
-
-        const semanticAssistProfile = dependencies.semanticAssistProfile
-          || dependencies.packBundle?.packProfile?.draftCheckSemanticAssist
-          || null;
-        const semanticAssistRuntime = await prefetchSemanticAssistRuntime({
-          request: payload,
-          handoffRecord: handoffLookup.record,
-          llmNodeRouter: dependencies.llmNodeRouter || null,
-          semanticAssistProfile
-        });
-        const result = runDraftCheck({
-          request: payload,
-          handoffRecord: handoffLookup.record,
-          semanticAssistRunner: dependencies.semanticAssistRunner || semanticAssistRuntime.runner || null,
-          semanticAssistProfile
-        });
-        sendJson(response, 200, result);
-      } catch (error) {
-        sendJson(response, 400, {
-          error: "bad_request",
-          details: [error.message]
-        });
-      }
-      return;
-    }
-
-    if (request.method === "POST" && pathname === "/api/v0/run-main-chain") {
-      try {
-        const payload = await collectRequestBody(request);
-        const handoffId = typeof payload?.handoffId === "string" ? payload.handoffId.trim() : "";
-
-        if (!handoffId) {
-          sendJson(response, 400, {
-            error: "missing_handoff_id",
-            details: ["handoffId 必须是非空字符串。"]
-          });
-          return;
-        }
-
-        const handoffRecord = dependencies.sessionStore.getHandoff(handoffId);
-        if (!handoffRecord) {
-          sendJson(response, 404, {
-            error: "handoff_not_found",
-            details: [`未找到 handoffId=${handoffId} 对应的 prepare 上下文，可能已过 TTL 或从未写入。`]
-          });
-          return;
-        }
-
-        const result = await runTrustedRuntimeMainChain({
-          handoffRecord,
-          dependencies,
-          requestMeta: payload?.requestMeta && typeof payload.requestMeta === "object"
-            ? payload.requestMeta
-            : {},
-          enableRepair: payload?.enableRepair !== false
-        });
-        sendJson(response, 200, result);
-      } catch (error) {
-        sendJson(response, 400, {
-          error: "bad_request",
-          details: [error.message]
-        });
-      }
+    if (await handleBuildtimeRoute({
+      request,
+      response,
+      requestUrl,
+      projectRoot: PROJECT_ROOT,
+      dependencies: buildtimeDependencies
+    })) {
       return;
     }
 
@@ -315,9 +140,11 @@ function createApp(overrides = {}) {
 }
 
 function startServer() {
-  const server = createApp();
+  const server = createApp({
+    responseContextTtlMs: Number(process.env.TAD_OS_RESPONSE_CONTEXT_TTL_MS)
+  });
   server.listen(PORT, HOST, () => {
-    process.stdout.write(`School Safety API listening on http://${HOST}:${PORT}\n`);
+    process.stdout.write(`TAD OS Runtime API listening on http://${HOST}:${PORT}\n`);
   });
   return server;
 }

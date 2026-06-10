@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "dpa_formal_pack_descriptor_bundle_schema_v1",
+  "title": "DPA Formal Pack Descriptor Bundle",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "packId",
+    "formalPackDescriptor",
+    "capabilityRegistry",
+    "runtimeBindingSummary"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "dpa_formal_pack_descriptor_bundle_v1"
+    },
+    "packId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formalPackDescriptor": {
+      "type": "object"
+    },
+    "capabilityRegistry": {
+      "type": "object"
+    },
+    "runtimeBindingSummary": {
+      "type": "object"
+    }
+  }
+}

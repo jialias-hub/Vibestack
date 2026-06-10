@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "dpa_formal_pack_registry_index_v1",
+  "generatedAt": "2026-05-22T06:35:35.580Z",
+  "descriptors": [
+    {
+      "packId": "school_safety_default_pack",
+      "descriptorBundleFile": "school-safety-formal-pack-descriptor-bundle-v1.json",
+      "status": "ready"
+    }
+  ]
+}

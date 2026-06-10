@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DPF Pack Patch Candidate v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedBy",
+    "generatedAt",
+    "sourceBuildStrategyRef",
+    "candidateCompilationIntake",
+    "patchCandidateSummary",
+    "patchCompilationGate",
+    "trustLayerSummary",
+    "candidateChanges",
+    "targetPackAreaSuggestions",
+    "trustSnapshot",
+    "safetyBoundary",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "dpf_pack_patch_candidate_v1"
+    },
+    "generatedBy": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "sourceBuildStrategyRef": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "generatedBy",
+        "generatedAt",
+        "strategySummary",
+        "compilationStrategySummary",
+        "compilationGate",
+        "candidateDecisionCount",
+        "semanticAdvisoryCount",
+        "trustLayerSummary"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "pde_build_strategy_draft_v1" },
+        "generatedBy": { "type": ["string", "null"] },
+        "generatedAt": { "type": ["string", "null"] },
+        "strategySummary": { "type": ["object", "null"] },
+        "compilationStrategySummary": {
+          "type": ["object", "null"],
+          "required": [
+            "candidateCompilationQueueCount",
+            "deferredReviewQueueCount",
+            "blockedQueueCount",
+            "dpfConsumptionHints"
+          ],
+          "properties": {
+            "candidateCompilationQueueCount": { "type": "integer", "minimum": 0 },
+            "deferredReviewQueueCount": { "type": "integer", "minimum": 0 },
+            "blockedQueueCount": { "type": "integer", "minimum": 0 },
+            "dpfConsumptionHints": { "type": ["object", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "compilationGate": { "type": ["object", "null"] },
+        "policyContextSummary": { "type": ["object", "null"] },
+        "candidateDecisionCount": { "type": "integer", "minimum": 0 },
+        "semanticAdvisoryCount": { "type": "integer", "minimum": 0 },
+        "sourceLineageSummary": { "type": ["object", "null"] },
+        "trustLayerSummary": { "type": ["object", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "candidateCompilationIntake": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "sourceCompilationGateStatus",
+        "sourceQueueCounts",
+        "approvalModeDistribution",
+        "targetPackAreaHintDistribution",
+        "consumedDecisionCount",
+        "unresolvedQueueItemCount",
+        "duplicateDecisionRefCount",
+        "duplicateCandidateRefCount",
+        "eligibleDecisionOutsideQueueCount",
+        "unresolvedQueueItems",
+        "duplicateDecisionRefs",
+        "duplicateCandidateRefs",
+        "eligibleDecisionsOutsideQueue",
+        "queueIntegrityPassed",
+        "consumedSelections"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "tad_os_dpf_candidate_compilation_intake_v1" },
+        "sourceCompilationGateStatus": { "type": ["string", "null"] },
+        "sourceQueueCounts": {
+          "type": "object",
+          "required": [
+            "candidateCompilationQueueCount",
+            "deferredReviewQueueCount",
+            "blockedQueueCount"
+          ],
+          "properties": {
+            "candidateCompilationQueueCount": { "type": "integer", "minimum": 0 },
+            "deferredReviewQueueCount": { "type": "integer", "minimum": 0 },
+            "blockedQueueCount": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "approvalModeDistribution": { "type": "object" },
+        "targetPackAreaHintDistribution": { "type": "object" },
+        "consumedDecisionCount": { "type": "integer", "minimum": 0 },
+        "unresolvedQueueItemCount": { "type": "integer", "minimum": 0 },
+        "duplicateDecisionRefCount": { "type": "integer", "minimum": 0 },
+        "duplicateCandidateRefCount": { "type": "integer", "minimum": 0 },
+        "eligibleDecisionOutsideQueueCount": { "type": "integer", "minimum": 0 },
+        "unresolvedQueueItems": { "type": "array", "items": { "type": "object" } },
+        "duplicateDecisionRefs": { "type": "array", "items": { "type": "string" } },
+        "duplicateCandidateRefs": { "type": "array", "items": { "type": "string" } },
+        "eligibleDecisionsOutsideQueue": { "type": "array", "items": { "type": "object" } },
+        "sourceLineageSummary": { "type": ["object", "null"] },
+        "queueIntegrityPassed": { "type": "boolean" },
+        "consumedSelections": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": false
+    },
+    "patchCandidateSummary": {
+      "type": "object",
+      "required": [
+        "totalGradedCandidates",
+        "candidateCompilationQueueCount",
+        "candidateChangeCount",
+        "targetPackAreaDistribution",
+        "operationKindDistribution",
+        "semanticAdvisoryChangeCount",
+        "knowledgeObjectLinkedChangeCount"
+      ],
+      "properties": {
+        "totalGradedCandidates": { "type": "integer", "minimum": 0 },
+        "candidateCompilationQueueCount": { "type": "integer", "minimum": 0 },
+        "candidateChangeCount": { "type": "integer", "minimum": 0 },
+        "targetPackAreaDistribution": { "type": "object" },
+        "operationKindDistribution": { "type": "object" },
+        "semanticAdvisoryChangeCount": { "type": "integer", "minimum": 0 },
+        "knowledgeObjectLinkedChangeCount": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "patchCompilationGate": {
+      "type": "object",
+      "required": [
+        "status",
+        "ready",
+        "reason",
+        "nextStage",
+        "proceedCondition",
+        "sourceCompilationGate",
+        "reviewReadiness",
+        "blockingReasons"
+      ],
+      "properties": {
+        "status": { "type": "string" },
+        "ready": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "nextStage": { "type": ["string", "null"] },
+        "proceedCondition": { "type": "string" },
+        "sourceCompilationGate": {
+          "type": ["object", "null"]
+        },
+        "reviewReadiness": {
+          "type": "object",
+          "required": [
+            "candidateChangeCount",
+            "evidenceReviewCount",
+            "boundaryReviewCount",
+            "conflictReviewCount",
+            "humanApprovalCount",
+            "unresolvedQueueItemCount",
+            "queueIntegrityPassed",
+            "canAutoAdvanceToBlueprintCompilation"
+          ],
+          "properties": {
+            "candidateChangeCount": { "type": "integer", "minimum": 0 },
+            "evidenceReviewCount": { "type": "integer", "minimum": 0 },
+            "boundaryReviewCount": { "type": "integer", "minimum": 0 },
+            "conflictReviewCount": { "type": "integer", "minimum": 0 },
+            "humanApprovalCount": { "type": "integer", "minimum": 0 },
+            "unresolvedQueueItemCount": { "type": "integer", "minimum": 0 },
+            "queueIntegrityPassed": { "type": "boolean" },
+            "canAutoAdvanceToBlueprintCompilation": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "blockingReasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "trustLayerSummary": {
+      "type": "object"
+    },
+    "candidateChanges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "changeId",
+          "candidateId",
+          "pdeClass",
+          "reviewLane",
+          "dpfEligibility",
+          "operationKind",
+          "targetPackArea",
+          "proposedPatchShape",
+          "approvalStatus",
+          "canAffectPack",
+          "isExecutablePatch",
+          "reasons"
+        ],
+        "properties": {
+          "changeId": { "type": "string" },
+          "candidateId": { "type": "string" },
+          "sourceCandidateType": { "type": ["string", "null"] },
+          "pdeClass": { "type": "string" },
+          "ruleStrength": { "type": ["string", "null"] },
+          "reviewLane": { "type": "string" },
+          "dpfEligibility": { "type": "string" },
+          "operationKind": { "type": "string" },
+          "targetPackArea": { "type": "string" },
+          "proposedPatchShape": {
+            "type": "object",
+            "required": [
+              "patchShapeVersion",
+              "targetPackArea",
+              "candidateClass",
+              "statementDigest",
+              "executable"
+            ],
+            "properties": {
+              "patchShapeVersion": { "const": "dpf_pack_patch_candidate_fragment_v1" },
+              "targetPackArea": { "type": "string" },
+              "candidateClass": { "type": "string" },
+              "suggestedEntryType": { "type": ["string", "null"] },
+              "statementDigest": { "type": "string" },
+              "executable": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {}
+          },
+          "knowledgeObjectRefs": {
+            "type": "array",
+            "items": {}
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {}
+          },
+          "sourceCompilationQueueRef": {
+            "type": ["object", "null"],
+            "required": [
+              "decisionId",
+              "candidateId",
+              "approvalMode",
+              "targetPackAreaHint"
+            ],
+            "properties": {
+              "decisionId": { "type": ["string", "null"] },
+              "candidateId": { "type": ["string", "null"] },
+              "approvalMode": { "type": ["string", "null"] },
+              "targetPackAreaHint": { "type": ["string", "null"] }
+            },
+            "additionalProperties": false
+          },
+          "semanticAdvisory": {
+            "type": ["object", "null"]
+          },
+          "approvalStatus": { "type": "string" },
+          "canAffectPack": { "type": "boolean" },
+          "isExecutablePatch": { "type": "boolean" },
+          "reasons": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "targetPackAreaSuggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "targetPackArea",
+          "candidateCount",
+          "changeIds",
+          "operationKinds",
+          "reason"
+        ],
+        "properties": {
+          "targetPackArea": { "type": "string" },
+          "candidateCount": { "type": "integer", "minimum": 0 },
+          "changeIds": { "type": "array", "items": { "type": "string" } },
+          "operationKinds": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "trustSnapshot": {
+      "type": "object",
+      "required": [
+        "trustState",
+        "trustedSignals",
+        "openRisks",
+        "humanReviewRequired",
+        "canProceed",
+        "nextStage",
+        "proceedCondition"
+      ],
+      "properties": {
+        "trustState": { "type": "string" },
+        "trustedSignals": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "openRisks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "humanReviewRequired": { "type": "boolean" },
+        "canProceed": { "type": "boolean" },
+        "nextStage": { "type": ["string", "null"] },
+        "proceedCondition": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "safetyBoundary": {
+      "type": "object"
+    },
+    "diagnostics": {
+      "type": "object",
+      "required": [
+        "sourceMode",
+        "sourceBuildStrategySchemaVersion",
+        "candidateDecisionCount",
+        "sourceCandidateCompilationQueueCount",
+        "sourceDeferredReviewQueueCount",
+        "sourceBlockedQueueCount",
+        "candidateChangeCount",
+        "sourceCompilationGateStatus",
+        "semanticAdvisoryChangeCount",
+        "knowledgeObjectLinkedChangeCount",
+        "runtimeTouched"
+      ],
+      "properties": {
+        "sourceMode": { "type": "string" },
+        "sourceBuildStrategySchemaVersion": { "type": ["string", "null"] },
+        "candidateDecisionCount": { "type": "integer", "minimum": 0 },
+        "sourceCandidateCompilationQueueCount": { "type": "integer", "minimum": 0 },
+        "sourceDeferredReviewQueueCount": { "type": "integer", "minimum": 0 },
+        "sourceBlockedQueueCount": { "type": "integer", "minimum": 0 },
+        "candidateChangeCount": { "type": "integer", "minimum": 0 },
+        "sourceCompilationGateStatus": { "type": ["string", "null"] },
+        "semanticAdvisoryChangeCount": { "type": "integer", "minimum": 0 },
+        "knowledgeObjectLinkedChangeCount": { "type": "integer", "minimum": 0 },
+        "runtimeTouched": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

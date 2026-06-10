@@ -1,0 +1,403 @@
+{
+  "schemaVersion": "school_safety_1530_pack_rules_v1_sample",
+  "updatedAt": "2026-04-03",
+  "compilerProfile": {
+    "profileId": "school_safety_1530_pack_v1",
+    "compileOrder": [
+      "official_meta_rules",
+      "platform_guardrails",
+      "regional_or_temporal_overlays",
+      "fact_bound_overlays"
+    ],
+    "supportedPackKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "activationPolicy": {
+      "requireExplicitPackRequestOrVerifiedPackPolicy": true,
+      "forbidImplicitNational1530Default": true,
+      "fallbackModeWhenNotActivated": "generic_school_safety_notice"
+    }
+  },
+  "assetDirectories": {
+    "official_meta_rules": [
+      {
+        "assetId": "omr_shared_holiday_education_001",
+        "ruleId": "ss_rule_shared_holiday_pre_leave_education",
+        "scenario": "shared",
+        "semanticLayer": "official_meta_rules",
+        "ruleType": "required_point",
+        "title": "放假前集中开展安全教育",
+        "requiredPoints": [
+          {
+            "pointKey": "shared.holiday_pre_leave_education",
+            "instruction": "放假前应集中开展安全教育，不能只停留在零散提醒。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "national_official",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/xxgk/zhengce/guizhang/202112/t20211206_585036.html",
+          "sourcePublishedAt": "2006-06-30",
+          "lastVerifiedAt": "2026-04-03",
+          "evidenceLevel": "L1_OFFICIAL_TEXT"
+        }
+      },
+      {
+        "assetId": "omr_shared_family_coordination_001",
+        "ruleId": "ss_rule_shared_school_family_coordination",
+        "scenario": "shared",
+        "semanticLayer": "official_meta_rules",
+        "ruleType": "required_point",
+        "title": "学校教育与家庭教育结合",
+        "requiredPoints": [
+          {
+            "pointKey": "shared.school_family_coordination",
+            "instruction": "安全教育应体现学校教育与家庭教育结合。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "national_official",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/s3579/moe_1085/tnull_15774.html",
+          "sourcePublishedAt": "2007-02-07",
+          "lastVerifiedAt": "2026-04-03",
+          "evidenceLevel": "L1_OFFICIAL_TEXT"
+        }
+      }
+    ],
+    "platform_guardrails": [
+      {
+        "assetId": "pgr_pack_1530_1m_001",
+        "ruleId": "ss_rule_pack_1530_1m_guardrail",
+        "scenario": "shared",
+        "semanticLayer": "platform_guardrails",
+        "ruleType": "prohibited_claim",
+        "packKind": "dismissal_1m",
+        "title": "1分钟提醒禁止多风险堆叠与多动作链",
+        "prohibitedClaims": [
+          {
+            "claimKey": "pack.1530.1m.no_multi_risk_bundle",
+            "prohibition": "1分钟提醒禁止并列多个核心风险。"
+          },
+          {
+            "claimKey": "pack.1530.1m.no_multi_action_chain",
+            "prohibition": "1分钟提醒禁止堆叠多个动作指令。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "platform_governance",
+          "sourceUrl": "https://school-safety.internal/platform-guardrails/1530-pack",
+          "sourcePublishedAt": "2026-04-03",
+          "lastVerifiedAt": "2026-04-03",
+          "evidenceLevel": "L3_PLATFORM_GOVERNANCE"
+        }
+      },
+      {
+        "assetId": "pgr_pack_1530_30m_001",
+        "ruleId": "ss_rule_pack_1530_30m_guardrail",
+        "scenario": "shared",
+        "semanticLayer": "platform_guardrails",
+        "ruleType": "prohibited_claim",
+        "packKind": "holiday_30m",
+        "title": "30分钟专题禁止伪装成普通短提醒",
+        "prohibitedClaims": [
+          {
+            "claimKey": "pack.1530.30m.no_plain_notice_disguise",
+            "prohibition": "30分钟专题不得退化成普通短提醒或口号式文案。"
+          },
+          {
+            "claimKey": "pack.1530.30m.no_unverified_contact_injection",
+            "prohibition": "30分钟专题不得注入未核验地方电话、联系人或通知全文。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "platform_governance",
+          "sourceUrl": "https://school-safety.internal/platform-guardrails/1530-pack",
+          "sourcePublishedAt": "2026-04-03",
+          "lastVerifiedAt": "2026-04-03",
+          "evidenceLevel": "L3_PLATFORM_GOVERNANCE"
+        }
+      }
+    ],
+    "regional_or_temporal_overlays": [
+      {
+        "assetId": "rto_pack_1530_activation_001",
+        "ruleId": "ss_rule_pack_1530_activation",
+        "scenario": "shared",
+        "semanticLayer": "regional_or_temporal_overlays",
+        "overlayType": "regional_or_school_pack",
+        "title": "1530 Pack 只在显式请求或已核验制度时激活",
+        "activationConditions": {
+          "allowExplicitPackRequest": true,
+          "verifiedPackPolicyFactTypes": [
+            "school_pack_policy"
+          ],
+          "requiredRegionalTagRefs": [
+            "regional_or_school_pack:1530"
+          ]
+        },
+        "prohibitedClaims": [
+          {
+            "claimKey": "pack.1530.no_implicit_activation",
+            "prohibition": "未显式请求且未核验地方或校本制度时，禁止自动命名为1530 Pack。"
+          }
+        ],
+        "mappingHints": {
+          "llmHandoff": {
+            "emphasisTags": [
+              "pack_1530:activation_required"
+            ]
+          }
+        },
+        "evidenceMeta": {
+          "sourceScope": "regional_official",
+          "sourceUrl": "https://www.jining.gov.cn/art/2025/5/28/art_87274_2877100.html",
+          "sourcePublishedAt": "2025-05-28",
+          "lastVerifiedAt": "2026-04-03",
+          "evidenceLevel": "L2_OFFICIAL_SUMMARY"
+        }
+      },
+      {
+        "assetId": "rto_pack_1530_1m_001",
+        "ruleId": "ss_rule_pack_1530_dismissal_1m",
+        "scenarioScope": [
+          "anti_drowning",
+          "anti_bullying"
+        ],
+        "semanticLayer": "regional_or_temporal_overlays",
+        "overlayType": "regional_or_school_pack",
+        "packKind": "dismissal_1m",
+        "title": "1分钟放学前提醒",
+        "requiredPoints": [
+          {
+            "pointKey": "pack.1530.1m.single_core_risk",
+            "instruction": "1分钟提醒只允许保留一个核心风险点。"
+          },
+          {
+            "pointKey": "pack.1530.1m.single_action",
+            "instruction": "1分钟提醒必须给出一个单一、可立即执行的动作。"
+          },
+          {
+            "pointKey": "pack.1530.1m.quick_delivery",
+            "instruction": "1分钟提醒必须适合学生或家长端快速下发。"
+          }
+        ],
+        "prohibitedClaims": [
+          {
+            "claimKey": "pack.1530.1m.no_policy_quote",
+            "prohibition": "1分钟提醒不得展开政策引文或长解释。"
+          }
+        ],
+        "clarificationNeeds": [
+          {
+            "clarificationKey": "pack.1530.1m.require_single_scenario",
+            "question": "请确认本次1分钟提醒只针对一个主题风险。"
+          }
+        ],
+        "mappingHints": {
+          "llmHandoff": {
+            "renderFrameId": "frame_1530_1m_v1",
+            "wordLimit": 80,
+            "paragraphRequirement": "single_block",
+            "emphasisTags": [
+              "pack_1530:dismissal_1m",
+              "single_risk",
+              "single_action"
+            ]
+          },
+          "draftCheck": {
+            "expectedIssueTypes": [
+              "missing_required_point",
+              "prohibited_claim",
+              "channel_overlimit"
+            ]
+          },
+          "repairInstruction": {
+            "preferredOperations": [
+              "shorten_channel_length",
+              "append_required_point",
+              "delete_prohibited_claim"
+            ]
+          }
+        },
+        "evidenceMeta": {
+          "sourceScope": "regional_official",
+          "sourceUrl": "https://www.jining.gov.cn/art/2025/5/28/art_87274_2877100.html",
+          "sourcePublishedAt": "2025-05-28",
+          "lastVerifiedAt": "2026-04-03",
+          "evidenceLevel": "L2_OFFICIAL_SUMMARY"
+        }
+      },
+      {
+        "assetId": "rto_pack_1530_5m_001",
+        "ruleId": "ss_rule_pack_1530_weekly_5m",
+        "scenarioScope": [
+          "anti_drowning",
+          "anti_bullying"
+        ],
+        "semanticLayer": "regional_or_temporal_overlays",
+        "overlayType": "regional_or_school_pack",
+        "packKind": "weekly_5m",
+        "title": "5分钟周度提醒",
+        "requiredPoints": [
+          {
+            "pointKey": "pack.1530.5m.weekly_recap",
+            "instruction": "5分钟周度提醒必须包含本周安全关注点复盘。"
+          },
+          {
+            "pointKey": "pack.1530.5m.next_window_preview",
+            "instruction": "5分钟周度提醒必须包含下周或周末风险前瞻。"
+          },
+          {
+            "pointKey": "pack.1530.5m.limited_core_points",
+            "instruction": "5分钟周度提醒应把核心点控制在少量范围内。"
+          }
+        ],
+        "prohibitedClaims": [
+          {
+            "claimKey": "pack.1530.5m.no_topic_sprawl",
+            "prohibition": "5分钟周度提醒不得扩散成多主题杂糅清单。"
+          }
+        ],
+        "mappingHints": {
+          "llmHandoff": {
+            "renderFrameId": "frame_1530_5m_v1",
+            "wordLimit": 220,
+            "paragraphRequirement": "short_sections",
+            "emphasisTags": [
+              "pack_1530:weekly_5m",
+              "weekly_recap",
+              "next_window_preview"
+            ]
+          },
+          "draftCheck": {
+            "expectedIssueTypes": [
+              "missing_required_point",
+              "channel_overlimit"
+            ]
+          },
+          "repairInstruction": {
+            "preferredOperations": [
+              "append_required_point",
+              "shorten_channel_length"
+            ]
+          }
+        },
+        "evidenceMeta": {
+          "sourceScope": "regional_official",
+          "sourceUrl": "https://www.jining.gov.cn/art/2025/7/1/art_83490_2874169.html",
+          "sourcePublishedAt": "2025-07-01",
+          "lastVerifiedAt": "2026-04-03",
+          "evidenceLevel": "L2_OFFICIAL_SUMMARY"
+        }
+      },
+      {
+        "assetId": "rto_pack_1530_30m_001",
+        "ruleId": "ss_rule_pack_1530_holiday_30m",
+        "scenarioScope": [
+          "anti_drowning",
+          "anti_bullying"
+        ],
+        "semanticLayer": "regional_or_temporal_overlays",
+        "overlayType": "regional_or_school_pack",
+        "packKind": "holiday_30m",
+        "title": "30分钟假期专题",
+        "requiredPoints": [
+          {
+            "pointKey": "pack.1530.30m.policy_anchor",
+            "instruction": "30分钟假期专题必须包含可追溯的政策依据锚点。"
+          },
+          {
+            "pointKey": "pack.1530.30m.topic_explanation",
+            "instruction": "30分钟假期专题必须有课堂讲解或专题讲解结构。"
+          },
+          {
+            "pointKey": "pack.1530.30m.interaction_block",
+            "instruction": "30分钟假期专题必须包含互动结构，例如问答、判断或案例讨论。"
+          },
+          {
+            "pointKey": "pack.1530.30m.closing",
+            "instruction": "30分钟假期专题最后必须回到学生能直接记住并执行的整体收束。"
+          }
+        ],
+        "prohibitedClaims": [
+          {
+            "claimKey": "pack.1530.30m.no_fake_policy_reference",
+            "prohibition": "30分钟假期专题不得虚构政策标题、文号或地方制度。"
+          }
+        ],
+        "requiredStructure": [
+          "policy_anchor",
+          "topic_explanation",
+          "interaction_block",
+          "closing"
+        ],
+        "mappingHints": {
+          "llmHandoff": {
+            "renderFrameId": "frame_1530_30m_v1",
+            "wordLimit": 800,
+            "paragraphRequirement": "sectioned_topic",
+            "emphasisTags": [
+              "pack_1530:holiday_30m",
+              "policy_anchor",
+              "interaction_block",
+              "closing"
+            ]
+          },
+          "draftCheck": {
+            "expectedIssueTypes": [
+              "missing_required_point",
+              "prohibited_claim",
+              "time_fact_overreach"
+            ]
+          },
+          "repairInstruction": {
+            "preferredOperations": [
+              "append_required_point",
+              "restore_immutable_segment",
+              "delete_prohibited_claim"
+            ]
+          }
+        },
+        "evidenceMeta": {
+          "sourceScope": "mixed_official",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/s3579/moe_1085/tnull_15774.html",
+          "sourcePublishedAt": "2007-02-07",
+          "lastVerifiedAt": "2026-04-03",
+          "evidenceLevel": "L2_OFFICIAL_SUMMARY"
+        }
+      }
+    ],
+    "fact_bound_overlays": [
+      {
+        "assetId": "fbo_pack_1530_enabled_001",
+        "overlayId": "ss_overlay_pack_1530_verified_policy",
+        "scenario": "shared",
+        "overlayType": "fact_bound_overlay",
+        "boundFactType": "school_pack_policy",
+        "allowedFreshnessStatuses": [
+          "verified_current"
+        ],
+        "requiredPoints": [
+          {
+            "pointKey": "pack.1530.use_verified_policy_clock",
+            "instruction": "只有地方或校本1530制度已核验当前有效时，才允许正式输出1530 Pack名义。"
+          }
+        ],
+        "prohibitedClaims": [
+          {
+            "claimKey": "pack.1530.no_unverified_local_policy",
+            "prohibition": "地方或校本1530制度未核验时，禁止在正文中声称本地、本校或当前执行中的1530要求。"
+          }
+        ],
+        "evidenceMeta": {
+          "sourceScope": "fact_bound_runtime",
+          "sourceUrl": "https://school-safety.internal/runtime/fact-bound-overlays",
+          "sourcePublishedAt": "2026-04-03",
+          "lastVerifiedAt": "2026-04-03",
+          "evidenceLevel": "L4_FACT_BOUND_TRIGGER"
+        }
+      }
+    ]
+  }
+}

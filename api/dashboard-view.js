@@ -13,7 +13,7 @@ function renderDashboardShell() {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>School Safety / TAD OS 进度看板</title>
+    <title>TAD OS 总控看板</title>
     <style>
       :root {
         --bg: #f5efe4;
@@ -402,18 +402,22 @@ function renderDashboardShell() {
         "已冻结": "info",
         "已组装": "info",
         "已接线": "info",
-        "已落盘": "ok",
+        "已写入文件": "ok",
         "运行时估算": "warn",
         "待生成": "warn",
-        "fully automatic 四段式已接线": "ok",
-        "全国化已进入自动生产线视图": "ok",
-        "正式样板": "ok",
-        "蓝图已冻结": "info",
-        "框架就位": "info",
+        "已成型": "ok",
+        "已完成": "ok",
+        "本次更新": "ok",
+        "治理中": "warn",
+        "待补齐": "warn",
+        "需要对齐": "warn",
+        "试点中": "info",
         "进行中": "warn",
-        "接线前收口": "warn",
-        "持续收口": "warn",
-        "原型已成型": "info"
+        "准备推进": "info",
+        "未开始": "warn",
+        "高压保障": "warn",
+        "高": "warn",
+        "中高": "warn"
       };
 
       function badge(status) {
@@ -439,71 +443,23 @@ function renderDashboardShell() {
         '</article>';
       }
 
-      function renderCoverage(data) {
-        return '' +
-          '<div class="coverage-grid">' +
-            '<article class="coverage-card">' +
-              '<h3>区域包验证覆盖</h3>' +
-              '<p>先看 verified / planned 的真实结构覆盖，再判断全国化速度是不是健康。</p>' +
-              '<div class="coverage-stats">' +
-                '<div class="coverage-stat"><strong>' + data.totalPacks + '</strong><span>总包数</span></div>' +
-                '<div class="coverage-stat"><strong>' + data.verifiedPacks + '</strong><span>已 verified</span></div>' +
-                '<div class="coverage-stat"><strong>' + data.plannedPacks + '</strong><span>仍 planned</span></div>' +
-              '</div>' +
-            '</article>' +
-            '<article class="coverage-card">' +
-              '<h3>按层级覆盖</h3>' +
-              '<ul class="layer-list">' + data.layers.map(function(layer) {
-                return '<li class="layer-row">' +
-                  '<div class="layer-head"><span class="layer-name">' + layer.title + '</span><span class="layer-ratio">' + layer.verified + ' / ' + layer.total + '</span></div>' +
-                  '<div class="mini-bar"><div class="mini-bar-fill" style="width:' + layer.percent + '%"></div></div>' +
-                '</li>';
-              }).join('') + '</ul>' +
-            '</article>' +
-          '</div>';
-      }
-
-      function renderPipeline(data) {
-        const stages = data.stages || [];
-        return '' +
-          '<article class="coverage-card">' +
-            '<h3>' + data.title + '</h3>' +
-            '<p>' + data.summary + '</p>' +
-            '<div class="coverage-stats">' +
-              '<div class="coverage-stat"><strong>' + data.progressPercent + '%</strong><span>阶段成熟度</span></div>' +
-              '<div class="coverage-stat"><strong>' + data.fileBackedStageCount + '</strong><span>已落盘段</span></div>' +
-              '<div class="coverage-stat"><strong>' + data.runtimeComputedStageCount + '</strong><span>运行时估算段</span></div>' +
-            '</div>' +
-          '</article>' +
-          '<div class="pipeline-grid">' + stages.map(function(stage) {
-            return '<article class="pipeline-card">' +
-              '<div class="pipeline-head">' +
-                badge(stage.status) +
-                '<div class="pipeline-percent">' + (stage.readinessPercent || 0) + '%</div>' +
-              '</div>' +
-              '<h3>' + stage.title + '</h3>' +
-              '<p>' + stage.summary + '</p>' +
-              '<div class="pipeline-counts">' +
-                '<div class="pipeline-count"><strong>' + (stage.counts.total || 0) + '</strong><span>总量</span></div>' +
-                '<div class="pipeline-count"><strong>' + (stage.counts.ready || 0) + '</strong><span>ready</span></div>' +
-                '<div class="pipeline-count"><strong>' + (stage.counts.review || 0) + '</strong><span>review</span></div>' +
-              '</div>' +
-              '<div class="pipeline-meta">分层：省 ' + (stage.counts.province || 0) + ' · 市 ' + (stage.counts.city || 0) + ' · 区 ' + (stage.counts.district || 0) + '</div>' +
-              '<div class="pipeline-meta">来源：' + stage.sourceMode + (stage.outputPath ? ' · ' + stage.outputPath : '') + '</div>' +
-            '</article>';
-          }).join('') + '</div>';
-      }
-
-      function renderQueueItem(item) {
-        const blockers = item.blockers && item.blockers.length
-          ? '<ul>' + item.blockers.map(function(blocker) { return '<li>' + blocker + '</li>'; }).join('') + '</ul>'
-          : '<p>当前无阻断。</p>';
-        return '<article class="queue-card">' +
-          badge(item.priorityTier) +
-          '<h3>' + item.displayName + '</h3>' +
-          '<p>' + item.layer + ' · demandScore ' + item.demandScore + '</p>' +
-          '<div class="queue-meta">下一任务：' + (item.nextTask || '无') + ' · 证据状态：' + item.evidenceStatus + '</div>' +
-          blockers +
+      function renderPipeline(card) {
+        const percent = Math.max(0, Math.min(100, Number(card.percent) || 0));
+        return '<article class="pipeline-card">' +
+          '<div class="pipeline-head">' +
+            '<div>' + badge(card.status) + '</div>' +
+            '<div class="pipeline-percent">' + percent + '%</div>' +
+          '</div>' +
+          '<h3>' + card.title + '</h3>' +
+          '<p>' + card.summary + '</p>' +
+          '<div class="pipeline-meta">总线：' + card.busName + '</div>' +
+          '<div class="pipeline-meta">当前焦点：' + card.currentFocus + '</div>' +
+          '<div class="pipeline-meta">最新任务：' + (card.latestTaskId || '暂无') + (card.latestTaskTitle ? ' · ' + card.latestTaskTitle : '') + '</div>' +
+          '<div class="pipeline-counts">' +
+            '<div class="pipeline-count"><strong>' + card.nextTaskNumber + '</strong><span>下一任务号</span></div>' +
+            '<div class="pipeline-count"><strong>' + card.taskCount + '</strong><span>已登记任务</span></div>' +
+            '<div class="pipeline-count"><strong>' + card.counts.done + '</strong><span>已完成任务</span></div>' +
+          '</div>' +
         '</article>';
       }
 
@@ -521,19 +477,14 @@ function renderDashboardShell() {
       }
 
       function renderCard(card) {
+        const io = card.input || card.output
+          ? '<div class="track-meta"><strong>输入</strong><p>' + (card.input || '无') + '</p><strong>输出</strong><p>' + (card.output || '无') + '</p></div>'
+          : '';
         return '<article class="card">' +
           badge(card.status) +
           '<h3>' + card.title + '</h3>' +
           '<p>' + card.summary + '</p>' +
-          '<ul class="evidence-list">' + card.evidence.map(renderEvidenceItem).join('') + '</ul>' +
-        '</article>';
-      }
-
-      function renderRegion(card) {
-        return '<article class="region">' +
-          badge(card.status) +
-          '<h3>' + card.title + '</h3>' +
-          '<p>' + card.summary + '</p>' +
+          io +
           '<ul class="evidence-list">' + card.evidence.map(renderEvidenceItem).join('') + '</ul>' +
         '</article>';
       }
@@ -565,59 +516,56 @@ function renderDashboardShell() {
         const app = document.getElementById('app');
         app.innerHTML = '' +
           '<section class="hero">' +
-            '<div class="eyebrow">SCHOOL SAFETY / TAD OS</div>' +
-            '<h1>进度看板</h1>' +
+            '<div class="eyebrow">TAD OS CONTROL</div>' +
+            '<h1>总控看板</h1>' +
             '<div class="meta">生成时间：' + data.generatedAt + '</div>' +
             '<div class="hero-grid">' +
               '<div class="hero-panel">' +
-                '<h2>当前焦点</h2>' +
-                '<div class="focus">' + data.project.currentFocus + '</div>' +
+                '<h2>总判断</h2>' +
+                '<div class="focus">' + data.project.directionAssessment + '</div>' +
               '</div>' +
               '<div class="hero-panel">' +
-                '<h2>团队分布</h2>' +
+                '<h2>当前焦点</h2>' +
+                '<div class="focus">' + data.project.currentFocus + '</div>' +
                 '<ul class="owner-list">' + data.ownerBreakdown.map(renderOwnerItem).join('') + '</ul>' +
               '</div>' +
             '</div>' +
           '</section>' +
           '<section class="section">' +
-            '<div class="section-head"><h2>战略进度</h2><div class="meta">当前为阶段估算，用于管理判断，不代表正式验收比例</div></div>' +
+            '<div class="section-head"><h2>双线推进</h2><div class="meta">当前项目已经不是单线修 School，而是运行期纠偏线与治理 Pack 验证线并行</div></div>' +
+            '<div class="pipeline-grid">' + data.pipelineCards.map(renderPipeline).join('') + '</div>' +
+          '</section>' +
+          '<section class="section">' +
+            '<div class="section-head"><h2>战略轨道</h2><div class="meta">阶段估算只服务管理判断，不代表正式验收比例</div></div>' +
             '<div class="tracks">' + data.strategicTracks.map(renderTrack).join('') + '</div>' +
           '</section>' +
           '<section class="section">' +
-            '<div class="section-head"><h2>自动生产线四段式</h2><div class="meta">candidate queue / asset draft / fact draft / acceptance assist</div></div>' +
-            renderPipeline(data.automationPipeline) +
+            '<div class="section-head"><h2>架构分层</h2><div class="meta">DKB → PDE → DPF → DPA → runtime-v2 → PMA → TR → Pack 能力层</div></div>' +
+            '<div class="cards">' + data.architectureMap.map(renderCard).join('') + '</div>' +
           '</section>' +
           '<section class="section">' +
-            '<div class="section-head"><h2>验证覆盖</h2><div class="meta">先看 verified/planned 再判断是不是能继续批量扩</div></div>' +
-            renderCoverage(data.coverageSnapshot) +
+            '<div class="section-head"><h2>阶段推进</h2><div class="meta">先看当前处在哪一阶段，再决定任务该发给谁</div></div>' +
+            '<div class="cards">' + data.phaseCards.map(renderCard).join('') + '</div>' +
           '</section>' +
           '<section class="section">' +
-            '<div class="section-head"><h2>升级队列</h2><div class="meta">下一批真正要推成 verified 的对象</div></div>' +
-            '<div class="queue-grid">' + data.upgradeQueue.map(renderQueueItem).join('') + '</div>' +
+            '<div class="section-head"><h2>近期关键更新</h2><div class="meta">只展示影响架构和阶段判断的更新，不做任务清单</div></div>' +
+            '<div class="cards">' + data.updateBriefs.map(renderCard).join('') + '</div>' +
           '</section>' +
           '<section class="section">' +
-            '<div class="section-head"><h2>阶段风险</h2><div class="meta">这些是当前最该盯住的结构性风险</div></div>' +
+            '<div class="section-head"><h2>结构风险</h2><div class="meta">这些是当前最该持续盯住的问题</div></div>' +
             '<div class="risk-grid">' + data.riskCards.map(renderRiskItem).join('') + '</div>' +
           '</section>' +
           '<section class="section">' +
             '<div class="section-head"><h2>全局指标</h2><div class="meta">当前阶段：' + data.project.currentStage + '</div></div>' +
             '<div class="metrics">' + data.summaryMetrics.map(renderMetric).join('') + '</div>' +
           '</section>' +
-          '<section class="section">' +
-            '<div class="section-head"><h2>模块状态</h2><div class="meta">先看 Pack，再看 Runtime，再看复制验证</div></div>' +
-            '<div class="cards">' + data.moduleCards.map(renderCard).join('') + '</div>' +
-          '</section>' +
-          '<section class="section">' +
-            '<div class="section-head"><h2>区域分层</h2><div class="meta">全国底座 → 浙江 → 杭州 → 区县子包</div></div>' +
-            '<div class="regions">' + data.regionCards.map(renderRegion).join('') + '</div>' +
-          '</section>' +
           '<section class="section layout-two">' +
             '<div class="panel">' +
-              '<div class="section-head"><h2>最近任务</h2><div class="meta">最近 10 个已冻结任务</div></div>' +
+              '<div class="section-head"><h2>最近任务</h2><div class="meta">最近 8 个总线任务，仅作追溯入口</div></div>' +
               '<div class="task-list">' + data.recentTasks.map(renderTask).join('') + '</div>' +
             '</div>' +
             '<div class="panel">' +
-              '<div class="section-head"><h2>项目硬规则</h2><div class="meta">Pack / TR 边界持续锁死</div></div>' +
+              '<div class="section-head"><h2>项目硬规则</h2><div class="meta">任何任务都必须先过这几条</div></div>' +
               '<ul class="guardrail-list">' + data.guardrails.map(function(item) { return '<li>' + item + '</li>'; }).join('') + '</ul>' +
             '</div>' +
           '</section>' +

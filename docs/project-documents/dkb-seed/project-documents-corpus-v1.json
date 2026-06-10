@@ -1,0 +1,2480 @@
+{
+  "schemaVersion": "tados_project_documents_corpus_v1",
+  "generatedAt": "2026-04-25T10:09:27.364Z",
+  "root": "docs/project-documents",
+  "notes": [
+    "本清单用于把 project-documents 当作 DKB 第一块试验田。",
+    "tier_1_foundation 是现役基线，tier_3_history 只用于低权重追溯。",
+    "tier_4_temp 默认不进入主知识库。"
+  ],
+  "entries": [
+    {
+      "docId": "tados_pack_contract_v1_adrian",
+      "title": "TADOS-Pack-Contract-v1-Adrian",
+      "relativePath": "docs/project-documents/TADOS-Pack-Contract-v1-Adrian.md",
+      "status": "active",
+      "docType": "治理基线",
+      "modulePrimary": "pack",
+      "authorRole": "技术治理",
+      "knowledgeTier": "tier_1_foundation",
+      "useCases": [
+        "先读基线"
+      ],
+      "keywords": [
+        "Pack",
+        "Contract",
+        "pack",
+        "治理基线",
+        "技术治理",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_当前阶段评估与下一阶段路线图_v2_pidan",
+      "title": "TADOS-当前阶段评估与下一阶段路线图-v2-Pidan",
+      "relativePath": "docs/project-documents/TADOS-当前阶段评估与下一阶段路线图-v2-Pidan.md",
+      "status": "active",
+      "docType": "总基线",
+      "modulePrimary": "platform",
+      "authorRole": "产品与总基线",
+      "knowledgeTier": "tier_1_foundation",
+      "useCases": [
+        "先读基线"
+      ],
+      "keywords": [
+        "当前阶段评估与下一阶段路线图",
+        "platform",
+        "总基线",
+        "产品与总基线",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_核心架构图谱与数据流基线_v1_pidan",
+      "title": "TADOS-核心架构图谱与数据流基线-v1-Pidan",
+      "relativePath": "docs/project-documents/TADOS-核心架构图谱与数据流基线-v1-Pidan.md",
+      "status": "active",
+      "docType": "总基线",
+      "modulePrimary": "platform",
+      "authorRole": "产品与总基线",
+      "knowledgeTier": "tier_1_foundation",
+      "useCases": [
+        "先读基线"
+      ],
+      "keywords": [
+        "核心架构图谱与数据流基线",
+        "platform",
+        "总基线",
+        "产品与总基线",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_清理与修护模式治理基线_v1_pidan",
+      "title": "TADOS-清理与修护模式治理基线-v1-Pidan",
+      "relativePath": "docs/project-documents/TADOS-清理与修护模式治理基线-v1-Pidan.md",
+      "status": "active",
+      "docType": "总基线",
+      "modulePrimary": "platform",
+      "authorRole": "产品与总基线",
+      "knowledgeTier": "tier_1_foundation",
+      "useCases": [
+        "先读基线"
+      ],
+      "keywords": [
+        "清理与修护模式治理基线",
+        "platform",
+        "总基线",
+        "产品与总基线",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_主链宪法_v1_adrian",
+      "title": "TADOS-主链宪法-v1-Adrian",
+      "relativePath": "docs/project-documents/TADOS-主链宪法-v1-Adrian.md",
+      "status": "active",
+      "docType": "治理基线",
+      "modulePrimary": "platform",
+      "authorRole": "技术治理",
+      "knowledgeTier": "tier_1_foundation",
+      "useCases": [
+        "先读基线"
+      ],
+      "keywords": [
+        "主链宪法",
+        "platform",
+        "治理基线",
+        "技术治理",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_总控看板基线_v1_pidan",
+      "title": "TADOS-总控看板基线-v1-Pidan",
+      "relativePath": "docs/project-documents/TADOS-总控看板基线-v1-Pidan.md",
+      "status": "active",
+      "docType": "总基线",
+      "modulePrimary": "platform",
+      "authorRole": "产品与总基线",
+      "knowledgeTier": "tier_1_foundation",
+      "useCases": [
+        "先读基线"
+      ],
+      "keywords": [
+        "总控看板基线",
+        "platform",
+        "总基线",
+        "产品与总基线",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_总设计基线与阶段路线_v1_pidan",
+      "title": "TADOS-总设计基线与阶段路线-v1-Pidan",
+      "relativePath": "docs/project-documents/TADOS-总设计基线与阶段路线-v1-Pidan.md",
+      "status": "active",
+      "docType": "总基线",
+      "modulePrimary": "platform",
+      "authorRole": "产品与总基线",
+      "knowledgeTier": "tier_1_foundation",
+      "useCases": [
+        "先读基线"
+      ],
+      "keywords": [
+        "总设计基线与阶段路线",
+        "platform",
+        "总基线",
+        "产品与总基线",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_用户端产品控制台与工作台设计_v1_pidan",
+      "title": "TADOS-用户端产品控制台与工作台设计-v1-Pidan",
+      "relativePath": "docs/project-documents/TADOS-用户端产品控制台与工作台设计-v1-Pidan.md",
+      "status": "active",
+      "docType": "总基线",
+      "modulePrimary": "product",
+      "authorRole": "产品与总基线",
+      "knowledgeTier": "tier_1_foundation",
+      "useCases": [
+        "先读基线"
+      ],
+      "keywords": [
+        "用户端产品控制台与工作台设计",
+        "product",
+        "总基线",
+        "产品与总基线",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_trustedaidecisionos长期多模态架构图_v1_pidan",
+      "title": "TADOS-TrustedAIDecisionOS长期多模态架构图-v1-Pidan",
+      "relativePath": "docs/project-documents/TADOS-TrustedAIDecisionOS长期多模态架构图-v1-Pidan.md",
+      "status": "active",
+      "docType": "总基线",
+      "modulePrimary": "product",
+      "authorRole": "产品与总基线",
+      "knowledgeTier": "tier_1_foundation",
+      "useCases": [
+        "先读基线"
+      ],
+      "keywords": [
+        "TrustedAIDecisionOS长期多模态架构图",
+        "product",
+        "总基线",
+        "产品与总基线",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_dkb_external_connector_slot_v1_task_041_kepler",
+      "title": "TADOS-DKB-External-Connector-Slot-v1-task_041-Kepler",
+      "relativePath": "docs/project-documents/TADOS-DKB-External-Connector-Slot-v1-task_041-Kepler.md",
+      "status": "active",
+      "docType": "建包期设计",
+      "modulePrimary": "dkb",
+      "authorRole": "DKB / PDE",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "建包期知识链"
+      ],
+      "keywords": [
+        "DKB",
+        "External",
+        "Connector",
+        "Slot",
+        "dkb",
+        "建包期设计",
+        "DKB / PDE",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_dkb_registry_persistence_v1_task_050b_kepler",
+      "title": "TADOS-DKB-Registry-Persistence-v1-task_050b-Kepler",
+      "relativePath": "docs/project-documents/TADOS-DKB-Registry-Persistence-v1-task_050b-Kepler.md",
+      "status": "active",
+      "docType": "建包期设计",
+      "modulePrimary": "dkb",
+      "authorRole": "DKB / PDE",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "建包期知识链"
+      ],
+      "keywords": [
+        "DKB",
+        "Registry",
+        "Persistence",
+        "dkb",
+        "建包期设计",
+        "DKB / PDE",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_dkb_source_registry_evidence_registry_v1_task_048b_kepler",
+      "title": "TADOS-DKB-Source-Registry-Evidence-Registry-v1-task_048B-Kepler",
+      "relativePath": "docs/project-documents/TADOS-DKB-Source-Registry-Evidence-Registry-v1-task_048B-Kepler.md",
+      "status": "active",
+      "docType": "建包期设计",
+      "modulePrimary": "dkb",
+      "authorRole": "DKB / PDE",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "建包期知识链"
+      ],
+      "keywords": [
+        "DKB",
+        "Source",
+        "Registry",
+        "Evidence",
+        "dkb",
+        "建包期设计",
+        "DKB / PDE",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_dkb_webpage_connector_v1_task_047_kepler",
+      "title": "TADOS-DKB-Webpage-Connector-v1-task_047-Kepler",
+      "relativePath": "docs/project-documents/TADOS-DKB-Webpage-Connector-v1-task_047-Kepler.md",
+      "status": "active",
+      "docType": "建包期设计",
+      "modulePrimary": "dkb",
+      "authorRole": "DKB / PDE",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "建包期知识链"
+      ],
+      "keywords": [
+        "DKB",
+        "Webpage",
+        "Connector",
+        "dkb",
+        "建包期设计",
+        "DKB / PDE",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_dkbv1_kepler建包期知识链mvp_v1_task_034_kepler",
+      "title": "TADOS-DKBv1-Kepler建包期知识链MVP-v1-task_034-Kepler",
+      "relativePath": "docs/project-documents/TADOS-DKBv1-Kepler建包期知识链MVP-v1-task_034-Kepler.md",
+      "status": "active",
+      "docType": "建包期设计",
+      "modulePrimary": "dkb",
+      "authorRole": "DKB / PDE",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "建包期知识链"
+      ],
+      "keywords": [
+        "DKBv1",
+        "Kepler建包期知识链MVP",
+        "dkb",
+        "建包期设计",
+        "DKB / PDE",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_工作区迁移路径兼容审计与最小改造_v1_task_356_codex",
+      "title": "TADOS-工作区迁移路径兼容审计与最小改造-v1-task_356-Codex",
+      "relativePath": "docs/project-documents/TADOS-工作区迁移路径兼容审计与最小改造-v1-task_356-Codex.md",
+      "status": "active",
+      "docType": "迁移治理",
+      "modulePrimary": "governance",
+      "authorRole": "整理与迁移",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [],
+      "keywords": [
+        "工作区迁移路径兼容审计与最小改造",
+        "governance",
+        "迁移治理",
+        "整理与迁移",
+        "active"
+      ]
+    },
+    {
+      "docId": "schoolpack_重建蓝图与主链职责对齐_v1_task_305_verdo",
+      "title": "SchoolPack-重建蓝图与主链职责对齐-v1-task_305-Verdo",
+      "relativePath": "docs/project-documents/SchoolPack-重建蓝图与主链职责对齐-v1-task_305-Verdo.md",
+      "status": "active",
+      "docType": "专题文档",
+      "modulePrimary": "pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [],
+      "keywords": [
+        "重建蓝图与主链职责对齐",
+        "pack",
+        "专题文档",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_主链与schoolpack全盘架构冲突审计_v1_adrian",
+      "title": "TADOS-主链与SchoolPack全盘架构冲突审计-v1-Adrian",
+      "relativePath": "docs/project-documents/TADOS-主链与SchoolPack全盘架构冲突审计-v1-Adrian.md",
+      "status": "active",
+      "docType": "治理基线",
+      "modulePrimary": "pack",
+      "authorRole": "技术治理",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [],
+      "keywords": [
+        "主链与SchoolPack全盘架构冲突审计",
+        "pack",
+        "治理基线",
+        "技术治理",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_pack_contract禁止兜底与显式覆盖规则_v1_task_051_verdo",
+      "title": "TADOS-Pack-Contract禁止兜底与显式覆盖规则-v1-task_051-Verdo",
+      "relativePath": "docs/project-documents/TADOS-Pack-Contract禁止兜底与显式覆盖规则-v1-task_051-Verdo.md",
+      "status": "active",
+      "docType": "专题文档",
+      "modulePrimary": "pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [],
+      "keywords": [
+        "Pack",
+        "Contract禁止兜底与显式覆盖规则",
+        "pack",
+        "专题文档",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_pde_input_contract_v1_task_035_kepler",
+      "title": "TADOS-PDE-Input-Contract-v1-task_035-Kepler",
+      "relativePath": "docs/project-documents/TADOS-PDE-Input-Contract-v1-task_035-Kepler.md",
+      "status": "active",
+      "docType": "建包期设计",
+      "modulePrimary": "pde",
+      "authorRole": "DKB / PDE",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [],
+      "keywords": [
+        "PDE",
+        "Input",
+        "Contract",
+        "pde",
+        "建包期设计",
+        "DKB / PDE",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_1530风格治理与主链边界合并裁决_v1_task_069_verdo",
+      "title": "TADOS-1530风格治理与主链边界合并裁决-v1-task_069-Verdo",
+      "relativePath": "docs/project-documents/TADOS-1530风格治理与主链边界合并裁决-v1-task_069-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "platform",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "1530风格治理与主链边界合并裁决",
+        "platform",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_静态命中点四级裁决_v1_task_025_verdo",
+      "title": "TADOS-静态命中点四级裁决-v1-task_025-Verdo",
+      "relativePath": "docs/project-documents/TADOS-静态命中点四级裁决-v1-task_025-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "platform",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "静态命中点四级裁决",
+        "platform",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_生成链剩余语义入口与静态不可达标准裁决_v1_task_044_verdo",
+      "title": "TADOS-生成链剩余语义入口与静态不可达标准裁决-v1-task_044-Verdo",
+      "relativePath": "docs/project-documents/TADOS-生成链剩余语义入口与静态不可达标准裁决-v1-task_044-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "platform",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "生成链剩余语义入口与静态不可达标准裁决",
+        "platform",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_主链语义偏置残留正式裁决_v1_task_032_verdo",
+      "title": "TADOS-主链语义偏置残留正式裁决-v1-task_032-Verdo",
+      "relativePath": "docs/project-documents/TADOS-主链语义偏置残留正式裁决-v1-task_032-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "platform",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "主链语义偏置残留正式裁决",
+        "platform",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_ampere逐文件改动顺序表_v1_task_078_verdo",
+      "title": "TADOS-Ampere逐文件改动顺序表-v1-task_078-Verdo",
+      "relativePath": "docs/project-documents/TADOS-Ampere逐文件改动顺序表-v1-task_078-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "platform",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "Ampere逐文件改动顺序表",
+        "platform",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_obligation单一化与admitted_fact通用桥合并裁决_v1_task_077_verdo",
+      "title": "TADOS-obligation单一化与admitted-fact通用桥合并裁决-v1-task_077-Verdo",
+      "relativePath": "docs/project-documents/TADOS-obligation单一化与admitted-fact通用桥合并裁决-v1-task_077-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "platform",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "obligation单一化与admitted",
+        "fact通用桥合并裁决",
+        "platform",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_obligation单一化与admitted_fact通用桥合并任务单_v1_task_077_adrian",
+      "title": "TADOS-obligation单一化与admitted-fact通用桥合并任务单-v1-task_077-Adrian",
+      "relativePath": "docs/project-documents/TADOS-obligation单一化与admitted-fact通用桥合并任务单-v1-task_077-Adrian.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "platform",
+      "authorRole": "技术治理",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "obligation单一化与admitted",
+        "fact通用桥合并任务单",
+        "platform",
+        "裁决 / 任务",
+        "技术治理",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_pack_required_points语义义务检查体系裁决_v1_task_057_verdo",
+      "title": "TADOS-Pack-required-points语义义务检查体系裁决-v1-task_057-Verdo",
+      "relativePath": "docs/project-documents/TADOS-Pack-required-points语义义务检查体系裁决-v1-task_057-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "platform",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "Pack",
+        "required",
+        "points语义义务检查体系裁决",
+        "platform",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_restricted_partial_repair使用边界裁决_v1_task_050_verdo",
+      "title": "TADOS-restricted_partial_repair使用边界裁决-v1-task_050-Verdo",
+      "relativePath": "docs/project-documents/TADOS-restricted_partial_repair使用边界裁决-v1-task_050-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "platform",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "restricted",
+        "partial",
+        "repair使用边界裁决",
+        "platform",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_pma请求期packneutral接口边界裁决_v1_task_003_verdo",
+      "title": "TADOS-PMA请求期PackNeutral接口边界裁决-v1-task_003-Verdo",
+      "relativePath": "docs/project-documents/TADOS-PMA请求期PackNeutral接口边界裁决-v1-task_003-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "pma",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看",
+        "请求期策略入口"
+      ],
+      "keywords": [
+        "PMA请求期PackNeutral接口边界裁决",
+        "pma",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_draft_checker通用风格检查矩阵_v1_task_068_verdo",
+      "title": "TADOS-draft-checker通用风格检查矩阵-v1-task_068-Verdo",
+      "relativePath": "docs/project-documents/TADOS-draft-checker通用风格检查矩阵-v1-task_068-Verdo.md",
+      "status": "active",
+      "docType": "专题文档",
+      "modulePrimary": "runtime",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "运行期排障"
+      ],
+      "keywords": [
+        "draft",
+        "checker通用风格检查矩阵",
+        "runtime",
+        "专题文档",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_home_safety_shared主题化repair合同缺口裁决_v1_task_041_verdo",
+      "title": "TADOS-home_safety-Shared主题化Repair合同缺口裁决-v1-task_041-Verdo",
+      "relativePath": "docs/project-documents/TADOS-home_safety-Shared主题化Repair合同缺口裁决-v1-task_041-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "runtime",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "home",
+        "safety",
+        "Shared主题化Repair合同缺口裁决",
+        "runtime",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_repair跨主题补交通动作边界裁决_v1_task_009_verdo",
+      "title": "TADOS-Repair跨主题补交通动作边界裁决-v1-task_009-Verdo",
+      "relativePath": "docs/project-documents/TADOS-Repair跨主题补交通动作边界裁决-v1-task_009-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "runtime",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "Repair跨主题补交通动作边界裁决",
+        "runtime",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_repair默认兜底与shared修补边界裁决_v1_task_018_verdo",
+      "title": "TADOS-Repair默认兜底与Shared修补边界裁决-v1-task_018-Verdo",
+      "relativePath": "docs/project-documents/TADOS-Repair默认兜底与Shared修补边界裁决-v1-task_018-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "runtime",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "Repair默认兜底与Shared修补边界裁决",
+        "runtime",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_repair预算与输入体量治理裁决_v1_task_038_verdo",
+      "title": "TADOS-Repair预算与输入体量治理裁决-v1-task_038-Verdo",
+      "relativePath": "docs/project-documents/TADOS-Repair预算与输入体量治理裁决-v1-task_038-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "runtime",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "Repair预算与输入体量治理裁决",
+        "runtime",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_1530学段口语风格与专业边界裁决_v1_task_066_verdo",
+      "title": "TADOS-1530学段口语风格与专业边界裁决-v1-task_066-Verdo",
+      "relativePath": "docs/project-documents/TADOS-1530学段口语风格与专业边界裁决-v1-task_066-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "1530学段口语风格与专业边界裁决",
+        "school-pack",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_gradeoralstyleplan字段升级清单_v1_task_067_verdo",
+      "title": "TADOS-gradeOralStylePlan字段升级清单-v1-task_067-Verdo",
+      "relativePath": "docs/project-documents/TADOS-gradeOralStylePlan字段升级清单-v1-task_067-Verdo.md",
+      "status": "active",
+      "docType": "裁决 / 任务",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_2_decision",
+      "useCases": [
+        "做任务前先看"
+      ],
+      "keywords": [
+        "gradeOralStylePlan字段升级清单",
+        "school-pack",
+        "裁决 / 任务",
+        "架构裁决",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_全链路静态审计_v1_task_024_tracewatch",
+      "title": "TADOS-全链路静态审计-v1-task_024-Tracewatch",
+      "relativePath": "docs/project-documents/TADOS-全链路静态审计-v1-task_024-Tracewatch.md",
+      "status": "active",
+      "docType": "复验 / 审计",
+      "modulePrimary": "platform",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_2_validation",
+      "useCases": [
+        "复盘问题时看"
+      ],
+      "keywords": [
+        "全链路静态审计",
+        "platform",
+        "复验 / 审计",
+        "真实复验",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_schoolapi交付保障真实复验_v1_task_053_tracewatch",
+      "title": "TADOS-SchoolAPI交付保障真实复验-v1-task_053-Tracewatch",
+      "relativePath": "docs/project-documents/TADOS-SchoolAPI交付保障真实复验-v1-task_053-Tracewatch.md",
+      "status": "active",
+      "docType": "复验 / 审计",
+      "modulePrimary": "platform",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_2_validation",
+      "useCases": [
+        "复盘问题时看"
+      ],
+      "keywords": [
+        "SchoolAPI交付保障真实复验",
+        "platform",
+        "复验 / 审计",
+        "真实复验",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_旧固定链路拆除后真实复验_v1_task_073_tracewatch",
+      "title": "TADOS-旧固定链路拆除后真实复验-v1-task_073-Tracewatch",
+      "relativePath": "docs/project-documents/TADOS-旧固定链路拆除后真实复验-v1-task_073-Tracewatch.md",
+      "status": "active",
+      "docType": "复验 / 审计",
+      "modulePrimary": "runtime",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_2_validation",
+      "useCases": [
+        "复盘问题时看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "旧固定链路拆除后真实复验",
+        "runtime",
+        "复验 / 审计",
+        "真实复验",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_天气链二次真实复验_v1_task_063_tracewatch",
+      "title": "TADOS-天气链二次真实复验-v1-task_063-Tracewatch",
+      "relativePath": "docs/project-documents/TADOS-天气链二次真实复验-v1-task_063-Tracewatch.md",
+      "status": "active",
+      "docType": "复验 / 审计",
+      "modulePrimary": "runtime",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_2_validation",
+      "useCases": [
+        "复盘问题时看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "天气链二次真实复验",
+        "runtime",
+        "复验 / 审计",
+        "真实复验",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_天气义务闭环复验口径修正_v1_task_076a_tracewatch",
+      "title": "TADOS-天气义务闭环复验口径修正-v1-task_076A-Tracewatch",
+      "relativePath": "docs/project-documents/TADOS-天气义务闭环复验口径修正-v1-task_076A-Tracewatch.md",
+      "status": "active",
+      "docType": "复验 / 审计",
+      "modulePrimary": "runtime",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_2_validation",
+      "useCases": [
+        "复盘问题时看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "天气义务闭环复验口径修正",
+        "runtime",
+        "复验 / 审计",
+        "真实复验",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_天气verified链真实复验_v1_task_061_tracewatch",
+      "title": "TADOS-天气verified链真实复验-v1-task_061-Tracewatch",
+      "relativePath": "docs/project-documents/TADOS-天气verified链真实复验-v1-task_061-Tracewatch.md",
+      "status": "active",
+      "docType": "复验 / 审计",
+      "modulePrimary": "runtime",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_2_validation",
+      "useCases": [
+        "复盘问题时看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "天气verified链真实复验",
+        "runtime",
+        "复验 / 审计",
+        "真实复验",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_语义义务检查与天气入链真实复验_v1_task_059_tracewatch",
+      "title": "TADOS-语义义务检查与天气入链真实复验-v1-task_059-Tracewatch",
+      "relativePath": "docs/project-documents/TADOS-语义义务检查与天气入链真实复验-v1-task_059-Tracewatch.md",
+      "status": "active",
+      "docType": "复验 / 审计",
+      "modulePrimary": "runtime",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_2_validation",
+      "useCases": [
+        "复盘问题时看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "语义义务检查与天气入链真实复验",
+        "runtime",
+        "复验 / 审计",
+        "真实复验",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_dismissal_1m天气义务闭环真实复验_v1_task_076_tracewatch",
+      "title": "TADOS-dismissal_1m天气义务闭环真实复验-v1-task_076-Tracewatch",
+      "relativePath": "docs/project-documents/TADOS-dismissal_1m天气义务闭环真实复验-v1-task_076-Tracewatch.md",
+      "status": "active",
+      "docType": "复验 / 审计",
+      "modulePrimary": "runtime",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_2_validation",
+      "useCases": [
+        "复盘问题时看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "dismissal",
+        "1m天气义务闭环真实复验",
+        "runtime",
+        "复验 / 审计",
+        "真实复验",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_task63后关键优化合并真实复验_v1_task_071_tracewatch",
+      "title": "TADOS-Task63后关键优化合并真实复验-v1-task_071-Tracewatch",
+      "relativePath": "docs/project-documents/TADOS-Task63后关键优化合并真实复验-v1-task_071-Tracewatch.md",
+      "status": "active",
+      "docType": "复验 / 审计",
+      "modulePrimary": "runtime",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_2_validation",
+      "useCases": [
+        "复盘问题时看",
+        "运行期排障"
+      ],
+      "keywords": [
+        "Task63后关键优化合并真实复验",
+        "runtime",
+        "复验 / 审计",
+        "真实复验",
+        "active"
+      ]
+    },
+    {
+      "docId": "tados_静态不可达与repair构建稳定真实复验_v1_task_049_tracewatch",
+      "title": "TADOS-静态不可达与repair构建稳定真实复验-v1-task_049-Tracewatch",
+      "relativePath": "docs/project-documents/archive/tados-validations/TADOS-静态不可达与repair构建稳定真实复验-v1-task_049-Tracewatch.md",
+      "status": "archive-validation",
+      "docType": "历史归档",
+      "modulePrimary": "runtime-validation",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "静态不可达与repair构建稳定真实复验",
+        "runtime-validation",
+        "历史归档",
+        "真实复验",
+        "archive-validation"
+      ]
+    },
+    {
+      "docId": "tados_静态不可达真实链路复验_v1_task_046_tracewatch",
+      "title": "TADOS-静态不可达真实链路复验-v1-task_046-Tracewatch",
+      "relativePath": "docs/project-documents/archive/tados-validations/TADOS-静态不可达真实链路复验-v1-task_046-Tracewatch.md",
+      "status": "archive-validation",
+      "docType": "历史归档",
+      "modulePrimary": "runtime-validation",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "静态不可达真实链路复验",
+        "runtime-validation",
+        "历史归档",
+        "真实复验",
+        "archive-validation"
+      ]
+    },
+    {
+      "docId": "tados_正式模型槽真实链路复验_v1_task_033_tracewatch",
+      "title": "TADOS-正式模型槽真实链路复验-v1-task_033-Tracewatch",
+      "relativePath": "docs/project-documents/archive/tados-validations/TADOS-正式模型槽真实链路复验-v1-task_033-Tracewatch.md",
+      "status": "archive-validation",
+      "docType": "历史归档",
+      "modulePrimary": "runtime-validation",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "正式模型槽真实链路复验",
+        "runtime-validation",
+        "历史归档",
+        "真实复验",
+        "archive-validation"
+      ]
+    },
+    {
+      "docId": "tados_p0删除后真实链路复验_v1_task_027_tracewatch",
+      "title": "TADOS-P0删除后真实链路复验-v1-task_027-Tracewatch",
+      "relativePath": "docs/project-documents/archive/tados-validations/TADOS-P0删除后真实链路复验-v1-task_027-Tracewatch.md",
+      "status": "archive-validation",
+      "docType": "历史归档",
+      "modulePrimary": "runtime-validation",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "P0删除后真实链路复验",
+        "runtime-validation",
+        "历史归档",
+        "真实复验",
+        "archive-validation"
+      ]
+    },
+    {
+      "docId": "schoolsafety_1530位形合同接入后真实链路价值复验_v1_task_299_tracewatch",
+      "title": "SchoolSafety-1530位形合同接入后真实链路价值复验-v1-task_299-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-1530位形合同接入后真实链路价值复验-v1-task_299-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "1530位形合同接入后真实链路价值复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_1530指导纲要机器规则化与packkind位形合同_v1_task_297_verdo",
+      "title": "SchoolSafety-1530指导纲要机器规则化与PackKind位形合同-v1-task_297-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-1530指导纲要机器规则化与PackKind位形合同-v1-task_297-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "1530指导纲要机器规则化与PackKind位形合同",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_当前算法图谱与优化入口冻结_v1_task_235_verdo",
+      "title": "SchoolSafety-当前算法图谱与优化入口冻结-v1-task_235-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-当前算法图谱与优化入口冻结-v1-task_235-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "当前算法图谱与优化入口冻结",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_地区身份链路补齐与旧隐式兜底替代_v1_task_315_ampere",
+      "title": "SchoolSafety-地区身份链路补齐与旧隐式兜底替代-v1-task_315-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-地区身份链路补齐与旧隐式兜底替代-v1-task_315-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "地区身份链路补齐与旧隐式兜底替代",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_地区身份修复后ark首稿真实复验_v1_task_316_tracewatch",
+      "title": "SchoolSafety-地区身份修复后Ark首稿真实复验-v1-task_316-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-地区身份修复后Ark首稿真实复验-v1-task_316-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "地区身份修复后Ark首稿真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_豆包ark真实成稿复验与tr_pma边界检查_v1_task_271_tracewatch",
+      "title": "SchoolSafety-豆包Ark真实成稿复验与TR-PMA边界检查-v1-task_271-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-豆包Ark真实成稿复验与TR-PMA边界检查-v1-task_271-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "豆包Ark真实成稿复验与TR",
+        "PMA边界检查",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_多主题智能推荐计划真实链路复验_v1_task_262_tracewatch",
+      "title": "SchoolSafety-多主题智能推荐计划真实链路复验-v1-task_262-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-多主题智能推荐计划真实链路复验-v1-task_262-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "多主题智能推荐计划真实链路复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_工作区模块拓扑与渐进归位规则_v1_task_241_verdo",
+      "title": "SchoolSafety-工作区模块拓扑与渐进归位规则-v1-task_241-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-工作区模块拓扑与渐进归位规则-v1-task_241-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "工作区模块拓扑与渐进归位规则",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_工作区首轮非行为式模块归位_v1_task_243_ampere",
+      "title": "SchoolSafety-工作区首轮非行为式模块归位-v1-task_243-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-工作区首轮非行为式模块归位-v1-task_243-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "工作区首轮非行为式模块归位",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_规则资产与旧属地退役后真实业务生成复验_v1_task_312_tracewatch",
+      "title": "SchoolSafety-规则资产与旧属地退役后真实业务生成复验-v1-task_312-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-规则资产与旧属地退役后真实业务生成复验-v1-task_312-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "规则资产与旧属地退役后真实业务生成复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_结构化生成任务书分阶段方案_v1_task_338_verdo",
+      "title": "SchoolSafety-结构化生成任务书分阶段方案-v1-task_338-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-结构化生成任务书分阶段方案-v1-task_338-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "结构化生成任务书分阶段方案",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_旧属地包退役与引用清理_v1_task_310_ampere",
+      "title": "SchoolSafety-旧属地包退役与引用清理-v1-task_310-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-旧属地包退役与引用清理-v1-task_310-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "旧属地包退役与引用清理",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_轻量首稿任务书后arkseed2真实复验_v1_task_318_tracewatch",
+      "title": "SchoolSafety-轻量首稿任务书后ArkSeed2真实复验-v1-task_318-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-轻量首稿任务书后ArkSeed2真实复验-v1-task_318-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "轻量首稿任务书后ArkSeed2真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_全学段自然口头表达策略真实复验_v1_task_361_tracewatch",
+      "title": "SchoolSafety-全学段自然口头表达策略真实复验-v1-task_361-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-全学段自然口头表达策略真实复验-v1-task_361-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "全学段自然口头表达策略真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_全学段自然口头表达策略资料归纳_v1_task_358_ampere",
+      "title": "SchoolSafety-全学段自然口头表达策略资料归纳-v1-task_358-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-全学段自然口头表达策略资料归纳-v1-task_358-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "全学段自然口头表达策略资料归纳",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_生成计划全链路真实复验_v1_task_269_tracewatch",
+      "title": "SchoolSafety-生成计划全链路真实复验-v1-task_269-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-生成计划全链路真实复验-v1-task_269-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "生成计划全链路真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_受众素材隔离后character首稿真实复验_v1_task_323_tracewatch",
+      "title": "SchoolSafety-受众素材隔离后Character首稿真实复验-v1-task_323-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-受众素材隔离后Character首稿真实复验-v1-task_323-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "受众素材隔离后Character首稿真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_属地包降权后真实链路复验_v1_task_277_tracewatch",
+      "title": "SchoolSafety-属地包降权后真实链路复验-v1-task_277-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-属地包降权后真实链路复验-v1-task_277-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "属地包降权后真实链路复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_业务原prompt参考基线_v2_task_265_codex",
+      "title": "SchoolSafety-业务原Prompt参考基线-v2-task_265-Codex",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-业务原Prompt参考基线-v2-task_265-Codex.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "整理与迁移",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "业务原Prompt参考基线",
+        "school-pack",
+        "历史归档",
+        "整理与迁移",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_业务原prompt融合生产版_v3_task_267_codex",
+      "title": "SchoolSafety-业务原Prompt融合生产版-v3-task_267-Codex",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-业务原Prompt融合生产版-v3-task_267-Codex.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "整理与迁移",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "业务原Prompt融合生产版",
+        "school-pack",
+        "历史归档",
+        "整理与迁移",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_业务原prompt主干真实链路复验_v1_task_264_tracewatch",
+      "title": "SchoolSafety-业务原Prompt主干真实链路复验-v1-task_264-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-业务原Prompt主干真实链路复验-v1-task_264-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "业务原Prompt主干真实链路复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_业务原prompt主干资产参考_v1_task_263_ampere",
+      "title": "SchoolSafety-业务原Prompt主干资产参考-v1-task_263-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-业务原Prompt主干资产参考-v1-task_263-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "业务原Prompt主干资产参考",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_业务prompt参考基线_v1_task_239_verdo",
+      "title": "SchoolSafety-业务Prompt参考基线-v1-task_239-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-业务Prompt参考基线-v1-task_239-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "业务Prompt参考基线",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_arkcharacter模型首稿真实对照测试_v1_task_321_tracewatch",
+      "title": "SchoolSafety-ArkCharacter模型首稿真实对照测试-v1-task_321-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-ArkCharacter模型首稿真实对照测试-v1-task_321-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "ArkCharacter模型首稿真实对照测试",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_arkchatseed2lite切换后真实业务生成复验_v1_task_314_tracewatch",
+      "title": "SchoolSafety-ArkChatSeed2Lite切换后真实业务生成复验-v1-task_314-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-ArkChatSeed2Lite切换后真实业务生成复验-v1-task_314-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "ArkChatSeed2Lite切换后真实业务生成复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_arkchatseed2lite首稿provider接入_v1_task_313_ampere",
+      "title": "SchoolSafety-ArkChatSeed2Lite首稿Provider接入-v1-task_313-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-ArkChatSeed2Lite首稿Provider接入-v1-task_313-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "ArkChatSeed2Lite首稿Provider接入",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_arkseed2lite首稿超时止血与实时交付路径重整_v1_task_319_ampere",
+      "title": "SchoolSafety-ArkSeed2Lite首稿超时止血与实时交付路径重整-v1-task_319-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-ArkSeed2Lite首稿超时止血与实时交付路径重整-v1-task_319-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "ArkSeed2Lite首稿超时止血与实时交付路径重整",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_arkseed2lite止血后真实复验_v1_task_320_tracewatch",
+      "title": "SchoolSafety-ArkSeed2Lite止血后真实复验-v1-task_320-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-ArkSeed2Lite止血后真实复验-v1-task_320-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "ArkSeed2Lite止血后真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_characterrepair真实对照复验_v1_task_326_tracewatch",
+      "title": "SchoolSafety-CharacterRepair真实对照复验-v1-task_326-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-CharacterRepair真实对照复验-v1-task_326-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "CharacterRepair真实对照复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_deepseekv32真实模型对照测试_v1_task_344_tracewatch",
+      "title": "SchoolSafety-DeepSeekV32真实模型对照测试-v1-task_344-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-DeepSeekV32真实模型对照测试-v1-task_344-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "DeepSeekV32真实模型对照测试",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_dismissal_1m场景表达骨架真实复验_v1_task_352_tracewatch",
+      "title": "SchoolSafety-dismissal_1m场景表达骨架真实复验-v1-task_352-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-dismissal_1m场景表达骨架真实复验-v1-task_352-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "dismissal",
+        "1m场景表达骨架真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_dismissal_1m场景化口头提醒与时延拆解真实复验_v1_task_350_tracewatch",
+      "title": "SchoolSafety-dismissal_1m场景化口头提醒与时延拆解真实复验-v1-task_350-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-dismissal_1m场景化口头提醒与时延拆解真实复验-v1-task_350-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "dismissal",
+        "1m场景化口头提醒与时延拆解真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_dismissal_1m动作点自然融合真实复验_v1_task_348_tracewatch",
+      "title": "SchoolSafety-dismissal_1m动作点自然融合真实复验-v1-task_348-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-dismissal_1m动作点自然融合真实复验-v1-task_348-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "dismissal",
+        "1m动作点自然融合真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_dismissal_1m结构化任务书接通后真实复验_v1_task_342_tracewatch",
+      "title": "SchoolSafety-dismissal_1m结构化任务书接通后真实复验-v1-task_342-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-dismissal_1m结构化任务书接通后真实复验-v1-task_342-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "dismissal",
+        "1m结构化任务书接通后真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_dismissal_1m结构化任务书真实复验_v1_task_340_tracewatch",
+      "title": "SchoolSafety-dismissal_1m结构化任务书真实复验-v1-task_340-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-dismissal_1m结构化任务书真实复验-v1-task_340-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "dismissal",
+        "1m结构化任务书真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_dismissal_1m轻量业务提示词真实复验_v1_task_355_tracewatch",
+      "title": "SchoolSafety-dismissal_1m轻量业务提示词真实复验-v1-task_355-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-dismissal_1m轻量业务提示词真实复验-v1-task_355-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "dismissal",
+        "1m轻量业务提示词真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_dismissal_1m自然表达计划真实复验_v1_task_346_tracewatch",
+      "title": "SchoolSafety-dismissal_1m自然表达计划真实复验-v1-task_346-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-dismissal_1m自然表达计划真实复验-v1-task_346-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "dismissal",
+        "1m自然表达计划真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_dismissal1m生产级表达密度真实复验_v1_task_303_tracewatch",
+      "title": "SchoolSafety-dismissal1m生产级表达密度真实复验-v1-task_303-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-dismissal1m生产级表达密度真实复验-v1-task_303-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "dismissal1m生产级表达密度真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_pde_light建包策略合同定义_v1_task_285_verdo",
+      "title": "SchoolSafety-PDE-light建包策略合同定义-v1-task_285-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-PDE-light建包策略合同定义-v1-task_285-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "PDE",
+        "light建包策略合同定义",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_prompt中性化后真实生成复验_v1_task_337_tracewatch",
+      "title": "SchoolSafety-Prompt中性化后真实生成复验-v1-task_337-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-Prompt中性化后真实生成复验-v1-task_337-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "Prompt中性化后真实生成复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_promptcontract后真实生成复验_v1_task_333_tracewatch",
+      "title": "SchoolSafety-PromptContract后真实生成复验-v1-task_333-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-PromptContract后真实生成复验-v1-task_333-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "PromptContract后真实生成复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_qwen434诊断修复后真实复验_v1_task_291_tracewatch",
+      "title": "SchoolSafety-qwen434诊断修复后真实复验-v1-task_291-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-qwen434诊断修复后真实复验-v1-task_291-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "qwen434诊断修复后真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_repair聚焦增强后真实复验_v1_task_328_tracewatch",
+      "title": "SchoolSafety-repair聚焦增强后真实复验-v1-task_328-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-repair聚焦增强后真实复验-v1-task_328-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "repair聚焦增强后真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_scenebundle候选链与安全切换闸门_v1_task_309_ampere",
+      "title": "SchoolSafety-SceneBundle候选链与安全切换闸门-v1-task_309-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-SceneBundle候选链与安全切换闸门-v1-task_309-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "SceneBundle候选链与安全切换闸门",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_school请求解释器迁出主链入口_v1_task_254_ampere",
+      "title": "SchoolSafety-School请求解释器迁出主链入口-v1-task_254-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-School请求解释器迁出主链入口-v1-task_254-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "School请求解释器迁出主链入口",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_schoolpack请求策略来源定义_v1_task_257_verdo",
+      "title": "SchoolSafety-SchoolPack请求策略来源定义-v1-task_257-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-SchoolPack请求策略来源定义-v1-task_257-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "SchoolPack请求策略来源定义",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_schoolpack人工规则资产清单与补全基线_v1_task_283_verdo",
+      "title": "SchoolSafety-SchoolPack人工规则资产清单与补全基线-v1-task_283-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-SchoolPack人工规则资产清单与补全基线-v1-task_283-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "SchoolPack人工规则资产清单与补全基线",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_schoolpack属地主题差异资产重构基线_v1_task_275_verdo",
+      "title": "SchoolSafety-SchoolPack属地主题差异资产重构基线-v1-task_275-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-SchoolPack属地主题差异资产重构基线-v1-task_275-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "SchoolPack属地主题差异资产重构基线",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_schoolrulepack接收层与主题映射归一化_v1_task_307_ampere",
+      "title": "SchoolSafety-SchoolRulePack接收层与主题映射归一化-v1-task_307-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-SchoolRulePack接收层与主题映射归一化-v1-task_307-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "SchoolRulePack接收层与主题映射归一化",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_schoolscenebundle正式编译资产拆层_v1_task_308_ampere",
+      "title": "SchoolSafety-SchoolSceneBundle正式编译资产拆层-v1-task_308-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-SchoolSceneBundle正式编译资产拆层-v1-task_308-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "SchoolSceneBundle正式编译资产拆层",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tad_os工作区执行清单_v1_task_288_codex",
+      "title": "SchoolSafety-TAD-OS工作区执行清单-v1-task_288-Codex",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TAD-OS工作区执行清单-v1-task_288-Codex.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "整理与迁移",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TAD",
+        "OS工作区执行清单",
+        "school-pack",
+        "历史归档",
+        "整理与迁移",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tad_os内部战略方向与mvp落地路线_v1_task_288_codex",
+      "title": "SchoolSafety-TAD-OS内部战略方向与MVP落地路线-v1-task_288-Codex",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TAD-OS内部战略方向与MVP落地路线-v1-task_288-Codex.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "整理与迁移",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TAD",
+        "OS内部战略方向与MVP落地路线",
+        "school-pack",
+        "历史归档",
+        "整理与迁移",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tad_os主链抽象与schoolpack业务投影冻结_v1_task_233_verdo",
+      "title": "SchoolSafety-TAD-OS主链抽象与SchoolPack业务投影冻结-v1-task_233-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TAD-OS主链抽象与SchoolPack业务投影冻结-v1-task_233-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TAD",
+        "OS主链抽象与SchoolPack业务投影冻结",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tad_os主链职责与schoolpack外挂边界重构基线_v1_task_253_verdo",
+      "title": "SchoolSafety-TAD-OS主链职责与SchoolPack外挂边界重构基线-v1-task_253-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TAD-OS主链职责与SchoolPack外挂边界重构基线-v1-task_253-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TAD",
+        "OS主链职责与SchoolPack外挂边界重构基线",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tr残余属地引用归因与最小断开_v1_task_311_ampere",
+      "title": "SchoolSafety-TR残余属地引用归因与最小断开-v1-task_311-Ampere",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TR残余属地引用归因与最小断开-v1-task_311-Ampere.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "实现执行",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TR残余属地引用归因与最小断开",
+        "school-pack",
+        "历史归档",
+        "实现执行",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tr分层降级后真实链路价值复验_v1_task_282_tracewatch",
+      "title": "SchoolSafety-TR分层降级后真实链路价值复验-v1-task_282-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TR分层降级后真实链路价值复验-v1-task_282-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TR分层降级后真实链路价值复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tr快路径真实方舟首稿恢复复验_v1_task_284_tracewatch",
+      "title": "SchoolSafety-TR快路径真实方舟首稿恢复复验-v1-task_284-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TR快路径真实方舟首稿恢复复验-v1-task_284-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TR快路径真实方舟首稿恢复复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tr快路径真实方舟首稿恢复复验_v1_task_286_tracewatch",
+      "title": "SchoolSafety-TR快路径真实方舟首稿恢复复验-v1-task_286-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TR快路径真实方舟首稿恢复复验-v1-task_286-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TR快路径真实方舟首稿恢复复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tr生成与修补prompt框架重构方案_v1_task_331_verdo",
+      "title": "SchoolSafety-TR生成与修补Prompt框架重构方案-v1-task_331-Verdo",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TR生成与修补Prompt框架重构方案-v1-task_331-Verdo.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "架构裁决",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TR生成与修补Prompt框架重构方案",
+        "school-pack",
+        "历史归档",
+        "架构裁决",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tr实时链路压缩后真实前端时延与多主题显化复验_v1_task_279_tracewatch",
+      "title": "SchoolSafety-TR实时链路压缩后真实前端时延与多主题显化复验-v1-task_279-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TR实时链路压缩后真实前端时延与多主题显化复验-v1-task_279-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TR实时链路压缩后真实前端时延与多主题显化复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tr实时首稿qwen对照真实复验_v1_task_289_tracewatch",
+      "title": "SchoolSafety-TR实时首稿qwen对照真实复验-v1-task_289-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TR实时首稿qwen对照真实复验-v1-task_289-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TR实时首稿qwen对照真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tr提速重构后真实方舟复验_v1_task_274_tracewatch",
+      "title": "SchoolSafety-TR提速重构后真实方舟复验-v1-task_274-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TR提速重构后真实方舟复验-v1-task_274-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TR提速重构后真实方舟复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_tr同代标题合同与full_validation真实复验_v1_task_296_tracewatch",
+      "title": "SchoolSafety-TR同代标题合同与full-validation真实复验-v1-task_296-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-TR同代标题合同与full-validation真实复验-v1-task_296-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "TR同代标题合同与full",
+        "validation真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "schoolsafety_weekly5m本地结构补齐后真实复验_v1_task_301_tracewatch",
+      "title": "SchoolSafety-weekly5m本地结构补齐后真实复验-v1-task_301-TraceWatch",
+      "relativePath": "docs/project-documents/archive/school-safety/SchoolSafety-weekly5m本地结构补齐后真实复验-v1-task_301-TraceWatch.md",
+      "status": "archive-school",
+      "docType": "历史归档",
+      "modulePrimary": "school-pack",
+      "authorRole": "真实复验",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "weekly5m本地结构补齐后真实复验",
+        "school-pack",
+        "历史归档",
+        "真实复验",
+        "archive-school"
+      ]
+    },
+    {
+      "docId": "readme",
+      "title": "README",
+      "relativePath": "docs/project-documents/archive/README.md",
+      "status": "archive",
+      "docType": "目录说明",
+      "modulePrimary": "platform",
+      "authorRole": "未标注",
+      "knowledgeTier": "tier_3_history",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "README",
+        "platform",
+        "目录说明",
+        "未标注",
+        "archive"
+      ]
+    },
+    {
+      "docId": "tmp_home_food_theme_check_rerun",
+      "title": "tmp-home-food-theme-check-rerun",
+      "relativePath": "docs/project-documents/archive/tmp/tmp-home-food-theme-check-rerun.md",
+      "status": "archive-temp",
+      "docType": "临时检查",
+      "modulePrimary": "temporary",
+      "authorRole": "未标注",
+      "knowledgeTier": "tier_4_temp",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "tmp",
+        "home",
+        "food",
+        "theme",
+        "check",
+        "rerun",
+        "temporary",
+        "临时检查",
+        "未标注",
+        "archive-temp"
+      ]
+    },
+    {
+      "docId": "tmp_home_food_theme_check_rerun_2",
+      "title": "tmp-home-food-theme-check-rerun-2",
+      "relativePath": "docs/project-documents/archive/tmp/tmp-home-food-theme-check-rerun-2.md",
+      "status": "archive-temp",
+      "docType": "临时检查",
+      "modulePrimary": "temporary",
+      "authorRole": "未标注",
+      "knowledgeTier": "tier_4_temp",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "tmp",
+        "home",
+        "food",
+        "theme",
+        "check",
+        "rerun",
+        "2",
+        "temporary",
+        "临时检查",
+        "未标注",
+        "archive-temp"
+      ]
+    },
+    {
+      "docId": "tmp_task13_cross_theme_repair_check",
+      "title": "tmp-task13-cross-theme-repair-check",
+      "relativePath": "docs/project-documents/archive/tmp/tmp-task13-cross-theme-repair-check.md",
+      "status": "archive-temp",
+      "docType": "临时检查",
+      "modulePrimary": "temporary",
+      "authorRole": "未标注",
+      "knowledgeTier": "tier_4_temp",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "tmp",
+        "task13",
+        "cross",
+        "theme",
+        "repair",
+        "check",
+        "temporary",
+        "临时检查",
+        "未标注",
+        "archive-temp"
+      ]
+    },
+    {
+      "docId": "tmp_task15_repair_stability_check",
+      "title": "tmp-task15-repair-stability-check",
+      "relativePath": "docs/project-documents/archive/tmp/tmp-task15-repair-stability-check.md",
+      "status": "archive-temp",
+      "docType": "临时检查",
+      "modulePrimary": "temporary",
+      "authorRole": "未标注",
+      "knowledgeTier": "tier_4_temp",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "tmp",
+        "task15",
+        "repair",
+        "stability",
+        "check",
+        "temporary",
+        "临时检查",
+        "未标注",
+        "archive-temp"
+      ]
+    },
+    {
+      "docId": "tmp_task17_home_repair_check",
+      "title": "tmp-task17-home-repair-check",
+      "relativePath": "docs/project-documents/archive/tmp/tmp-task17-home-repair-check.md",
+      "status": "archive-temp",
+      "docType": "临时检查",
+      "modulePrimary": "temporary",
+      "authorRole": "未标注",
+      "knowledgeTier": "tier_4_temp",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "tmp",
+        "task17",
+        "home",
+        "repair",
+        "check",
+        "temporary",
+        "临时检查",
+        "未标注",
+        "archive-temp"
+      ]
+    },
+    {
+      "docId": "tmp_weather_theme_check",
+      "title": "tmp-weather-theme-check",
+      "relativePath": "docs/project-documents/archive/tmp/tmp-weather-theme-check.md",
+      "status": "archive-temp",
+      "docType": "临时检查",
+      "modulePrimary": "temporary",
+      "authorRole": "未标注",
+      "knowledgeTier": "tier_4_temp",
+      "useCases": [
+        "历史追溯"
+      ],
+      "keywords": [
+        "tmp",
+        "weather",
+        "theme",
+        "check",
+        "temporary",
+        "临时检查",
+        "未标注",
+        "archive-temp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "school_safety_guangdong_province_fact_bundle_v1_sample",
+  "updatedAt": "2026-04-04",
+  "provincePackRef": "school-safety-guangdong-province-overlay-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "440000",
+    "provinceName": "广东省",
+    "schoolStage": "primary"
+  },
+  "provinceDynamicFactWhitelistRefs": {
+    "warning_status": "gd.warning_status.whitelist",
+    "weather_now": "gd.weather_now.whitelist",
+    "temporary_notice": "gd.temporary_notice.whitelist"
+  },
+  "provinceFactBundle": [
+    {
+      "factId": "gd.safety_three_year_action.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "supports": [
+        "teacher_guardian_coordination",
+        "policy_anchor"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "治本攻坚内部措施"
+        ],
+        "expressionCandidateSignals": [
+          "学校把安全提醒一遍遍讲到位，学生把关键要点真正记住",
+          "安全提醒要落到每天、每周、节假日前"
+        ],
+        "helperOnlySignals": [
+          "广东层强化学校安全责任，但不能直接推出学校已执行具体动作。"
+        ],
+        "forbiddenInferences": [
+          "学校已完成统一部署"
+        ]
+      }
+    },
+    {
+      "factId": "gd.summer_safety_week.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L2_PRIMARY_OPERATIONAL",
+      "supports": [
+        "summer_safety_week",
+        "summer_drowning_watch"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "活动内部安排"
+        ],
+        "expressionCandidateSignals": [
+          "暑期安全教育周重点讲防溺水和学生自护要点",
+          "天气热也不去危险水域玩耍"
+        ],
+        "helperOnlySignals": [
+          "只作为广东省层的暑期安全导向。"
+        ],
+        "forbiddenInferences": [
+          "全省学校已经统一开展活动"
+        ]
+      }
+    },
+    {
+      "factId": "gd.school_safety_regulation.2026",
+      "factType": "regional_governance_basis",
+      "sourceLevel": "L1_PRIMARY_NORMATIVE",
+      "supports": [
+        "holiday_guardianship_coordination",
+        "school_route_order"
+      ],
+      "consumptionBoundary": {
+        "traceEvidenceOnly": [
+          "条例条款细节"
+        ],
+        "expressionCandidateSignals": [
+          "学校提醒和学生自护要点都要一起做到位",
+          "上下学和假期出行都要守秩序"
+        ],
+        "helperOnlySignals": [
+          "广东层可以强化学校安全责任与学生提醒收束语气。"
+        ],
+        "forbiddenInferences": [
+          "学校当前已启动统一行动"
+        ]
+      }
+    }
+  ]
+}

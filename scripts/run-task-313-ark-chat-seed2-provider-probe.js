@@ -2,7 +2,7 @@
 
 const { AssistantLlmClient } = require("../modules/pma/assistant-llm-client");
 
-const DEFAULT_ARK_CHAT_URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions";
+const DEFAULT_ARK_CHAT_URL = "https://ark.cn-beijing.volces.com/api/coding/v3/chat/completions";
 const DEFAULT_SEED2_LITE_MODEL = "doubao-seed-2-0-lite-260215";
 
 function summarizeApiUrl(apiUrl) {

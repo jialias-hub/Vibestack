@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "school_safety_education_event_catalog_v1",
+  "updatedAt": "2026-05-08",
+  "scope": "school_safety_v2_national_education_event_catalog",
+  "directoryStatus": "pack_business_asset_only",
+  "factType": "education_event_catalog",
+  "intendedFactUsage": "education_event",
+  "enablementPolicy": "runtime_gate_required",
+  "supportEvidenceRefs": {
+    "scenarioRegistryRef": "packs/school-safety-v2/profiles/school-safety-scenario-registry-v1.json",
+    "packProfileRef": "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json",
+    "runtimeThemeMapRef": "packs/school-safety-v2/manual-rules/school-runtime-theme-map.v1.json",
+    "runtimeSelectionIndexRef": "packs/school-safety-v2/index.js"
+  },
+  "notes": [
+    "本目录只登记 school-safety-v2 pack 自身可识别的教育节点，不写入主链。",
+    "日期字段使用固定 monthDay 或规则化 dateRule，供后续按日期解析 education_event fact。",
+    "节点是否可启用必须同时看 runtimeSupportStatus，不能只凭 themeScenarioId 自动放行。"
+  ],
+  "educationEventCatalog": [
+    {
+      "eventKey": "national_security_education_day",
+      "eventName": "全民国家安全教育日",
+      "eventCategory": "national_education_day",
+      "themeScenarioId": "national_security",
+      "monthDay": "04-15",
+      "packKindScopes": [
+        "dismissal_1m"
+      ],
+      "gradeBandScopes": [
+        "upper_primary",
+        "middle_school"
+      ],
+      "priority": 95,
+      "openingLeadExample": "同学们，今天是全民国家安全教育日，先把哪些信息不能乱发乱拍、看到可疑情况怎么报告这两件事记清楚。",
+      "activationWindowDays": 7,
+      "runtimeSupportStatus": {
+        "status": "supported",
+        "eventUsable": true,
+        "runtimeScenarioSupported": true,
+        "supportLevel": "ready_with_pack_boundary",
+        "reason": "当前 pack 已有 national_security 场景，且场景注册表与运行时入口都可识别；现阶段适合用于放学前短提醒。",
+        "evidenceRefs": [
+          "packs/school-safety-v2/profiles/school-safety-scenario-registry-v1.json#national_security",
+          "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json",
+          "packs/school-safety-v2/index.js"
+        ]
+      }
+    },
+    {
+      "eventKey": "national_primary_secondary_student_safety_education_day",
+      "eventName": "全国中小学生安全教育日",
+      "eventCategory": "national_education_day",
+      "themeScenarioId": "fire_emergency_safety",
+      "dateRule": {
+        "calendarSystem": "gregorian",
+        "month": 3,
+        "ordinal": "last",
+        "weekday": "monday",
+        "timezone": "Asia/Shanghai",
+        "label": "3月最后一个星期一"
+      },
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "lower_primary",
+        "upper_primary",
+        "middle_school"
+      ],
+      "priority": 100,
+      "openingLeadExample": "今天是全国中小学生安全教育日，我们先把遇到突发情况时怎么疏散、怎么求助讲明白。",
+      "activationWindowDays": 10,
+      "runtimeSupportStatus": {
+        "status": "supported_with_theme_projection",
+        "eventUsable": true,
+        "runtimeScenarioSupported": true,
+        "supportLevel": "ready_but_theme_is_projected",
+        "reason": "该节日主题范围较宽，当前目录先挂靠 runtime 覆盖最完整的 fire_emergency_safety 场景，便于稳定启用全年龄校园应急提醒。",
+        "evidenceRefs": [
+          "packs/school-safety-v2/profiles/school-safety-scenario-registry-v1.json#fire_emergency_safety",
+          "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json",
+          "packs/school-safety-v2/index.js"
+        ]
+      }
+    },
+    {
+      "eventKey": "national_disaster_prevention_and_reduction_day",
+      "eventName": "全国防灾减灾日",
+      "eventCategory": "national_education_day",
+      "themeScenarioId": "extreme_weather_general_safety",
+      "monthDay": "05-12",
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "gradeBandScopes": [
+        "lower_primary",
+        "upper_primary",
+        "middle_school"
+      ],
+      "priority": 90,
+      "openingLeadExample": "全国防灾减灾日到了，先从天气预警、积水回避和避险路线这些最容易落地的提醒讲起。",
+      "activationWindowDays": 7,
+      "runtimeSupportStatus": {
+        "status": "catalog_only_semantic_gap",
+        "eventUsable": false,
+        "runtimeScenarioSupported": true,
+        "supportLevel": "registered_only",
+        "reason": "当前 runtime 虽有 extreme_weather_general_safety 场景，但它主要覆盖极端天气提醒，尚不能完整承接防灾减灾日需要的综合灾种与系统避险语义。",
+        "blockingGaps": [
+          "缺少综合防灾减灾正式场景ID",
+          "缺少地震、地质灾害、综合避险等稳定主题承载"
+        ],
+        "candidateActivationScope": [
+          "dismissal_1m",
+          "weekly_5m"
+        ],
+        "evidenceRefs": [
+          "packs/school-safety-v2/profiles/school-safety-scenario-registry-v1.json#extreme_weather_general_safety",
+          "packs/school-safety-v2/manual-rules/school-runtime-theme-map.v1.json"
+        ]
+      }
+    },
+    {
+      "eventKey": "national_fire_safety_day",
+      "eventName": "全国消防日",
+      "eventCategory": "national_education_day",
+      "themeScenarioId": "fire_emergency_safety",
+      "monthDay": "11-09",
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "gradeBandScopes": [
+        "lower_primary",
+        "upper_primary",
+        "middle_school"
+      ],
+      "priority": 98,
+      "openingLeadExample": "今天是全国消防日，记住不玩火、先疏散、再报告，关键时候能保护自己和同学。",
+      "activationWindowDays": 10,
+      "runtimeSupportStatus": {
+        "status": "supported",
+        "eventUsable": true,
+        "runtimeScenarioSupported": true,
+        "supportLevel": "ready",
+        "reason": "fire_emergency_safety 已是现有 runtime 稳定场景，支持的 packKind 和年级覆盖面都较完整。",
+        "evidenceRefs": [
+          "packs/school-safety-v2/profiles/school-safety-scenario-registry-v1.json#fire_emergency_safety",
+          "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json",
+          "packs/school-safety-v2/index.js"
+        ]
+      }
+    },
+    {
+      "eventKey": "national_traffic_safety_day",
+      "eventName": "全国交通安全日",
+      "eventCategory": "national_education_day",
+      "themeScenarioId": "traffic_safety",
+      "monthDay": "12-02",
+      "packKindScopes": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "gradeBandScopes": [
+        "upper_primary",
+        "middle_school"
+      ],
+      "priority": 97,
+      "openingLeadExample": "全国交通安全日这天，最要紧的是把过路规则、车辆盲区和接送秩序再提醒一遍。",
+      "activationWindowDays": 7,
+      "runtimeSupportStatus": {
+        "status": "supported",
+        "eventUsable": true,
+        "runtimeScenarioSupported": true,
+        "supportLevel": "ready",
+        "reason": "traffic_safety 已有稳定 runtime 场景，适合承接通学路线、校门口秩序和节日前后出行提醒。",
+        "evidenceRefs": [
+          "packs/school-safety-v2/profiles/school-safety-scenario-registry-v1.json#traffic_safety",
+          "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json",
+          "packs/school-safety-v2/index.js"
+        ]
+      }
+    }
+  ]
+}

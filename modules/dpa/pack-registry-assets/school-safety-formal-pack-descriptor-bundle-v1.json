@@ -1,0 +1,656 @@
+{
+  "schemaVersion": "dpa_formal_pack_descriptor_bundle_v1",
+  "packId": "school_safety_default_pack",
+  "generatedAt": "2026-05-22T06:35:35.577Z",
+  "formalPackDescriptor": {
+    "packId": "school_safety_default_pack",
+    "packLabel": "School Safety Validation Pack",
+    "domainKey": "school_safety",
+    "version": "1.0.0",
+    "status": "ready",
+    "assetRefs": {
+      "factSource": "asset.fact_source.v0",
+      "timeFactSource": "asset.time_fact_source.v1",
+      "dynamicFactPack": "asset.dynamic_fact_pack.v1",
+      "qualityProfile": "asset.quality_profile.v1",
+      "packProfile": "asset.pack_profile.v1",
+      "scenarioRegistry": "asset.scenario_registry.v1",
+      "expressionContract": "asset.expression_contract.v1",
+      "policyProfile": "asset.policy_profile.v1",
+      "llmRoutingProfile": "asset.llm_routing_profile.v1",
+      "tracewatchEvalProfile": "asset.tracewatch_eval_profile.v1"
+    },
+    "nodeBindings": {
+      "pde.intent_normalizer": {
+        "capabilityRef": "capability.pde.intent_normalizer.default",
+        "routingProfileRef": "asset.llm_routing_profile.v1"
+      },
+      "pde.theme_arbiter": {
+        "capabilityRef": "capability.pde.theme_arbiter.default",
+        "routingProfileRef": "asset.llm_routing_profile.v1"
+      },
+      "pde.expression_planner": {
+        "capabilityRef": "capability.pde.expression_planner.default",
+        "routingProfileRef": "asset.llm_routing_profile.v1"
+      },
+      "tr.first_draft": {
+        "routingProfileRef": "asset.llm_routing_profile.v1"
+      },
+      "tr.repair": {
+        "routingProfileRef": "asset.llm_routing_profile.v1"
+      },
+      "tracewatch.eval": {
+        "routingProfileRef": "asset.llm_routing_profile.v1",
+        "evalProfileRef": "asset.tracewatch_eval_profile.v1"
+      }
+    },
+    "packExtensions": {
+      "capabilityRefs": {
+        "templateProvider": "capability.tr.template_provider.school_safety",
+        "runtimeExtensions": [
+          "capability.tr.runtime_plugin.school_safety_1530"
+        ],
+        "pde": {
+          "profileResolver": "capability.pde.profile_resolver.default",
+          "intentNormalizer": "capability.pde.intent_normalizer.default",
+          "themeArbiter": "capability.pde.theme_arbiter.default",
+          "expressionPlanner": "capability.pde.expression_planner.default"
+        },
+        "tr": {
+          "qualityProfile": "capability.tr.quality_profile.school_safety",
+          "shortChannelVariants": "capability.tr.short_channel_variants.school_safety",
+          "templateProvider": "capability.tr.template_provider.school_safety",
+          "runtimePlugins": [
+            "capability.tr.runtime_plugin.school_safety_1530"
+          ]
+        },
+        "tracewatch": {
+          "evalProfile": "capability.tracewatch.eval_profile.school_safety"
+        }
+      },
+      "ruleLibrary": {
+        "defaultRef": "asset.rule_library.v0",
+        "versionRefs": {
+          "v1": "asset.rule_library.v1"
+        },
+        "defaultOverlayRefs": [
+          "asset.rule_library.overlay_1530"
+        ]
+      },
+      "regionalAssets": {
+        "cityPackRefs": [
+          "asset.city_pack.nb",
+          "asset.city_pack.wz",
+          "asset.city_pack.zz",
+          "asset.city_pack.yc",
+          "asset.city_pack.mm",
+          "asset.city_pack.sz"
+        ],
+        "districtPackRefs": [
+          "asset.district_pack.lp",
+          "asset.district_pack.jb",
+          "asset.district_pack.lc",
+          "asset.district_pack.js",
+          "asset.district_pack.yh",
+          "asset.district_pack.db",
+          "asset.district_pack.gsu"
+        ],
+        "legacyDefaultDistrictRef": "asset.district_pack.lp"
+      },
+      "skills": [
+        {
+          "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+          "status": "disabled"
+        },
+        {
+          "skillCapabilityRef": "capability.skill.external_tracewatch_probe.v1",
+          "status": "disabled"
+        }
+      ],
+      "skillHooks": {
+        "pde.intent_normalizer": [
+          {
+            "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+            "mode": "observe",
+            "priority": 10,
+            "authorityScope": "pack",
+            "hookRole": "observe",
+            "exclusive": false,
+            "status": "active"
+          }
+        ],
+        "pde.theme_arbiter": [
+          {
+            "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+            "mode": "observe",
+            "priority": 10,
+            "authorityScope": "pack",
+            "hookRole": "observe",
+            "exclusive": false,
+            "status": "active"
+          }
+        ],
+        "pde.expression_planner": [
+          {
+            "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+            "mode": "observe",
+            "priority": 10,
+            "authorityScope": "pack",
+            "hookRole": "observe",
+            "exclusive": false,
+            "status": "active"
+          }
+        ],
+        "tr.first_draft": [
+          {
+            "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+            "mode": "observe",
+            "priority": 10,
+            "authorityScope": "pack",
+            "hookRole": "observe",
+            "exclusive": false,
+            "status": "active"
+          }
+        ],
+        "tr.repair": [
+          {
+            "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+            "mode": "observe",
+            "priority": 10,
+            "authorityScope": "pack",
+            "hookRole": "observe",
+            "exclusive": false,
+            "status": "active"
+          }
+        ],
+        "tracewatch.eval": [
+          {
+            "skillCapabilityRef": "capability.skill.mock_context_probe.v1",
+            "mode": "observe",
+            "priority": 10,
+            "authorityScope": "pack",
+            "hookRole": "observe",
+            "exclusive": false,
+            "status": "active"
+          },
+          {
+            "skillCapabilityRef": "capability.skill.external_tracewatch_probe.v1",
+            "mode": "observe",
+            "priority": 20,
+            "authorityScope": "pack",
+            "hookRole": "observe",
+            "exclusive": false,
+            "status": "active"
+          }
+        ]
+      }
+    }
+  },
+  "capabilityRegistry": {
+    "schemaVersion": "tad_os_formal_capability_registry_v1",
+    "capabilities": [
+      {
+        "capabilityId": "asset.rule_library.v0",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "rule-library",
+          "path": "packs/school-safety-v2/knowledge/rule-library/school-safety-rule-library-v0-minimal.json"
+        },
+        "status": "active",
+        "version": "v0"
+      },
+      {
+        "capabilityId": "asset.rule_library.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "rule-library",
+          "path": "packs/school-safety-v2/knowledge/rule-library/school-safety-rule-asset-layout-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.rule_library.overlay_1530",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "rule-library",
+          "path": "packs/school-safety-v2/knowledge/rule-library/school-safety-1530-pack-rules-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.fact_source.v0",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "fact-source",
+          "path": "packs/school-safety-v2/knowledge/fact-source/school-safety-fact-source-v0-minimal-sample.json"
+        },
+        "status": "active",
+        "version": "v0"
+      },
+      {
+        "capabilityId": "asset.time_fact_source.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "fact-source",
+          "path": "packs/school-safety-v2/knowledge/fact-source/school-safety-time-fact-source-v1-minimal-sample-zj-hz-yh.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.dynamic_fact_pack.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "fact-source",
+          "path": "packs/school-safety-v2/knowledge/fact-source/school-safety-dynamic-fact-pack-v1-minimal-sample-hz-yh.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.quality_profile.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "profile",
+          "path": "packs/school-safety-v2/knowledge/rule-library/school-safety-content-quality-profile-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.pack_profile.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "profile",
+          "path": "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.scenario_registry.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "profile",
+          "path": "packs/school-safety-v2/profiles/school-safety-scenario-registry-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.expression_contract.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "profile",
+          "path": "packs/school-safety-v2/profiles/school-safety-1530-expression-contract-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.policy_profile.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "profile",
+          "path": "packs/school-safety-v2/profiles/school-safety-policy-profile-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.llm_routing_profile.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "profile",
+          "path": "packs/school-safety-v2/profiles/school-safety-llm-routing-profile-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.tracewatch_eval_profile.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "profile",
+          "path": "packs/school-safety-v2/profiles/school-safety-tracewatch-eval-profile-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.skill_manifest.mock_context_probe.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Skill",
+        "assetRef": {
+          "kind": "skill-manifest",
+          "path": "modules/runtime-v2/skill-manifests/mock-context-probe-skill-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.skill_manifest.external_tracewatch_probe.v1",
+        "capabilityType": "asset",
+        "ownerLayer": "Skill",
+        "assetRef": {
+          "kind": "skill-manifest",
+          "path": "modules/runtime-v2/skill-manifests/external-tracewatch-probe-skill-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.template_provider.school_safety",
+        "capabilityType": "template",
+        "ownerLayer": "Pack",
+        "implementationRef": "packs/school-safety-v2/runtime/template-provider.js",
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.runtime_extension.pack_1530",
+        "capabilityType": "pack_runtime_extension",
+        "ownerLayer": "Pack",
+        "implementationRef": "packs/school-safety-v2/runtime/pack-1530-extension.js",
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.pde.profile_resolver.default",
+        "capabilityKey": "pde.profile_resolver",
+        "capabilityType": "resolver",
+        "ownerLayer": "PDE",
+        "implementationRef": "modules/pma/pack-policy-resolver.js",
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.pde.intent_normalizer.default",
+        "capabilityKey": "pde.intent_normalizer",
+        "capabilityType": "llm_node",
+        "ownerLayer": "PDE",
+        "implementationRef": "modules/pma/llm-intent-normalizer.js",
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.pde.theme_arbiter.default",
+        "capabilityKey": "pde.theme_arbiter",
+        "capabilityType": "llm_node",
+        "ownerLayer": "PDE",
+        "implementationRef": "modules/pma/llm-theme-arbiter.js",
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.pde.expression_planner.default",
+        "capabilityKey": "pde.expression_planner",
+        "capabilityType": "llm_node",
+        "ownerLayer": "PDE",
+        "implementationRef": "modules/pma/llm-expression-planner.js",
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.skill.mock_context_probe.v1",
+        "capabilityKey": "skill.mock_context_probe",
+        "capabilityType": "skill",
+        "ownerLayer": "Skill",
+        "implementationRef": "skills/mock-context-probe/index.js",
+        "skillManifestRef": "asset.skill_manifest.mock_context_probe.v1",
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.skill.external_tracewatch_probe.v1",
+        "capabilityKey": "skill.external_tracewatch_probe",
+        "capabilityType": "skill",
+        "ownerLayer": "Skill",
+        "implementationRef": "skills/external-tracewatch-probe/index.js",
+        "skillManifestRef": "asset.skill_manifest.external_tracewatch_probe.v1",
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.tr.quality_profile.school_safety",
+        "capabilityKey": "tr.quality_profile",
+        "capabilityType": "profile",
+        "ownerLayer": "TR",
+        "assetRef": {
+          "kind": "profile",
+          "path": "packs/school-safety-v2/knowledge/rule-library/school-safety-content-quality-profile-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.tr.short_channel_variants.school_safety",
+        "capabilityKey": "tr.short_channel_variants",
+        "capabilityType": "profile_fragment",
+        "ownerLayer": "TR",
+        "assetRef": {
+          "kind": "profile_fragment",
+          "path": "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json",
+          "selector": "requiredPointVariants"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.tr.template_provider.school_safety",
+        "capabilityKey": "tr.template_provider",
+        "capabilityType": "template",
+        "ownerLayer": "TR",
+        "implementationRef": "packs/school-safety-v2/runtime/template-provider.js",
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.tr.runtime_plugin.school_safety_1530",
+        "capabilityKey": "tr.runtime_plugin",
+        "capabilityType": "pack_runtime_extension",
+        "ownerLayer": "TR",
+        "implementationRef": "packs/school-safety-v2/runtime/pack-1530-extension.js",
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "capability.tracewatch.eval_profile.school_safety",
+        "capabilityKey": "tracewatch.eval_profile",
+        "capabilityType": "profile",
+        "ownerLayer": "TraceWatch",
+        "assetRef": {
+          "kind": "profile",
+          "path": "packs/school-safety-v2/profiles/school-safety-tracewatch-eval-profile-v1.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.city_pack.nb",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "cityPackPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-nb-city-pack-assets-v1-sample.json",
+          "cityFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-nb-city-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.city_pack.wz",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "cityPackPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-wz-city-pack-assets-v1-sample.json",
+          "cityFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-wz-city-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.city_pack.zz",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "cityPackPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-henan-zhengzhou-city-pack-assets-v1-sample.json",
+          "cityFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-henan-zhengzhou-city-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.city_pack.yc",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "cityPackPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-shanxi-yuncheng-city-pack-assets-v1-sample.json",
+          "cityFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-shanxi-yuncheng-city-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.city_pack.mm",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "cityPackPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-guangdong-maoming-city-pack-assets-v1-sample.json",
+          "cityFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-guangdong-maoming-city-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.city_pack.sz",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "cityPackPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-jiangsu-suzhou-city-pack-assets-v1-sample.json",
+          "cityFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-jiangsu-suzhou-city-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.district_pack.lp",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "districtDeltaPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-hz-linping-district-delta-v1-sample.json",
+          "districtFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-hz-linping-district-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.district_pack.jb",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "districtDeltaPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-nb-jiangbei-district-delta-v1-sample.json",
+          "districtFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-nb-jiangbei-district-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.district_pack.lc",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "districtDeltaPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-wz-lucheng-district-delta-v1-sample.json",
+          "districtFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-wz-lucheng-district-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.district_pack.js",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "districtDeltaPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-henan-zhengzhou-jinshui-district-delta-v1-sample.json",
+          "districtFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-henan-zhengzhou-jinshui-district-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.district_pack.yh",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "districtDeltaPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-shanxi-yuncheng-yanhu-district-delta-v1-sample.json",
+          "districtFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-shanxi-yuncheng-yanhu-district-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.district_pack.db",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "districtDeltaPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-guangdong-maoming-dianbai-district-delta-v1-sample.json",
+          "districtFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-guangdong-maoming-dianbai-district-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      },
+      {
+        "capabilityId": "asset.district_pack.gsu",
+        "capabilityType": "asset",
+        "ownerLayer": "Pack",
+        "assetRef": {
+          "kind": "regional-asset",
+          "districtDeltaPath": "packs/school-safety-v2/knowledge/rule-library/school-safety-jiangsu-suzhou-gusu-district-delta-v1-sample.json",
+          "districtFactBundlePath": "packs/school-safety-v2/knowledge/fact-source/school-safety-jiangsu-suzhou-gusu-district-fact-bundle-v1-sample.json"
+        },
+        "status": "active",
+        "version": "v1"
+      }
+    ]
+  },
+  "runtimeBindingSummary": {
+    "requiredAssetRefs": {
+      "packProfile": "asset.pack_profile.v1",
+      "qualityProfile": "asset.quality_profile.v1",
+      "policyProfile": "asset.policy_profile.v1"
+    },
+    "optionalAssetRefs": {
+      "scenarioRegistry": "asset.scenario_registry.v1",
+      "expressionContract": "asset.expression_contract.v1",
+      "llmRoutingProfile": "asset.llm_routing_profile.v1",
+      "evalProfile": "asset.tracewatch_eval_profile.v1"
+    },
+    "nodeBindingCount": 6
+  }
+}

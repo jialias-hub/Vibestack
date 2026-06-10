@@ -1,0 +1,198 @@
+{
+  "packVersion": "v1",
+  "provincePackRef": "school-safety-zj-province-overlay-v1",
+  "cityPackId": "school-safety-nb-city-pack-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330200",
+    "cityName": "宁波市",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "zj_province_pack",
+      "cityPriorityProfile",
+      "cityFactBundle",
+      "cityTemplateDelta",
+      "cityRegressionBundle"
+    ],
+    "applyRules": {
+      "cityPriorityProfile": "只允许改变宁波层的默认强调顺序、候选排序和城市提醒侧重点，不得直接生产新规则或放宽省级要求。",
+      "cityFactBundle": "只允许提供受控城市证据与表达候选，不得直接推导学校动作结论或越权替代动态事实裁决。",
+      "cityTemplateDelta": "只允许补城市表达偏好与沿海城市提醒口吻，不得改写浙江层1530结构或 anti_bullying 主规则框架。",
+      "stayAtProvinceLayer": "浙江层共用教育导向、warning_status / temporary_notice 白名单和通用小学表达骨架必须继续留在省级。",
+      "forbiddenCityDownscope": "命中禁止下沉项时，应阻断构建或在验收中直接判失败。"
+    }
+  },
+  "cityMetaRuleDelta": {
+    "deltaMode": "city_overlay_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "cityCode": "330200"
+    },
+    "mustInheritFromProvince": [
+      "zj.education_guidance.common",
+      "zj.primary.school_expression.common",
+      "cn.1530.dismissal_1m.frame",
+      "cn.1530.weekly_5m.frame",
+      "cn.1530.holiday_30m.frame"
+    ],
+    "forbiddenOverrides": [
+      "不得把宁波写成第二个杭州防溺水主包",
+      "不得在城市层制造宁波特有 anti_bullying 主规则",
+      "不得把城市治理事实直接扩写成学校动作结论"
+    ],
+    "notes": [
+      "宁波城市层的核心不是重写浙江层，而是在沿海防汛防台、城市通学交通和未成年人关爱协同上补城市共用差异。",
+      "宁波层要服务后续江北等区级子包，不应下沉区级专属抓手。"
+    ],
+    "citySpecificMetaRuleKeys": [
+      "nb.city.delta.typhoon_and_flood_coordination",
+      "nb.city.delta.child_care_coordination",
+      "nb.city.delta.school_route_safety"
+    ]
+  },
+  "cityPriorityProfile": {
+    "deltaMode": "priority_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "cityCode": "330200"
+    },
+    "mustInheritFromProvince": [
+      "zj.education_guidance.common",
+      "zj.primary.school_expression.common"
+    ],
+    "forbiddenOverrides": [
+      "不得把沿海防汛防台默认改写成实时停课/停学结论",
+      "不得把儿童关爱协同写成学校已启动专项行动",
+      "不得在城市层覆盖区级清明祭扫或道路专项管理抓手"
+    ],
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "guardian_following",
+        "school_route_order",
+        "rainy_route_alert"
+      ],
+      "weekly_5m": [
+        "weekly_recap_preview",
+        "teacher_guardian_coordination",
+        "urban_route_safety"
+      ],
+      "holiday_30m": [
+        "typhoon_and_flood_prevention",
+        "holiday_guardianship_coordination",
+        "city_transport_order"
+      ]
+    },
+    "notes": [
+      "dismissal_1m 优先突出上下学路上跟监护人、过路秩序和天气变化下的路线安全。",
+      "weekly_5m 优先突出教师与家长共同盯防校园欺凌线索、城市道路秩序和天气预判。",
+      "holiday_30m 优先突出沿海城市防汛防台、假期监护和交通组织，不默认下沉具体区级事件。"
+    ]
+  },
+  "cityTemplateDelta": {
+    "deltaMode": "expression_only",
+    "inheritFromProvinceFrames": {
+      "dismissal_1m": "zj.primary.school_expression.common",
+      "weekly_5m": "zj.primary.school_expression.common",
+      "holiday_30m": "zj.primary.school_expression.common"
+    },
+    "forbiddenTemplateMoves": [
+      "不得借城市模板差异新增学校义务或应急动作",
+      "不得借城市模板差异制造宁波特有 anti_bullying 主规则",
+      "不得把区级交通管制或清明秩序信号提前写成宁波全市统一默认表达"
+    ],
+    "dismissal_1m": {
+      "preferredSignals": [
+        "放学路上跟紧家长",
+        "看信号灯走斑马线",
+        "遇到风雨及时调整路线"
+      ],
+      "avoidSignals": [
+        "默认突出大水域游玩风险"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "本周复盘",
+        "下周前瞻",
+        "盯防欺凌和起哄围观",
+        "上下学路上注意车辆和天气变化"
+      ],
+      "avoidSignals": [
+        "把城市治理协同写成学校已启动专项整治"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "沿海城市防风防雨提醒",
+        "假期监护责任",
+        "交通组织与秩序遵守"
+      ],
+      "avoidSignals": [
+        "把宁波层写成具体区级专项整治通知"
+      ]
+    }
+  },
+  "stayAtProvinceLayer": [
+    {
+      "assetKey": "zj.education_guidance.common",
+      "reason": "浙江层的教育系统通用导向仍应全省共用，不在宁波层重写。",
+      "consumedBy": [
+        "Adrian",
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "zj.warning_status.whitelist",
+      "reason": "warning_status 白名单属于浙江层通用动态事实资产，宁波层只允许补城市候选和表达偏好。",
+      "consumedBy": [
+        "Fact Steward",
+        "Ampere"
+      ]
+    },
+    {
+      "assetKey": "zj.temporary_notice.whitelist",
+      "reason": "temporary_notice 的白名单和基础治理规则继续留在浙江层。",
+      "consumedBy": [
+        "Fact Steward",
+        "TraceWatch"
+      ]
+    }
+  ],
+  "forbiddenCityDownscope": [
+    {
+      "forbiddenKey": "official_meta_rules",
+      "blockMode": "hard_block",
+      "reason": "国家和浙江共用硬规则不得被宁波层重写。"
+    },
+    {
+      "forbiddenKey": "platform_guardrails",
+      "blockMode": "hard_block",
+      "reason": "平台护栏属于 Runtime 与全国/省级共用资产，不允许在宁波层放宽。"
+    },
+    {
+      "forbiddenKey": "district_specific_actions",
+      "blockMode": "hard_block",
+      "reason": "区级清明祭扫、台风交通、道路应急抓手不得提前写成宁波全市默认动作。"
+    },
+    {
+      "forbiddenKey": "unverified_school_actions_or_contacts",
+      "blockMode": "hard_block",
+      "reason": "学校动作结论、校内联系人或校内专属承诺仍不得由城市层推导。"
+    }
+  ]
+}

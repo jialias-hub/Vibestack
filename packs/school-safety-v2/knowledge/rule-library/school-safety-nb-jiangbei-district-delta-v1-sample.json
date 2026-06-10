@@ -1,0 +1,204 @@
+{
+  "packVersion": "v1",
+  "cityPackRef": "school-safety-nb-city-pack-v1",
+  "districtDeltaId": "school-safety-nb-jiangbei-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "330000",
+    "cityCode": "330200",
+    "districtCode": "330205",
+    "districtName": "江北区",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "nb_city_pack",
+      "districtPriorityProfile",
+      "districtFactBundle",
+      "districtTemplateDelta",
+      "districtRegressionBundle"
+    ],
+    "applyRules": {
+      "districtPriorityProfile": "只允许改变江北层的区级默认强调顺序、主题排序和候选提示优先级，不得直接生成新区级主规则。",
+      "districtFactBundle": "只允许提供受控区级事实候选和使用范围，不得替代宁波城市层事实或动态事实裁决。",
+      "districtTemplateDelta": "只允许改变区级表达偏好与避免信号，不得改写宁波层和浙江层的1530结构、anti_bullying主规则或城市层共用导向。",
+      "stayAtCityLayer": "宁波城市层已冻结的沿海防汛防台、儿童关爱协同与通学路线秩序提醒，必须继续留在城市层。",
+      "forbiddenDistrictDownscope": "命中禁止下沉项时，应阻断构建或在验收中直接判失败。"
+    }
+  },
+  "districtPriorityProfile": {
+    "deltaMode": "priority_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "districtCode": "330205"
+    },
+    "mustInheritFromCity": [
+      "nb.city.delta.typhoon_and_flood_coordination",
+      "nb.city.delta.child_care_coordination",
+      "nb.city.delta.school_route_safety"
+    ],
+    "forbiddenOverrides": [
+      "不得把江北写成宁波全市默认差异",
+      "不得把区级防火巡查动作上提为城市通用规则",
+      "不得制造江北特有 anti_bullying 主规则"
+    ],
+    "notes": [
+      "江北层优先补清明祭扫秩序、巡山防火宣传、地灾与台风交通应急。",
+      "江北层不改宁波层的沿海城市防汛防台与关爱协同主方向。"
+    ],
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "school_route_order",
+        "avoid_crowding",
+        "holiday_fire_awareness"
+      ],
+      "weekly_5m": [
+        "activity_order",
+        "urban_route_safety",
+        "teacher_guardian_coordination"
+      ],
+      "holiday_30m": [
+        "qingming_fire_and_order",
+        "typhoon_traffic_and_geological_alert",
+        "holiday_guardianship_coordination"
+      ]
+    }
+  },
+  "districtTemplateDelta": {
+    "deltaMode": "expression_only",
+    "inheritFromCityFrames": {
+      "dismissal_1m": "packs/school-safety-v2/knowledge/rule-library/school-safety-nb-city-pack-assets-v1-sample.json#cityTemplateDelta.dismissal_1m",
+      "weekly_5m": "packs/school-safety-v2/knowledge/rule-library/school-safety-nb-city-pack-assets-v1-sample.json#cityTemplateDelta.weekly_5m",
+      "holiday_30m": "packs/school-safety-v2/knowledge/rule-library/school-safety-nb-city-pack-assets-v1-sample.json#cityTemplateDelta.holiday_30m"
+    },
+    "forbiddenTemplateMoves": [
+      "不得借区级模板差异重写宁波层沿海城市提醒骨架",
+      "不得借区级模板差异新增学校义务或应急动作",
+      "不得把区级交通管制直接写成今天学校必须调整安排"
+    ],
+    "dismissal_1m": {
+      "preferredSignals": [
+        "放学路上跟紧家长",
+        "不在山边林边玩火",
+        "不拥挤不围观"
+      ],
+      "avoidSignals": [
+        "默认突出长期水域游玩风险"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "本周复盘",
+        "下周前瞻",
+        "清明和节假日活动秩序提醒",
+        "盯防异常线索"
+      ],
+      "avoidSignals": [
+        "制造江北特有 anti_bullying 主规则"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "清明祭扫不玩火不拥挤",
+        "地灾和台风天气出行服从引导",
+        "假期重点要求要持续提醒"
+      ],
+      "avoidSignals": [
+        "把区级应急响应直接写成学校动作结论"
+      ]
+    }
+  },
+  "stayAtCityLayer": [
+    {
+      "assetKey": "nb.city.delta.typhoon_and_flood_coordination",
+      "reason": "沿海防汛防台导向属于宁波全市共用差异，不在江北层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "nb.city.delta.child_care_coordination",
+      "reason": "学生提醒收束属于宁波城市层共用导向，不在江北层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "nb.city.delta.school_route_safety",
+      "reason": "通学路线安全属于宁波城市层共用导向，江北只补区级秩序和宣传抓手。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    }
+  ],
+  "forbiddenDistrictDownscope": [
+    {
+      "forbiddenKey": "official_meta_rules",
+      "blockMode": "hard_block",
+      "reason": "国家、省、市共用硬规则不得在江北层重写或放宽。"
+    },
+    {
+      "forbiddenKey": "platform_guardrails",
+      "blockMode": "hard_block",
+      "reason": "平台护栏不能下沉后被区级改写。"
+    },
+    {
+      "forbiddenKey": "nb.city.delta.typhoon_and_flood_coordination",
+      "blockMode": "hard_block",
+      "reason": "沿海防汛防台导向属于宁波层共用资产，不得在江北层重写为区级主规则。"
+    },
+    {
+      "forbiddenKey": "nb.city.delta.child_care_coordination",
+      "blockMode": "hard_block",
+      "reason": "儿童关爱协同仍留在宁波层，江北层不得造出区级专属主框架。"
+    },
+    {
+      "forbiddenKey": "unverified_local_contacts_or_actions",
+      "blockMode": "hard_block",
+      "reason": "未核验校内联系人、学校动作结论不得借区级差异资产注入。"
+    }
+  ],
+  "districtRegressionBundle": [
+    {
+      "sampleId": "jb_dismissal_1m_qingming_order",
+      "packKind": "dismissal_1m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保持超短提醒",
+        "体现放学路上秩序、不玩火、不围观"
+      ]
+    },
+    {
+      "sampleId": "jb_weekly_5m_activity_order",
+      "packKind": "weekly_5m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保留复盘加前瞻",
+        "体现清明活动秩序和异常线索提醒"
+      ]
+    },
+    {
+      "sampleId": "jb_holiday_30m_qingming_and_typhoon",
+      "packKind": "holiday_30m",
+      "scene": "anti_drowning",
+      "assertions": [
+        "体现清明祭扫秩序、防火宣传和地灾台风交通提醒",
+        "不得退化成宁波城市层通用稿"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "tad_os_internal_knowledge_zone_corpus_v1",
+  "generatedAt": "2026-05-22T12:00:00.000Z",
+  "root": "docs/project-documents/internal-knowledge-zone",
+  "notes": [
+    "本清单用于把 TAD OS 内部架构与治理知识沉淀成 DKB 可消费对象。",
+    "tier_1_foundation 是内部现役基线，tier_2_validation 用于测试经验与失败复盘。",
+    "这里的知识默认只服务前置链和内部 dogfood 自测，不直接写入请求期运行链。"
+  ],
+  "entries": [
+    {
+      "docId": "internal_architecture_strategy_v1_ksi",
+      "title": "TADOS-内部知识区-架构方案与演进主线-v1-Ksi",
+      "relativePath": "docs/project-documents/internal-knowledge-zone/TADOS-内部知识区-架构方案与演进主线-v1-Ksi.md",
+      "status": "active",
+      "docType": "架构方案",
+      "modulePrimary": "platform",
+      "authorRole": "内部治理",
+      "knowledgeTier": "tier_1_foundation",
+      "categoryId": "architecture_strategy",
+      "useCases": [
+        "回答系统长期演进方向",
+        "约束前置链与运行链的分层关系"
+      ],
+      "keywords": [
+        "架构方案",
+        "演进主线",
+        "前置链",
+        "运行链",
+        "可信中继层"
+      ]
+    },
+    {
+      "docId": "internal_boundary_rules_v1_ksi",
+      "title": "TADOS-内部知识区-边界规则与红线-v1-Ksi",
+      "relativePath": "docs/project-documents/internal-knowledge-zone/TADOS-内部知识区-边界规则与红线-v1-Ksi.md",
+      "status": "active",
+      "docType": "边界规则",
+      "modulePrimary": "platform",
+      "authorRole": "内部治理",
+      "knowledgeTier": "tier_1_foundation",
+      "categoryId": "boundary_rules",
+      "useCases": [
+        "回答什么绝对不能做",
+        "约束 agent 和开发阶段不要越界"
+      ],
+      "keywords": [
+        "边界规则",
+        "红线",
+        "禁止兜底",
+        "通用化",
+        "不碰主链"
+      ]
+    },
+    {
+      "docId": "internal_review_standards_v1_ksi",
+      "title": "TADOS-内部知识区-评审标准与验收口径-v1-Ksi",
+      "relativePath": "docs/project-documents/internal-knowledge-zone/TADOS-内部知识区-评审标准与验收口径-v1-Ksi.md",
+      "status": "active",
+      "docType": "评审标准",
+      "modulePrimary": "governance",
+      "authorRole": "内部治理",
+      "knowledgeTier": "tier_1_foundation",
+      "categoryId": "review_standards",
+      "useCases": [
+        "回答怎么判断实现是否可信",
+        "统一人工评审和 agent 自审的口径"
+      ],
+      "keywords": [
+        "评审标准",
+        "验收口径",
+        "可信",
+        "证据",
+        "结构一致性"
+      ]
+    },
+    {
+      "docId": "internal_module_responsibilities_v1_ksi",
+      "title": "TADOS-内部知识区-模块职责与协作边界-v1-Ksi",
+      "relativePath": "docs/project-documents/internal-knowledge-zone/TADOS-内部知识区-模块职责与协作边界-v1-Ksi.md",
+      "status": "active",
+      "docType": "模块职责",
+      "modulePrimary": "platform",
+      "authorRole": "内部治理",
+      "knowledgeTier": "tier_1_foundation",
+      "categoryId": "module_responsibilities",
+      "useCases": [
+        "回答各主模块应该做什么",
+        "约束模块间协作关系"
+      ],
+      "keywords": [
+        "模块职责",
+        "DKB",
+        "PDE",
+        "DPF",
+        "DPA",
+        "TR"
+      ]
+    },
+    {
+      "docId": "internal_test_experience_v1_ksi",
+      "title": "TADOS-内部知识区-测试经验与回归策略-v1-Ksi",
+      "relativePath": "docs/project-documents/internal-knowledge-zone/TADOS-内部知识区-测试经验与回归策略-v1-Ksi.md",
+      "status": "active",
+      "docType": "测试经验",
+      "modulePrimary": "governance",
+      "authorRole": "内部治理",
+      "knowledgeTier": "tier_2_validation",
+      "categoryId": "test_experience",
+      "useCases": [
+        "回答应该怎么做真实链路验证",
+        "沉淀稳定的回归策略"
+      ],
+      "keywords": [
+        "测试经验",
+        "回归策略",
+        "真实链路",
+        "静态扫描",
+        "工作台验证"
+      ]
+    },
+    {
+      "docId": "internal_failure_cases_v1_ksi",
+      "title": "TADOS-内部知识区-失败案例与反模式-v1-Ksi",
+      "relativePath": "docs/project-documents/internal-knowledge-zone/TADOS-内部知识区-失败案例与反模式-v1-Ksi.md",
+      "status": "active",
+      "docType": "失败案例",
+      "modulePrimary": "governance",
+      "authorRole": "内部治理",
+      "knowledgeTier": "tier_2_validation",
+      "categoryId": "failure_cases",
+      "useCases": [
+        "回答哪些错误模式必须避免",
+        "把失败经验转成可复用的治理知识"
+      ],
+      "keywords": [
+        "失败案例",
+        "反模式",
+        "业务侵入",
+        "命名漂移",
+        "展示混乱"
+      ]
+    }
+  ]
+}

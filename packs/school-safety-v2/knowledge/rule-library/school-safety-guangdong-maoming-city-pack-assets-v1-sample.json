@@ -1,0 +1,205 @@
+{
+  "packVersion": "v1",
+  "provincePackRef": "school-safety-guangdong-province-overlay-v1",
+  "cityPackId": "school-safety-guangdong-maoming-city-pack-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "440000",
+    "cityCode": "440900",
+    "cityName": "茂名市",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "guangdong_province_pack",
+      "cityPriorityProfile",
+      "cityFactBundle",
+      "cityTemplateDelta",
+      "cityRegressionBundle"
+    ],
+    "applyRules": {
+      "cityPriorityProfile": "只允许改变茂名层的默认强调顺序、候选排序和城市提醒侧重点，不得直接生产新规则或放宽省级要求。",
+      "cityFactBundle": "只允许提供受控城市证据与表达候选，不得直接推导学校动作结论或越权替代动态事实裁决。",
+      "cityTemplateDelta": "只允许补茂名城市表达偏好、暑热近水 / 学生提醒收束 / 节假日出行口吻，不得改写广东层1530结构或 anti_bullying 主规则框架。",
+      "stayAtProvinceLayer": "广东层共用暑期安全教育周、学校安全责任和通用小学表达骨架必须继续留在省级。",
+      "forbiddenCityDownscope": "命中禁止下沉项时，应阻断构建或在验收中直接判失败。"
+    }
+  },
+  "cityMetaRuleDelta": {
+    "deltaMode": "city_overlay_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "cityCode": "440900"
+    },
+    "mustInheritFromProvince": [
+      "gd.summer_safety_week.common",
+      "gd.primary.school_expression.common",
+      "cn.1530.dismissal_1m.frame",
+      "cn.1530.weekly_5m.frame",
+      "cn.1530.holiday_30m.frame"
+    ],
+    "forbiddenOverrides": [
+      "不得把茂名写成广东特有 anti_drowning 主包",
+      "不得在城市层制造茂名特有 anti_bullying 主规则",
+      "不得把城市治理事实直接扩写成学校动作结论"
+    ],
+    "notes": [
+      "茂名城市层的核心不是重写广东层，而是在暑热近水、滨海出行秩序和学生提醒收束上补城市共用差异。",
+      "茂名层要服务后续电白区等区级子包，不应下沉区级专属抓手。"
+    ],
+    "citySpecificMetaRuleKeys": [
+      "mm.city.delta.summer_near_water_watch",
+      "mm.city.delta.family_school_coordination",
+      "mm.city.delta.holiday_public_order"
+    ]
+  },
+  "cityPriorityProfile": {
+    "deltaMode": "priority_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "cityCode": "440900"
+    },
+    "mustInheritFromProvince": [
+      "gd.summer_safety_week.common",
+      "gd.primary.school_expression.common"
+    ],
+    "forbiddenOverrides": [
+      "不得把暑热近水提醒默认改写成实时停课或封控结论",
+      "不得把学生提醒收束写成学校已启动专项行动",
+      "不得在城市层覆盖区级滨海栈道、码头或村居近水抓手"
+    ],
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "guardian_following",
+        "summer_route_watch",
+        "school_route_order"
+      ],
+      "weekly_5m": [
+        "weekly_recap_preview",
+        "summer_drowning_watch",
+        "teacher_student_closing"
+      ],
+      "holiday_30m": [
+        "holiday_public_order",
+        "holiday_student_closing",
+        "summer_safety_week"
+      ]
+    },
+    "notes": [
+      "dismissal_1m 优先突出放学同行、暑热近水和路口秩序。",
+      "weekly_5m 优先突出老师带学生回看欺凌、去向和暑热近水活动风险。",
+      "holiday_30m 优先突出滨海近水活动、专题收束和公共场所出行秩序，不默认下沉具体区级抓手。"
+    ]
+  },
+  "cityTemplateDelta": {
+    "deltaMode": "expression_only",
+    "inheritFromProvinceFrames": {
+      "dismissal_1m": "gd.primary.school_expression.common",
+      "weekly_5m": "gd.primary.school_expression.common",
+      "holiday_30m": "gd.primary.school_expression.common"
+    },
+    "forbiddenTemplateMoves": [
+      "不得借城市模板差异新增学校义务或应急动作",
+      "不得借城市模板差异制造茂名特有 anti_bullying 主规则",
+      "不得把区级滨海栈道、码头或村居近水信号提前写成茂名全市统一默认表达"
+    ],
+    "dismissal_1m": {
+      "preferredSignals": [
+        "放学路上跟好家长",
+        "天气热也不去海边河边和池塘边玩耍",
+        "路口不追跑"
+      ],
+      "avoidSignals": [
+        "默认推出实时停课或封控结论"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "本周复盘",
+        "下周前瞻",
+        "留意欺凌和异常情绪线索",
+        "暑热和近水活动都要有人看护"
+      ],
+      "avoidSignals": [
+        "把城市治理协同写成学校已启动专项整治"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "滨海近水活动先讲安全",
+        "假期近水活动要求要反复提醒",
+        "假期出行遵守秩序"
+      ],
+      "avoidSignals": [
+        "把茂名层写成具体区级专项整治通知"
+      ]
+    }
+  },
+  "cityRegressionBundle": {
+    "bundleId": "regression-maoming-city-minimal-v1",
+    "status": "planned",
+    "notes": [
+      "本轮只冻结引用位，不宣称茂名城市层已完成正式回归基线。",
+      "后续茂名城市层接线验证应至少覆盖 dismissal_1m / weekly_5m / holiday_30m 三条最小样本。"
+    ]
+  },
+  "stayAtProvinceLayer": [
+    {
+      "assetKey": "gd.summer_safety_week.common",
+      "reason": "广东层的暑期安全教育周导向仍应全省共用，不在茂名层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "gd.warning_status.whitelist",
+      "reason": "warning_status 白名单属于广东层通用动态事实资产，茂名层只允许补城市候选和表达偏好。",
+      "consumedBy": [
+        "Fact Steward",
+        "Ampere"
+      ]
+    },
+    {
+      "assetKey": "gd.temporary_notice.whitelist",
+      "reason": "temporary_notice 的白名单和基础治理规则继续留在广东层。",
+      "consumedBy": [
+        "Fact Steward",
+        "TraceWatch"
+      ]
+    }
+  ],
+  "forbiddenCityDownscope": [
+    {
+      "forbiddenKey": "official_meta_rules",
+      "blockMode": "hard_block",
+      "reason": "国家和广东共用硬规则不得被茂名层重写。"
+    },
+    {
+      "forbiddenKey": "platform_guardrails",
+      "blockMode": "hard_block",
+      "reason": "平台护栏属于 Runtime 与全国/省级共用资产，不允许在茂名层放宽。"
+    },
+    {
+      "forbiddenKey": "district_specific_actions",
+      "blockMode": "hard_block",
+      "reason": "区级滨海栈道、码头和村居近水抓手不得提前写成茂名全市默认动作。"
+    },
+    {
+      "forbiddenKey": "unverified_school_actions_or_contacts",
+      "blockMode": "hard_block",
+      "reason": "学校动作结论、校内联系人或校内专属承诺仍不得由城市层推导。"
+    }
+  ]
+}

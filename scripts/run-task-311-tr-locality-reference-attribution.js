@@ -55,7 +55,7 @@ function buildAttributionReport() {
       trOldLocalityPackCanAffectDraft: dashboardImportedByGeneration
         || districtRuntimeImportedByGeneration
         || factResolverBuildsOldLocalityContext,
-      newLocalityEnhancementAuthority: "packs/school-safety/manual-rules/scene-bundle-locality-overlay.v1.json",
+      newLocalityEnhancementAuthority: "packs/school-safety-v2/manual-rules/scene-bundle-locality-overlay.v1.json",
       requestTimeSelectionEnabled: false,
       candidateSelectionMode: "disabled"
     },

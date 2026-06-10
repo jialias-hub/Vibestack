@@ -14,7 +14,7 @@ const {
 const { createSessionStore } = require("../modules/tr/session-store");
 const { createDynamicFactDetector } = require("../modules/tr/dynamic-fact-detector");
 const { getPackRegistry } = require("../modules/tr/pack-registry");
-const { createSchoolWeatherFactProvider } = require("../packs/school-safety/providers/school-weather-fact-provider");
+const { createSchoolWeatherFactProvider } = require("../packs/school-safety-v2/providers/school-weather-fact-provider");
 const { createTimeFactNetworkVerifier } = require("../modules/tr/time-fact-network-verifier");
 const { runCheckSchoolWeatherProvider } = require("./check-school-weather-provider");
 
@@ -590,7 +590,7 @@ async function main() {
 
   const jsonPath = path.join(reportDir, `${reportBasename}.json`);
   const mdPath = path.join(reportDir, `${reportBasename}.md`);
-  const docPath = path.join(docDir, "SchoolSafety-多主题智能推荐计划真实链路复验-v1-task_262-TraceWatch.md");
+  const docPath = path.join(projectRoot, "docs/project-documents/archive/school-safety/SchoolSafety-多主题智能推荐计划真实链路复验-v1-task_262-TraceWatch.md");
 
   fs.writeFileSync(jsonPath, `${JSON.stringify(summary, null, 2)}\n`, "utf8");
   const markdown = buildMarkdown(summary);

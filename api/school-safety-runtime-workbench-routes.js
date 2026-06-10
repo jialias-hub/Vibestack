@@ -9,7 +9,7 @@ const {
   createSessionStore,
   createFileSessionStoreBackend,
   createResilientAssistantLlmClient,
-  createSchoolSafetyWorkbenchJobWorker,
+  createWorkbenchJobWorker,
   createWorkerRegistry,
   createFileWorkerRegistryBackend,
   createRedisWorkerRegistryBackend
@@ -1835,8 +1835,10 @@ async function handleRuntimeV2Route({
     try {
       const payload = await collectRequestBody(request);
       const jobQueue = readRequiredJobQueue(dependencies);
-      const worker = createSchoolSafetyWorkbenchJobWorker({
+      const worker = createWorkbenchJobWorker({
         jobQueue,
+        acceptedJobTypes: [SCHOOL_SAFETY_WORKBENCH_JOB_TYPE],
+        resultSchemaVersion: "tad_os_school_safety_runtime_workbench_job_worker_v1",
         workerId: normalizeText(payload?.workerId) || null,
         workerRegistry: dependencies.workerRegistry || null,
         workerMetadata: payload?.workerMetadata && typeof payload.workerMetadata === "object"

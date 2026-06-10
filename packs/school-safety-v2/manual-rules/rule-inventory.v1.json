@@ -1,0 +1,2231 @@
+{
+  "schemaVersion": "school_pack_manual_rule_inventory_v1",
+  "generatedAt": "2026-04-15T23:59:00+08:00",
+  "inventoryStatus": "baseline_ready_for_pack_compilation",
+  "notes": [
+    "本清单的最小粒度是可独立消费的规则单元，不是每个同义短语。",
+    "manual_existing 代表当前仓库已有人工资产，可直接作为 Pack 人工基线读取。",
+    "official_web 代表官方网页补全基线，可用于人工整理与后续 Pack 资产化，不等于动态事实实时判定。",
+    "llm_inferred 只代表推导建议，必须继续人工复核。"
+  ],
+  "sourceCatalog": [
+    {
+      "sourceId": "src_manual_pack_profile_v1",
+      "sourceType": "manual_existing",
+      "title": "School Pack 主画像",
+      "sourceName": "school-safety-pack-profile-v1",
+      "sourceRef": "packs/school-safety-v2/profiles/school-safety-pack-profile-v1.json",
+      "summary": "提供业务 Prompt 主干槽位、输出格式规则、修补策略、部分属地 guidance 与编译策略来源。",
+      "applicableThemes": [
+        "all"
+      ],
+      "applicableRegions": [
+        "global"
+      ],
+      "applicableTimeWindows": [
+        "dismissal_window",
+        "weekly_window",
+        "holiday_anchor_window"
+      ],
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_manual_expression_contract_v1",
+      "sourceType": "manual_existing",
+      "title": "1530 表达合同",
+      "sourceName": "school-safety-1530-expression-contract-v1",
+      "sourceRef": "packs/school-safety-v2/profiles/school-safety-1530-expression-contract-v1.json",
+      "summary": "提供 dismissal_1m、weekly_5m、holiday_30m 的目标对象、口吻、结构、长度和禁用表达。",
+      "applicableThemes": [
+        "all"
+      ],
+      "applicableRegions": [
+        "global"
+      ],
+      "applicableTimeWindows": [
+        "dismissal_window",
+        "weekly_window",
+        "holiday_anchor_window"
+      ],
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_manual_policy_profile_v1",
+      "sourceType": "manual_existing",
+      "title": "School Pack PDE/Policy 画像",
+      "sourceName": "school-safety-policy-profile-v1",
+      "sourceRef": "packs/school-safety-v2/profiles/school-safety-policy-profile-v1.json",
+      "summary": "提供主题关键词、默认位形、时间信号提示与一部分属地基础画像。",
+      "applicableThemes": [
+        "all"
+      ],
+      "applicableRegions": [
+        "global"
+      ],
+      "applicableTimeWindows": [
+        "all"
+      ],
+      "confidence": 0.97,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_manual_scenario_registry_v1",
+      "sourceType": "manual_existing",
+      "title": "School Pack 场景注册表",
+      "sourceName": "school-safety-scenario-registry-v1",
+      "sourceRef": "packs/school-safety-v2/profiles/school-safety-scenario-registry-v1.json",
+      "summary": "提供当前主题成熟度、支持位形和适用年级带。",
+      "applicableThemes": [
+        "anti_drowning",
+        "anti_bullying",
+        "traffic_safety",
+        "extreme_weather_general_safety",
+        "fire_emergency_safety",
+        "food_safety",
+        "home_safety",
+        "holiday_travel_safety",
+        "activity_sports_safety"
+      ],
+      "applicableRegions": [
+        "global"
+      ],
+      "applicableTimeWindows": [
+        "all"
+      ],
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_manual_prompt_assets_v1",
+      "sourceType": "manual_existing",
+      "title": "三类业务 Prompt 主干资产",
+      "sourceName": "dismissal_1m / weekly_5m / holiday_30m business prompts",
+      "sourceRef": "packs/school-safety-v2/prompts/",
+      "summary": "提供三个位形的生成硬约束、动态字段和禁用项。",
+      "applicableThemes": [
+        "all"
+      ],
+      "applicableRegions": [
+        "global"
+      ],
+      "applicableTimeWindows": [
+        "dismissal_window",
+        "weekly_window",
+        "holiday_anchor_window"
+      ],
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_manual_request_strategies_v1",
+      "sourceType": "manual_existing",
+      "title": "School Pack 请求策略源码",
+      "sourceName": "request-strategies",
+      "sourceRef": "packs/school-safety-v2/request-strategies/",
+      "summary": "提供 audience、time、generation plan、theme recommendation 等请求解释规则。",
+      "applicableThemes": [
+        "all"
+      ],
+      "applicableRegions": [
+        "global"
+      ],
+      "applicableTimeWindows": [
+        "all"
+      ],
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_manual_quality_profile_v1",
+      "sourceType": "manual_existing",
+      "title": "内容质量画像",
+      "sourceName": "school-safety-content-quality-profile-v1",
+      "sourceRef": "packs/school-safety-v2/knowledge/rule-library/school-safety-content-quality-profile-v1.json",
+      "summary": "提供主题级、年级级和地区级的质检要求。",
+      "applicableThemes": [
+        "anti_drowning",
+        "anti_bullying",
+        "traffic_safety",
+        "extreme_weather_general_safety",
+        "fire_emergency_safety",
+        "food_safety",
+        "home_safety",
+        "holiday_travel_safety",
+        "activity_sports_safety"
+      ],
+      "applicableRegions": [
+        "330110",
+        "330113",
+        "330205",
+        "410105",
+        "global"
+      ],
+      "applicableTimeWindows": [
+        "all"
+      ],
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_manual_recommendation_profile_v1",
+      "sourceType": "manual_existing",
+      "title": "推荐画像与属地画像",
+      "sourceName": "school-safety-recommendation-profile-v1",
+      "sourceRef": "packs/school-safety-v2/knowledge/rule-library/school-safety-recommendation-profile-v1.json",
+      "summary": "提供主题推荐池、天气强中弱证据、属地画像与历史属地底板。",
+      "applicableThemes": [
+        "all"
+      ],
+      "applicableRegions": [
+        "330110",
+        "330113",
+        "global"
+      ],
+      "applicableTimeWindows": [
+        "all"
+      ],
+      "confidence": 0.95,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_manual_locality_design_275",
+      "sourceType": "manual_existing",
+      "title": "属地主题差异资产基线",
+      "sourceName": "task_275",
+      "sourceRef": "docs/project-documents/SchoolSafety-SchoolPack属地主题差异资产重构基线-v1-task_275-Verdo.md",
+      "summary": "明确属地包是 region x theme x time-window 的差异资产层，不再作为默认主主题拍板器。",
+      "applicableThemes": [
+        "all"
+      ],
+      "applicableRegions": [
+        "global"
+      ],
+      "applicableTimeWindows": [
+        "all"
+      ],
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_official_moe_summer_2025",
+      "sourceType": "official_web",
+      "title": "教育部办公厅关于做好 2025 年中小学暑期安全工作的通知",
+      "sourceName": "教育部",
+      "sourceRef": "https://www.moe.gov.cn/srcsite/A06/s3321/202507/t20250702_1199347.html",
+      "summary": "官方明确暑期重点应覆盖防溺水、交通出行、消防、食品卫生、心理健康和防范网络沉迷、电信诈骗等风险。",
+      "applicableThemes": [
+        "anti_drowning",
+        "traffic_safety",
+        "fire_emergency_safety",
+        "food_safety",
+        "mental_health",
+        "network_safety",
+        "holiday_travel_safety"
+      ],
+      "applicableRegions": [
+        "national"
+      ],
+      "applicableTimeWindows": [
+        "holiday_anchor_window",
+        "summer_vacation"
+      ],
+      "confidence": 0.95,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_official_mem_mayday_2025",
+      "sourceType": "official_web",
+      "title": "应急管理部发布五一假期安全提示",
+      "sourceName": "应急管理部",
+      "sourceRef": "https://www.mem.gov.cn/xw/yjglbgzdt/202504/t20250429_527484.shtml",
+      "summary": "官方假期提示覆盖交通出行、旅游拥挤场景、居家和用火用电等通用安全要点。",
+      "applicableThemes": [
+        "holiday_travel_safety",
+        "traffic_safety",
+        "home_safety",
+        "fire_emergency_safety"
+      ],
+      "applicableRegions": [
+        "national"
+      ],
+      "applicableTimeWindows": [
+        "holiday_anchor_window",
+        "weekly_window"
+      ],
+      "confidence": 0.93,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_official_cma_rain",
+      "sourceType": "official_web",
+      "title": "暴雨预警信号",
+      "sourceName": "中国气象局",
+      "sourceRef": "https://www.cma.gov.cn/kppd/kppdqxkp/yjxl/yjxlsy/202505/t20250506_7041745.html",
+      "summary": "官方定义暴雨预警分级与对应防御含义，可为极端天气提醒提供等级解释范围。",
+      "applicableThemes": [
+        "extreme_weather_general_safety",
+        "anti_drowning"
+      ],
+      "applicableRegions": [
+        "national"
+      ],
+      "applicableTimeWindows": [
+        "weather_now",
+        "warning_driven"
+      ],
+      "confidence": 0.95,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_official_cma_lightning",
+      "sourceType": "official_web",
+      "title": "雷电预警信号",
+      "sourceName": "中国气象局",
+      "sourceRef": "https://www.cma.gov.cn/kppd/kppdqxkp/yjxl/yjxlsy/202505/t20250506_7041742.html",
+      "summary": "官方定义雷电预警等级，可为雷雨场景下的停留、避险、减少户外活动要求提供依据。",
+      "applicableThemes": [
+        "extreme_weather_general_safety"
+      ],
+      "applicableRegions": [
+        "national"
+      ],
+      "applicableTimeWindows": [
+        "weather_now",
+        "warning_driven"
+      ],
+      "confidence": 0.95,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_official_cma_heat",
+      "sourceType": "official_web",
+      "title": "高温预警如何分级及防御",
+      "sourceName": "中国气象局",
+      "sourceRef": "https://www.cma.gov.cn/2011xzt/2024zt/20240606/2024060603/202406/t20240607_6355686.html",
+      "summary": "官方给出高温预警级别、防暑降温和减少户外活动的通用防御要求。",
+      "applicableThemes": [
+        "extreme_weather_general_safety",
+        "food_safety"
+      ],
+      "applicableRegions": [
+        "national"
+      ],
+      "applicableTimeWindows": [
+        "weather_now",
+        "warning_driven",
+        "summer_vacation"
+      ],
+      "confidence": 0.93,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_official_moe_bullying_2017",
+      "sourceType": "official_web",
+      "title": "加强中小学生欺凌综合治理方案",
+      "sourceName": "教育部等十一部门",
+      "sourceRef": "https://www.moe.gov.cn/srcsite/A06/s3325/201712/t20171227_323198.html",
+      "summary": "官方明确防欺凌应强调识别、干预、报告、学校与家庭协同等治理分工。",
+      "applicableThemes": [
+        "anti_bullying"
+      ],
+      "applicableRegions": [
+        "national"
+      ],
+      "applicableTimeWindows": [
+        "weekly_window",
+        "term_week"
+      ],
+      "confidence": 0.94,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_official_moe_fire_20",
+      "sourceType": "official_web",
+      "title": "消防安全常识二十条",
+      "sourceName": "教育部安全不放假专题",
+      "sourceRef": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/2023/2023_zl01/mtbd/202308/t20230818_1075543.html",
+      "summary": "官方专题材料可为火源、电器、逃生、疏散等提醒提供基础要求。",
+      "applicableThemes": [
+        "fire_emergency_safety",
+        "home_safety"
+      ],
+      "applicableRegions": [
+        "national"
+      ],
+      "applicableTimeWindows": [
+        "dismissal_window",
+        "holiday_anchor_window"
+      ],
+      "confidence": 0.9,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_official_moe_food_topic",
+      "sourceType": "official_web",
+      "title": "食品安全要注意事项",
+      "sourceName": "教育部安全不放假专题",
+      "sourceRef": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/2023/2023_zl01/mtbd/202308/t20230818_1075558.html",
+      "summary": "官方专题材料可为饮食卫生、不食来源不明食品、出现不适及时报告提供基础要求。",
+      "applicableThemes": [
+        "food_safety"
+      ],
+      "applicableRegions": [
+        "national"
+      ],
+      "applicableTimeWindows": [
+        "dismissal_window",
+        "weekly_window",
+        "summer_vacation"
+      ],
+      "confidence": 0.9,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_official_moe_cyber_topic",
+      "sourceType": "official_web",
+      "title": "网络安全不放假",
+      "sourceName": "教育部安全不放假专题",
+      "sourceRef": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/2023/2023_zl01/mtbd/202308/t20230818_1075550.html",
+      "summary": "官方专题材料可为假期网络沉迷、防诈骗、个人信息保护类提醒提供补全基线。",
+      "applicableThemes": [
+        "network_safety"
+      ],
+      "applicableRegions": [
+        "national"
+      ],
+      "applicableTimeWindows": [
+        "holiday_anchor_window",
+        "weekly_window"
+      ],
+      "confidence": 0.88,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_official_moe_mental_2025",
+      "sourceType": "official_web",
+      "title": "中小学心理健康工作十条措施",
+      "sourceName": "教育部办公厅",
+      "sourceRef": "https://www.moe.gov.cn/srcsite/A06/s3325/202505/t20250513_1191381.html",
+      "summary": "官方明确心理健康应以支持、识别、转介和持续支持为主，不宜写成危机处置夸张文案。",
+      "applicableThemes": [
+        "mental_health"
+      ],
+      "applicableRegions": [
+        "national"
+      ],
+      "applicableTimeWindows": [
+        "weekly_window",
+        "term_week"
+      ],
+      "confidence": 0.9,
+      "needsHumanReview": false
+    },
+    {
+      "sourceId": "src_llm_grade_gap_baseline",
+      "sourceType": "llm_inferred",
+      "title": "缺失学段表达补全建议",
+      "sourceName": "task_283 推导补全",
+      "sourceRef": "task_283_llm_inferred_grade_gap",
+      "summary": "依据现有小学与初中表达强度规则推导 kindergarten 与 senior_secondary 的最小表达差异建议。",
+      "applicableThemes": [
+        "all"
+      ],
+      "applicableRegions": [
+        "global"
+      ],
+      "applicableTimeWindows": [
+        "all"
+      ],
+      "confidence": 0.62,
+      "needsHumanReview": true
+    }
+  ],
+  "entries": [
+    {
+      "ruleId": "gen.dismissal_1m.defaults",
+      "category": "generation_pack_kind_rule",
+      "scope": "pack_kind",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "dismissal_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_request_strategies_v1",
+        "src_manual_expression_contract_v1"
+      ],
+      "ruleText": "dismissal_1m 默认按 3 个主题、约 200 字、每多 1 个主题增加约 100 字编排；正文宜单段、单次快速下发，允许轻量家校承接，但不允许堆成多模块长文。",
+      "compiledTarget": "dpf.generation_plan_policy",
+      "priority": "P0",
+      "confidence": 0.98,
+      "needsHumanReview": false,
+      "compiledHints": [
+        "defaultThemeCountByPackKind.dismissal_1m",
+        "defaultContentLengthByPackKind.dismissal_1m",
+        "displayModeByPackKind.dismissal_1m"
+      ]
+    },
+    {
+      "ruleId": "gen.weekly_5m.defaults",
+      "category": "generation_pack_kind_rule",
+      "scope": "pack_kind",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "weekly_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_request_strategies_v1",
+        "src_manual_expression_contract_v1"
+      ],
+      "ruleText": "weekly_5m 默认按 5 个主题、约 500 字、每多 1 个主题增加约 100 字编排；允许自然分段展开，必须体现本周重点、接下来几天或周末提醒，以及学生可直接执行的动作要求。",
+      "compiledTarget": "dpf.generation_plan_policy",
+      "priority": "P0",
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "gen.holiday_30m.defaults",
+      "category": "generation_pack_kind_rule",
+      "scope": "pack_kind",
+      "status": "active_manual",
+      "packKind": [
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "holiday_anchor_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_request_strategies_v1",
+        "src_manual_expression_contract_v1"
+      ],
+      "ruleText": "holiday_30m 默认按 7 条安全要点、约 1000 字、每多 1 条正式要点增加约 100 字编排；允许模块化长文，必须体现风险锚点、逐条展开和整体收束，不得退化成短提醒。",
+      "compiledTarget": "dpf.generation_plan_policy",
+      "priority": "P0",
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "prompt.dismissal_1m.backbone",
+      "category": "business_prompt_backbone_rule",
+      "scope": "pack_kind",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "dismissal_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_prompt_assets_v1"
+      ],
+      "ruleText": "1 分钟业务 Prompt 要求第一行必须是 15 字内主题，正文从第二行开始，控制在 contentLength 内，最多覆盖 3 个主题，每个主题必须是学生当下可执行动作或明确禁行动作，语气像班主任口头提醒。",
+      "compiledTarget": "dpf.business_prompt_asset",
+      "priority": "P0",
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "prompt.weekly_5m.backbone",
+      "category": "business_prompt_backbone_rule",
+      "scope": "pack_kind",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "weekly_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_prompt_assets_v1"
+      ],
+      "ruleText": "5 分钟业务 Prompt 要求体现本周在校重点、接下来几天或周末风险，以及学生具体做法；不得写成周报、栏目稿或正式通知。",
+      "compiledTarget": "dpf.business_prompt_asset",
+      "priority": "P0",
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "prompt.holiday_30m.backbone",
+      "category": "business_prompt_backbone_rule",
+      "scope": "pack_kind",
+      "status": "active_manual",
+      "packKind": [
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "holiday_anchor_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_prompt_assets_v1"
+      ],
+      "ruleText": "30 分钟业务 Prompt 要求体现为什么现在提醒、接下来高发风险有哪些、学生怎么做，并以老师班会宣讲口吻讲清楚，结尾回到学生可执行的整体收束。",
+      "compiledTarget": "dpf.business_prompt_asset",
+      "priority": "P0",
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "multi.default_theme_count",
+      "category": "multi_theme_rule",
+      "scope": "global",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_request_strategies_v1"
+      ],
+      "ruleText": "智能提醒默认主题数按位形固定：dismissal_1m=3、weekly_5m=5、holiday_30m=7，不能把多主题默认退化成单主题。",
+      "compiledTarget": "dpf.theme_recommendation_policy",
+      "priority": "P0",
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "multi.tag_count_expansion",
+      "category": "multi_theme_rule",
+      "scope": "global",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_request_strategies_v1"
+      ],
+      "ruleText": "正式覆盖数量高于默认基线时，按位形规则扩展：dismissal_1m 仍压到动作点上限，weekly_5m 按实际主题数扩展，holiday_30m 按实际安全要点数量扩展，并同步拉长正文预算。",
+      "compiledTarget": "dpf.theme_recommendation_policy",
+      "priority": "P1",
+      "confidence": 0.96,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "multi.primary_theme_not_replace_plan",
+      "category": "multi_theme_rule",
+      "scope": "global",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "recommendedTheme 只作为主主题排序锚点，不能替代 themeRecommendationPlan；正文必须按 plannedThemeCount 和 plannedThemeSummary 显式覆盖计划主题。",
+      "compiledTarget": "dpf.theme_recommendation_policy",
+      "priority": "P0",
+      "confidence": 0.97,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "multi.anti_absorption_guardrail",
+      "category": "multi_theme_rule",
+      "scope": "global",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_prompt_assets_v1",
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "5 分钟与 30 分钟正文禁止只围绕单一主题反复展开，禁止把多主题计划吸成单主题长句；超出的候选主题应保留在 secondaryWatchlist 或 metadata，而不是正文越界堆叠。",
+      "compiledTarget": "tr.output_contract",
+      "priority": "P0",
+      "confidence": 0.97,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "grade.primary_lower",
+      "category": "grade_band_rule",
+      "scope": "grade_band",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_lower"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_quality_profile_v1",
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "小学低年级表达必须短句、口令化、动作要求清楚；优先使用“不能、不要、立刻、马上”等词，避免抽象说理，家长责任侧重点是陪同、看护与再次提醒。",
+      "compiledTarget": "tr.grade_expression_profile",
+      "priority": "P0",
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "grade.primary_middle",
+      "category": "grade_band_rule",
+      "scope": "grade_band",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_middle"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_quality_profile_v1",
+        "src_manual_recommendation_profile_v1"
+      ],
+      "ruleText": "小学中段表达仍应保留明确动作词和行为要求，但可以开始加入一层原因说明；家长责任侧重点是放学后承接提醒、观察异常线索和通学看护。",
+      "compiledTarget": "tr.grade_expression_profile",
+      "priority": "P1",
+      "confidence": 0.94,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "grade.primary_upper",
+      "category": "grade_band_rule",
+      "scope": "grade_band",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_upper"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_quality_profile_v1",
+        "src_manual_recommendation_profile_v1"
+      ],
+      "ruleText": "小学高年级可以写出更完整的风险提醒、求助顺序和同伴责任，但仍不能转成制度解释；家长责任侧重点从看护扩展到沟通、约定路线和持续提醒。",
+      "compiledTarget": "tr.grade_expression_profile",
+      "priority": "P1",
+      "confidence": 0.94,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "grade.junior_secondary",
+      "category": "grade_band_rule",
+      "scope": "grade_band",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "junior_secondary"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_quality_profile_v1",
+        "src_manual_recommendation_profile_v1"
+      ],
+      "ruleText": "初中可接受稍强的自我约束语言和更完整的风险推理，但仍必须保留第一求助渠道和明确要求，不能写成说教或成人管理方案。",
+      "compiledTarget": "tr.grade_expression_profile",
+      "priority": "P1",
+      "confidence": 0.92,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "grade.kindergarten.gap_baseline",
+      "category": "grade_band_rule",
+      "scope": "grade_band",
+      "status": "inferred_gap_baseline",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "kindergarten"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "llm_inferred",
+      "sourceRef": [
+        "src_llm_grade_gap_baseline"
+      ],
+      "ruleText": "幼儿园表达建议以家长和老师代执行为主，正文尽量不用孩子自主判断型表述，动作句更短，禁止出现超出幼儿理解范围的抽象责任语言。",
+      "compiledTarget": "tr.grade_expression_profile",
+      "priority": "P1",
+      "confidence": 0.61,
+      "needsHumanReview": true,
+      "reasoningSummary": "依据小学低段规则继续下调动作复杂度和自主判断比例得到的最小建议。"
+    },
+    {
+      "ruleId": "grade.senior_secondary.gap_baseline",
+      "category": "grade_band_rule",
+      "scope": "grade_band",
+      "status": "inferred_gap_baseline",
+      "packKind": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "senior_secondary"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "llm_inferred",
+      "sourceRef": [
+        "src_llm_grade_gap_baseline"
+      ],
+      "ruleText": "高中表达建议允许更完整的情境判断、同伴互助和自我约束表述，但仍需保留求助渠道，不宜直接写成政策宣讲或管理通知。",
+      "compiledTarget": "tr.grade_expression_profile",
+      "priority": "P2",
+      "confidence": 0.58,
+      "needsHumanReview": true,
+      "reasoningSummary": "依据初中表达规则上调推理深度，同时保持 School Pack 学生提醒口头分寸。"
+    },
+    {
+      "ruleId": "scene.dismissal_window",
+      "category": "scene_rule",
+      "scope": "scene",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m"
+      ],
+      "theme": [
+        "traffic_safety",
+        "activity_sports_safety",
+        "home_safety",
+        "fire_emergency_safety"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "dismissal_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "放学前场景的正文结构目标是短句提醒加行动要求，优先覆盖校门口、路口、离校后回家路上和家长接送承接。",
+      "compiledTarget": "dpf.time_policy",
+      "priority": "P0",
+      "confidence": 0.97,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "scene.weekly_window",
+      "category": "scene_rule",
+      "scope": "scene",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "weekly_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_manual_expression_contract_v1"
+      ],
+      "ruleText": "周度场景必须兼顾本周在校重点与接下来几天或周末风险，不能只写一个时点，也不能写成工作复盘。",
+      "compiledTarget": "dpf.time_policy",
+      "priority": "P0",
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "scene.holiday_anchor_window",
+      "category": "scene_rule",
+      "scope": "scene",
+      "status": "active_manual",
+      "packKind": [
+        "holiday_30m"
+      ],
+      "theme": [
+        "anti_drowning",
+        "holiday_travel_safety",
+        "traffic_safety",
+        "extreme_weather_general_safety"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "holiday_anchor_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_official_moe_summer_2025"
+      ],
+      "ruleText": "假前场景必须解释为什么现在重点提醒、假期高发风险有哪些，并明确学生动作和应对要求，不应只写一般提示。",
+      "compiledTarget": "dpf.time_policy",
+      "priority": "P0",
+      "confidence": 0.97,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "scene.parent_group_delivery",
+      "category": "scene_rule",
+      "scope": "scene",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_expression_contract_v1",
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "仅 dismissal_1m 仍保留家长群场景时，统一要求是像老师发群提醒，不像正式通知；正文可以转给孩子听，但主体仍是老师对家长说话。",
+      "compiledTarget": "tr.output_contract",
+      "priority": "P0",
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "scene.student_oral_delivery.gap_baseline",
+      "category": "scene_rule",
+      "scope": "scene",
+      "status": "inferred_gap_baseline",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "llm_inferred",
+      "sourceRef": [
+        "src_llm_grade_gap_baseline"
+      ],
+      "ruleText": "学生口头提醒模式下，应去掉明显家长群称呼，保留更短句的动作要求，并以学生当场能听懂、能执行为主。",
+      "compiledTarget": "tr.output_contract",
+      "priority": "P2",
+      "confidence": 0.55,
+      "needsHumanReview": true,
+      "reasoningSummary": "当前 weekly_5m 已按学生口头提醒执行，核心是压缩通知腔并强化学生动作要求。"
+    },
+    {
+      "ruleId": "scene.on_campus_boundary",
+      "category": "scene_rule",
+      "scope": "scene",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m",
+        "dismissal_1m"
+      ],
+      "theme": [
+        "anti_bullying",
+        "activity_sports_safety",
+        "fire_emergency_safety"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "school_day",
+        "weekly_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_scenario_registry_v1",
+        "src_manual_quality_profile_v1"
+      ],
+      "ruleText": "校内场景应优先写课间、操场、教室和老师在场的可感知风险点，不应冒充学校内部处置流程或专项行动通报。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P1",
+      "confidence": 0.93,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "scene.off_campus_route_boundary",
+      "category": "scene_rule",
+      "scope": "scene",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "traffic_safety",
+        "holiday_travel_safety",
+        "anti_drowning"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "dismissal_window",
+        "holiday_anchor_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_scenario_registry_v1",
+        "src_official_mem_mayday_2025"
+      ],
+      "ruleText": "校外与上下学路途场景应优先写跟紧家长、按路线走、路口慢行、远离危险水边等通路风险，不应编造具体路段管制或学校统一安排。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P0",
+      "confidence": 0.95,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "scene.home_boundary",
+      "category": "scene_rule",
+      "scope": "scene",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "home_safety",
+        "fire_emergency_safety",
+        "food_safety"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "after_school_home",
+        "holiday_anchor_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_scenario_registry_v1",
+        "src_official_mem_mayday_2025"
+      ],
+      "ruleText": "居家场景正文应围绕阳台窗边、危险物品、陌生人敲门、用电用火、饮食卫生等可见风险，不应扩写成家庭管理制度。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P1",
+      "confidence": 0.93,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "locality.region_theme_time_window_boundary",
+      "category": "locality_rule",
+      "scope": "region_theme_time_window",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_locality_design_275"
+      ],
+      "ruleText": "属地包的正确定位是 region x theme x time-window 差异资产层，只负责主题差异增强、天气特殊窗口、表达和治理重点，不应直接拍板默认主主题。",
+      "compiledTarget": "dpf.locality_delta",
+      "priority": "P0",
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "locality.portrait.urban_pickup_order",
+      "category": "locality_rule",
+      "scope": "region_theme_time_window",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "theme": [
+        "traffic_safety",
+        "activity_sports_safety"
+      ],
+      "region": [
+        "portrait:urban_pickup_order_school"
+      ],
+      "gradeBand": [
+        "primary"
+      ],
+      "timeWindow": [
+        "dismissal_window",
+        "weekly_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_recommendation_profile_v1"
+      ],
+      "ruleText": "城区接送聚集型学校应强化校门口接送拥挤、过街秩序和路口慢行，但这类画像只应生成 watchlist 与表达增强，不应强推单一主题。",
+      "compiledTarget": "dpf.locality_delta",
+      "priority": "P1",
+      "confidence": 0.94,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "locality.portrait.waterside_exposure",
+      "category": "locality_rule",
+      "scope": "region_theme_time_window",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "anti_drowning",
+        "holiday_travel_safety"
+      ],
+      "region": [
+        "portrait:waterside_exposure_school"
+      ],
+      "gradeBand": [
+        "primary"
+      ],
+      "timeWindow": [
+        "weekly_window",
+        "holiday_anchor_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_recommendation_profile_v1"
+      ],
+      "ruleText": "临水暴露型学校应把近水活动、季节性临水风险和家长看护写成差异增强，但不能直接把泛请求固定压成防溺水主主题。",
+      "compiledTarget": "dpf.locality_delta",
+      "priority": "P1",
+      "confidence": 0.94,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "locality.wenzhou.city_delta",
+      "category": "locality_rule",
+      "scope": "region_theme_time_window",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "traffic_safety",
+        "holiday_travel_safety",
+        "extreme_weather_general_safety"
+      ],
+      "region": [
+        "330300"
+      ],
+      "gradeBand": [
+        "primary"
+      ],
+      "timeWindow": [
+        "dismissal_window",
+        "weekly_window",
+        "holiday_anchor_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "温州城市层已有差异资产强调风雨天气、山海出行、假期通行秩序和学生提醒收束；正文可显化这些方向，但不得推出停课、学校已启动专项行动等结论。",
+      "compiledTarget": "dpf.locality_delta",
+      "priority": "P1",
+      "confidence": 0.89,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "locality.lucheng.district_delta",
+      "category": "locality_rule",
+      "scope": "region_theme_time_window",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "traffic_safety",
+        "fire_emergency_safety",
+        "holiday_travel_safety"
+      ],
+      "region": [
+        "330302"
+      ],
+      "gradeBand": [
+        "primary"
+      ],
+      "timeWindow": [
+        "dismissal_window",
+        "holiday_anchor_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "鹿城区区级差异资产可补清明祭扫火源、老城路网高峰和风雨出行风险，但具体管制路段、停课、学校统一行动只能留在 trace，不可进入正文主结论。",
+      "compiledTarget": "dpf.locality_delta",
+      "priority": "P1",
+      "confidence": 0.88,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "locality.archived.yuhang_baseline",
+      "category": "locality_rule",
+      "scope": "region_theme_time_window",
+      "status": "archived_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "anti_drowning"
+      ],
+      "region": [
+        "330110"
+      ],
+      "gradeBand": [
+        "primary"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_recommendation_profile_v1",
+        "src_manual_locality_design_275"
+      ],
+      "ruleText": "余杭历史底板仍存在 priorityTheme=anti_drowning 的旧式读取逻辑；本轮仅记录其为现存资产，不建议继续新增同类写法，后续应迁成属地差异增强资产。",
+      "compiledTarget": "dpf.locality_delta",
+      "priority": "P2",
+      "confidence": 0.95,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "locality.archived.linping_baseline",
+      "category": "locality_rule",
+      "scope": "region_theme_time_window",
+      "status": "archived_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "anti_bullying"
+      ],
+      "region": [
+        "330113"
+      ],
+      "gradeBand": [
+        "primary"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_recommendation_profile_v1",
+        "src_manual_locality_design_275"
+      ],
+      "ruleText": "临平历史底板仍存在 priorityTheme=anti_bullying 的兼容读取逻辑；本轮仅作为历史资产登记，不建议继续扩大这类默认主主题写法。",
+      "compiledTarget": "dpf.locality_delta",
+      "priority": "P2",
+      "confidence": 0.95,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "theme.traffic_safety.core",
+      "category": "theme_rule",
+      "scope": "theme",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "theme": [
+        "traffic_safety"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeWindow": [
+        "dismissal_window",
+        "weekly_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_official_moe_summer_2025"
+      ],
+      "ruleText": "交通安全主题的最小骨架应覆盖过路口要求、上下学路上不追跑、远离车辆盲区和家长按约定接送点接送；家长责任重点是接送承接与路线约定。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P0",
+      "confidence": 0.97,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "theme.anti_drowning.core",
+      "category": "theme_rule",
+      "scope": "theme",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "anti_drowning"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeWindow": [
+        "weekly_window",
+        "holiday_anchor_window",
+        "summer_vacation"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_official_moe_summer_2025"
+      ],
+      "ruleText": "防溺水主题必须覆盖不私自下水、远离危险水边、发现险情先呼救找大人且不盲目施救；家长责任重点是假期和周末看护不离人。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P0",
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "theme.fire_emergency_safety.core",
+      "category": "theme_rule",
+      "scope": "theme",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "fire_emergency_safety"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeWindow": [
+        "dismissal_window",
+        "holiday_anchor_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_official_moe_fire_20"
+      ],
+      "ruleText": "消防主题应覆盖不玩火、不乱碰插座和电器、发现烟味火情先离开再告诉老师或家长、逃生不折返不乘电梯；家长责任重点是回家后二次检查火源电器。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P0",
+      "confidence": 0.95,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "theme.anti_bullying.core",
+      "category": "theme_rule",
+      "scope": "theme",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "anti_bullying"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeWindow": [
+        "school_day",
+        "weekly_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_official_moe_bullying_2017"
+      ],
+      "ruleText": "防欺凌主题应覆盖欺凌不可接受、不围观不传播羞辱内容、先离开再告诉老师或家长，并保留学校和家庭协同提醒；禁止把学校处置动作写成孩子执行动作。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P0",
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "theme.food_safety.core",
+      "category": "theme_rule",
+      "scope": "theme",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "theme": [
+        "food_safety"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeWindow": [
+        "dismissal_window",
+        "summer_vacation"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_official_moe_food_topic"
+      ],
+      "ruleText": "食品安全主题应覆盖不买不吃三无和来源不明食品、吃前洗手、高温天气关注变质风险、出现腹痛呕吐腹泻及时告诉老师或家长。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P1",
+      "confidence": 0.94,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "theme.home_safety.core",
+      "category": "theme_rule",
+      "scope": "theme",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "theme": [
+        "home_safety"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeWindow": [
+        "after_school_home",
+        "weekend"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_official_mem_mayday_2025"
+      ],
+      "ruleText": "居家安全主题应覆盖阳台窗边不探身不攀爬、刀具药品清洁剂不乱碰、独自在家不给陌生人开门和电器不会用先找家长。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P1",
+      "confidence": 0.93,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "theme.extreme_weather_general_safety.core",
+      "category": "theme_rule",
+      "scope": "theme",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m"
+      ],
+      "theme": [
+        "extreme_weather_general_safety"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeWindow": [
+        "weather_now",
+        "warning_driven",
+        "dismissal_window"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_official_cma_rain",
+        "src_official_cma_lightning",
+        "src_official_cma_heat"
+      ],
+      "ruleText": "极端天气一般安全提醒应覆盖出门前看天气和预警、减少风险户外停留、通学路线调整与居家一般防护；天气只可作为正文角色增强，不能伪装成已核验发布结论。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P0",
+      "confidence": 0.97,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "theme.holiday_travel_safety.core",
+      "category": "theme_rule",
+      "scope": "theme",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "holiday_travel_safety"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "primary_lower",
+        "primary_middle",
+        "primary_upper",
+        "junior_secondary"
+      ],
+      "timeWindow": [
+        "holiday_anchor_window",
+        "weekend"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_official_mem_mayday_2025",
+        "src_official_moe_summer_2025"
+      ],
+      "ruleText": "假期出行主题应覆盖孩子不离视线、提前约定集合点和联系人、乘车候车守秩序、景区和临水区域不脱队不乱跑；家长责任重点是全程看护与路线约定。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P0",
+      "confidence": 0.95,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "theme.network_safety.gap_baseline",
+      "category": "theme_rule",
+      "scope": "theme",
+      "status": "official_gap_baseline",
+      "packKind": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "network_safety"
+      ],
+      "region": [
+        "national"
+      ],
+      "gradeBand": [
+        "primary_upper",
+        "junior_secondary",
+        "senior_secondary"
+      ],
+      "timeWindow": [
+        "holiday_anchor_window",
+        "weekly_window"
+      ],
+      "sourceType": "official_web",
+      "sourceRef": [
+        "src_official_moe_summer_2025",
+        "src_official_moe_cyber_topic"
+      ],
+      "ruleText": "网络安全主题的补全基线应覆盖防网络沉迷、防电信诈骗和个人信息保护，但当前仓库还没有正式的 network_safety Pack 主题资产，后续需要人工细化学段差异和可说词要求。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P1",
+      "confidence": 0.84,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "theme.mental_health.gap_baseline",
+      "category": "theme_rule",
+      "scope": "theme",
+      "status": "official_gap_baseline",
+      "packKind": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "mental_health"
+      ],
+      "region": [
+        "national"
+      ],
+      "gradeBand": [
+        "primary_upper",
+        "junior_secondary",
+        "senior_secondary"
+      ],
+      "timeWindow": [
+        "weekly_window",
+        "term_week"
+      ],
+      "sourceType": "official_web",
+      "sourceRef": [
+        "src_official_moe_mental_2025"
+      ],
+      "ruleText": "心理健康主题的补全基线应以支持、识别、求助和持续支持为主，避免危机渲染和医学化断言；当前仓库尚无正式主题资产，需要后续人工定义表达要求。",
+      "compiledTarget": "dpf.theme_rule_asset",
+      "priority": "P1",
+      "confidence": 0.86,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "output.title_brace_line",
+      "category": "output_contract_rule",
+      "scope": "global",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_prompt_assets_v1"
+      ],
+      "ruleText": "输出第一行必须使用大括号包住主题，主题不超过 15 个字，正文必须从第二行开始。",
+      "compiledTarget": "tr.output_contract",
+      "priority": "P0",
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "output.no_notes_wordcount",
+      "category": "output_contract_rule",
+      "scope": "global",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_prompt_assets_v1"
+      ],
+      "ruleText": "正文禁止出现字数统计、备注、解释、额外说明或模型自我说明。",
+      "compiledTarget": "tr.output_contract",
+      "priority": "P0",
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "output.segment_policy_by_packkind",
+      "category": "output_contract_rule",
+      "scope": "pack_kind",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "分段规则按位形控制：dismissal_1m 最多 1 段，weekly_5m 最多 3 段，holiday_30m 最多 5 段；允许 sections 但不得出现栏目腔标题。",
+      "compiledTarget": "tr.output_contract",
+      "priority": "P1",
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "output.parent_group_tone_boundary",
+      "category": "output_contract_rule",
+      "scope": "global",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_expression_contract_v1",
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "输出必须保持老师发家长群提醒的口吻，禁止使用“现将有关事项通知如下”“请认真贯彻落实”等正式通知和公文套话。",
+      "compiledTarget": "tr.output_contract",
+      "priority": "P0",
+      "confidence": 0.99,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "quality.format_check",
+      "category": "quality_rule",
+      "scope": "quality_gate",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "质检必须检查标题行、正文起始行、分段上限、禁止注释和禁止把 metadata 内容直接写进正文。",
+      "compiledTarget": "tr.quality_profile",
+      "priority": "P0",
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "quality.multi_theme_check",
+      "category": "quality_rule",
+      "scope": "quality_gate",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_manual_prompt_assets_v1"
+      ],
+      "ruleText": "质检必须检查 plannedThemeCount 是否在正文显式覆盖，禁止主主题吸走所有主题，禁止 5 分钟和 30 分钟退化成单主题长文。",
+      "compiledTarget": "tr.quality_profile",
+      "priority": "P0",
+      "confidence": 0.97,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "quality.locality_visibility_check",
+      "category": "quality_rule",
+      "scope": "quality_gate",
+      "status": "active_manual",
+      "packKind": [
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "330110",
+        "330113",
+        "330205",
+        "410105"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_quality_profile_v1",
+        "src_manual_locality_design_275"
+      ],
+      "ruleText": "质检应检查属地增强是否在正文被自然显化，同时禁止出现未核验具体地名、停课、学校已启动专项行动等越权说法。",
+      "compiledTarget": "tr.quality_profile",
+      "priority": "P1",
+      "confidence": 0.95,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "quality.grade_adaptation_check",
+      "category": "quality_rule",
+      "scope": "quality_gate",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_quality_profile_v1"
+      ],
+      "ruleText": "质检应检查学段词汇和行为要求是否匹配，尤其是小学低段必须可听懂、初中必须保留求助渠道，禁止把不同年级修成同一套说法。",
+      "compiledTarget": "tr.quality_profile",
+      "priority": "P0",
+      "confidence": 0.97,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "quality.parent_group_scene_check",
+      "category": "quality_rule",
+      "scope": "quality_gate",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_expression_contract_v1"
+      ],
+      "ruleText": "质检应判断正文是否仍像老师发家长群提醒，而不是公告、周报、会议纪要或制度文件。",
+      "compiledTarget": "tr.quality_profile",
+      "priority": "P0",
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "quality.safety_boundary_check",
+      "category": "quality_rule",
+      "scope": "quality_gate",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_pack_profile_v1",
+        "src_official_cma_rain"
+      ],
+      "ruleText": "质检必须拦截越权事实、越权规则和越权学校动作，包括未核验电话、长政策依据、动态事实证据描述、停课结论和官方预警已生效式表达。",
+      "compiledTarget": "tr.quality_profile",
+      "priority": "P0",
+      "confidence": 0.98,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "quality.forbidden_patterns_check",
+      "category": "quality_rule",
+      "scope": "quality_gate",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_expression_contract_v1"
+      ],
+      "ruleText": "质检必须检查禁用句式，包括正式通知腔、显性栏目名、公文式套话和把模板结构名直接写进正文。",
+      "compiledTarget": "tr.quality_profile",
+      "priority": "P1",
+      "confidence": 0.97,
+      "needsHumanReview": false
+    },
+    {
+      "ruleId": "quality.business_prompt_nearness",
+      "category": "quality_rule",
+      "scope": "quality_gate",
+      "status": "active_manual",
+      "packKind": [
+        "dismissal_1m",
+        "weekly_5m",
+        "holiday_30m"
+      ],
+      "theme": [
+        "all"
+      ],
+      "region": [
+        "global"
+      ],
+      "gradeBand": [
+        "all"
+      ],
+      "timeWindow": [
+        "all"
+      ],
+      "sourceType": "manual_existing",
+      "sourceRef": [
+        "src_manual_prompt_assets_v1",
+        "src_manual_pack_profile_v1"
+      ],
+      "ruleText": "质检应判断成稿是否仍接近业务直连 Prompt 的主干意图：位形不跑偏、目标受众口吻不丢、多主题计划不丢、属地与学段只做增强不改写主任务。",
+      "compiledTarget": "tr.quality_profile",
+      "priority": "P1",
+      "confidence": 0.96,
+      "needsHumanReview": false
+    }
+  ],
+  "gapSummary": {
+    "highPriorityGaps": [
+      "kindergarten 与 senior_secondary 的正式 Pack 学段资产尚未建立",
+      "network_safety 仍缺正式主题资产、required points 和质量画像",
+      "mental_health 仍缺正式主题资产、表达禁区和升级路径",
+      "属地规则仍以样例地区为主，全国 region x theme x time-window 差异资产远未补全",
+      "student_oral_delivery 尚无正式合同，只能作为后续模式补充"
+    ],
+    "officialWebPendingThemes": [
+      "network_safety",
+      "mental_health",
+      "food_safety 的更细化官方教材化表达",
+      "traffic_safety 的学生通学专门官方素材"
+    ],
+    "llmInferredPendingReview": [
+      "kindergarten 表达合同草案",
+      "senior_secondary 表达合同草案",
+      "student_oral_delivery 模式草案"
+    ]
+  }
+}

@@ -1,0 +1,3114 @@
+{
+  "schemaVersion": "tad_os_agent_bus_v1",
+  "busName": "tad-os-agent-bus",
+  "createdAt": "2026-04-20",
+  "owner": "pidan",
+  "status": "active",
+  "taskSeries": {
+    "seriesId": "tados_realign_v1",
+    "nextTaskNumber": 162,
+    "numberingRule": "新总线从 1 开始，不承接 School Safety 历史 task 编号。"
+  },
+  "workingRules": {
+    "singleAgentPerTask": true,
+    "mainlineMustStayPackNeutral": true,
+    "schoolSemanticsMustStayInPack": true,
+    "stiffPromptPatternsMustNotEnterModelInput": true,
+    "implementationMustAnswerLayerOwnership": true,
+    "defaultBiasMustNotReenterMainline": true,
+    "officialModelPlanMustLiveInRoutingSlots": true
+  },
+  "currentFocus": {
+    "programGoal": "把 TAD OS 收敛为可信内容生成主链，School Safety 仅作为 Pack 装载与验证。",
+    "phase": "architecture_governance_v1",
+    "firstTaskIntent": "先定义主链不可违反原则与 Pack 合同，再按层级清理默认回退和倾向性语义。",
+    "governanceGate": {
+      "mustAnswerBeforeImplementation": [
+        "这个问题属于主链机制问题，还是 Pack 内容问题？",
+        "它属于 DKB / PDE / DPF / PMA / TR / Pack 哪一层？",
+        "它是不是违反了 pack-neutral 原则？",
+        "这个改动能不能防止其他业务以后重复踩同类问题？"
+      ],
+      "priorityShift": "后续验收先看系统为什么允许错误发生，再看某一句是否修好。"
+    }
+  },
+  "agentRoles": {
+    "pidan": "项目总负责人",
+    "adrian": "技术负责人",
+    "Verdo": "算法与架构",
+    "Ampere": "后端",
+    "Kepler": "DKB / DPF 后端工程师",
+    "Tracewatch": "测试与运维",
+    "Rowen": "前端"
+  },
+  "handoffRule": {
+    "reportBackTo": "pidan",
+    "reportMustInclude": [
+      "改动文件",
+      "边界判断",
+      "测试结果",
+      "遗留风险"
+    ]
+  },
+  "tasks": {
+    "task_003": {
+      "taskId": "task_003",
+      "owner": "Verdo",
+      "title": "PMA 请求期 Pack-neutral request adapter / request compiler 接口边界裁决",
+      "status": "done",
+      "summary": "已定义 PMA 请求期必须通过 active pack 的 requestAdapter、requestCompiler 与 packPolicyProfile 工作，School 结构化输入只能由 School Pack adapter/compiler 解释，PMA 不再默认绑定 packs/school-safety/* 实现路径。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "draftCheckerRepairChanged": false,
+        "schoolPromptExpanded": false,
+        "largeRefactorProposed": false
+      },
+      "keyDecisions": [
+        "contracts.js 保留通用请求校验，结构化输入识别通过 active adapter.canAdapt 完成。",
+        "frontend-prompt-adapter.js 应成为 active adapter 分发器，不再再导出 School adapter 函数。",
+        "recommendation-engine.js 应调用 active adapter 与 active compiler，不再直接导入 School request-compiler。",
+        "recommendation-kernel.js 应只消费 active pack profile 与中性 packRuntime，不再读 packInput.school。",
+        "managed-request-builder.js 应只组装通用 managed request，School 年级、校区、位形和场景包只作为 packRuntime 透传。"
+      ],
+      "task4ImplementationFiles": [
+        "modules/tr/pack-execution-context.js",
+        "modules/pma/contracts.js",
+        "modules/pma/frontend-prompt-adapter.js",
+        "modules/pma/recommendation-engine.js",
+        "modules/pma/recommendation-kernel.js",
+        "modules/pma/managed-request-builder.js",
+        "packs/school-safety/request-adapter.js",
+        "packs/school-safety/request-compiler.js"
+      ],
+      "legacyCompatibility": {
+        "acceptLegacySchoolInput": true,
+        "legacySchema": "school_safety_recommendation_input_v0",
+        "normalizedSchema": "tad_os_recommendation_input_v1",
+        "rule": "旧 School 输入只允许由 School adapter/compiler 读取并转成 packInput.active、packInput.byPackId[activePackId] 与 packRuntime，PMA 文件不得直接读取 packInput.school。"
+      },
+      "artifacts": [
+        "docs/project-documents/TADOS-PMA请求期PackNeutral接口边界裁决-v1-task_003-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      }
+    },
+    "task_009": {
+      "taskId": "task_009",
+      "owner": "Verdo",
+      "title": "Repair 跨主题补交通动作边界裁决",
+      "status": "done",
+      "summary": "已定位 `dismissal_1m` 下 `home_safety / food_safety` repair 跨主题补交通动作的主根因：`request-compiler` 当前把 `draftCheckContract` 与 `sceneBundle.draftCheckTargets` 只按 `packKind` 选，未按 `lockedTheme` 收敛，导致 repair 阶段误带入 `traffic_safety` 合同与交通模板快照。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "repairPatched": false,
+        "draftCheckerThresholdChanged": false,
+        "blacklistBasedProposal": false,
+        "repairDisabled": false
+      },
+      "confirmedFacts": [
+        "当前“缺动作点”判定者仍是 modules/tr/draft-checker.js，判定优先来源是 handoff.locked_core.requiredPoints，再叠加 draftCheckContract.exactRequired 与 semanticRequired。",
+        "home_safety / food_safety 样例里的 missing_required_point 仍指向当前主题点，不是 traffic_safety 点。",
+        "compiledRequestContext.sceneBundle.themeId 已是 home_safety / food_safety，但 sceneBundle.draftCheckTargets.scenario 仍落到 traffic_safety。",
+        "repair prompt 的 allowed materials 含 pack_authoring_prompt.filtered_for_execution，该快照带入了 traffic_safety 正例与 dismissal_1m 交通模板。",
+        "repair-instruction-builder 产出的 requiredPointsToRestore 仍是当前主题点，因此它是第二道护栏缺失，不是首要根因。"
+      ],
+      "rootCauseLayer": {
+        "primary": "packs/school-safety/request-compiler.js",
+        "reason": "draftCheckContract 与 sceneBundle.draftCheckTargets 当前只按 packKind 编译，没有按 lockedTheme/themeId 收敛。",
+        "pollutionPoint": "tr.repair 的 filteredTemplateSnapshot",
+        "transmitters": [
+          "modules/tr/llm-handoff-builder.js",
+          "modules/tr/llm-node-router.js"
+        ],
+        "notPrimary": [
+          "modules/tr/draft-checker.js",
+          "modules/tr/repair-instruction-builder.js",
+          "modules/tr/template-resolver.js",
+          "modules/tr/short-channel-policy.js",
+          "modules/tr/session-builder.js"
+        ]
+      },
+      "decision": "repair 只能补当前锁定主题 action domain 内、且已进入本次编译产物的缺口，不得跨 domain 注入默认交通动作；parent_group 只有在当前锁定主题或当前 shared coordination points 明确要求时才允许补入接送提醒。",
+      "implementationAdvice": {
+        "changeFirst": [
+          "packs/school-safety/request-compiler.js"
+        ],
+        "changeSecond": [
+          "modules/tr/repair-instruction-builder.js"
+        ],
+        "doNotChangeFirst": [
+          "modules/tr/draft-checker.js",
+          "modules/tr/template-resolver.js",
+          "modules/tr/short-channel-policy.js",
+          "modules/tr/session-builder.js"
+        ]
+      },
+      "artifacts": [
+        "docs/project-documents/TADOS-Repair跨主题补交通动作边界裁决-v1-task_009-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      }
+    },
+    "task_010": {
+      "taskId": "task_010",
+      "owner": "Ampere",
+      "title": "TR repair 跨主题补交通动作实现修复",
+      "status": "done",
+      "summary": "已按 task_009 裁决做最小实现：dismissal_1m 的 draftCheckContract、productionFinisherPolicy、productionReadinessPolicy、sceneBundle.draftCheckTargets 改为按 packKind + lockedTheme 收敛；repair 指令增加 allowedActionDomains、allowedPointIds 与 forbiddenCrossThemeActionAppend，home_safety / food_safety 不再允许默认补交通或接送动作。",
+      "scope": {
+        "changedRequestCompiler": true,
+        "changedRepairInstructionBuilder": true,
+        "draftCheckerChanged": false,
+        "repairDisabled": false,
+        "blacklistBasedBlock": false,
+        "promptPolishChanged": false
+      },
+      "implementationFiles": [
+        "packs/school-safety/request-compiler.js",
+        "modules/tr/repair-instruction-builder.js"
+      ],
+      "keyChanges": [
+        "request-compiler 在编译期先确定 sceneBundle.themeId，再用 lockedTheme 选择或合成主题锁定的 draftCheckContract。",
+        "productionFinisherPolicy / productionReadinessPolicy 对非 traffic dismissal 主题使用 lockedTheme 场景，避免继续继承 traffic_safety 默认策略。",
+        "sceneBundle.draftCheckTargets 增加当前主题 allowedPointIds / allowedActionDomains，不再只按 packKind 指向 traffic_safety。",
+        "repair-instruction-builder 从 draftCheckContract、sceneBundle.draftCheckTargets、compiledGenerationTaskPlan 与 locked_core.requiredPoints 汇总主题白名单，只允许当前 lockedTheme 和显式 shared coordination points。",
+        "parent_group 不再因为受众模式自动获得接送动作权限；traffic_action_missing 在非交通主题下只生成禁止补交通/接送的修复指令。"
+      ],
+      "validation": {
+        "targetedTests": "node --test test/task-362-explicit-theme-priority.test.js test/task-363-non-traffic-theme-boundary-and-title.test.js test/task-351-dismissal-speech-skeleton.test.js test/task-329-repair-boundary-and-required-points.test.js",
+        "targetedResult": "12/12 passed",
+        "directionalEvidence": "4 组 dismissal_1m + home_safety / food_safety + student_oral / parent_group 本地摘要均显示 draftCheckContract.scenario 与 sceneBundle.draftCheckTargets.scenario 等于 lockedTheme，allowedActionDomains 仅含当前主题，requiredPointsToRestore 非空。"
+      },
+      "remainingRisks": [
+        "本轮只声明 repair 跨主题补交通动作已压住，不声明 dismissal_1m 整体可交付。",
+        "真实链路与真实模型文案复验仍需 Tracewatch 另行执行。"
+      ]
+    },
+    "task_018": {
+      "taskId": "task_018",
+      "owner": "Verdo",
+      "title": "Repair 默认兜底与 Shared 修补边界裁决",
+      "status": "done",
+      "summary": "已定位当前 repair 污染的新根因：在 `dismissal_1m + 非 traffic 主题 + student_oral` 下，repair prompt 仍允许 pack 级默认交通正例进入；而 `shared.holiday_pre_leave_education / shared.school_family_coordination` 尚未编译成当前主题专属 repair contract，材料不足时模型回退到最强旧骨架。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "repairPatched": false,
+        "fallbackBlacklistProposal": false,
+        "defaultSkeletonAllowed": false,
+        "largeRefactorProposed": false
+      },
+      "confirmedFacts": [
+        "当前 repair 的主根因已不再是主题串入，而是默认主题兜底仍在。",
+        "llm-node-router 在 repair 上下文中仍会把 packExpressionContract.positiveExamples[0] 作为风格参考写进模型提示；dismissal_1m 的 pack 级正例当前仍是交通样例。",
+        "shared.holiday_pre_leave_education 与 shared.school_family_coordination 在 Pack 中目前只有 generic 词表 / summary，不是当前主题专属 repair contract。",
+        "repair-instruction-builder 当前对 shared 点主要仍是 requiredPointsToRestore.summary 级提示，没有当前主题 student_oral 的专属补法合同。",
+        "repair-instruction-builder 中仍残留按主题 / 点位硬编码“优先直接补成……”的 School 语义补句，属于主链越界。"
+      ],
+      "rootCauseLayer": {
+        "primary": "modules/tr/llm-node-router.js",
+        "reason": "repair prompt 组装层仍允许 pack 级默认交通正例进入，形成默认主题骨架兜底。",
+        "enablingPackGap": [
+          "packs/school-safety/request-compiler.js",
+          "packs/school-safety/profiles/school-safety-pack-profile-v1.json"
+        ],
+        "notPrimary": [
+          "modules/tr/llm-handoff-builder.js",
+          "packs/school-safety/runtime/template-provider.js"
+        ]
+      },
+      "decision": "repair 不允许使用默认主题兜底。任何 shared 点、结构点、受众点的修补，都必须绑定当前 lockedTheme、allowedPointIds、allowedActionDomains；如果当前缺口没有足够的主题化修补材料，则保持 fail 或返回受限修补结果，不得回退到默认安全骨架。",
+      "mustRemoveFallbacks": {
+        "mainline": [
+          "repair prompt 中的 pack 级 positiveExamples 注入",
+          "repair prompt 中的 fallbackInstructions 注入",
+          "repair-instruction-builder 中按主题 / 点位直接给补句",
+          "最接近默认场景的 repair 语义 fallback"
+        ],
+        "pack": [
+          "把 dismissal_1m 单一交通正例作为 repair 默认样例",
+          "把 generic shared 词表当成 repair 默认落地表达",
+          "把 generic locality / 接送 / 路口句当成材料不足时的默认补法"
+        ],
+        "explicitFailureOnly": [
+          "patch_failed_but_first_draft_usable",
+          "restricted_partial_repair",
+          "repair_material_insufficient",
+          "theme_scoped_shared_repair_contract_missing"
+        ]
+      },
+      "sharedRepairPolicy": {
+        "requiredPackCompiledContracts": [
+          "shared.holiday_pre_leave_education",
+          "shared.school_family_coordination"
+        ],
+        "nonTrafficStudentOralRule": "若 Pack 已编译出当前主题专属 repair contract，则只补当前主题承接句；若没有，则保持 fail 或返回受限修补结果，不得补路口、校门口、接送、过街骨架。"
+      },
+      "implementationAdvice": {
+        "changeFirst": [
+          "modules/tr/llm-node-router.js"
+        ],
+        "changeSecond": [
+          "packs/school-safety/request-compiler.js",
+          "packs/school-safety/profiles/school-safety-pack-profile-v1.json"
+        ],
+        "doNotChangeFirst": [
+          "modules/tr/draft-checker.js",
+          "modules/tr/session-builder.js",
+          "文案级黑名单"
+        ]
+      },
+      "artifacts": [
+        "docs/project-documents/TADOS-Repair默认兜底与Shared修补边界裁决-v1-task_018-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      }
+    },
+    "task_024": {
+      "taskId": "task_024",
+      "owner": "Tracewatch",
+      "title": "TAD OS 主链与 School Pack 全链路静态审计",
+      "status": "done",
+      "summary": "已对 modules/tr、modules/pma、packs/school-safety 做全链路静态审计，共记录 1160 个关键词命中。静态证据明确显示，shared.holiday_pre_leave_education / shared.school_family_coordination 的修补链、traffic_safety 默认主题回退、repair 可见材料中的 filtered_for_execution / positiveExamples，以及交通专用 finisher 模板，仍是 shared 假前点和交通动作回流的主要风险入口。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "staticAuditOnly": true,
+        "realGenerationRun": false,
+        "busUpdated": true,
+        "memoryUpdated": true
+      },
+      "keyFindings": [
+        "request-compiler.js 在 dismissal_1m 下仍保留 shared repair policy 与 traffic_safety 默认回退。",
+        "pack-1530-extension.js 的 allowlist 过滤为空时会保留原始 requiredPoints，shared 点可能继续存活。",
+        "template-resolver.js 与 template-provider.js 会把 shared.holiday_pre_leave_education / shared.school_family_coordination 直接展开成正文句。",
+        "llm-node-router.js 与 llm-handoff-builder.js 仍保留 filtered_for_execution、positiveExamples、audience fallback 等 repair 可见材料入口。",
+        "production-finisher-policy.js 中存在交通主题专用默认句，若 gating 失效会在最终稿回流交通/接送动作。"
+      ],
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-24-static-chain-audit.json",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-24-static-chain-audit.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-全链路静态审计-v1-task_024-Tracewatch.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": [
+          "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-24-static-chain-audit.json",
+          "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+        ],
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_025": {
+      "taskId": "task_025",
+      "owner": "Verdo",
+      "title": "静态命中点四级裁决",
+      "status": "done",
+      "summary": "已基于 task_024 静态审计，对默认主题、默认样例、默认补法、shared 修补链、repair 可见材料、受众 fallback 与 finisher 语义模板做四级正式裁决。结论是：主链不得再携带任何默认主题、默认样例、默认补法、默认交通/假前骨架；shared、时间、天气、受众类点位没有 Pack 编译合同就只能失败显式暴露。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "staticDecisionOnly": true,
+        "fallbackPolicyFrozen": true
+      },
+      "classification": {
+        "P0_must_remove": [
+          "request-compiler 中的 traffic_safety 默认主题回退",
+          "llm-node-router repair 可见的 filtered_for_execution 当前整对象",
+          "repair-instruction-builder 中按主题/点位直接给补句",
+          "template-provider 中 generic shared 点直接展开成正文句",
+          "pack profile 中 fallbackInstructions 进入自动模型输入",
+          "llm-handoff-builder 中的 positiveExamples 默认注入与 audience fallback 默认选材",
+          "production-finisher-policy 中的交通/假前语义模板"
+        ],
+        "P1_add_conditions": [
+          "shared.holiday_pre_leave_education 只有在假前时间信号成立时才可进入必补点",
+          "shared.school_family_coordination 只有在当前主题 repair contract 已编译时才可自动进入 repair 目标",
+          "天气点、属地点、路口/接送类提示只有在已编译 weather/locality/dateRole 信号成立时才可进入"
+        ],
+        "P2_sink_to_pack_contract": [
+          "主题表达",
+          "受众表达",
+          "shared repair contract",
+          "时间敏感 shared 准入合同"
+        ],
+        "retainable": [
+          "restricted_partial_repair",
+          "theme_scoped_shared_repair_contract_missing",
+          "local_patch_only 这类中性结构约束",
+          "repairPatchPolicy/finisherPatchPolicy 的中性 patch 范围字段",
+          "audienceFallbackUsed 这类纯审计字段"
+        ]
+      },
+      "hardDecisions": {
+        "shared_holiday_pre_leave_education": "只有在 Pack 已编译出假前时间信号、当前主题 repair contract、当前受众表达，且该点已进入 allowedPointIds 时，才允许进入必补点。",
+        "shared_school_family_coordination": "必须主题化；不主题化不得进入 repair、模板正文或 generic 家校承接。",
+        "material_insufficient_policy": "有可用首稿时只允许 restricted_partial_repair；无可用首稿时只允许显式失败；不得默认补成最像的主题、shared 句或交通/假前骨架。"
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-静态命中点四级裁决-v1-task_025-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      }
+    },
+    "task_027": {
+      "taskId": "task_027",
+      "owner": "Tracewatch",
+      "title": "P0 删除后真实链路复验",
+      "status": "done",
+      "summary": "已对 8 组 dismissal_1m 真实链路做复验，重点检查 “放假前”、交通/接送回流、非交通主题泛天气句、repair 空稿/超时，以及 restricted_partial_repair / 显式失败是否按预期出现。",
+      "keyResults": {
+        "holidayTermResidualCount": 0,
+        "crossThemeResidualCount": 0,
+        "genericWeatherResidualCount": 3,
+        "repairEmptyCount": 3,
+        "repairTimeoutCount": 3,
+        "restrictedPartialRepairCount": 0,
+        "explicitFailureCount": 2,
+        "rainyCity": {
+          "city": "杭州市",
+          "province": "浙江省",
+          "condition": "小雨",
+          "shortText": "当前小雨，气温约16.4度，相对湿度约87%，101度风，风速约12公里/小时",
+          "rainDetected": true,
+          "sourceState": "verified",
+          "providerAudit": {
+            "providerId": "open_meteo",
+            "providerRole": "primary_api",
+            "endpointType": "weather_now",
+            "endpointPath": "/v1/forecast",
+            "authType": "none",
+            "configState": "ready",
+            "locationState": "resolved",
+            "resolvedRegionCode": "330100",
+            "resolvedLocationId": "330100",
+            "resolvedLocationLabel": "杭州市",
+            "locationResolution": "default_location",
+            "locationParamSummary": {
+              "locationId": "330100",
+              "regionCode": "330100",
+              "locationResolution": "default_location",
+              "latitude": 30.2741,
+              "longitude": 120.1551
+            },
+            "timeoutMs": 5000,
+            "requestAttempted": true,
+            "httpStatus": 200,
+            "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=30.2741&longitude=120.1551&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&hourly=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&forecast_days=1&timezone=Asia%2FShanghai",
+            "endpointConfigured": true,
+            "geoStatus": "bound_coordinates_used",
+            "geoReasonCode": "bound_coordinates_used",
+            "geoResolution": "default_location",
+            "geoProviderRole": "primary_api"
+          }
+        }
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/scripts/run-task-027-p0-deletion-real-validation.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-027-p0-deletion-real-validation.json",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-027-p0-deletion-real-validation.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/archive/tados-validations/TADOS-P0删除后真实链路复验-v1-task_027-Tracewatch.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": [
+          "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-027-p0-deletion-real-validation.json",
+          "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+        ],
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_032": {
+      "taskId": "task_032",
+      "owner": "Verdo",
+      "title": "主链语义偏置残留正式裁决",
+      "status": "done",
+      "summary": "已基于主链宪法与 Pack Contract，对 `TR / Pack` 中的主链语义偏置残留做正式裁决。结论是：主链不得保留业务样例、业务补句、业务 fallback；Pack 业务内容只能通过已编译合同进入主链，合同不足时只能显式失败或受限返回。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "constitutionBasedDecision": true,
+        "packNeutralViolationAddressed": true
+      },
+      "confirmedFacts": [
+        "`modules/tr/llm-handoff-builder.js:2008` 与 `modules/tr/llm-handoff-builder.js:2549` 仍让 `positiveExamples` 进入模型输入与风格参考，属于主链读取原始业务样例。",
+        "`modules/tr/llm-handoff-builder.js:2196` 直接把 `shared.school_family_coordination` 写成学校、老师与家长共同提醒的一整句，属于主链 shared 语义注入。",
+        "`modules/tr/llm-handoff-builder.js:2329`、`modules/tr/template-resolver.js:358`、`packs/school-safety/runtime/template-provider.js:244` 共同把 `food_safety.heat_spoilage_alert` 默认表达成“天热”，链路含 Pack 表达、TR fallback 与 Pack runtime 模板三层来源。",
+        "`modules/tr/template-resolver.js:513` 与 `modules/tr/template-resolver.js:522` 仍保留 `shared.holiday_pre_leave_education / shared.school_family_coordination` 的默认正文句。",
+        "`packs/school-safety/runtime/template-provider.js:488` 与 `packs/school-safety/runtime/template-provider.js:497` 虽然有 shared 合同 gating，但仍保留 generic fallback 文案；默认 fallback 仍需静态不可达。",
+        "`packs/school-safety/profiles/school-safety-pack-profile-v1.json:1446` 的 `fallbackInstructions` 只能作为离线说明，不得进入生成链。"
+      ],
+      "decision": {
+        "mainlineMustRemove": [
+          "TR 中的 positiveExamples 模型输入与风格参考",
+          "TR 中直接写 food_safety.heat_spoilage_alert 的业务表达句",
+          "TR 中直接写 shared.holiday_pre_leave_education / shared.school_family_coordination 的默认正文句"
+        ],
+        "packMayRetainWithConditions": [
+          "food_safety.heat_spoilage_alert 只能在 Pack 事实准入合同成立时写成高温表达",
+          "shared.holiday_pre_leave_education 只能在假前时间信号与当前主题 shared 合同成立时进入",
+          "shared.school_family_coordination 必须按当前主题、当前受众编译，不能以 generic 家校句进入"
+        ],
+        "staticUnreachableFallbacks": [
+          "fallbackInstructions",
+          "原始 positiveExamples",
+          "原始 shared fallback 句",
+          "原始模板 fallback 句"
+        ],
+        "hardRulings": {
+          "positiveExamplesInFirstDraft": "禁止。原始业务样例不得进入 first_draft。",
+          "fallbackInstructionsInGenerationChain": "禁止。只能作为离线作者说明或迁移参考。",
+          "sharedSchoolFamilyCoordinationMissingLayer": "缺的是 Pack 侧 themeScopedSharedRepairContracts[\"shared.school_family_coordination\"] 完整合同层，而不是 TR 句子层。"
+        }
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-主链语义偏置残留正式裁决-v1-task_032-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      }
+    },
+    "task_033": {
+      "taskId": "task_033",
+      "owner": "Tracewatch",
+      "title": "正式模型槽真实链路复验",
+      "status": "done",
+      "summary": "已对 6 组 dismissal_1m 真实链路做复验，重点验证模型是否来自正式 llm routing profile 槽位，并检查食品泛天气句、home_safety repair 显式失败、repair 超时或空稿。",
+      "keyResults": {
+        "holidayTermResidualCount": 0,
+        "crossThemeResidualCount": 0,
+        "genericWeatherResidualCount": 0,
+        "repairEmptyCount": 1,
+        "repairTimeoutCount": 1,
+        "restrictedPartialRepairCount": 0,
+        "explicitFailureCount": 2,
+        "rainyCity": {
+          "city": "杭州市",
+          "province": "浙江省",
+          "condition": "小雨",
+          "shortText": "当前小雨，气温约16.4度，相对湿度约92%，81度风，风速约9公里/小时",
+          "rainDetected": true,
+          "sourceState": "verified",
+          "providerAudit": {
+            "providerId": "open_meteo",
+            "providerRole": "primary_api",
+            "endpointType": "weather_now",
+            "endpointPath": "/v1/forecast",
+            "authType": "none",
+            "configState": "ready",
+            "locationState": "resolved",
+            "resolvedRegionCode": "330100",
+            "resolvedLocationId": "330100",
+            "resolvedLocationLabel": "杭州市",
+            "locationResolution": "default_location",
+            "locationParamSummary": {
+              "locationId": "330100",
+              "regionCode": "330100",
+              "locationResolution": "default_location",
+              "latitude": 30.2741,
+              "longitude": 120.1551
+            },
+            "timeoutMs": 5000,
+            "requestAttempted": true,
+            "httpStatus": 200,
+            "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=30.2741&longitude=120.1551&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&hourly=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m&forecast_days=1&timezone=Asia%2FShanghai",
+            "endpointConfigured": true,
+            "geoStatus": "bound_coordinates_used",
+            "geoReasonCode": "bound_coordinates_used",
+            "geoResolution": "default_location",
+            "geoProviderRole": "primary_api"
+          }
+        }
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/scripts/run-task-033-formal-model-slot-real-validation.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-033-formal-model-slot-real-validation.json",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-033-formal-model-slot-real-validation.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/archive/tados-validations/TADOS-正式模型槽真实链路复验-v1-task_033-Tracewatch.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": [
+          "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-033-formal-model-slot-real-validation.json",
+          "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+        ],
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_034": {
+      "taskId": "task_034",
+      "owner": "Kepler",
+      "title": "DKB v1 建包期知识链 MVP",
+      "status": "done",
+      "summary": "已新增 Kepler 作为 DKB / DPF 后端 agent，完成 DKB v1 最小闭环：Obsidian Markdown 导入、frontmatter 解析、文档切片、embedding 接线、关键词与向量索引、RAG 检索、Pack PRD 草案输出，并通过独立 API 与 CLI 暴露建包期接口。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "repairChanged": false,
+        "schoolPromptChanged": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "lifecycle": "建包期能力，不进入请求期主链。",
+        "ownerLayer": "当前主归属 DKB，输出给 PDE / DPF。",
+        "mainlineNeutrality": "不把业务语义写回 modules 主链。",
+        "futurePackReuse": "接口按通用知识链设计，可复用于未来其他 Pack。"
+      },
+      "implementationFiles": [
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/connectors/obsidian-markdown-connector.js",
+        "modules/dkb/normalization/markdown-frontmatter.js",
+        "modules/dkb/normalization/knowledge-chunker.js",
+        "modules/dkb/embedding/ark-embedding-client.js",
+        "modules/dkb/indexes/vector-index.js",
+        "modules/dkb/retrieval/rag-retriever.js",
+        "modules/dkb/product/pack-prd-drafter.js",
+        "modules/dkb/index.js",
+        "modules/dkb/README.md",
+        "modules/dkb/schemas/dkb-v1.interface.schema.json",
+        "modules/dkb/storage/README.md",
+        "api/server.js",
+        "scripts/run-kepler-dkb-v1.js",
+        "docs/project-documents/TADOS-DKBv1-Kepler建包期知识链MVP-v1-task_034-Kepler.md",
+        "package.json",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-034-kepler-dkb-v1.test.js test/api-server.test.js",
+        "full": "not_run",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_038": {
+      "taskId": "task_038",
+      "owner": "Verdo",
+      "title": "Repair 预算与输入体量治理裁决",
+      "status": "done",
+      "summary": "已对 repair 的预算与输入体量治理做正式裁决。结论是 repair 必须分为 heavy_repair、light_repair、restricted_partial_repair 三档；4.5 秒只适合作为短稿、单点、轻输入 repair 的上限，不能作为大 prompt repair、parent_group 全量 repair 或多 issue repair 的默认预算。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "businessCopyChanged": false,
+        "repairBudgetDecisionOnly": true
+      },
+      "keyDecisions": [
+        "`mechanicalCanonicalCopyDetected`、`ruleCompressionSentenceDetected`、`templateFillStyleDetected`、`stiffChecklistToneDetected`、`tooManyNegativeCommandsDetected`、`duplicatedActionSemanticsDetected`、`finisherOverNormalizedDetected` 等表达质感类 issue 不值得走重型 repair。",
+        "`channel_soft_overlimit`、`parent_group_tone_weak`、`grade_expression_weak`、`opening_missing`、`scenario_background_missing`、`action_points_underdeveloped`、`safety_closure_missing`、`title_format_invalid`、`titleBraceLostAfterFinisher` 等软限制类 issue 不应触发重型 repair。",
+        "只有 `missing_required_point`、`fact_drift`、`immutable_segment_changed`、`audience_mode_mismatch`、`pack_structure_missing`、`holiday_required_module_missing`、`weather_role_mismatch`、`action_boundary_missing`、`home_school_reminder_missing`、`home_school_coordination_missing` 这类实质缺口，才有资格进入重型 repair。",
+        "首稿可用且 repair 材料不足、只剩低价值表达问题、大 prompt 不服务硬性缺口、或 provider 超时失败后，应直接 `restricted_partial_repair`。",
+        "`parent_group` 必须使用更轻的 prompt 合同，不得默认携带完整 `pack_authoring_prompt / render_payload / positiveExamples / fallbackInstructions`。"
+      ],
+      "implementationAdvice": {
+        "changeFirst": [
+          "modules/tr/orchestrator.js"
+        ],
+        "changeSecond": [
+          "modules/tr/llm-node-router.js",
+          "modules/tr/repair-instruction-builder.js"
+        ],
+        "doNotChangeFirst": [
+          "业务句子",
+          "Pack 主题表达",
+          "draft-check 规则本身",
+          "模型供应商配置",
+          "关闭 repair"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-Repair预算与输入体量治理裁决-v1-task_038-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      }
+    },
+    "task_040": {
+      "taskId": "task_040",
+      "owner": "Kepler",
+      "title": "TAD DKB Workbench v1：PDE 输入契约与知识工作台最小桥接",
+      "status": "done",
+      "summary": "已把 Kepler 的建包期输出正式收敛为 `pde_input_contract_v1`，并补齐 `theme_view`、`rule_candidate_view`、`failure_case_view`、`evidence_trace_view` 四类最小知识工作台视图；Pack PRD Draft 现已同步带上 PDE 输入字段，仍严格停留在 `DKB -> PDE -> DPF` 边界内。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "requestTimeGenerationChanged": false,
+        "richTextEditorBuilt": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "boundary": "这是 DKB -> PDE 的正式输入边界，不是 DPF 编译实现，也不是请求期逻辑。",
+        "contractNature": "输出是机器可消费的正式契约，不是普通说明文档。",
+        "mainlineNeutrality": "不把业务语义重新写回 modules 主链。",
+        "futurePackReuse": "契约与视图模型为通用结构，可复用于未来其他 Pack。"
+      },
+      "implementationFiles": [
+        "modules/dkb/product/pde-input-drafter.js",
+        "modules/dkb/product/pack-prd-drafter.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "modules/dkb/README.md",
+        "modules/dkb/schemas/dkb-v1.interface.schema.json",
+        "modules/dkb/schemas/pde-input-contract-v1.schema.json",
+        "api/server.js",
+        "docs/project-documents/TADOS-PDE-Input-Contract-v1-task_035-Kepler.md",
+        "test/task-040-kepler-pde-input-contract.test.js",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-034-kepler-dkb-v1.test.js test/task-040-kepler-pde-input-contract.test.js test/api-server.test.js",
+        "full": "not_run",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_041": {
+      "taskId": "task_041",
+      "owner": "Verdo",
+      "title": "home_safety Shared 主题化 Repair 合同缺口裁决",
+      "status": "done",
+      "summary": "用户任务口径为 Task 40 / Verdo；因总线已有 Kepler 的 task_040，本轮登记为 task_041。已裁决 dismissal_1m + home_safety 下两个 shared 点的 Pack 合同缺口：shared.school_family_coordination 缺完整 themeScopedSharedRepairContracts，其中核心薄弱层是 audience scoped expression contract；shared.holiday_pre_leave_education 只有假前时间信号成立时才算合同缺口。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "blacklistChanged": false,
+        "modelSlotChanged": false,
+        "repairBudgetChanged": false,
+        "packContractDecisionOnly": true
+      },
+      "classification": {
+        "problemType": "Pack 内容合同问题",
+        "ownerLayer": "Pack",
+        "packNeutralViolation": false,
+        "whyNotViolation": "主链已停止默认 shared 兜底，剩余问题收敛为 School Pack shared 主题化 repair 合同不足。",
+        "futurePackReuse": "shared repair 合同按触发条件、主题表达、受众表达、准入边界、失败策略治理，可复用于其他 Pack。"
+      },
+      "keyDecisions": [
+        "`shared.school_family_coordination` 在 `dismissal_1m + home_safety` 下缺的是完整 `themeScopedSharedRepairContracts` 合同对象，而不是 TR 句子。",
+        "`shared.school_family_coordination` 的核心薄弱层是 `audience scoped expression contract`；`student_oral` 与 `parent_group` 必须分别声明表达目的、受众边界、句数预算、禁区和 home_safety 绑定点。",
+        "`allowedPointIds / allowedActionDomains` 是必要准入字段，必须包含 shared 点与当前 home_safety 动作域，但它不是表达合同本身。",
+        "`shared.holiday_pre_leave_education` 无假前时间信号时不是合同缺失，而是 not_applicable；不得进入必补点、allowedPointIds 或 repair。",
+        "`shared.holiday_pre_leave_education` 有假前时间信号时，必须像 `shared.school_family_coordination` 一样提供主题化、受众化 shared repair 合同。",
+        "材料不足且首稿可用时走 `restricted_partial_repair`；无可用首稿且该 shared 点为 Pack 明确必补点时显式失败，failure class 为 `theme_scoped_shared_repair_contract_missing`。"
+      ],
+      "implementationAdvice": {
+        "changeOnlyPack": [
+          "packs/school-safety/request-compiler.js",
+          "packs/school-safety/runtime/template-provider.js",
+          "packs/school-safety/profiles/school-safety-pack-profile-v1.json"
+        ],
+        "doNotChange": [
+          "modules/tr",
+          "黑名单",
+          "模型槽",
+          "repair 预算阈值",
+          "文案表面替换"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-home_safety-Shared主题化Repair合同缺口裁决-v1-task_041-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      }
+    },
+    "task_043": {
+      "taskId": "task_043",
+      "owner": "Kepler",
+      "title": "DKB 外部连接器插槽 v1 + docx Vault 化导入",
+      "status": "done",
+      "summary": "已新增 DKB External Connector Slot v1 与 docx connector，将 `.docx` 正式导入为 vault markdown，并继续进入 `source_document -> knowledge_chunk -> embedding/vector index -> retrieval_result -> pde_input_contract` 建包期链路；同时将 embedding 默认 batchSize 收敛到 8。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "requestTimeMcpChanged": false,
+        "requestPromptInjectionChanged": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "lifecycle": "这是 DKB 建包期能力，不是请求期能力。",
+        "neutralOutput": "connector 输出是中性知识对象，不是业务答案。",
+        "packContract": "外部语义不能绕过 Pack Contract，只能先进入 DKB，再交给 PDE / DPF。",
+        "futureSources": "connector slot 可服务 docx、markdown、webpage、Obsidian API、MCP skill 等多来源。"
+      },
+      "implementationFiles": [
+        "modules/dkb/connectors/connector-registry.js",
+        "modules/dkb/connectors/docx-connector.js",
+        "modules/dkb/schemas/dkb-external-connector-v1.schema.json",
+        "modules/dkb/normalization/markdown-frontmatter.js",
+        "modules/dkb/embedding/ark-embedding-client.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "modules/dkb/README.md",
+        "api/server.js",
+        "scripts/run-kepler-dkb-v1.js",
+        "package.json",
+        "docs/project-documents/TADOS-DKB-External-Connector-Slot-v1-task_041-Kepler.md",
+        "test/task-043-kepler-external-connector-docx.test.js",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-034-kepler-dkb-v1.test.js test/task-040-kepler-pde-input-contract.test.js test/task-043-kepler-external-connector-docx.test.js test/api-server.test.js",
+        "full": "not_run",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_044": {
+      "taskId": "task_044",
+      "owner": "Verdo",
+      "title": "生成链剩余语义入口与静态不可达标准裁决",
+      "status": "done",
+      "summary": "已对 TR / Pack 边界中的剩余语义入口做正式裁决：允许资产存在，不等于允许进入生成链；`fallbackInstructions`、`shared.* old variants`、`positiveExamples`、`filtered_for_execution` 必须按静态不可达标准治理，合同不足时只能 `restricted_partial_repair` 或显式失败。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packProfileChanged": false,
+        "modelSlotChanged": false,
+        "budgetChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "TR / Pack 边界问题",
+        "ownerLayer": "TR / Pack",
+        "packNeutralViolation": true,
+        "violationRule": "只要带业务语义倾向的资产还能进入 first_draft / repair / finisher / templateProvider / reference_only 等生成链路径，就违反 pack-neutral。",
+        "futurePackReuse": "静态不可达标准适用于任何 Pack 的样例、fallback、旧 variants、作者提示与默认正文资产。"
+      },
+      "keyDecisions": [
+        "`fallbackInstructions` 不应继续作为运行期 profile 可读字段存在；可以迁到离线作者说明，或短期保留为 runtime schema 明确排除的 authoringOnly / migrationOnly 字段。",
+        "`shared.holiday_pre_leave_education` 与 `shared.school_family_coordination` 旧 variants 可以作为离线迁移参考或非生成识别别名存在，但不得作为模板正文、repair 材料、summary、repairInstruction 或 generic shared fallback 进入生成链。",
+        "`positiveExamples` 可以作为离线评估、作者参考、迁移比对和人工审计资产存在，但不得进入 first_draft、repair、reference_only、handoff、template snapshot 或 style reference。",
+        "`reference_only` 不是豁免区；模型可见即属于生成链，不得放业务样例、fallback、旧 variants 或默认骨架。",
+        "`templateProvider` 是生成链入口，只能读取编译合同；不得读取 raw variants、raw instruction、fallbackInstructions 作为 shared 正文来源。",
+        "`light_repair` 只能读取小型合同、当前 issue 与目标片段；`restricted_partial_repair` 应是受限返回或显式失败，不得再触发模型补业务内容。",
+        "静态不可达必须同时具备代码依赖、prompt payload、自动补文、trace 审计和测试断言五类证据。"
+      ],
+      "implementationAdvice": {
+        "ampereShouldCheck": [
+          "modules/tr/llm-node-router.js",
+          "modules/tr/llm-handoff-builder.js",
+          "modules/tr/template-resolver.js",
+          "packs/school-safety/runtime/template-provider.js",
+          "packs/school-safety/profiles/school-safety-pack-profile-v1.json"
+        ],
+        "proofTargets": [
+          "prompt payload 不含 positiveExamples / fallbackInstructions / old variants",
+          "reference_only 不含业务样例或 fallback",
+          "templateProvider 在 shared 合同缺失时不回退 raw instruction 或旧 variants",
+          "restricted_partial_repair 不触发模型补新增业务内容"
+        ],
+        "doNotChangeFirst": [
+          "模型槽",
+          "预算阈值",
+          "黑名单",
+          "通过删词掩盖侧路问题"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-生成链剩余语义入口与静态不可达标准裁决-v1-task_044-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_047": {
+      "taskId": "task_047",
+      "owner": "Kepler",
+      "title": "DKB webpage connector v1",
+      "status": "done",
+      "summary": "已新增 `webpage connector v1`，支持一个或多个静态网页 URL 抓取、正文与标题抽取、vault markdown 转换、frontmatter 生成，并继续进入 `source_document -> knowledge_chunk -> embedding/vector index -> retrieval_result -> pde_input_contract` 建包期链路；本轮复用现有 connector slot v1，没有新增请求期入口。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "requestTimeWebRetrievalChanged": false,
+        "promptInjectionChanged": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "lifecycle": "这是 DKB 建包期能力，不是请求期能力。",
+        "neutralOutput": "connector 输出是中性知识对象，而不是业务答案。",
+        "packContract": "网页内容不会绕过 Pack Contract 回到主链。",
+        "connectorReuse": "本轮完全复用 connector slot v1，而不是单独发明新入口。"
+      },
+      "implementationFiles": [
+        "modules/dkb/connectors/webpage-connector.js",
+        "modules/dkb/connectors/connector-registry.js",
+        "modules/dkb/schemas/dkb-external-connector-v1.schema.json",
+        "modules/dkb/normalization/markdown-frontmatter.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "modules/dkb/README.md",
+        "api/server.js",
+        "scripts/run-kepler-dkb-v1.js",
+        "docs/project-documents/TADOS-DKB-Webpage-Connector-v1-task_047-Kepler.md",
+        "test/task-047-kepler-webpage-connector.test.js",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-034-kepler-dkb-v1.test.js test/task-040-kepler-pde-input-contract.test.js test/task-043-kepler-external-connector-docx.test.js test/task-047-kepler-webpage-connector.test.js test/api-server.test.js",
+        "full": "not_run",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_046": {
+      "taskId": "task_046",
+      "owner": "Tracewatch",
+      "title": "静态不可达真实链路复验",
+      "status": "done",
+      "summary": "已覆盖 6 组 dismissal_1m 真实样本，核查 handoff 与 route.promptStats，验证 fallbackInstructions、positiveExamples、filtered_for_execution、businessPromptAsset、promptLines 等是否仍进入真实生成材料。",
+      "keyResults": {
+        "fullChainErrorCount": 5,
+        "modelSlotMatchedCount": 6,
+        "rawPackAssetsVisibleCount": 0,
+        "referenceOnlyBusinessExampleCount": 0,
+        "filteredForExecutionVisibleCount": 0,
+        "businessBackboneReentryCount": 0,
+        "unsafeFilteredSourceCount": 0,
+        "lightRepairCount": 0,
+        "heavyRepairCount": 1,
+        "restrictedRepairCount": 0,
+        "defaultFallbackOrBackboneCount": 0
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/scripts/run-task-046-static-unreachability-real-validation.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-046-static-unreachability-real-validation.json",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-046-static-unreachability-real-validation.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/archive/tados-validations/TADOS-静态不可达真实链路复验-v1-task_046-Tracewatch.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": [
+          "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-046-static-unreachability-real-validation.json",
+          "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+        ],
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_048B": {
+      "taskId": "task_048B",
+      "owner": "Kepler",
+      "title": "DKB Source Registry / Evidence Registry v1",
+      "status": "done",
+      "summary": "已在 DKB 建包期新增统一 `source registry` 与 `evidence registry`：登记每个 `source_document` 的 sourceType、originPath/originRef、checksum、importedAt/fetchedAt、connectorType、versionKey，并支持重复导入识别；检索结果与 PDE 输入契约现已保留 registry 引用，确保证据可追溯且不进入请求期主链。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "requestTimeKnowledgeChanged": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "lifecycle": "这是 DKB 建包期来源治理能力，不是请求期能力。",
+        "pdeDpfService": "registry 只服务 PDE / DPF 的来源追溯与版本治理。",
+        "mainlineNeutrality": "不进入 PMA / TR，也不作为主链默认知识兜底。",
+        "versionRule": "同 originRef + checksum 视为 same_version；同 originRef 不同 checksum 视为 new_version。"
+      },
+      "implementationFiles": [
+        "modules/dkb/registry/source-registry.js",
+        "modules/dkb/retrieval/rag-retriever.js",
+        "modules/dkb/product/pde-input-drafter.js",
+        "modules/dkb/product/pack-prd-drafter.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "modules/dkb/normalization/markdown-frontmatter.js",
+        "modules/dkb/schemas/dkb-v1.interface.schema.json",
+        "modules/dkb/schemas/pde-input-contract-v1.schema.json",
+        "modules/dkb/README.md",
+        "api/server.js",
+        "docs/project-documents/TADOS-DKB-Source-Registry-Evidence-Registry-v1-task_048B-Kepler.md",
+        "test/task-048b-kepler-source-registry.test.js",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-034-kepler-dkb-v1.test.js test/task-040-kepler-pde-input-contract.test.js test/task-043-kepler-external-connector-docx.test.js test/task-047-kepler-webpage-connector.test.js test/task-048b-kepler-source-registry.test.js test/api-server.test.js",
+        "full": "not_run",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_050b": {
+      "taskId": "task_050b",
+      "owner": "Kepler",
+      "title": "DKB Registry 持久化 v1",
+      "status": "done",
+      "summary": "已把 DKB 的 `source registry / evidence registry` 从单次运行内状态扩展为跨批次 JSON 持久化：支持加载历史 registry、合并本次导入、保留 `latestByOriginRef`、`versionChains`、`importBatches`，并让 `retrieval_result / pde_input_contract` 在持久化模式下继续引用正确的来源登记与证据登记。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "requestTimeKnowledgeChanged": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "lifecycle": "这是 DKB 建包期来源治理持久化能力，不是请求期能力。",
+        "contractNature": "输出仍是中性的来源登记与证据登记，不是业务答案。",
+        "mainlineNeutrality": "不进入 PMA / TR，也不绕过 Pack Contract 把外部语义带回主链。",
+        "futurePackSupport": "版本判定与 registry 结构只依赖来源身份和校验值，可服务未来其他 Pack。"
+      },
+      "implementationFiles": [
+        "modules/dkb/registry/persistence.js",
+        "modules/dkb/registry/source-registry.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "api/server.js",
+        "scripts/run-kepler-dkb-v1.js",
+        "modules/dkb/README.md",
+        "docs/project-documents/TADOS-DKB-Registry-Persistence-v1-task_050b-Kepler.md",
+        "test/task-050b-kepler-registry-persistence.test.js",
+        ".tad-os-agent-bus.json"
+      ],
+      "persistenceFiles": [
+        "source-registry.json",
+        "evidence-registry.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-050b-kepler-registry-persistence.test.js",
+        "full": "node --test test/task-034-kepler-dkb-v1.test.js test/task-040-kepler-pde-input-contract.test.js test/task-043-kepler-external-connector-docx.test.js test/task-047-kepler-webpage-connector.test.js test/task-048b-kepler-source-registry.test.js test/task-050b-kepler-registry-persistence.test.js test/api-server.test.js",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_049": {
+      "taskId": "task_049",
+      "owner": "Tracewatch",
+      "title": "静态不可达与repair构建稳定真实复验",
+      "status": "done",
+      "summary": "已覆盖 6 组 dismissal_1m 真实样本，核查 handoff 与 route.promptStats，验证 fallbackInstructions、positiveExamples、filtered_for_execution、businessPromptAsset、promptLines 等是否仍进入真实生成材料。",
+      "keyResults": {
+        "fullChainErrorCount": 0,
+        "modelSlotMatchedCount": 6,
+        "rawPackAssetsVisibleCount": 0,
+        "referenceOnlyBusinessExampleCount": 0,
+        "filteredForExecutionVisibleCount": 0,
+        "businessBackboneReentryCount": 0,
+        "unsafeFilteredSourceCount": 0,
+        "lightRepairCount": 0,
+        "heavyRepairCount": 0,
+        "restrictedRepairCount": 5,
+        "defaultFallbackOrBackboneCount": 0
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/scripts/run-task-049-static-unreachability-rerun-real-validation.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-049-static-unreachability-rerun-real-validation.json",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-049-static-unreachability-rerun-real-validation.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/archive/tados-validations/TADOS-静态不可达与repair构建稳定真实复验-v1-task_049-Tracewatch.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": [
+          "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/test-results/task-049-static-unreachability-rerun-real-validation.json",
+          "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+        ],
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_050": {
+      "taskId": "task_050",
+      "owner": "Verdo",
+      "title": "restricted_partial_repair 使用边界裁决",
+      "status": "done",
+      "summary": "已裁决 restricted_partial_repair 的正确边界：它是主链保护模式，不是成功指标也不是失败本身；food_safety / traffic_safety 当前的 restricted 主要是合理保护，home_safety 当前的 restricted 明确暴露了 Pack 必要合同缺口，应回 Pack 补合同而不是要求 TR 强行 heavy repair。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "modelSlotChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "主链机制问题 / Pack 合同边界问题",
+        "ownerLayer": "TR / Pack",
+        "packNeutralViolation": false,
+        "governanceValue": "可复用于其他 Pack 的 repair gate 与合同补齐判断，不再把首稿可用场景一律推入 heavy repair。"
+      },
+      "keyDecisions": [
+        "`restricted_partial_repair = 5/6` 不能简单判定为健康或异常；它说明主链保护已经生效，但其中 home_safety 的 restricted 是 Pack 合同不足信号。",
+        "`opening_missing`、`safety_closure_missing`、`dismissal_content_too_thin`、`parent_group_tone_weak` 等软问题，在首稿已锁定主题、受众和主要动作点时，可直接保留首稿。",
+        "`action_point_limit_exceeded`、`tooManyNegativeCommandsDetected`、`duplicatedActionSemanticsDetected`、`finisherTemplateAppendDetected`、`ruleCompressionSentenceDetected`、`templateFillStyleDetected` 等局部表达问题应归入 light_repair，而不是 heavy_repair。",
+        "只有 `missing_required_point`、`fact_drift`、`immutable_segment_changed`、`audience_mode_mismatch`、`pack_structure_missing`、`weather_role_mismatch`、`home_school_coordination_missing`、`home_guard_boundary_missing` 等真实内容缺口，且 Pack 已给足当前主题 / 当前受众 / 当前动作域 repair 合同时，才允许 heavy_repair。",
+        "`home_safety` 当前仍缺必要 Pack 合同：一是 `shared.school_family_coordination` 的 theme-scoped repair contract；二是 `selectedActionPoints` 与 `draftCheckContract / requiredPointsToRestore / home_guard_boundary` 的对齐合同。",
+        "`food_safety` 当前不缺阻断交付的必要 Pack 合同；`traffic_safety` 当前也不缺必要 repair 合同，但还缺足以稳定执行 light_repair 的轻量表达治理合同。"
+      ],
+      "implementationAdvice": {
+        "changePackFirst": [
+          "packs/school-safety/request-compiler.js",
+          "packs/school-safety/runtime/template-provider.js",
+          "packs/school-safety/profiles/school-safety-pack-profile-v1.json"
+        ],
+        "priority": [
+          "补 home_safety 的 shared.school_family_coordination theme-scoped repair contract",
+          "补 dismissal_1m + home_safety 的 selectedActionPoints 与 draftCheckContract / requiredPointsToRestore / home_guard_boundary 对齐合同"
+        ],
+        "doNotChangeFirst": [
+          "modules/tr",
+          "黑名单",
+          "模型槽",
+          "repair 预算阈值"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-restricted_partial_repair使用边界裁决-v1-task_050-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_051": {
+      "taskId": "task_051",
+      "owner": "Verdo",
+      "title": "Pack Contract 禁止兜底与显式覆盖规则裁决",
+      "status": "done",
+      "summary": "已正式裁决 Pack Contract 升级规则：新合同只能通过显式覆盖生效，不允许 legacy/default/first available fallback；主链只能消费 active / compiled contract。结合业务文档，1530 的 1/5/30 新合同必须覆盖旧合同，并全部收敛为学生向合同；同时新增口径，dismissal_1m 也必须做天气核验并在主题相关且会改变即时动作要求时进入生成合同。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "Pack Contract 治理问题",
+        "ownerLayer": "Pack / DPF / PMA / TR",
+        "packNeutralViolation": "如果主链还能吃旧 contract fallback，就违反",
+        "governanceValue": "这是所有 Pack 的合同升级规则，不再允许旧合同在新合同失配时悄悄回流。"
+      },
+      "keyDecisions": [
+        "所有可运行合同必须声明 `contractVersion`、`contractSource`、`supersedes`、`isFallback=false`、`admissionState`。",
+        "老合同不可用时，若已被新合同显式覆盖，失败码用 `contract_superseded`；若当前没有 active compiled contract，用 `contract_not_available`；若合同存在但缺强制字段，用 `contract_missing_required_field`。",
+        "主链只能消费 active contract 与 compiled contract，禁止 `legacy contract fallback`、`default contract fallback`、`first available contract`、`default theme / audience / fact / shared repair contract`。",
+        "`dismissal_1m`、`weekly_5m`、`holiday_30m` 三个 1530 Teacher Speech 合同必须显式覆盖旧合同，不允许 fallback；三者全部只面向学生，`parent_group / parent_group_sync` 不进入 1530。",
+        "学段称呼固定：幼儿园 `小朋友们`，小学 / 初中 / 高中 `同学们`；`1m=3个基础要点且<=200字`，`5m=5个基础要点且450-550字`，`30m=7个基础要点且900-1100字`；标题必须 `{}` 且单独第一行，结尾必须有完整总结句。",
+        "天气准入属于 Fact Admission Contract：`dismissal_1m` 也必须做天气核验；`5m` 必须明确结合当日天气；`30m` 按假期风险与主题合同进入；三者都必须满足“事实核验 + 主题相关 + 动作改变”才能入链。",
+        "`default location` 只能用于审计，不能进入生成链；属地规则只能沿 `市 -> 省 -> 国家` 继承链装载，不允许跨地区借规则。"
+      ],
+      "implementationAdvice": {
+        "changePackFirst": [
+          "packs/school-safety/profiles/school-safety-1530-expression-contract-v1.json",
+          "packs/school-safety/manual-rules/scene-bundle-core.v1.json",
+          "packs/school-safety/manual-rules/scene-bundle-locality-overlay.v1.json",
+          "packs/school-safety/manual-rules/retired-locality-pack-manifest.v1.json",
+          "packs/school-safety/manual-rules/school-rule-pack-reception-layer.v1.json"
+        ],
+        "doNotChangeFirst": [
+          "modules/tr",
+          "黑名单",
+          "prompt 文案表面修补",
+          "任何 default contract 兼容逻辑"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-Pack-Contract禁止兜底与显式覆盖规则-v1-task_051-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_052": {
+      "taskId": "task_052",
+      "owner": "Ampere",
+      "title": "1530 Teacher Speech Contract 与事实准入合同最小实现",
+      "status": "done",
+      "summary": "已在 School Pack 内完成第一版可运行合同：dismissal_1m / weekly_5m / holiday_30m 显式覆盖为学生向 1530 教师宣讲合同，补齐年段称呼与语气边界、天气事实准入、属地规则链接口，并禁止未知受众、未知年段、默认城市天气进入正常生成链。",
+      "scope": {
+        "changedPackProfile": true,
+        "changedRequestCompiler": true,
+        "changedWeatherProvider": true,
+        "changedTrBusinessLogic": false,
+        "fixedCopyTemplate": false,
+        "modelSlotChanged": false
+      },
+      "implementationFiles": [
+        "packs/school-safety/profiles/school-safety-pack-profile-v1.json",
+        "packs/school-safety/request-compiler.js",
+        "packs/school-safety/providers/school-weather-fact-provider.js",
+        "test/task-369-1530-teacher-speech-contract-and-fact-admission.test.js",
+        "test/task-368-dismissal-audience-mode-constraint.test.js",
+        "test/recommendation-core.test.js"
+      ],
+      "keyChanges": [
+        "pde.teacherSpeechContracts1530 为 1/5/30 声明 contractVersion、contractSource、supersedes、isFallback=false、admissionState、allowedAudienceModes、动作点数、字数、标题、结尾、天气准入和年段语气引用。",
+        "pde.gradeToneContracts1530 覆盖 kindergarten / primary_low / primary_high / junior_high / senior_high，只提供 toneGoal、sentenceComplexity、conceptDensity、actionGranularity、riskExplanationDepth、allowedRhetoricalDevices、forbiddenStyle、mustAvoid 等边界字段。",
+        "request-compiler 在请求期构建 teacherSpeechContract1530，parent_group、parent_group_sync、teacher、unknown audience 均结构化拒绝；gradeBand 无法确定时返回 grade_band_not_available。",
+        "天气进入 compiledGenerationTaskPlan 前必须 verified_current、provider 允许、目标地区与解析地区一致、主题相关且改变即时动作；默认城市只保留审计，不可进入生成。",
+        "新增 localityRuleChainContract 接口，声明 targetLocality 与 city/province/national 链路，不允许跨地区借规则或默认地区规则。"
+      ],
+      "validation": {
+        "json": "jq empty packs/school-safety/profiles/school-safety-pack-profile-v1.json passed",
+        "targetedTests": "node --test test/task-369-1530-teacher-speech-contract-and-fact-admission.test.js test/task-368-dismissal-audience-mode-constraint.test.js test/task-360-weather-trigger-policy-and-task-plan.test.js test/task-228-open-meteo-primary-switch.test.js test/task-218-weather-fact-source.test.js test/api-server.test.js test/task-248-structured-prepare-admission.test.js test/recommendation-core.test.js",
+        "result": "54/54 passed"
+      },
+      "remainingRisks": [
+        "本轮仅完成 Pack 合同与事实准入第一版，不处理文案自然度。",
+        "属地规则链本轮只提供合同接口，未重构完整规则库装载。",
+        "TR 历史文件中仍可能存在既有 School 语义残留，但本轮未新增 modules/tr 业务逻辑。"
+      ]
+    },
+    "task_054": {
+      "taskId": "task_054",
+      "owner": "Ampere",
+      "title": "School Pack 天气事实链禁止兜底与准入旁路修复",
+      "status": "done",
+      "summary": "已在 School Pack provider 与 request-compiler 内切断 defaultLocation 天气兜底和 weatherRole 旁路：非绑定地区优先走目标地区 geo lookup，geo 失败不再用杭州默认天气；weatherActionPoints 与天气修饰必须受 weatherAdmissionContract.canEnterGeneration 硬门禁控制。",
+      "scope": {
+        "changedSchoolWeatherProvider": true,
+        "changedSchoolRequestCompiler": true,
+        "changedModulesTr": false,
+        "blacklistAdded": false,
+        "modelSlotChanged": false
+      },
+      "implementationFiles": [
+        "packs/school-safety/providers/school-weather-fact-provider.js",
+        "packs/school-safety/request-compiler.js",
+        "test/task-228-open-meteo-primary-switch.test.js",
+        "test/task-360-weather-trigger-policy-and-task-plan.test.js",
+        "test/task-369-1530-teacher-speech-contract-and-fact-admission.test.js"
+      ],
+      "keyChanges": [
+        "resolveRegionLocation 不再返回 defaultLocation；未命中 regionBindings 时构造目标地区 geo lookup seed。",
+        "defaultLocation 只保留为配置/诊断，不再作为非绑定城市坐标继续查 weatherNow。",
+        "geo lookup 结果必须与目标地区名称一致，否则返回 location_unresolved，不继续查天气。",
+        "buildWeatherActionPointsForTaskPlan 增加 weatherAdmissionContract.canEnterGeneration 硬门禁。",
+        "canEnterGeneration=false 时 weatherActionPoints 为空，compiledWeatherFact/weatherFactSummary 不进入任务书，food_safety 高温修饰关闭。"
+      ],
+      "validation": {
+        "targetedTests": [
+          "node --test test/task-369-1530-teacher-speech-contract-and-fact-admission.test.js",
+          "node --test test/task-360-weather-trigger-policy-and-task-plan.test.js test/task-218-weather-fact-source.test.js test/task-228-open-meteo-primary-switch.test.js"
+        ],
+        "result": "25/25 passed"
+      },
+      "remainingRisks": [
+        "本轮只修天气事实链，不处理属地规则链。",
+        "modules/tr/* 仍有历史改动，但 Task 54 未新增或修改 TR 主链逻辑。"
+      ]
+    },
+    "task_057": {
+      "taskId": "task_057",
+      "owner": "Verdo",
+      "title": "Pack required points 语义义务检查体系裁决",
+      "status": "done",
+      "summary": "已正式裁决 required points 的统一语义义务检查体系：required point 代表必须覆盖的语义义务，而不是必须复述的固定短语。旧 variants、positiveExamples、canonicalExpression 只能降级为离线示例或辅助证据；TR 只执行 Pack 编译后的通用 evidence contract，不得把 School 主题语义写进主链。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "Pack 合同与检查体系共性问题",
+        "ownerLayer": "Pack required point contract + TR draft-checker 通用执行层",
+        "packNeutralViolation": "如果主链继续退回旧 variants、canonicalExpression、固定短语或 pointId 专题硬编码，就违反",
+        "governanceValue": "可覆盖交通、食品、居家、消防、防溺水、防欺凌、网络安全、心理健康及未来其他 Pack。"
+      },
+      "keyDecisions": [
+        "required points 统一分成 `immutable_fact`、`format_requirement`、`semantic_obligation`、`fact_admitted_obligation`、`audience_scoped_obligation` 五类。",
+        "`immutable_fact` 允许 exact match；`format_requirement` 允许结构检查；`semantic_obligation / fact_admitted_obligation / audience_scoped_obligation` 不得再由固定短语、单一同义词表或 variants 作为唯一判据。",
+        "`semantic_obligation` 最小合同结构必须包含：`pointId`、`semanticIntent`、`requiredEvidenceSlots`、`acceptableParaphraseGroups`、`negativeEvidence`、`forbiddenSubstitutions`、`factAdmissionDependency`、`audienceModeScope`、`gradeBandSensitivity`、`sceneScope`。",
+        "`variants / positiveExamples / canonicalExpression` 只能作为离线示例或辅助证据，不能继续作为唯一验收标准，也不能逼模型复读模板句。",
+        "未准入天气、属地、节假日等事实不得强制要求表达；已准入事实只提供动作边界，不提供固定句式。",
+        "若 Pack 未提供 required point 语义义务合同，系统不得退回固定短语兜底，只能按严重度走 `restricted_partial_repair`、显式诊断或显式失败。",
+        "`TR` 只执行 Pack 编译后的通用 evidence contract，不写交通、食品、居家、消防等主题语义。"
+      ],
+      "implementationAdvice": {
+        "packFieldsToAddFirst": [
+          "requiredPointKinds",
+          "semanticObligations",
+          "factAdmittedObligations",
+          "audienceScopedObligations",
+          "immutableFacts",
+          "formatRequirements"
+        ],
+        "draftCheckerChanges": [
+          "把 isRequiredPointCovered 从 required point 主判据降为历史兼容辅助",
+          "把 pointId -> 关键词硬编码逐步迁出主判定链",
+          "优先执行 immutable_fact / format_requirement / semantic_obligation / fact_admitted_obligation / audience_scoped_obligation"
+        ],
+        "firstValidationSamples": [
+          "traffic_safety.road_crossing_boundary",
+          "food_safety.no_unknown_food",
+          "home_safety.dangerous_items_boundary",
+          "home_safety.high_place_boundary",
+          "fire_emergency_safety.basic_escape_boundary",
+          "一个天气增强样本",
+          "一个属地增强样本"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-Pack-required-points语义义务检查体系裁决-v1-task_057-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_066": {
+      "taskId": "task_066",
+      "owner": "Verdo",
+      "title": "1530 学段口语风格与专业边界裁决",
+      "status": "done",
+      "summary": "已正式裁决 1530 学生向内容的学段口语风格与专业边界：学段差异必须主要通过句长、动作粒度、风险解释深度和修辞装置边界实现，不得把低年段口语化做成“啊呀哦哈”等语气词堆砌、卖萌腔或哄劝腔；TR 只能执行通用风格检查，不能把 School 话术写回主链。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "表达策略裁决问题",
+        "ownerLayer": "Pack grade oral style contract + TR 通用风格验收边界",
+        "packNeutralViolation": "如果主链默认接受廉价语气词口语化，或继续把更口语理解成多用啊呀哦哈，就会形成隐性默认骨架并伤害 pack-neutral",
+        "governanceValue": "可推广到其他 Pack 的学生向口头提醒，不是 School 单例。"
+      },
+      "keyDecisions": [
+        "1530 学生向内容的学段差异，必须主要通过句长、动作粒度、风险解释深度、修辞装置边界来实现，不得把低年段口语化实现为语气助词堆砌、卖萌腔或哄劝腔。",
+        "`哈` 在 1530 教师对学生宣讲中一律视为不专业装置；`啊 / 呀 / 哦 / 呢` 也不能成为主要口语化手段。",
+        "幼儿园与小学低段只允许极低频、从属性的温和助词；小学高段开始显著收紧；初中与高中原则上不使用句尾助词。",
+        "标题、第一句、总结句、风险边界句、纪律边界句、禁止动作句，都不应出现句尾助词。",
+        "`TR` 只能执行助词密度、连续助词句、禁用口语装置、教师专业边界、学段风格窗口这类通用规则，不能把 School 具体话术写回主链。",
+        "Pack 合同不足时，不允许回退到廉价口语化默认骨架；只能保留首稿、`light_repair`、`restricted_partial_repair` 或显式失败。"
+      ],
+      "implementationAdvice": {
+        "packFieldsToAddFirst": [
+          "professionalBoundary",
+          "particleTolerance",
+          "maxParticlesPer100Chars",
+          "maxConsecutiveParticleSentences",
+          "particleForbiddenZones",
+          "forbiddenToneDevices",
+          "forbiddenCasualizers",
+          "teacherRoleBoundary",
+          "allowedSentenceLengthRange",
+          "allowedWarmthLevel"
+        ],
+        "draftCheckerChanges": [
+          "增加语气词过密检查",
+          "增加连续助词句检查",
+          "增加幼态化 / 哄劝腔检查",
+          "增加教师专业边界检查",
+          "增加学段风格错配检查"
+        ],
+        "firstValidationSamples": [
+          "primary_low.food_safety 合格 / 不合格对照样本",
+          "primary_low.traffic_safety 合格 / 不合格对照样本",
+          "primary_low.home_safety 合格 / 不合格对照样本",
+          "junior_high.traffic_safety 样本",
+          "junior_high.fire_safety 样本",
+          "senior_high.extreme_weather 样本",
+          "senior_high.network_safety 样本"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-1530学段口语风格与专业边界裁决-v1-task_066-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_067": {
+      "taskId": "task_067",
+      "owner": "Verdo",
+      "title": "gradeOralStylePlan 字段升级清单",
+      "status": "done",
+      "summary": "已把 `gradeOralStylePlan` 拆成必须字段与可后补字段两层，并明确每个字段的含义、是否只约束风格边界、是否可直接进入 TR 检查层，同时给出幼儿园、小学低段、小学高段、初中、高中的最小字段样例。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "Pack 合同升级清单",
+        "ownerLayer": "Pack grade oral style contract + DPF compiledGenerationTaskPlan + TR draft-checker",
+        "packNeutralViolation": "如果主链继续消费模糊描述、旧命名、旧话术或运行时自猜风格，就会重新引入隐性 fallback 并伤害 pack-neutral",
+        "governanceValue": "可复用到其他 Pack 的学生向口头内容治理。"
+      },
+      "keyDecisions": [
+        "`gradeOralStylePlan` 必须从描述型对象升级为可编译、可检查的正式合同对象。",
+        "第一阶段必须字段包括：`schemaVersion`、`gradeBand`、`oralTone`、`professionalBoundary`、`teacherRoleBoundary`、`allowedSentenceLengthRange`、`sentenceRhythm`、`actionGranularity`、`riskExplanationDepth`、`allowedRhetoricalDevices`、`forbiddenToneDevices`、`discouragedExpressionDevices`、`forbiddenCasualizers`、`particleTolerance`、`maxParticlesPer100Chars`、`maxConsecutiveParticleSentences`、`particleForbiddenZones`、`allowedWarmthLevel`、`negativeCommandPolicy`、`repetitionPolicy`、`source`。",
+        "第二阶段可后补字段包括：`exampleParaphraseHints`、`transitionPreference`、`sceneSpecificToneOverrides`、`closingStyleBoundary`、`openingStyleBoundary`、`repairTighteningPolicy`、`audienceSecondaryConstraints`、`lexicalComplexityWindow`、`reasoningStepCeiling`、`nonGoalSignals`。",
+        "1530 新合同目标学段值统一为：`kindergarten / primary_low / primary_high / junior_high / senior_high`；当前 `primary_mid / junior / senior` 只能视为编译期遗留映射。",
+        "`oralTone / sentenceRhythm / actionGranularity / riskExplanationDepth / allowedRhetoricalDevices / allowedWarmthLevel` 主要用于风格边界；`professionalBoundary / teacherRoleBoundary / allowedSentenceLengthRange / forbiddenToneDevices / forbiddenCasualizers / particleTolerance / maxParticlesPer100Chars / maxConsecutiveParticleSentences / particleForbiddenZones / negativeCommandPolicy / repetitionPolicy / source` 可直接进入 TR 通用检查层。"
+      ],
+      "implementationAdvice": {
+        "packFieldsToAddFirst": [
+          "professionalBoundary",
+          "teacherRoleBoundary",
+          "allowedSentenceLengthRange",
+          "forbiddenToneDevices",
+          "forbiddenCasualizers",
+          "particleTolerance",
+          "maxParticlesPer100Chars",
+          "maxConsecutiveParticleSentences",
+          "particleForbiddenZones",
+          "allowedWarmthLevel",
+          "source"
+        ],
+        "draftCheckerInputsToReadFirst": [
+          "particleTolerance",
+          "maxParticlesPer100Chars",
+          "maxConsecutiveParticleSentences",
+          "particleForbiddenZones",
+          "forbiddenToneDevices",
+          "forbiddenCasualizers",
+          "professionalBoundary",
+          "teacherRoleBoundary"
+        ],
+        "firstValidationSamples": [
+          "kindergarten 极短句样本",
+          "primary_low 短句无记好呀样本",
+          "primary_high 少幼态样本",
+          "junior_high 零句尾助词样本",
+          "senior_high 成熟克制样本"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-gradeOralStylePlan字段升级清单-v1-task_067-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_068": {
+      "taskId": "task_068",
+      "owner": "Verdo",
+      "title": "draft-checker 通用风格检查矩阵",
+      "status": "done",
+      "summary": "已正式定义 `draft-checker` 的通用风格检查矩阵，明确每个 issue type 的定义、触发条件、严重级别、误杀边界、是否阻断、是否允许 `light_repair`，并固定哪些输入字段来自 `gradeOralStylePlan`、哪些机制必须保持 pack-neutral。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "TR 通用检查治理",
+        "ownerLayer": "TR draft-checker + Pack gradeOralStylePlan",
+        "packNeutralViolation": "如果主链继续通过 School 业务句、主题词、旧模板正文来判断风格，就会破坏 pack-neutral",
+        "governanceValue": "可复用于其他 Pack 的学生向口头内容，不是 School 专用逻辑。"
+      },
+      "keyDecisions": [
+        "`draft-checker` 的通用风格检查，只能消费结构字段和语言层通用特征，不得消费 School 业务话术。",
+        "`tooManyNegativeCommandsDetected`、`duplicatedActionSemanticsDetected` 默认只告警，不阻断首稿，允许 `light_repair`。",
+        "`stiffChecklistToneDetected`、`ageInappropriateToneDetected`、`gradeOralStyleMismatchDetected` 默认阻断直接通过，但允许 `light_repair`。",
+        "必须新增的通用风格 issue 包括：`oralParticleOverdensityDetected`、`consecutiveParticleSentenceDetected`、`particleForbiddenZoneBreachDetected`、`infantilizedTeacherToneDetected`、`teacherSpeechProfessionalBoundaryBreach`、`gradeOralProfessionalMismatchDetected`。",
+        "`teacherSpeechProfessionalBoundaryBreach` 在 opening 与 closing 同时越界、或整段持续滑向家长哄娃 / 聊天口播时，不应默认 `light_repair`，应优先 `restricted_partial_repair` 或显式失败。",
+        "所有通用风格检查都必须遵守误杀边界：不能因单个词或单个助词就判整段失败；合同缺字段时不得主链私自补默认风格，必须显式暴露为合同不足。"
+      ],
+      "implementationAdvice": {
+        "packFieldsConsumedDirectly": [
+          "gradeBand",
+          "oralTone",
+          "professionalBoundary",
+          "teacherRoleBoundary",
+          "allowedSentenceLengthRange",
+          "sentenceRhythm",
+          "allowedWarmthLevel",
+          "forbiddenToneDevices",
+          "discouragedExpressionDevices",
+          "forbiddenCasualizers",
+          "particleTolerance",
+          "maxParticlesPer100Chars",
+          "maxConsecutiveParticleSentences",
+          "particleForbiddenZones",
+          "negativeCommandPolicy",
+          "repetitionPolicy",
+          "source"
+        ],
+        "mustStayPackNeutral": [
+          "issue 类型本身",
+          "严重级别和升级规则",
+          "助词密度、连续助词句、句长窗口、禁区位置、否定命令密度、重复动作语义密度等统计逻辑",
+          "只告警 / 阻断 / light_repair / restricted_partial_repair 路由规则"
+        ],
+        "mustNotEnterMainline": [
+          "School 主题句",
+          "School 模板正文",
+          "记好呀 / 别乱跑哈 / 放学前了啊 这类业务样句黑名单",
+          "交通、食品、居家、消防等主题专属表达提示"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-draft-checker通用风格检查矩阵-v1-task_068-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_069": {
+      "taskId": "task_069",
+      "owner": "Verdo",
+      "title": "1530 风格治理与主链边界合并裁决",
+      "status": "done",
+      "summary": "已一次合并裁决 1530 风格合同、通用检查、repair 路由、学段命名归一与 School / 主链职责边界：School Pack 负责结构化风格合同，TR 只负责通用检查和通用 repair 路由；风格治理只能用阈值、禁区、密度和结构窗口，不能靠推荐句、黑名单句或替换句。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "风格合同、通用检查、repair 路由、学段命名和主链边界的合并治理问题",
+        "ownerLayer": "Pack style contract + TR draft-checker + TR repair routing",
+        "packNeutralViolation": "只要主链继续理解或持有 School 具体话术，就会破坏 pack-neutral",
+        "governanceValue": "可推广到其他学生向口头内容 Pack，不是 School 单例。"
+      },
+      "keyDecisions": [
+        "风格治理不能靠固定话术，必须靠结构边界、风格边界、检查边界和修复边界。",
+        "`School Pack` 负责 `gradeOralStylePlan`、学段句长 / 动作粒度 / 解释深度 / 专业边界 / 教师角色边界 / 助词容忍度 / 禁区位置 / 修辞禁区等合同字段。",
+        "`TR` 只负责消费结构化风格合同、执行通用风格检查、执行通用 repair 路由；不得持有 School 推荐句、黑名单句、替换句。",
+        "`style issue -> repair route` 正式口径：`tooManyNegativeCommandsDetected`、`duplicatedActionSemanticsDetected` 为 `warn_only`；`stiffChecklistToneDetected`、`ageInappropriateToneDetected`、`gradeOralStyleMismatchDetected`、`oralParticleOverdensityDetected`、`consecutiveParticleSentenceDetected`、`particleForbiddenZoneBreachDetected`、`gradeOralProfessionalMismatchDetected` 默认 `light_repair`；`teacherSpeechProfessionalBoundaryBreach` 与整段性 `infantilizedTeacherToneDetected` 优先 `restricted_partial_repair`。",
+        "风格类 issue 原则上不走 heavy repair；局部风格问题才走 `light_repair`；只要整段角色边界滑移、标题与总结句同时越界、或当前 Pack 风格合同不足，就转 `restricted_partial_repair`。",
+        "学段命名统一只认：`kindergarten / primary_low / primary_high / junior_high / senior_high`；旧值只允许在兼容读取层保留，不得继续作为正式外露值。",
+        "防僵硬原则固定：只能用阈值、上下界、禁区、密度和风格窗口治理，不允许用推荐句库、样句回填、助词替换表、固定表达。"
+      ],
+      "implementationAdvice": {
+        "packOwns": [
+          "gradeOralStylePlan",
+          "学段句长 / 动作粒度 / 解释深度",
+          "专业边界 / 教师角色边界",
+          "助词容忍度 / 禁区位置 / 修辞禁区"
+        ],
+        "trOwns": [
+          "通用风格检查执行",
+          "通用 issue 路由",
+          "通用 repair 分流"
+        ],
+        "compatibilityStrategy": [
+          "profile 活跃合同、compiledGenerationTaskPlan、gradeOralStylePlan、TR 新 issue 输出、API 正式出参一律停止外露旧值",
+          "request-compiler 与 draft-checker 允许读取旧值并内部归一化",
+          "旧值仅保留在兼容映射层、历史规则资产和离线 source materials"
+        ],
+        "firstValidationSamples": [
+          "primary_low.food_safety 自然合格 / 轻浮不合格",
+          "primary_low.traffic_safety 自然合格 / 轻浮不合格",
+          "primary_low.home_safety 自然合格 / 轻浮不合格",
+          "primary_high.traffic_safety 对照样本",
+          "junior_high.fire_safety 对照样本",
+          "junior_high.traffic_safety 对照样本",
+          "senior_high.extreme_weather 对照样本",
+          "senior_high.network_safety 对照样本"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-1530风格治理与主链边界合并裁决-v1-task_069-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_077": {
+      "taskId": "task_077",
+      "owner": "Adrian",
+      "title": "obligation 单一化与 admitted fact 通用桥合并任务单",
+      "status": "done",
+      "summary": "已把原计划分开的两张任务单合并为一张详细任务单，统一要求后续由 Verdo 一次性裁定 required point obligation 的单一主判链、admitted fact 进入 compiled task plan 的单一通桥、旧链退场顺序、Pack/TR 分层、Ampere 实施边界和 Tracewatch 专项复验口径。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "合同单一化与通用桥单一化的合并治理派单",
+        "ownerLayer": "Pack obligation contract + Pack/TR compiled task bridge + TR draft-checker",
+        "packNeutralViolation": "只要主链继续保留 School 主题语义专判、weather 特判桥或多套 required point 真相，就仍然违反 pack-neutral",
+        "governanceValue": "把 required point 与运行期事实桥从点修问题提升为统一治理线，防止以后其他 Pack 重复踩坑。"
+      },
+      "keyDecisions": [
+        "原计划分开的 obligation 单一化与 admitted fact 通用桥裁决，正式合并为同一张任务单推进。",
+        "后续必须先收敛 required point obligation 的唯一主判链，再收敛 admitted fact 进入 compiled task plan 的唯一通桥。",
+        "不允许继续把 weather 当成长期特殊机制；weather 只允许作为 admitted fact 通桥的第一批样本。",
+        "Verdo 必须一次性给出单一真相、旧链退场顺序、Pack/TR 分层、Ampere 实施边界和 Tracewatch 专项复验口径。",
+        "在该合并裁决完成前，不允许再按坏样本补 repair、补 prompt、补主题特判。"
+      ],
+      "downstreamAssignment": {
+        "verdoMustDeliver": [
+          "一份 obligation 单一化 + admitted fact 通用桥合并裁决",
+          "一份 Ampere 最小实施清单",
+          "一份 Tracewatch 专项复验清单",
+          "一份旧链退场清单"
+        ],
+        "ampereBoundary": [
+          "不得新增 weather 专项捷径",
+          "不得新增 School 业务句",
+          "不得新增模板兜底",
+          "不得新增并行主判链"
+        ],
+        "tracewatchBoundary": [
+          "只能按 provider admission / compiled admission / task plan usage / obligation generated / checker issue / repair route 分层复验",
+          "不得再做混合大复验"
+        ]
+      },
+      "verdoDecision": {
+        "owner": "Verdo",
+        "status": "done",
+        "summary": "已正式裁定 required point obligation 的唯一主判链与 admitted fact 进入 compiled task plan 的唯一正式通桥，并明确旧链退场顺序、Pack/TR 分层、Ampere 实施边界与 Tracewatch 专项复验口径。",
+        "classification": {
+          "problemType": "obligation 单一真相 + admitted fact 通桥单一真相的合并治理问题",
+          "ownerLayer": "Pack obligation contract + Pack request-compiler + TR llm-handoff-builder + TR draft-checker",
+          "packNeutralViolation": "只要主链继续保留 School 主题语义专判、weather 特判桥或多套 required point 真相，就仍然违反 pack-neutral",
+          "governanceValue": "可防止以后其他 Pack 再走义务主判链一套、运行期事实桥一套、兼容 fallback 再一套的旧路。"
+        },
+        "keyDecisions": [
+          "`effectiveRequiredPointObligationContract = merge(requiredPointObligationContract, requiredPointObligationContractExtensions)` 是 required point 的唯一主判链。",
+          "`requiredPointObligationContract` 是基础主合同，`requiredPointObligationContractExtensions` 是已进入 task plan 的运行期扩展；两者同属一条主链，不是两条并行链。",
+          "`exactRequired`、`semanticRequired`、`isRequiredPointCovered()`、`isSpecialPointCovered()`、`isPointCoveredByRule()` 全部不得再作为 required point 主判真相；只允许退为兼容读取、迁移审计，后续删除。",
+          "`actionBoundaryRequired` 与 `validationMatrix` 可保留，但只能做结构、格式、边界、readiness 次级检查，不得再承担 required point 覆盖主判。",
+          "admitted fact 正式三层状态固定为：`provider admission`、`compiled admission`、`task plan usage`；三层必须分开定义、分开追踪、分开复验。",
+          "admitted fact 通桥必须拆成“主链通用触发 + Pack 编译落地”两段：`llm-handoff-builder` 只负责通用重编 gate，`request-compiler.buildCompiledGenerationTaskPlanBridge(...)` 负责正式 bridge 落地。",
+          "weather 只能作为 admitted fact 通桥的第一批样本，不能再长期保留专项桥；`hasVerifiedWeatherFact(...)` 这种 weather 专项 gate 必须退场。"
+        ],
+        "implementationAdvice": {
+          "ampereFirstChanges": [
+            "packs/school-safety/request-compiler.js：明确 effectiveRequiredPointObligationContract、把 runtime extensions 定位为主链扩展、把 admitted fact 三层状态编译成统一桥接对象、停止让 weather 字段承担通桥真相",
+            "modules/tr/draft-checker.js：required point 主流程只以 obligation 主链为准；旧 rule helper 与 exactRequired / semanticRequired 只保留兼容读取；validationMatrix / actionBoundaryRequired 退为次级质量检查",
+            "modules/tr/llm-handoff-builder.js：把 hasVerifiedWeatherFact(...) 改成通用 admitted fact 重编 gate",
+            "modules/tr/short-channel-policy.js：isRequiredPointCovered() 停止被主判链调用，后续删除"
+          ],
+          "tracewatchChecklist": [
+            "顺序固定：obligation 主判链专项复验 -> admitted fact 通用桥专项复验 -> dismissal_1m 真实链路专项复验",
+            "每次都必须分层输出：provider admission / compiled admission / task plan usage / obligation generated / checker issue / repair route"
+          ],
+          "retirementOrder": [
+            "第一阶段立刻降级：exactRequired、semanticRequired、isRequiredPointCovered()、isSpecialPointCovered()、isPointCoveredByRule()、weather 专项重编 gate",
+            "第二阶段只留兼容读取：旧 helper 与旧 contract 镜像只能做迁移期审计，不再参与正式 verdict",
+            "第三阶段后续删除：字符串命中 helper、pointId 专项 helper、weather 专项 gate、required point 主流程里对 exactRequired / semanticRequired 的 pass 依赖"
+          ]
+        }
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-obligation单一化与admitted-fact通用桥合并任务单-v1-task_077-Adrian.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-obligation单一化与admitted-fact通用桥合并裁决-v1-task_077-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_078": {
+      "taskId": "task_078",
+      "owner": "Verdo",
+      "title": "Ampere逐文件改动顺序表（基于task_077合并裁决）",
+      "status": "done",
+      "summary": "已把 task_077 的 obligation 单一化与 admitted fact 通桥裁决拆成 Ampere 可直接执行的逐文件顺序，明确 6 个目标文件中哪些先改、哪些联动改、哪些后清理、哪些本轮不动，并同步给 Tracewatch 的专项复验表与旧链退场顺序表。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "task_077 的实施排序治理单",
+        "ownerLayer": "TR + Pack request-compiler 的实施顺序编排",
+        "packNeutralViolation": "只要主链还按 weather 或旧字符串 helper 做主判，pack-neutral 就仍然未成立",
+        "governanceValue": "让 Ampere 和 Tracewatch 按同一文件顺序和同一分层口径推进，不再自行补架构判断。"
+      },
+      "keyDecisions": [
+        "本轮不是新增原则，而是把 task_077 落成文件级执行顺序。",
+        "固定顺序为：packs/school-safety/request-compiler.js -> modules/tr/llm-handoff-builder.js -> modules/tr/draft-checker.js -> modules/tr/time-fact-network-verifier.js -> modules/tr/short-channel-policy.js。",
+        "modules/tr/fact-resolver.js 本轮不动，只保留 provider 层事实编排与 trace 诊断，避免重新混层。",
+        "request-compiler 必须先把 effectiveRequiredPointObligationContract、compiled admission、task plan usage 定成唯一正式真相。",
+        "llm-handoff-builder 只保留通用重编 gate；hasVerifiedWeatherFact(...) 必须先降级。",
+        "draft-checker 只认 obligation 主链；旧字符串命中、semanticRequired、exactRequired 全部只留兼容读取。",
+        "time-fact-network-verifier 只做 provider admission 字段形态联动，不得承接 Pack 判断。",
+        "short-channel-policy 只能后清理；getCompressedRequiredPointText(...) 可保留为压缩辅助，isRequiredPointCovered(...) 后续删除。"
+      ],
+      "implementationOrder": {
+        "firstChange": [
+          "packs/school-safety/request-compiler.js",
+          "modules/tr/llm-handoff-builder.js",
+          "modules/tr/draft-checker.js"
+        ],
+        "coordinatedChange": [
+          "modules/tr/time-fact-network-verifier.js"
+        ],
+        "laterCleanup": [
+          "modules/tr/short-channel-policy.js"
+        ],
+        "untouchedThisRound": [
+          "modules/tr/fact-resolver.js"
+        ],
+        "doNotTouchThisRound": [
+          "modules/tr/template-resolver.js",
+          "modules/tr/repair-instruction-builder.js",
+          "modules/tr/llm-node-router.js",
+          "packs/school-safety/runtime/template-provider.js",
+          "weekly_5m",
+          "holiday_30m"
+        ]
+      },
+      "tracewatchChecklist": {
+        "order": [
+          "obligation 主判链专项复验",
+          "admitted fact 通桥专项复验",
+          "dismissal_1m 真实链路专项复验"
+        ],
+        "requiredLayers": [
+          "provider admission",
+          "compiled admission",
+          "task plan usage",
+          "obligation generated",
+          "checker issue",
+          "repair route"
+        ]
+      },
+      "retirementOrder": {
+        "immediateDegrade": [
+          "packs/school-safety/request-compiler.js 中把 exactRequired / semanticRequired 当主判镜像的用法",
+          "modules/tr/llm-handoff-builder.js:hasVerifiedWeatherFact(...)",
+          "modules/tr/draft-checker.js:isPointCoveredByRule(...)",
+          "modules/tr/draft-checker.js 中 isContractPointCovered(semanticRequired / exactRequired) 的 pass 分支",
+          "modules/tr/short-channel-policy.js:isRequiredPointCovered(...)"
+        ],
+        "temporaryCompatibility": [
+          "request-compiler 的 exactRequired / semanticRequired 镜像字段",
+          "request-compiler 的 weatherAdmissionContract / weatherFactUsedInTaskPlan / compiledWeatherFact 样本字段",
+          "time-fact-network-verifier 中 weather 命名的 provider admission 别名",
+          "fact-resolver 的 weatherResolveDiagnostics.*"
+        ],
+        "nextRemoval": [
+          "draft-checker 主流程里对 exactRequired / semanticRequired 的 pass 依赖",
+          "modules/tr/llm-handoff-builder.js:hasVerifiedWeatherFact(...)",
+          "modules/tr/draft-checker.js:isPointCoveredByRule(...)",
+          "modules/tr/short-channel-policy.js:isRequiredPointCovered(...)"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-Ampere逐文件改动顺序表-v1-task_078-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_084A": {
+      "taskId": "task_084A",
+      "owner": "Verdo",
+      "title": "dismissal_1m 学生向表达边界、学段分层与空稿保护裁决",
+      "status": "done",
+      "summary": "已对 `dismissal_1m + student_oral + traffic_safety / food_safety` 做正式合同裁决，固定学生向受众边界、`primary_low / junior_high` 学段分层、动作点串列感判定标准、空稿保护边界，以及 issue 与 repair 路由映射，供后续 Ampere 直接按结构字段实现。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "业务 / 合同裁决任务",
+        "ownerLayer": "Pack expression contract + TR draft-checker / repair routing 通用执行边界",
+        "packNeutralViolation": "只要这些边界继续以 School 样句、替换句或自由语感实现留在主链，就仍然违反 pack-neutral；如果作为 Pack 编译合同进入，再由 TR 通用消费，则不违反",
+        "governanceValue": "可同时压住学生向家长责任泄漏、学段边界混线、动作串列感和 repair/final 空稿问题，不再让开发自由补业务判断。"
+      },
+      "boundaryAnswers": {
+        "whyNow": "真实入口已经暴露 student_oral 混家长责任、动作点串列感、学段差异不清和 food_safety 空稿风险，必须先由 Verdo 裁成合同，不能让 Ampere 自己理解。",
+        "whatThisTaskIsNot": "不是代码实现任务，不是润文案，不是推荐句库，不是 weekly_5m / holiday_30m 扩展单。",
+        "mainlineRelation": "文档写在 TAD OS 主链仓库，但合同归属是 School Pack 内容合同；TR 只消费结构化字段，不得持有 School 话术。",
+        "acceptanceGate": "必须把学生向边界、学段分层、动作融合和空稿保护写成可编译字段、issue 类型和 repair 路由，而不是抽象原则。"
+      },
+      "keyDecisions": [
+        "必须新增 `dismissalStudentOralExpressionBoundaryContract`，至少包含 `studentAudienceBoundaryContract`、`gradeBoundaryProfiles`、`actionFusionStyleContract`、`emptyOutputProtectionPolicy`、`issueRouteMatrix`。",
+        "`student_oral` 下显式家长责任表达禁止进入正文；`direct_parent_address`、`parent_execution_request`、`family_followup_transfer` 都应视为受众泄漏。",
+        "`studentOralImplicitParentFacingDetected` 是基础 audience leak issue；若开头/结尾 parent-facing、命中两类以上家长责任或整段责任主体转移，则升级为 `teacherSpeechProfessionalBoundaryBreach`。",
+        "`primary_low` 与 `junior_high` 必须按句长、动作粒度、风险解释深度和禁止装置正式拉开，不得靠固定话术切换。",
+        "动作点串列感必须用结构指标判定：`actionExpressionMode=scene_fused_teacher_oral`、`maxSequentialActionClauses.primary_low=2`、`maxSequentialActionClauses.junior_high=3`、`maxImperativeClausesPer100Chars=4`、`maxRepeatedSemanticFamilies=1`、`requireCompiledSceneAnchor=true`。",
+        "动作串列感过重属于风格问题，但达到阈值后阻断直接通过；默认 `light_repair`，空稿风险高时可转 `restricted_partial_repair`，禁止 `heavy_repair`。",
+        "空稿保护必须独立成合同：`minBodyChars=60`、`minNonEmptySentences=2`、`minActionSemanticHits=2`、`forbidFullBlankOnRepair=true`；只要首稿达到可保留阈值，repair / final 一律禁止整稿清空。",
+        "建议新增运行期保护 issue：`repairBlankOutputDetected`、`repairWouldDropRetainableBody`；二者均为 `P0`，默认 `restricted_partial_repair`，禁止 `heavy_repair`。"
+      ],
+      "implementationAdvice": {
+        "requestCompiler": [
+          "在 `packs/school-safety/request-compiler.js` 编译 `dismissalStudentOralExpressionBoundaryContract` 并挂入 `compiledGenerationTaskPlan`",
+          "把 `studentAudienceBoundaryContract`、`gradeBoundaryProfiles`、`actionFusionStyleContract`、`emptyOutputProtectionPolicy`、`issueRouteMatrix` 作为 Pack 正式合同输出"
+        ],
+        "compiledNodeExecutionProfileBundle": [
+          "`firstDraftProfile` 读取 `audienceBoundary / gradeSpeechBoundary / actionFusionRequirement`",
+          "`draftCheckProfile` 读取 `issueRouteMatrix / audienceBoundary / gradeSpeechBoundary / actionFusionRequirement`",
+          "`repairProfile` 读取 `issueRouteMatrix / emptyOutputProtectionPolicy / allowedPatchOperations / forbiddenPatchOperations`"
+        ],
+        "nodeCards": [
+          "`firstDraftCard` 暴露 `audienceBoundary / gradeSpeechBoundary / actionFusionRequirement`",
+          "`repairCard` 暴露 `issueRouteMatrix / emptyOutputProtectionPolicy / retainableBodyThreshold / allowedPatchOperations / forbiddenPatchOperations`"
+        ],
+        "repairRouting": [
+          "本轮四类问题都不允许 `heavy_repair`",
+          "局部 audience leak、学段错配、动作串列感默认 `light_repair`",
+          "整段角色滑移或空稿风险高时转 `restricted_partial_repair` 并优先保稿"
+        ]
+      },
+      "nonGoals": [
+        "不输出推荐句库",
+        "不输出替换句清单",
+        "不把 School 样句写回 TR",
+        "不要求 Ampere 根据语感自由发挥",
+        "不把 weekly_5m / holiday_30m 混进本轮裁决",
+        "不扩到 parent_group 或其他 Pack"
+      ],
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-dismissal_1m学生向表达边界与学段分层裁决-v1-task_084A-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_085": {
+      "taskId": "task_085",
+      "owner": "Adrian",
+      "title": "运行期后端分层重写准备启动清单",
+      "status": "done",
+      "summary": "已按 Pidan 启动口径完成运行期后端分层重写准备的第一批正式交付物：旧链职责迁移清单、新目录结构与对象设计、dismissal_1m 最小新链接线方案、shadow 对比验证方案；并已建立 `pma-v2 / tr-v2` 骨架与 `runtimeExecutionBundle` 接口。",
+      "scope": {
+        "runtimeCodeChanged": true,
+        "implementationPatched": true,
+        "trChanged": true,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": false
+      },
+      "classification": {
+        "problemType": "运行期后端分层重写准备",
+        "ownerLayer": "PMA v2 + runtime-node-card-compiler + TR v2",
+        "packNeutralViolation": "新链骨架不接 School 业务语义，只定义中性对象与层间接口；旧链仍保留以保障当前 School 交付。",
+        "governanceValue": "把后续工作从旧链叠补丁切到并行新链灰度，先固定层边界，再逐步迁移 dismissal_1m。"
+      },
+      "deliverables": {
+        "migrationInventoryDoc": "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-运行期后端分层重写准备启动清单-v1-task_085-Adrian.md",
+        "pmaV2Dir": "/Users/rick/.codex/worktrees/tad-os-runtime/modules/pma-v2",
+        "runtimeNodeCardCompilerBundle": "/Users/rick/.codex/worktrees/tad-os-runtime/modules/runtime-node-card-compiler/build-runtime-execution-bundle.js",
+        "trV2Dir": "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr-v2"
+      },
+      "keyDecisions": [
+        "现在开始，运行期后端不再沿旧 PMA / TR 继续叠补丁，而是建立并行新链做 shadow 灰度。",
+        "新链目录固定为 `modules/pma-v2/`、`modules/runtime-node-card-compiler/`、`modules/tr-v2/`，不再新建一个混合大目录。",
+        "第一阶段只做 `dismissal_1m` 最小新链，旧链继续保留，weekly_5m / holiday_30m 暂不进入新链主路径。",
+        "四个核心对象固定为 `strategyEnvelope`、`factAdmissionSnapshot`、`runtimeExecutionBundle`、`firstDraftCard / draftCheckCard / repairCard / finisherCard`。",
+        "`pma-v2`、`runtime-node-card-compiler`、`tr-v2` 都不得自行接 School 业务语义。"
+      ],
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-运行期后端分层重写准备启动清单-v1-task_085-Adrian.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/pma-v2/index.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/pma-v2/normalize-request.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/pma-v2/resolve-pack-selection.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/pma-v2/build-strategy-envelope.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/pma-v2/build-fact-admission-snapshot.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/pma-v2/build-managed-request-v2.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/runtime-node-card-compiler/build-runtime-execution-bundle.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr-v2/index.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr-v2/prepare-runtime-session.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr-v2/load-runtime-execution-bundle.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr-v2/run-first-draft-node.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr-v2/run-draft-check-node.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr-v2/run-repair-node.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr-v2/run-finisher-node.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/modules/tr-v2/runtime-diagnostics.js",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json && node --input-type=module -e \"import { createRequire } from 'module'; const require=createRequire(import.meta.url); const p=require('./modules/pma-v2'); const r=require('./modules/runtime-node-card-compiler'); const t=require('./modules/tr-v2'); console.log(Boolean(p.prepareManagedRequestV2 && r.buildRuntimeExecutionBundle && t.prepareRuntimeSession));\"",
+        "full": "not_run",
+        "result": "documentation_bus_and_interface_skeleton_validated"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_086": {
+      "taskId": "task_086",
+      "owner": "Adrian",
+      "title": "旧 PMA 与 TR 逐文件职责迁移清单",
+      "status": "done",
+      "summary": "已完成旧 `modules/pma/*` 与 `modules/tr/*` 的逐文件职责迁移清单，固定轻量化、链路清晰、通用化、职责清晰化四条迁移原则，并明确 `pma-v2 / runtime-node-card-compiler / tr-v2` 的文件映射关系与 `School` 语义侵入点。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "运行期职责迁移盘点",
+        "ownerLayer": "PMA v2 + runtime-node-card-compiler + TR v2",
+        "packNeutralViolation": "本轮只固定迁移边界与侵入点，不新增任何 School 业务语义到运行期三层。",
+        "governanceValue": "为后续 shadow 迁移提供逐文件行动底稿，避免继续按旧链局部修点。"
+      },
+      "keyDecisions": [
+        "旧 PMA / TR 的迁移必须同时满足轻量化、链路清晰、通用化、职责清晰化四条原则。",
+        "`managed-request-builder.js` 最终必须拆成中性 `strategyEnvelope / factAdmissionSnapshot / managedRequestV2`。",
+        "`llm-handoff-builder.js / llm-node-router.js / draft-checker.js / repair-instruction-builder.js` 是当前最主要的 School 语义侵入点，必须继续收缩。",
+        "`template-resolver.js / production-finisher.js / short-channel-policy.js / district-runtime.js` 当前只作为兼容层观察，不进入新链第一阶段。",
+        "第一阶段 shadow 仍只做 `dismissal_1m`，不提前迁 `weekly_5m / holiday_30m`。"
+      ],
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-旧PMA与TR逐文件职责迁移清单-v1-task_086-Adrian.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_087": {
+      "taskId": "task_087",
+      "owner": "Adrian",
+      "title": "dismissal_1m 最小新链 shadow 接线与真实链路对比实施单",
+      "status": "done",
+      "summary": "已把 `dismissal_1m` 的最小新链 shadow 接线方案写成 Ampere 可直接执行的实施单，固定真实入口接线点、逐文件改动顺序、shadow 返回字段、定向测试要求和 Tracewatch 真实复验口径，确保新链先以结构诊断方式挂到正式链旁路，而不改写正式输出。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "新链 shadow 接线实施设计",
+        "ownerLayer": "PMA v2 + runtime-node-card-compiler + TR v2",
+        "packNeutralViolation": "本轮只固定 shadow 接线和真实入口诊断字段，不新增任何 School 业务语义到运行期三层。",
+        "governanceValue": "保证 dismissal_1m 能先以并行 shadow 结构链挂到正式入口，为后续灰度替换提供稳定观察面。"
+      },
+      "keyDecisions": [
+        "shadow 只能从正式 `/api/v0/recommend-and-prepare` 与 `/api/v0/run-main-chain` 挂出，不允许另造测试入口。",
+        "第一阶段 shadow 只做 `dismissal_1m`，不提前把 `weekly_5m / holiday_30m` 拉进新链。",
+        "shadow 本轮只输出结构诊断，不触发第二次真实模型生成，不改写正式正文或正式 verdict。",
+        "`modules/pma/recommendation-adapter.js`、`modules/runtime-node-card-compiler/build-runtime-execution-bundle.js`、`modules/tr/orchestrator.js`、`modules/tr-v2/*` 是本轮唯一主改面。",
+        "Tracewatch 后续必须用真实 API 读取 `runtimeV2Shadow.prepare / runtimeV2Shadow.chain`，不再自己写脚本重拼内部链路。"
+      ],
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-dismissal_1m最小新链shadow接线与真实链路对比实施单-v1-task_087-Adrian.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_088": {
+      "taskId": "task_088",
+      "owner": "Adrian",
+      "title": "给 Ampere 的 dismissal_1m shadow 新链接线实施任务单",
+      "status": "done",
+      "summary": "已把 `dismissal_1m` 的 shadow 新链接线方案进一步拆成 Ampere 可直接执行的文件级任务单，并同步补了一份给 `Pidan` 的阶段汇报，明确本轮目标是通过真实入口建立运行期新链的标准观察面，而不是继续扩写旧主链业务语义。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true
+      },
+      "classification": {
+        "problemType": "shadow 新链实施拆单与阶段汇报",
+        "ownerLayer": "PMA v2 + runtime-node-card-compiler + TR v2",
+        "packNeutralViolation": "本轮只输出实施单与汇报，不新增任何 School 业务语义到运行期三层。",
+        "governanceValue": "把 dismissal_1m 从原则层推进到可执行实施层，同时向项目负责人明确该路径是标准面建设，而不是新的业务特例。"
+      },
+      "keyDecisions": [
+        "`Ampere` 本轮只改 `modules/pma/recommendation-adapter.js`、`modules/runtime-node-card-compiler/build-runtime-execution-bundle.js`、`modules/tr/orchestrator.js`、`modules/tr-v2/*`。",
+        "`shadow` 只允许通过正式 `/api/v0/recommend-and-prepare` 与 `/api/v0/run-main-chain` 暴露结构诊断，不允许另造内部测试入口。",
+        "`officialOutputChanged` 本轮必须恒为 `false`，shadow 不得扰动正式正文、正式 verdict、正式 repair。",
+        "`weekly_5m / holiday_30m` 本轮不进入 shadow 主路径，仍保留旧兼容链可运行。",
+        "给 `Pidan` 的正式口径固定为：当前不是把 `1m` 做成特例，而是先把后续所有模式都要复用的运行期标准面立住。"
+      ],
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-dismissal_1m-shadow新链接线实施任务单-v1-task_088-Adrian.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-运行期后端shadow阶段汇报-v1-Adrian-to-Pidan.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_089": {
+      "taskId": "task_089",
+      "owner": "Verdo",
+      "title": "School Pack restricted_partial_repair 规则 DKB 裁决",
+      "status": "done",
+      "summary": "已按 DKB -> PDE / Pack 合同 -> RNC 投影 -> TR 执行流程，裁定 dismissal_1m + student_oral 下 restricted_partial_llm_repair 的受众边界、家长责任转移分类、允许与禁止操作、锁定字段保留策略、food_safety / traffic_safety 共用合同边界，以及后续 Ampere 实施顺序。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true,
+        "dkbLocalRunUsed": true
+      },
+      "classification": {
+        "problemType": "Pack 内容合同问题 + 主链执行边界问题",
+        "ownerLayer": "DKB / PDE / School Pack / runtime-node-card-compiler / TR",
+        "packNeutralViolation": "如果 TR/router 继续内置 School 主题词、家长责任词、食品或交通动作词，就违反 pack-neutral；如果由 School Pack 编译合同、RNC 投影、TR 只读执行，则不违反。",
+        "governanceValue": "把 restricted_partial_llm_repair 从坏样本修补转为可追溯 Pack 合同，可复用于其他 Pack 的受限修补治理。"
+      },
+      "dkbEvidence": {
+        "runs": [
+          {
+            "outputDir": "/tmp/tad-os-dkb-task089",
+            "documentCount": 311,
+            "chunkCount": 12149,
+            "retrievalCount": 6,
+            "purpose": "student_oral audience boundary and restricted repair contract evidence"
+          },
+          {
+            "outputDir": "/tmp/tad-os-dkb-task089-theme",
+            "documentCount": 311,
+            "chunkCount": 12149,
+            "retrievalCount": 6,
+            "purpose": "food_safety / traffic_safety validation issue evidence"
+          }
+        ],
+        "keyEvidenceIds": [
+          "ev_300d6d8ac38e5114c8d5",
+          "ev_48cb85615f91e2978972",
+          "ev_324365da5492bb453c66",
+          "ev_73babe555b86e3b1f3f6"
+        ]
+      },
+      "keyDecisions": [
+        "student_oral 是老师在校内面向学生的现场安全提醒，正文主执行主体必须是学生，不是家长、家庭或监护人。",
+        "家长责任转移正式分为 direct_parent_address、parent_execution_request、family_followup_transfer、pickup_guardianship_assignment、school_family_coordination_as_main_body 五类，必须作为 Pack 合同禁止类。",
+        "restricted_partial_llm_repair 是受限局部修补模式，不是重写模式；只能做标题格式修复、句级裁剪、重复去除、局部受众泄漏修正、局部风格收紧，以及在点位合同齐备时做 issue 级 required point 小补。",
+        "restricted_partial_llm_repair 必须保留 title、lockedTheme、lockedAudienceMode、requiredPointIdentity 与 coreActionSemantics，禁止整稿重写、空稿再生成、跨主题注入、家长责任注入、读取原始 prompt、读取正例和使用默认补法。",
+        "food_safety 与 traffic_safety 可以共用 restrictedPartialRepairContract 的 schema 与基础策略，但必须分别提供 themePatchProfiles 与 coreActionSemanticLocks。",
+        "合同应由 School Pack 源合同定义，经 request-compiler 编译，挂入 compiledGenerationTaskPlan 与 compiledNodeExecutionProfileBundle.repairProfile。",
+        "RNC 只负责把 restrictedPartialRepairContract 投影成 repairCard，不得投影 DKB 原始 evidenceText、Pack 原始 positiveExamples、fallbackInstructions 或原始 prompt 行。",
+        "TR/router 只能消费 repairCard 的执行字段，不得新增 School 家长责任词表、食品动作词表、交通动作词表、shared 补句或默认主题 fallback。"
+      ],
+      "chainFindings": {
+        "dkb": "证据可追溯，但 rule_candidate_view 还缺 restricted_partial_repair 专用分类。",
+        "pde": "能接 ruleStrategyInput / riskAndFailureInput，但 pack-build-strategy.schema.json 还缺 restrictedPartialRepairPlan 或 repairContractPlan。",
+        "pack": "已有 dismissalStudentOralExpressionBoundaryContract，但缺独立 restrictedPartialRepairContract。",
+        "rnc": "build-repair-card.js 有投影基础，但缺专用 restrictedPartialRepairContract 投影对象。",
+        "tr": "旧链仍在 repair-instruction-builder.js 中保留 School 动作词判断，必须改为读取 Pack 编译出的 coreActionSemanticLocks 或中性 evidence hit 结构。"
+      },
+      "implementationAdvice": {
+        "ampereOrder": [
+          "School Pack 补 restrictedPartialRepairContract",
+          "RNC build-repair-card.js 投影专用对象",
+          "TR 消费边界收缩，迁出 School 硬词判断",
+          "PDE / DKB 增加 repair 合同计划槽和候选分类"
+        ],
+        "doNotDo": [
+          "不改 weekly_5m",
+          "不改 holiday_30m",
+          "不给 TR 加 School 词表",
+          "不改模型槽",
+          "不把 DKB evidenceText 送进 runtime prompt",
+          "不用黑名单句替代合同字段"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-SchoolPack-restricted_partial_repair规则DKB裁决-v1-task_089-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "/tmp/tad-os-dkb-task089",
+        "/tmp/tad-os-dkb-task089-theme"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_dkb_local_run_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_090": {
+      "taskId": "task_090",
+      "owner": "Verdo",
+      "title": "School Pack v2 dismissal_1m + student_oral 全主题合同裁决",
+      "status": "done",
+      "summary": "已为 `dismissal_1m + student_oral` 定义 School Pack v2 最小子合同裁决，覆盖 10 个 canonical theme，明确每个主题的准入状态、最多动作点、学生可执行动作、禁止跨域、场景锚点、受众责任、repair patch 范围、title/opening/closure 合同，以及缺少 restrictedPartialRepairContract 时的运行策略。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "trChanged": false,
+        "packChanged": false,
+        "copyChanged": false,
+        "decisionOnly": true,
+        "machineReadableDraftCreated": true
+      },
+      "classification": {
+        "problemType": "Pack v2 最小子合同裁决 + 主链执行边界问题",
+        "ownerLayer": "School Pack / runtime-node-card-compiler / TR",
+        "packNeutralViolation": "如果 TR/router 内置 School 主题动作、家长责任、交通锚点或默认 repair 补法，就违反 pack-neutral；如果由 Pack 编译 v2 子合同、RNC 投影、TR 只读执行，则不违反。",
+        "governanceValue": "把 dismissal_1m + student_oral 从旧 School 混合资产中独立成全主题合同，避免其他主题继续处于有节点卡但无主题 repair 合同的半新路径。"
+      },
+      "themeCoverage": {
+        "canonicalThemeCount": 10,
+        "activeThemes": [
+          "traffic_safety",
+          "food_safety",
+          "anti_drowning",
+          "fire_emergency_safety",
+          "home_safety"
+        ],
+        "restrictedThemes": [
+          "anti_bullying",
+          "network_safety",
+          "national_security",
+          "mental_health",
+          "extreme_weather_general_safety"
+        ],
+        "unsupportedThemes": []
+      },
+      "themeAliases": {
+        "psychological_health": "mental_health",
+        "disaster_prevention": "extreme_weather_general_safety",
+        "network_security": "network_safety",
+        "cyber_safety": "network_safety",
+        "fire_safety": "fire_emergency_safety",
+        "drowning_prevention": "anti_drowning",
+        "bullying_prevention": "anti_bullying"
+      },
+      "keyDecisions": [
+        "`student_oral` 正文主执行主体必须是学生；家长、家庭、监护人不能成为正文主执行位。",
+        "“回家后告诉爸爸妈妈 / 请家长提醒 / 家长配合 / 家长监督 / 家长接送”等默认视为责任转移，禁止进入 `student_oral` 主表达。",
+        "`找老师 / 家长 / 可信大人` 只允许作为学生遇到危险、不舒服、被威胁、情绪困扰或拿不准时的求助通道。",
+        "非 `traffic_safety` 默认禁止 `路口 / 斑马线 / 过马路 / 接送点 / 校门口` 等交通锚点；本轮不做深属地，只允许已编译属地合同在不改变主题时增强。",
+        "`home_safety` 可进入，但只能是“放学前提醒回到家后的立即安全边界”，不能写成长篇家庭监护课。",
+        "`national_security` 不适合小学低段自动泛化，设为 `restricted`，只允许极简学生行为边界。",
+        "`mental_health` 设为 `restricted`，只允许支持性、求助型、非诊断表达，禁止转成家长监督责任。",
+        "任一主题在 `node_card_primary` 下没有 `restrictedPartialRepairContract`，不得进入 LLM repair。"
+      ],
+      "runtimeStrategyDecision": {
+        "llmRepairAllowedWhenRestrictedPartialRepairContractMissing": false,
+        "requiredMissingDiagnostics": {
+          "repairContractCoverageStatus": "missing",
+          "contractMissingInNodeCardPrimary": true,
+          "repairSkippedReason": "restricted_partial_repair_contract_missing"
+        },
+        "finalStatusWhenUsableDraftExists": "restricted_contract_missing_preserve_draft",
+        "finalStatusWhenNoUsableDraftExists": "explicit_failure_contract_missing",
+        "legacyCompatibilityPathFalseIsHealthy": false
+      },
+      "implementationAdvice": {
+        "pack": [
+          "接收 `school-safety-dismissal-1m-student-oral-theme-contract.v2.json` 作为 Pack v2 子合同草案",
+          "按 `packKind + audienceMode + themeId` 编译当前主题合同",
+          "为全部 10 个主题生成 `restrictedPartialRepairContract`",
+          "输出 `repairContractCoverageStatus`"
+        ],
+        "rnc": [
+          "`repairCard` 投影当前主题 `restrictedPartialRepairContract`",
+          "`draftCheckCard` 投影当前主题 required point 证据槽和禁止跨域",
+          "`firstDraftCard` 只投影当前主题允许动作与场景锚点"
+        ],
+        "tr": [
+          "缺 `restrictedPartialRepairContract` 时跳过 LLM repair",
+          "输出 `repairSkippedReason=restricted_partial_repair_contract_missing`",
+          "把旧 School 硬词判断改为读取 `coreActionSemanticLocks`",
+          "禁止 TR 根据 themeId 自行补动作或场景"
+        ],
+        "tracewatch": [
+          "复验 10 个主题 `repairContractCoverageStatus`",
+          "复验非交通主题是否仍出现交通锚点",
+          "复验 `student_oral` 是否仍出现家长责任转移",
+          "复验 `legacyCompatibilityPath=false` 与合同覆盖状态是否分开诊断"
+        ]
+      },
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-SchoolPack-v2-dismissal_1m-student_oral全主题合同裁决-v1-task_090-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/school-safety-dismissal-1m-student-oral-theme-contract.v2.json",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json && jq empty /Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/school-safety-dismissal-1m-student-oral-theme-contract.v2.json",
+        "full": "not_run",
+        "result": "documentation_json_draft_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_093": {
+      "taskId": "task_093",
+      "owner": "Verdo",
+      "title": "TAD OS 运行期策略 Pack 化架构审计 v1",
+      "status": "done",
+      "summary": "已完成运行期策略 Pack 化架构审计，裁定当前 TAD OS runtime 仍未达到真正通用 Pack 执行器标准：School 业务语义虽已开始迁回 Pack，但 PMA / RNC / TR / Checker / Repair / Finisher 仍保留 School 运行节奏与策略判断，必须通过 PackRuntimePolicy v1 迁回 Pack policy。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "implementationPatched": false,
+        "schoolCopyChanged": false,
+        "decisionOnly": true,
+        "packPolicySchemaDrafted": true
+      },
+      "classification": {
+        "problemType": "主链机制问题 + Pack 运行策略边界问题",
+        "ownerLayer": "Pack / PMA / runtime-node-card-compiler / TR",
+        "packNeutralViolation": "如果主链仍按 School 的短稿、低延迟、强 checker、restricted partial repair、1 分钟标题和保稿节奏决定运行行为，就违反 pack-neutral；这些策略必须由 Pack policy 声明。",
+        "governanceValue": "防止新 Pack 继承 School 运行节奏，使 TAD OS 主链成为通用 Pack 策略执行器。"
+      },
+      "keyDecisions": [
+        "Pack 不只声明业务语义，也必须声明运行策略。",
+        "PMA / RNC / TR / Checker / Repair / Finisher 可以保留执行器，但不能拥有运行策略规则。",
+        "checker / repair 的执行器可以在 modules/tr，但 validationPolicy / repairPolicy 的规则 owner 必须是 Pack。",
+        "当前 node_card_primary 绑定 dismissal_1m、light_repair 固定 4500ms/420 tokens、retry 预算按 1m/5m/30m 分支、draft-checker 内置 School pointId、production-finisher 内置 School 补法，均属于主链策略污染。",
+        "legacy 兼容路径可以暂留，但必须显式输出 legacyCompatibilityPath、usedLegacyFallback、policySource、policyAdmissionState 和 failureClass。"
+      ],
+      "packRuntimePolicyV1": {
+        "schemaVersion": "pack_runtime_policy_v1",
+        "requiredPolicyGroups": [
+          "recommendationPolicy",
+          "nodeCardCompilePolicy",
+          "promptAssemblyPolicy",
+          "nodeRuntimePolicy",
+          "repairPolicy",
+          "validationPolicy",
+          "finisherPolicy",
+          "failurePolicy",
+          "diagnosticPolicy"
+        ],
+        "activePolicyRule": "主链只能消费 active 或已编译的 restricted policy；isFallback=true 的 policy 不得进入正式生成链。"
+      },
+      "migrationPriorities": {
+        "P0": [
+          "nodeCardCompilePolicy",
+          "repairPolicy",
+          "nodeRuntimePolicy",
+          "validationPolicy"
+        ],
+        "P1": [
+          "promptAssemblyPolicy",
+          "finisherPolicy"
+        ],
+        "P2": [
+          "recommendationPolicy 深层 School signal extractor",
+          "diagnosticPolicy 补齐"
+        ]
+      },
+      "implementationAdvice": {
+        "ampereTaskA": "建立 PackRuntimePolicy loader 与诊断骨架，不改变正式输出。",
+        "ampereTaskB": "RNC 节点卡准入改为读取 nodeCardCompilePolicy.profileAdmission，不再写死 dismissal_1m。",
+        "ampereTaskC": "repairPolicy 接管 repair 路由、预算、轮次、provider failure limit 和保稿策略。",
+        "ampereTaskD": "validationPolicy 接管 required point、结构、风格和阻断矩阵，draft-checker 只执行 evidence contract。",
+        "ampereTaskE": "promptAssemblyPolicy 与 finisherPolicy 接管业务边界和收尾策略，TR/router 和 production-finisher 不再生成 School 业务指令。"
+      },
+      "pauseLine": [
+        "在 policy 化前，不继续向旧 TR/router 叠加 School 词表。",
+        "不新增主题 pointId 特判。",
+        "不新增 1 分钟专用 prompt 句。",
+        "不新增 finisher 默认补句。",
+        "不新增 repair 预算硬编码或本地 patch 补 School 内容。"
+      ],
+      "artifacts": [
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-Runtime-PackPolicy化架构审计-v1-task_093-Verdo.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+        "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty /Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "pidan"
+    },
+    "task_109": {
+      "taskId": "task_109",
+      "owner": "Kepler",
+      "title": "TADOS DKB Source Candidate Pool v1",
+      "status": "done",
+      "summary": "已新增 dkbSourceCandidatePoolV1，把 markdown / docx 用户文档导入 DKB 后整理成可追溯、可复核、不能直接生效的候选资产池，并新增建包期 API 供 PDE 后续消费预览输入。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "schoolPackRuleChanged": false,
+        "runtimePromptChanged": false,
+        "packPatchGenerated": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "lifecycle": "建包期能力，不进入请求期主链。",
+        "ownerLayer": "当前主归属 DKB，输出给 PDE，后续再由 DPF 消费。",
+        "mainlineNeutrality": "候选对象不写回主链，也不直接变成正式 Pack 规则。",
+        "futurePackReuse": "候选池按通用 source / chunk / evidence 追溯结构设计，可复用于未来其他 Pack。"
+      },
+      "implementationFiles": [
+        "modules/dkb/product/source-candidate-pool.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "modules/dkb/README.md",
+        "api/server.js",
+        "test/task-109-dkb-source-candidate-pool.test.js",
+        "docs/project-documents/TADOS-DKB-Source-Candidate-Pool-v1-task_109-Kepler.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-109-dkb-source-candidate-pool.test.js && node --test test/api-server.test.js",
+        "regression": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-003-kepler-governance-compile-contract.test.js test/task-004-kepler-governance-self-audit.test.js test/task-005-kepler-governance-real-sample-audit.test.js test/task-006-kepler-governance-review-workbench.test.js",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_110": {
+      "taskId": "task_110",
+      "owner": "Kepler",
+      "title": "TADOS PDE Semantic Grading v1",
+      "status": "done",
+      "summary": "已新增 pde_semantic_grading_v1，把 task_109 的 DKB 候选池进一步分级成 PDE 可审查对象，补齐规则强度、证据状态、适用范围、冲突标注、人工复核队列与 DPF 准入状态，并继续保持所有候选不能直接影响 Pack。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "schoolPackRuleChanged": false,
+        "runtimePromptChanged": false,
+        "compiledPackGenerated": false,
+        "packPatchGenerated": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "lifecycle": "建包期能力，不进入请求期主链。",
+        "ownerLayer": "当前主归属 PDE 语义分级层，由 DKB 输出候选池后继续消费。",
+        "mainlineNeutrality": "所有候选继续保持 canAffectPack=false，不写回主链，也不直接变成正式 Pack 规则。",
+        "futurePackReuse": "分级结果按候选语义、证据状态和冲突标注组织，可复用于未来其他 Pack。"
+      },
+      "implementationFiles": [
+        "modules/dkb/product/pde-semantic-grading.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/task-110-pde-semantic-grading.test.js",
+        "docs/project-documents/TADOS-PDE-Semantic-Grading-v1-task_110-Kepler.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-110-pde-semantic-grading.test.js",
+        "requiredRegression": "node --test test/task-109-dkb-source-candidate-pool.test.js test/api-server.test.js",
+        "buildtimeRegression": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-003-kepler-governance-compile-contract.test.js test/task-004-kepler-governance-self-audit.test.js test/task-005-kepler-governance-real-sample-audit.test.js test/task-006-kepler-governance-review-workbench.test.js",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_111": {
+      "taskId": "task_111",
+      "owner": "Kepler",
+      "title": "TADOS DPF Pack Patch Candidate v1",
+      "status": "done",
+      "summary": "已新增 dpf_pack_patch_candidate_v1，把 task_110 的 pde_semantic_grading_v1 编译成可审查的 DPF patch candidate，补齐 candidateChanges、目标 Pack 区域建议、风险评估、审批要求、评估计划、blockedItems 与 deferredItems，并继续保持所有变更不可执行。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "schoolPackRuleChanged": false,
+        "runtimePromptChanged": false,
+        "compiledPackGenerated": false,
+        "packPatchGenerated": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "lifecycle": "建包期候选编译能力，不进入请求期主链。",
+        "ownerLayer": "当前主归属 DPF candidate 层，由 PDE 语义分级结果继续消费。",
+        "mainlineNeutrality": "candidateChanges 只表达可审查候选，不修改主链，也不修改正式 Pack。",
+        "futurePackReuse": "候选编译结构按候选区域、审批状态与评估计划组织，可复用于未来其他 Pack。"
+      },
+      "implementationFiles": [
+        "modules/dkb/product/dpf-pack-patch-candidate.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/task-111-dpf-pack-patch-candidate.test.js",
+        "docs/project-documents/TADOS-DPF-Pack-Patch-Candidate-v1-task_111-Kepler.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-111-dpf-pack-patch-candidate.test.js",
+        "requiredRegression": "node --test test/task-111-dpf-pack-patch-candidate.test.js test/task-110-pde-semantic-grading.test.js test/task-109-dkb-source-candidate-pool.test.js test/api-server.test.js",
+        "buildtimeRegression": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-003-kepler-governance-compile-contract.test.js test/task-004-kepler-governance-self-audit.test.js test/task-005-kepler-governance-real-sample-audit.test.js test/task-006-kepler-governance-review-workbench.test.js",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "BT-004": {
+      "taskId": "BT-004",
+      "owner": "Kepler",
+      "title": "Pack Review / Evaluation",
+      "status": "done",
+      "summary": "已新增 pack_review_evaluation_v1，把 BT-003 的 dpf_pack_patch_candidate_v1 整理成可人工审批、可复核、可验证的审查对象，补齐 approvalQueue、evidenceReviewItems、boundaryReviewItems、conflictReviewItems、blockedReleaseItems 与 evaluationSamples，并继续保持所有候选不可发布、不可自动生效。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "schoolPackRuleChanged": false,
+        "runtimePromptChanged": false,
+        "compiledPackGenerated": false,
+        "packPatchGenerated": false,
+        "llmDecisionEnabled": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "lifecycle": "建包期 Review / Evaluation 能力，不进入请求期主链。",
+        "ownerLayer": "当前主归属 BT-004 建包期审查层，继续消费 BT-003 的 DPF patch candidate。",
+        "mainlineNeutrality": "审查对象只做审批、复核、阻断与验证计划分流，不修改主链，也不修改正式 Pack。",
+        "futurePackReuse": "队列结构围绕候选审批、证据复核、边界复核、冲突复核和验证计划设计，可复用于未来其他 Pack。"
+      },
+      "implementationFiles": [
+        "modules/dkb/product/pack-review-evaluation.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/bt-004-pack-review-evaluation.test.js",
+        "docs/project-documents/TADOS-BT-004-Pack-Review-Evaluation-v1-Kepler.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/bt-004-pack-review-evaluation.test.js",
+        "requiredRegression": "node --test test/bt-004-pack-review-evaluation.test.js test/task-111-dpf-pack-patch-candidate.test.js test/task-110-pde-semantic-grading.test.js test/task-109-dkb-source-candidate-pool.test.js test/api-server.test.js",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "BT-005": {
+      "taskId": "BT-005",
+      "owner": "Kepler",
+      "title": "Pack Review Workbench View Model",
+      "status": "done",
+      "summary": "已新增 pack_review_workbench_view_model_v1，把 BT-004 的 pack_review_evaluation_v1 翻译成用户可理解、前端可直接展示的工作台 view model，补齐 headline、actionGroups、priorityQueue、reviewSections、publishReadinessCard、evaluationPlanCard、riskCard 与 technicalDiagnostics，并继续保持不接 LLM、不发布 Pack、不让内部字段回流到主展示。",
+      "scope": {
+        "changedPma": false,
+        "changedTr": false,
+        "schoolPackRuleChanged": false,
+        "runtimePromptChanged": false,
+        "compiledPackGenerated": false,
+        "packPatchGenerated": false,
+        "llmDecisionEnabled": false,
+        "packNeutralPreserved": true
+      },
+      "boundaryAnswers": {
+        "lifecycle": "建包期展示合同能力，不进入请求期主链。",
+        "ownerLayer": "当前主归属 BT-005 展示层，继续消费 BT-004 的 review/evaluation 对象。",
+        "mainlineNeutrality": "view model 只做展示翻译，不新增审查规则，也不修改正式 Pack。",
+        "futurePackReuse": "展示合同围绕审批、补证据、边界、冲突、阻断和验证计划组织，可复用于未来其他 Pack。"
+      },
+      "implementationFiles": [
+        "modules/dkb/product/pack-review-workbench-view-model.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/bt-005-pack-review-workbench-view-model.test.js",
+        "docs/project-documents/TADOS-BT-005-Pack-Review-Workbench-View-Model-v1-Kepler.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/bt-005-pack-review-workbench-view-model.test.js",
+        "requiredRegression": "node --test test/bt-005-pack-review-workbench-view-model.test.js test/bt-004-pack-review-evaluation.test.js test/task-111-dpf-pack-patch-candidate.test.js test/task-110-pde-semantic-grading.test.js test/task-109-dkb-source-candidate-pool.test.js test/api-server.test.js",
+        "result": "passed"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_124P": {
+      "taskId": "task_124P",
+      "owner": "Verdo",
+      "title": "School Pack 1530 PackPolicy 定义源审计与归一化方案",
+      "status": "done",
+      "summary": "已完成 1m / 5m / 30m Pack policy 定义源只读审计，确认当前冲突不是单点 prompt 漂移，而是 duration、scene-window、delivery-style、structure、length、audience 分散在 manual-rules、profile、expression contract、business prompt 与策略默认值里；已裁定 1530PackKindCorePolicy 必须成为唯一核心定义源，并将 sceneWindow、durationTier、deliveryStyle、structure、lengthBudget、audienceMode、tagCountSemantics、sourceAuthority 拆成可引用合同对象。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "trChanged": false,
+        "checkerChanged": false,
+        "repairChanged": false,
+        "finisherChanged": false,
+        "officialTrafficChanged": false,
+        "schoolPatchImplemented": false,
+        "documentationOnly": true
+      },
+      "auditedSources": [
+        "packs/school-safety/manual-rules/1530-packkind-policy.v1.json",
+        "packs/school-safety/profiles/school-safety-pack-profile-v1.json",
+        "packs/school-safety/profiles/school-safety-1530-expression-contract-v1.json",
+        "packs/school-safety/request-strategies/time-policy.js",
+        "packs/school-safety/request-strategies/generation-plan-policy.js",
+        "packs/school-safety/prompts/dismissal_1m.business-prompt.json",
+        "packs/school-safety/prompts/weekly_5m.business-prompt.json",
+        "packs/school-safety/prompts/holiday_30m.business-prompt.json",
+        "packs/school-safety/source-materials/1530/raw/docs/1530-rule-pack-guideline.v1.source.md"
+      ],
+      "keyDecisions": [
+        "1530PackKindCorePolicy 必须成为 dismissal_1m / weekly_5m / holiday_30m 的唯一核心定义源。",
+        "durationTier、sceneWindow、deliveryStyle、structure、lengthBudget、audienceMode、tagCountSemantics、sourceAuthority 必须拆成可引用对象。",
+        "dismissal_1m 可以默认关联 dismissal_window，但不得继续把 1 分钟与放学前提醒合并成不可拆身份。",
+        "business prompt、positiveExamples、fallbackInstructions、旧 generation baseline 全部降为派生或 legacy，不得承载业务权威。",
+        "在 Pack policy 归一前，不建议继续要求 runtime 通过 checker、repair 或 finisher 修补 1530 定义冲突。"
+      ],
+      "conflictsConfirmed": [
+        "1m 长度同时存在 200、220、250、280、120、120-220 等口径。",
+        "5m 长度同时存在 500、450-550、180-260、220 等口径。",
+        "30m 长度同时存在 1000、900-1100、650-900、600 等口径。",
+        "generation-plan-policy 中 dismissal_1m=3 themes 与 1m 单主题 / 动作点语义冲突。",
+        "30m 应急处置在源规则中为核心模块，但 holiday_30m business prompt 中被弱化为必要时才补。"
+      ],
+      "ampereNextSteps": [
+        "新增或升级 school_safety_1530_pack_policy_v2，并补 sourceAuthorityContract。",
+        "统一 lengthBudgetContract、tagCountSemanticsContract、sceneWindowContract、audienceModeContract。",
+        "把 profile、expression contract、time-policy、generation-plan-policy 和 business prompt 降为引用或 legacy。",
+        "最后再让 request compiler、RNC、TR 消费统一编译产物。"
+      ],
+      "artifacts": [
+        "docs/project-documents/TADOS-SchoolPack-1530-PackPolicy定义源审计与归一化方案-v1-task_124P-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty .tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_127A": {
+      "taskId": "task_127A",
+      "owner": "Verdo",
+      "title": "request-compiler 退役路线与主链 Pack 职责边界裁决",
+      "status": "done",
+      "summary": "已完成主链 / Pack 职责边界裁决，确认当前 TAD OS 仍处于“新主链外壳 + Pack 私有编译内核”的混合态；`packs/school-safety/request-compiler.js` 当前产出 generationPlan、sceneBundle、compiledGenerationTaskPlan、packRuntimePolicy、compiledPackContractBundle 与 node execution profile 等核心工件，必须定性为 legacy bridge，而不是未来 Pack 正式能力。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "trChanged": false,
+        "checkerChanged": false,
+        "repairChanged": false,
+        "finisherChanged": false,
+        "schoolPatchImplemented": false,
+        "trafficOrFoodTextChanged": false,
+        "documentationOnly": true
+      },
+      "confirmedFacts": [
+        "`request-compiler.js` 当前不是普通 Pack 资产读取器，而是 School 运行期核心请求编译器。",
+        "`modules/pma/recommendation-engine.js` 仍调用 active request compiler 的 compileRequestContext / getCompiledRequestArtifacts / attachCompiledRequestContext。",
+        "`modules/tr/llm-handoff-builder.js` 仍可回调 active request compiler 的 buildCompiledGenerationTaskPlanBridge。",
+        "`modules/tr/orchestrator.js` 的 v2 shadow 需要 handoff 中已有 compiledPackContractBundle。",
+        "`modules/tr/pack-registry.js` 仍会 fallback 到 pack root request-compiler.js。"
+      ],
+      "keyDecisions": [
+        "`request-compiler.js` 从 task_127A 起正式定性为 legacy bridge。",
+        "Pack 只能提供声明式规则资产、来源合同、主题合同、validationPolicy、repairPolicy、runtimePolicy 与派生配置，不得提供私有核心编译器。",
+        "主链必须拥有通用编译能力，覆盖 pack selection、request adaptation、scene/window、generation / validation obligation、admitted fact bridge、runtime policy 与 node card 输入编译。",
+        "主链消费 Pack 规则资产不等于主链依赖 Pack 私有 JS 编译器；前者是目标，后者必须迁出。",
+        "后续 School 修复不得再以增强 request-compiler.js 为主路径。"
+      ],
+      "requestCompilerTransition": {
+        "status": "legacy_bridge",
+        "futureCapability": false,
+        "newCoreCompileAllowed": false,
+        "temporarilyAllowed": [
+          "旧输入兼容读取",
+          "旧 compiled 字段桥接",
+          "source authority summary 透传",
+          "旧产物诊断",
+          "旧测试夹具兼容"
+        ],
+        "frozenResponsibilities": [
+          "新增 packKind 编译规则",
+          "新增主题 / 受众 / 年段 / 属地 / 天气业务逻辑",
+          "新增 required point 或 obligation 主判逻辑",
+          "新增 repair mode / repair route / budget 策略",
+          "新增 node execution profile 生成逻辑",
+          "新增 fallback / default / first available 合同选择"
+        ],
+        "mustMigrateOut": [
+          "generationPlan",
+          "themeRecommendationPlan",
+          "sceneBundle",
+          "draftCheckContract 选择",
+          "compiledGenerationTaskPlan",
+          "effectiveRequiredPointObligationContract",
+          "restrictedPartialRepairContract",
+          "compiledPackContractBundle",
+          "compiledNodeExecutionProfileBundle",
+          "admitted fact bridge",
+          "PackRuntimePolicy 编译"
+        ]
+      },
+      "migrationPhases": [
+        "冻结阶段：标记 legacy bridge 诊断，禁止新增核心编译能力。",
+        "主链接管阶段：由主链通用 Pack policy / request compiler 产出标准 compiledPackContractBundle。",
+        "Pack 降级阶段：Pack 退回 JSON / policy / contract / source assets，request-compiler 只作兼容桥。",
+        "退役阶段：移除 pack root request-compiler.js 的隐式 fallback，manifest 不再允许声明核心 requestCompiler 能力。"
+      ],
+      "ampereNextSteps": [
+        "Task A：legacy bridge 诊断与冻结。",
+        "Task B：主链 Pack policy compiler 骨架。",
+        "Task C：generation / validation obligation 接管。",
+        "Task D：admitted fact bridge 通用化。",
+        "Task E：RNC / TR 停止读取 Pack 私有编译产物。"
+      ],
+      "artifacts": [
+        "docs/project-documents/TADOS-request-compiler退役路线与主链Pack职责边界裁决-v1-task_127A-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty .tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_130X": {
+      "taskId": "task_130X",
+      "owner": "Verdo",
+      "title": "主链模块收敛与 pack-policy-compiler 归属裁决",
+      "status": "done",
+      "summary": "已完成主链模块归属裁决：`modules/pack-policy-compiler/` 不应长期作为独立顶层主链模块存在，它当前是从 School Pack legacy bridge 迁出核心编译能力的 migration_scaffold，终局应并回 `modules/pma-v2/`，成为 PMA 请求期 Pack policy 编译能力的一组内部文件。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "trChanged": false,
+        "checkerChanged": false,
+        "repairChanged": false,
+        "finisherChanged": false,
+        "schoolPatchImplemented": false,
+        "generationObligationMigrationImplemented": false,
+        "documentationOnly": true
+      },
+      "confirmedFacts": [
+        "`modules/pack-policy-compiler/index.js` 注册了 policy_authority_load、pack_kind_core_summary_compile、runtime_policy_summary_compile、generation_obligation_summary_compile、fact_admission_summary_compile、compiler_diagnostics_and_authority_trace。",
+        "当前 active takeover 只有 runtime_policy_summary_compile，其余仍是 pending migration responsibilities。",
+        "`modules/pma-v2/index.js` 已从 ../pack-policy-compiler 导入并转出 compileRuntimePolicySummary、compilePackPolicySkeleton、getPackPolicyCompilerSkeletonSummary。",
+        "`modules/pack-runtime-policy.js` 直接调用 compileRuntimePolicySummary。",
+        "`packs/school-safety/request-compiler.js` 读取 getPackPolicyCompilerSkeletonSummary 用于 legacy bridge diagnostics。"
+      ],
+      "keyDecisions": [
+        "`modules/pack-policy-compiler/` 是 migration_scaffold，不是长期主链阶段。",
+        "Pack policy compile、runtime policy summary compile、generation obligation summary compile、validation obligation summary compile、admitted fact bridge summary compile 终局归属 `modules/pma-v2/`。",
+        "AC-v2 只消费 PMA policy envelope 并组装 active context，不重新读取 Pack 私有 compiler，不重新解释 Pack 资产。",
+        "RNC-v2 只投影 node cards，TR-v2 只执行 node cards。",
+        "后续新增编译职责不得继续加重 `modules/pack-policy-compiler/` 的长期存在，应直接进入 PMA-v2 归属结构。"
+      ],
+      "moduleOwnership": {
+        "packPolicyCompiler": {
+          "currentStatus": "migration_scaffold",
+          "longTermTopLevelModule": false,
+          "finalOwner": "modules/pma-v2",
+          "allowedDuringMigration": true,
+          "newTopLevelResponsibilitiesAllowed": false
+        },
+        "pmaV2": [
+          "normalizeRequest",
+          "resolvePackSelection",
+          "buildRequestAdaptationV2",
+          "buildFactAdmissionSnapshot",
+          "compilePackPolicy",
+          "compilePackKindCoreSummary",
+          "compileRuntimePolicySummary",
+          "compileGenerationObligationSummary",
+          "compileValidationObligationSummary",
+          "compileFactAdmissionBridgeSummary",
+          "policyCompileDiagnostics"
+        ],
+        "activeContextV2": [
+          "active context assembly",
+          "generation / validation source alignment",
+          "admittedFacts / factRequirements / deliveryDecision composition"
+        ],
+        "rncV2": [
+          "firstDraftCard projection",
+          "draftCheckCard projection",
+          "repairCard projection",
+          "finisherCard projection"
+        ],
+        "trV2": [
+          "node execution",
+          "prompt payload execution",
+          "runtime diagnostics"
+        ],
+        "pack": [
+          "declarative rules",
+          "source authority contracts",
+          "theme contracts",
+          "policy assets",
+          "source materials"
+        ]
+      },
+      "mergeGate": [
+        "P0 编译职责均可从 PMA-v2 入口调用。",
+        "legacy bridge 只剩兼容投影和旧测试读取。",
+        "diagnostics 可见 compiler owner、authority trace、legacy bridge hit、sourceRefs、missing policy reason。",
+        "编译函数无 School 主题、学段、动作点、天气专用分支。",
+        "AC / RNC / TR 不直接 import modules/pack-policy-compiler。"
+      ],
+      "ampereNextSteps": [
+        "130A：把 generation obligation summary compile 写入 modules/pma-v2/compile-generation-obligation-summary.js，modules/pack-policy-compiler 只做兼容导出。",
+        "130B：把 runtime policy summary compile 从 modules/pack-policy-compiler 迁到 modules/pma-v2/compile-runtime-policy-summary.js。",
+        "130C：把 admitted fact bridge summary compile 写入 PMA-v2，并让 AC-v2 消费摘要组装 admittedFacts。",
+        "130D：AC-v2 改为消费 PMA policy envelope，不再以 compiledPackContractBundle 为主输入。",
+        "130E：RNC-v2 去掉对 compiledPackContractBundle 的主输入依赖，只保留兼容字段。"
+      ],
+      "artifacts": [
+        "docs/project-documents/TADOS-主链模块收敛与pack-policy-compiler归属裁决-v1-task_130X-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty .tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_137X": {
+      "taskId": "task_137X",
+      "owner": "Verdo",
+      "title": "RNC 消费点切换审计与主链骨架读取裁决",
+      "status": "done",
+      "summary": "已裁定 RNC 第一阶段可以开始主链骨架优先读取，但只能先切低风险字段与诊断；draft-check / repair / execution profile 等完整执行 payload 必须先双读，handoff 应滞后于 card builder。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "trafficChanged": false,
+        "trCheckerRepairFinisherChanged": false,
+        "schoolTextPatchChanged": false
+      },
+      "keyDecisions": [
+        "RNC 第一阶段切换可以开始，但不是一次性移除 compiledGenerationTaskPlan / compiledNodeExecutionProfileBundle / compiledPackContractBundle。",
+        "packKind/theme/audience、outputContract、openingRequirement、closureRequirement、runtime policy summary、fact admission trace 可主链优先读取。",
+        "generation obligation payload、validation obligation payload、expression boundary 完整合同、repair restriction 完整合同、execution profile 完整对象必须先双读。",
+        "requiredActionSemantics、forbiddenRules/formatRequirements 完整规则数组、selectedScene fact role、themeScopedSharedRepairContracts 暂属 legacy_only_remaining。",
+        "summary 负责证明来源和覆盖，payload 才能驱动 checker / repair / finisher。",
+        "llm-handoff-builder 应滞后于 RNC card builder；第一阶段只增加 summaries diagnostics，不改变正式 prompt 输入。"
+      ],
+      "ampereNextSteps": [
+        "给 RNC card builder 增加可选主链输入 envelope：generationTaskPlanSkeleton + summaries + activePackRuntimeContext。",
+        "优先改 build-finisher-card.js 与 build-first-draft-card.js 的低风险字段主链优先读取。",
+        "给每张 card 增加 rncReadMode、fieldReadDiagnostics、legacyFallbackUsed、mismatchDiagnostics。",
+        "draftCheckCard 与 repairCard 先做双读，不直接替换执行 payload。",
+        "后续由 PMA / AC 补 payload 级 projection：generationActionSemanticsProjection、validationObligationPayload、expressionBoundaryProjection、repairRestrictionProjection、executionProfileProjection、factRoleContractProjection、sharedRepairContractProjection、finisherPolicyProjection。"
+      ],
+      "tracewatchNextSteps": [
+        "RNC 主链骨架读取专项复验：检查每张 card 的 selectedSource / legacyFallbackUsed。",
+        "dual read 专项复验：检查 summary 与 legacy payload 的 sourceRef / sourceSetId 对齐情况。",
+        "handoff 滞后切换专项复验：确认只增加 diagnostics，不改变正式 prompt payload。"
+      ],
+      "artifacts": [
+        "docs/project-documents/TADOS-RNC消费点切换审计与主链骨架读取裁决-v1-task_137X-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty .tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_143X": {
+      "taskId": "task_143X",
+      "owner": "Verdo",
+      "title": "运行期新主链业务侵入全盘审查裁决",
+      "status": "done",
+      "summary": "已裁定 v2 新链结构已通用，但仍有明显业务形状残留；主要问题是主链承接了 School 字段形状与合同命名，明确业务侵入集中在 runtime-node-card-compiler 旧桥接层。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "trafficChanged": false,
+        "trCheckerRepairFinisherChanged": false,
+        "schoolTextPatchChanged": false
+      },
+      "keyDecisions": [
+        "v2 新链不能称为完全通用主链；当前状态是结构已通用，但仍有明显业务形状残留。",
+        "主问题不是 v2 核心直接写 School 业务语义，而是承接了 themeId、audienceMode、schoolContext、School 表达边界合同等业务字段形状。",
+        "明确业务侵入主要集中在 modules/runtime-node-card-compiler/* 旧桥接层，尤其是 dismissal_1m gate 与 School 合同直读。",
+        "themeId / audienceMode 不应作为主链真相源，应降级为 Pack projection，并由通用 target ref 承接。",
+        "schoolContext 必须从 PMA-v2 主路径移出，由 Pack adapter 投影为通用 audienceContext / domainContext。",
+        "dismissalStudentOralExpressionBoundaryContract、studentAudienceBoundaryContract、restrictedPartialRepairContract 内的学生/家长责任字段必须去业务形状化。",
+        "weatherAdmissionContract / compiledWeatherFact / weather_now 只能作为兼容诊断或 fact type 样本，不能成为通用 fact admission 形状。"
+      ],
+      "ampereNextSteps": [
+        "优先做 PMA-v2 selection / audience / domain context 去业务形状化，引入 packVariantRef、intentTargetRef、audienceTargetRef、deliveryTargetRef。",
+        "把 schoolContext 从 PMA-v2 主路径移出，改由 Pack adapter 输出通用 audienceContext / domainContext。",
+        "把 expression boundary 和 repair restriction 改成通用 policy 投影，School 子字段只保留在 Pack-specific constraints。",
+        "把 weatherAdmissionContract / compiledWeatherFact 改成通用 admitted fact projection list。",
+        "将 runtime-node-card-compiler 中 dismissal_1m gate 改为 policy admission / profile mode gate，并保留 legacy diagnostics。",
+        "后续再把 TR-v2 locked_contract.themeId/audienceMode 改为 lockedTargetRef / lockedAudienceRef。"
+      ],
+      "tracewatchNextSteps": [
+        "PMA-v2 业务形状专项：检查主路径是否仍读取 rawInput.schoolContext。",
+        "expression / repair 合同泛化专项：检查 PMA summary 是否仍出现 School 合同名与学生/家长责任顶层字段。",
+        "fact admission 泛化专项：检查 weather 专项字段是否只作为兼容诊断出现。",
+        "RNC 旧桥接 gate 专项：检查 dismissal_1m gate 是否改成 policy admission / profile mode。",
+        "TR-v2 payload 命名专项：检查 prompt payload 是否不再把 themeId/audienceMode 当 locked contract 主字段。"
+      ],
+      "artifacts": [
+        "docs/project-documents/TADOS-运行期新主链业务侵入全盘审查裁决-v1-task_143X-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty .tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_146X": {
+      "taskId": "task_146X",
+      "owner": "Verdo",
+      "title": "llm-handoff-builder 关键路径残留职责与退场裁决",
+      "status": "done",
+      "summary": "已裁定 llm-handoff-builder 当前仍部分是关键路径必经点；最难退的是 contractRuntimeSnapshot、compiledGenerationTaskPlan 兼容暴露与 runtimeExecutionPlan 三合一职责，下一阶段应开始拆掉 first draft、snapshot、runtimeExecutionPlan、repair/finisher 消费职责。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "trafficChanged": false,
+        "trCheckerRepairFinisherChanged": false,
+        "schoolTextPatchChanged": false
+      },
+      "keyDecisions": [
+        "llm-handoff-builder 当前仍部分是关键路径必经点，因为正式 orchestrator 仍调用 buildLlmHandoff 生成 sessionStore 中的 handoff。",
+        "它不应被视为长期 TR 核心模块，也不应继续新增职责。",
+        "最难退的是 contractRuntimeSnapshot + compiledGenerationTaskPlan 兼容暴露 + runtimeExecutionPlan 这组三合一职责。",
+        "contractRuntimeSnapshot 应拆成独立 snapshot builder，由 RNC / AC / TR-v2 输入统一生成，handoff builder 短期只转载。",
+        "pack_authoring_prompt 作为 model-facing 材料主来源属于 P0 退场对象。",
+        "runtimeExecutionPlan 中的 timeout / maxTokens / repair stage 应迁到 nodeRuntimePolicy / executionPolicy。",
+        "下一阶段应开始拆掉部分职责，而不是继续只做兼容观测，也不是直接替换整个模块。"
+      ],
+      "ampereNextSteps": [
+        "146A：first draft 正式 payload 主读 TR-v2 prompt contract，context_brief / pack_authoring_prompt / compiled_generation_task 退为 diagnostics 或 legacy proxy。",
+        "146B：contractRuntimeSnapshot 独立化，由 RNC bundle / active context / cards / policy projections 生成。",
+        "146C：runtimeExecutionPlan 策略化，让 timeout / maxTokens / repair stage 来自 nodeRuntimePolicy / executionPolicy。",
+        "146D：repair / finisher 消费迁移，repair 主读 repairCard / repairPolicy，finisher 主读 finisherCard / deliveryDecision / failurePolicy。",
+        "146E：llm-handoff-builder 降级为 compatibility snapshot only，最终退出正式关键路径。"
+      ],
+      "tracewatchNextSteps": [
+        "first draft 输入来源专项：检查模型可见 payload 是否仍主读 context_brief / pack_authoring_prompt / compiled_generation_task。",
+        "contractRuntimeSnapshot 专项：检查 snapshot 是否由独立 builder 或 RNC / TR-v2 生成。",
+        "runtimeExecutionPlan 专项：检查 timeout / maxTokens / repair stage 是否来自 policy。",
+        "repair / finisher 专项：检查 repair 是否主读 repairCard / repairPolicy，finisher 是否主读 finisherCard / deliveryDecision / failurePolicy。",
+        "legacy view 专项：检查 compiledGenerationTaskPlan、compiledPackContractBundle 是否只以 compatibility snapshot 暴露。"
+      ],
+      "artifacts": [
+        "docs/project-documents/TADOS-llm-handoff-builder关键路径残留职责与退场裁决-v1-task_146X-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty .tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_150X": {
+      "taskId": "task_150X",
+      "owner": "Verdo",
+      "title": "运行期新主链最小闭环与迁移期临时构件退场裁决",
+      "status": "done",
+      "summary": "已裁定当前运行期新主链能力已齐，但外围临时构件过多；可以进入架构整理阶段，但必须防止 generationTaskPlanSkeleton、contractRuntimeSnapshot legacy 容器、runtimeExecutionPlan policy bridge、compatibilityProjection、readMode / mismatchDiagnostics 等迁移期对象固化为长期接口。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "trafficChanged": false,
+        "trCheckerRepairFinisherChanged": false,
+        "schoolTextPatchChanged": false
+      },
+      "keyDecisions": [
+        "当前运行期新主链状态是能力已齐，但外围临时构件过多。",
+        "最小闭环定义为 PMA-v2 中性请求模型与 policy / obligation / context 投影 -> AC-v2 runtimePlan -> RNC-v2 节点卡 -> TR-v2 prompt contract / executable payload / model-facing message -> TR-v2 diagnostics。",
+        "主路径必需对象是中性 selection/context、runtimePlan payload、RNC-v2 cards、TR-v2 promptContract / executablePromptPayload / modelMessageContract。",
+        "generationObligationSummary、validationObligationSummary、runtimePolicySummary、factAdmissionBridgeSummary 可长期作为观测对象，但不得作为执行 payload。",
+        "generationTaskPlanSkeleton、contractRuntimeSnapshot legacy 容器部分、runtimeExecutionPlan policy bridge、compatibilityProjection 主路径 fallback、readMode / mismatchDiagnostics、residualDependencyPaths 属于迁移期或兼容残留，必须退场或降级。",
+        "下一阶段应继续拆旧链残留，同时合并和删除迁移期辅助结构；顺序是先保证 payload 主路径完整，再删除桥和诊断。"
+      ],
+      "ampereNextSteps": [
+        "AC-v2 不再以 compiledPackContractBundle 为 obligations / policy 主输入，改用 PMA-v2 通用 payload projection。",
+        "RNC-v2 card schema 只保留执行字段，readMode / mismatchDiagnostics 移到 diagnostics。",
+        "TR-v2 保持 firstDraftInputPrimarySource=tr_v2_prompt_contract_primary，确认 model-facing message 不读旧 handoff 原料主路径。",
+        "把 contractRuntimeSnapshot 拆成 contractExecutionSnapshot 与 compatibilityDiagnosticsSnapshot。",
+        "将 runtimeExecutionPlan policy bridge 降级为迁移期兼容层，让执行器直接消费 nodeRuntimePolicy / executionPolicy。"
+      ],
+      "tracewatchNextSteps": [
+        "最小闭环专项：检查 PMA-v2、AC-v2、RNC-v2、TR-v2 是否能形成不依赖 legacy artifact 的 first draft 主路径。",
+        "Summary 降级专项：检查 summary 是否只出现在 diagnostics，不作为执行 payload。",
+        "Snapshot 拆分专项：检查 legacy artifacts 是否只在 compatibility diagnostics view。",
+        "CompatibilityProjection 专项：检查 compatibilityProjection 是否不再参与主路径选择。",
+        "Runtime policy bridge 专项：检查 timeout / maxTokens / repair stage 是否由 policy 直接消费。",
+        "Residual dependency 专项：检查 residualDependencyPaths 是否逐步清零，并有明确剩余路径列表。"
+      ],
+      "artifacts": [
+        "docs/project-documents/TADOS-运行期新主链最小闭环与迁移期临时构件退场裁决-v1-task_150X-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty .tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_152X": {
+      "taskId": "task_152X",
+      "owner": "Verdo",
+      "title": "运行期新主链净化审查与原生闭环前置裁决",
+      "status": "done",
+      "summary": "已裁定当前不允许直接进入不借老链能力的原生闭环实现阶段，只允许进入原生闭环前置净化实现阶段；必须先把 fallback、compatibilityProjection、legacy residual、双读诊断、重复 snapshot / summary / trace、旧业务字段投影，以及 compiledGenerationTaskPlan / compiledPackContractBundle 兼容依赖移出正式主路径。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "trafficChanged": false,
+        "trCheckerRepairFinisherChanged": false,
+        "schoolTextPatchChanged": false
+      },
+      "keyDecisions": [
+        "当前不允许直接进入不借老链能力的原生闭环实现阶段，只允许进入原生闭环前置净化实现阶段。",
+        "原生闭环准入前，AC-v2 不得再从 compiledPackContractBundle 构造 generationObligations / validationObligations / factRequirements。",
+        "RNC-v2 不得再接收或引用 compiledPackContractBundle，compiledGenerationTaskPlan 也不得作为 outputContract fallback。",
+        "TR-v2 prompt payload 不得再输出 themeId / audienceMode 作为主字段，应改由 target refs 承载。",
+        "contractRuntimeSnapshot 必须拆成执行快照与兼容诊断快照，legacy artifacts 不得进入执行快照。",
+        "runtimeExecutionPlan policy bridge 不得继续作为执行参数来源。",
+        "compatibilityProjection、readMode、mismatchDiagnostics、residualDependencyPaths 不得进入正式 card / payload 主结构。",
+        "llm-handoff-builder 不得再为 TR-v2 首稿合成输入。"
+      ],
+      "allowedToKeep": [
+        "PMA-v2 中性目标引用与上下文对象：packVariantRef、intentTargetRef、audienceTargetRef、domainContext、audienceContext。",
+        "AC-v2 runtimePlan 的长期执行对象，但必须只消费 PMA-v2 主链产物。",
+        "RNC-v2 四张节点卡，但 schema 不得携带 readMode / mismatchDiagnostics / compatibility fallback。",
+        "TR-v2 promptContract、executablePromptPayload、modelMessageContract。",
+        "source trace / coverage diagnostics，但不得反向参与执行决策。"
+      ],
+      "mustRemoveOrMoveOutOfMainPath": [
+        "modules/active-context-v2/index.js 中对 compiledPackContractBundle 的 fallback 构造。",
+        "modules/rnc-v2/index.js 中的 compiledPackContractBundle 入参与 compiledGenerationTaskPlan outputContract fallback。",
+        "modules/pma-v2/build-neutral-context-projection.js 中参与主路径选择的 compatibilityProjection。",
+        "modules/runtime-node-card-compiler/* 中的 legacy_fallback、readMode、mismatchDiagnostics、compiledPackContractBundle 主输入。",
+        "modules/tr-v2/build-contract-runtime-snapshot.js 中执行快照里的 legacy artifact 容器。",
+        "modules/tr-v2/build-runtime-execution-plan-policy-bridge.js 中的临时 policy bridge。",
+        "modules/tr-v2/build-first-draft-prompt-payload.js 中的 locked_contract.themeId / audienceMode 与 task_objective.themeId / audienceMode 主字段。",
+        "modules/tr/llm-handoff-builder.js 中为 TR-v2 首稿合成输入的职责。"
+      ],
+      "forbiddenNewItems": [
+        "新的 fallback、兼容回退、双读保底、缺失补猜。",
+        "新的业务语义、业务字段、业务分支写入 PMA-v2 / AC-v2 / RNC-v2 / TR-v2。",
+        "新的 compiledGenerationTaskPlan / compiledPackContractBundle / compiledNodeExecutionProfileBundle 正式主路径读取。",
+        "新的 legacy_* / *_fallback / compatibility_* / residual* / mismatch* 执行字段。",
+        "新的 schoolContext / student_oral / parent_group / dismissal_1m / weekly_5m / holiday_30m 主路径命名。"
+      ],
+      "ampereNextSteps": [
+        "第一顺序：清理 AC-v2 对 compiledPackContractBundle 的 fallback 构造。",
+        "第二顺序：清理 RNC-v2 的 compiledPackContractBundle 入参与 compiledGenerationTaskPlan fallback。",
+        "第三顺序：拆分 TR-v2 contractRuntimeSnapshot，让 legacy artifacts 只在 compatibility diagnostics view。",
+        "第四顺序：把 runtimeExecutionPlan policy bridge 从执行参数来源降为迁移期诊断或删除。",
+        "第五顺序：让 llm-handoff-builder 退出 TR-v2 首稿输入合成职责。"
+      ],
+      "tracewatchNextSteps": [
+        "原生闭环准入专项：检查 AC-v2、RNC-v2、TR-v2 是否仍读取 compiledPackContractBundle / compiledGenerationTaskPlan。",
+        "fallback 清零专项：检查正式主路径是否仍存在 fallback、dual read、missing guess。",
+        "业务形状专项：检查正式 payload / card / prompt contract 是否仍暴露 themeId / audienceMode / schoolContext / dismissal_1m 等主字段。",
+        "snapshot 拆分专项：检查 legacy artifacts 是否只在 diagnostics.compatibility。",
+        "handoff 退出专项：检查 TR-v2 首稿输入是否仍由 llm-handoff-builder 合成。"
+      ],
+      "artifacts": [
+        "docs/project-documents/TADOS-运行期新主链净化审查与原生闭环前置裁决-v1-task_152X-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty .tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "adrian"
+    },
+    "task_161X": {
+      "taskId": "task_161X",
+      "owner": "Verdo",
+      "title": "TR 旧链剩余职责最终删除裁决",
+      "status": "done",
+      "summary": "已裁定 TR-v2 当前还不能称为唯一正式 TR 主题，但已经具备继续让旧 TR 从正式关键路径退出一层的条件；runtime-diagnostics、contractRuntimeSnapshot、runtimeExecutionPlan policy bridge、llm-handoff-builder 中让旧 TR、legacy artifact、Pack 私有 compiled artifact、旧 runtimeExecutionPlan 或 packKind 业务分支继续拥有正式解释权的字段与职责必须进入删除队列。",
+      "scope": {
+        "runtimeCodeChanged": false,
+        "trafficChanged": false,
+        "trCheckerRepairFinisherChanged": false,
+        "schoolTextPatchChanged": false
+      },
+      "keyDecisions": [
+        "短暂保留只能放在显式 legacyShadow 或 diagnostics.compatibility 观测区，不能留在正式快照主体、正式诊断主体、执行 payload 或 policy 主路径。",
+        "runtime-diagnostics.js 正式诊断必须只解释 runtimeExecutionBundleV2；旧 runtimeExecutionBundle 只能进入 legacyShadow。",
+        "build-contract-runtime-snapshot.js 正式主体不得再暴露 compiledGenerationTaskPlan、compiledPackContractBundle、compiledNodeExecutionProfileBundle、packRuntimePolicy、packRuntimePolicyDiagnostics、legacyPackKindBusinessHintsUsed、legacyPackKindHintDiagnostics、完整 compatibilityProjection 和完整 fieldModelTrace。",
+        "build-runtime-execution-plan-policy-bridge.js 必须删除执行来源角色，不得再用 executionTier + packKind 生成 stage shape，不得保留 fallbackMode、legacyTargetTimeoutMs、legacyTargetMaxTokens、temporaryBridge 与 packKind 业务分支。",
+        "llm-handoff-builder.js 可以继续退出一层；退出对象是首稿输入合成、snapshot 聚合、runtimeExecutionPlan 供给。",
+        "TR-v2 距离唯一正式 TR 主题还差四步：正式诊断与正式 snapshot 净化、runtimeExecutionPlan policy bridge 退出执行来源、llm-handoff-builder 退出 TR-v2 输入合成、旧 TR 业务语义残留删除。"
+      ],
+      "firstDeletionBatch": [
+        "modules/tr-v2/runtime-diagnostics.js：正式诊断默认只读 runtimeExecutionBundleV2。",
+        "modules/tr-v2/runtime-diagnostics.js：旧 runtimeExecutionBundle 信息只进入 legacyShadow。",
+        "modules/tr-v2/runtime-diagnostics.js：oldPromptPayloadSummary、oldModelFacingPayloadSummary、旧 card count、旧 prompt material source 只在 legacyShadow.compareSummary。",
+        "modules/tr-v2/runtime-diagnostics.js：顶层不再有 shadowComparable 和混合 compareSummary.comparison。",
+        "modules/tr-v2/build-contract-runtime-snapshot.js：正式主体不再暴露 legacy 容器字段。",
+        "modules/tr-v2/build-contract-runtime-snapshot.js：legacy 信息如需暂留，只能进入显式 compatibility 或 legacy 区，并且只允许 presence / source path / count，不允许完整对象。",
+        "modules/tr-v2/build-contract-runtime-snapshot.js：主体保留 TR-v2 refs、context、cards、first draft input view 与小型 source trace。"
+      ],
+      "deleteOrder": [
+        "第一阶段：净化 runtime-diagnostics 与 contractRuntimeSnapshot，让旧链信息退到显式兼容观测区。",
+        "第二阶段：删除 runtimeExecutionPlan policy bridge 的执行来源角色。",
+        "第三阶段：让 llm-handoff-builder 退出 TR-v2 首稿输入、snapshot、runtimeExecutionPlan 的生成职责。",
+        "第四阶段：删除旧 TR 内部的 School 业务语义与 packKind 执行节奏分支。"
+      ],
+      "forbiddenNewItems": [
+        "不得恢复 fallback。",
+        "不得新增 bridge、dual-read、temporary wrapper。",
+        "不得把 bridge / snapshot / diagnostics 壳包装成长期结构。",
+        "不得把 legacy 字段换名后继续放在正式主体。",
+        "不得把 School 业务特判、packKind 特判、pointId 特判留在未来主链方案。",
+        "不得让 legacyShadow 参与正式状态、正式通过、正式失败、正式路由判断。",
+        "不得把 compiledGenerationTaskPlan / compiledPackContractBundle / compiledNodeExecutionProfileBundle 作为正式 snapshot 主体字段。"
+      ],
+      "taylorNextTaskBoundary": {
+        "taskId": "task_161A",
+        "allowedFiles": [
+          "modules/tr-v2/runtime-diagnostics.js",
+          "modules/tr-v2/build-contract-runtime-snapshot.js",
+          "modules/tr/orchestrator.js"
+        ],
+        "mustNotModify": [
+          "modules/tr/llm-handoff-builder.js"
+        ],
+        "goal": "正式诊断和正式快照只服务 TR-v2 主链；旧链信息退到显式 legacy / compatibility 观测区，不再占正式解释位。"
+      },
+      "artifacts": [
+        "docs/project-documents/TADOS-TR旧链剩余职责最终删除裁决-v1-task_161X-Verdo.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "jq empty .tad-os-agent-bus.json",
+        "full": "not_run",
+        "result": "documentation_and_json_validation_only"
+      },
+      "reportBackTo": "adrian"
+    }
+  },
+  "lastTask": {
+    "taskId": "task_161X",
+    "role": "Verdo",
+    "updatedAt": "2026-05-01T00:00:00+08:00",
+    "status": "done",
+    "summary": {
+      "trV2SoleFormalTheme": false,
+      "llmHandoffBuilderCanExitOneMoreLayer": true,
+      "firstDeletionBatch": [
+        "runtime_diagnostics_formal_only_runtimeExecutionBundleV2",
+        "contractRuntimeSnapshot_remove_legacy_container_fields"
+      ],
+      "nextPriority": "task_161A_runtime_diagnostics_and_contractRuntimeSnapshot_cleanup",
+      "runtimeUntouched": true,
+      "formalTrafficUntouched": true
+    },
+    "files": {
+      "doc": "/Users/rick/.codex/worktrees/tad-os-runtime/docs/project-documents/TADOS-TR旧链剩余职责最终删除裁决-v1-task_161X-Verdo.md",
+      "memory": "/Users/rick/.codex/worktrees/tad-os-runtime/docs/roles/00-项目总记忆/memory.md",
+      "bus": "/Users/rick/.codex/worktrees/tad-os-runtime/.tad-os-agent-bus.json"
+    }
+  }
+}

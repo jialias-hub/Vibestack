@@ -27,7 +27,7 @@
 - `test/task-307-school-rule-pack-reception-layer.test.js`
 - `test/task-310-retired-locality-pack.test.js`
 - `test/fixtures/task-016-natural-samples.json`
-- `.school-safety-agent-bus.json`
+- `archive/legacy-school/.school-safety-agent-bus.json`
 
 ## 暂不处理范围
 
@@ -50,7 +50,7 @@ node --test test/task-356-tad-os-path-migration-compat.test.js
 ```bash
 node --test test/task-356-tad-os-path-migration-compat.test.js test/task-307-school-rule-pack-reception-layer.test.js test/task-310-retired-locality-pack.test.js
 npm test
-jq empty .school-safety-agent-bus.json
+jq empty archive/legacy-school/.school-safety-agent-bus.json
 ```
 
 结果：
@@ -66,7 +66,7 @@ jq empty .school-safety-agent-bus.json
 ```bash
 npm test
 node --test test/task-356-tad-os-path-migration-compat.test.js
-jq empty .school-safety-agent-bus.json
+jq empty archive/legacy-school/.school-safety-agent-bus.json
 ```
 
 如果三项都通过，再切换 Agent 的工作目录和后续任务入口。

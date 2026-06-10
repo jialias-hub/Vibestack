@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "dpa_formal_pack_registry_index_schema_v1",
+  "title": "DPA Formal Pack Registry Index",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "descriptors"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "dpa_formal_pack_registry_index_v1"
+    },
+    "descriptors": {
+      "type": "array"
+    }
+  }
+}

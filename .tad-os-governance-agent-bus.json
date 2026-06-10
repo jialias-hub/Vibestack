@@ -1,0 +1,803 @@
+{
+  "schemaVersion": "tad_os_agent_bus_v1",
+  "busName": "tad-os-governance-agent-bus",
+  "createdAt": "2026-04-25",
+  "owner": "pidan",
+  "status": "active",
+  "taskSeries": {
+    "seriesId": "tados_governance_pack_v1",
+    "nextTaskNumber": 14,
+    "numberingRule": "治理 Pack 专用总线从 task_001 开始，不承接 School / 主链纠偏线编号。"
+  },
+  "positioning": {
+    "programGoal": "用 TAD OS 自己的能力提升内部 agent 输出可信度，并反向验证 DKB、PDE、DPF 与运行期边界。",
+    "scope": [
+      "project-documents DKB 试验田",
+      "tados-project-governance 内部治理 Pack",
+      "建包期验证与知识视图",
+      "内部治理输出可信化"
+    ],
+    "outOfScope": [
+      "School 业务交付热修",
+      "modules/tr 运行期日常问题修补",
+      "School Pack 文案自然度微调",
+      "外部业务 Pack 交付"
+    ]
+  },
+  "workingRules": {
+    "singleAgentPerTask": true,
+    "busMustStayIndependentFromSchoolLine": true,
+    "dkbMustPreferCurrentFoundationOverHistory": true,
+    "governanceOutputsMustCarryEvidence": true,
+    "packSeedMustNotWriteBackMainlineSemantics": true,
+    "buildtimeValidationComesBeforeRuntimeExpansion": true
+  },
+  "currentFocus": {
+    "phase": "governance_workbench_detail_view_model_v1",
+    "firstTaskIntent": "把治理工作台单条详情页也升级成展示合同，避免前端重新暴露内部审查对象。",
+    "governanceGate": {
+      "mustAnswerBeforeImplementation": [
+        "这次输出是在补知识视图、补建包期能力，还是补运行期能力？",
+        "这条结论的主要证据来自现役基线、裁决、复验，还是历史归档？",
+        "这个改动是在验证 DKB / PDE / DPF，还是已经越界进入 TR 业务判断？",
+        "这个产出能否直接支撑架构判断、任务分发或验收结论？"
+      ],
+      "priorityShift": "先验证内部治理知识能否形成可信输出，再扩更复杂的内部治理场景。"
+    }
+  },
+  "agentRoles": {
+    "pidan": "项目总负责人",
+    "Codex": "项目负责人协作实现 / 架构审查",
+    "Kepler": "治理 Pack 技术负责人 / DKB-PDE-DPF 后端工程师",
+    "Adrian": "School 业务线技术负责人",
+    "Verdo": "算法与架构裁决",
+    "Ampere": "后端实现",
+    "Tracewatch": "测试与复验",
+    "Rowen": "前端"
+  },
+  "handoffRule": {
+    "reportBackTo": "pidan",
+    "reportMustInclude": [
+      "知识来源",
+      "视图或合同产物",
+      "测试结果",
+      "对 DKB / 建包期的验证结论",
+      "遗留风险"
+    ]
+  },
+  "memory": {
+    "primary": "docs/roles/01-治理Pack记忆/memory.md",
+    "globalReference": "docs/roles/00-项目总记忆/memory.md"
+  },
+  "tasks": {
+    "task_001": {
+      "taskId": "task_001",
+      "owner": "Kepler",
+      "title": "TADOS Project Governance DKB 知识视图与 Pack 种子 v1",
+      "status": "done",
+      "summary": "已把 project-documents 机器清单、治理记忆、项目总记忆、主总线与治理总线转成治理建包期资料，形成 `architecture_baseline_view`、`task_decision_view`、`validation_evidence_view`、`governance_buildtime_view` 四类知识视图，并产出 `tados-project-governance` 的第一版 `pack_prd_draft` 与 `pde_input_contract` 种子。",
+      "scope": {
+        "dkbOnly": true,
+        "pdeSeedIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false
+      },
+      "inputs": [
+        "docs/project-documents/README.md",
+        "docs/project-documents/dkb-seed/project-documents-corpus-v1.json",
+        "docs/project-documents/dkb-seed/README.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json"
+      ],
+      "requiredOutputs": [
+        "architecture_baseline_view",
+        "task_decision_view",
+        "validation_evidence_view",
+        "governance_buildtime_view",
+        "tados-project-governance pack_prd_draft",
+        "tados-project-governance pde_input_contract seed"
+      ],
+      "constraints": [
+        "不改 modules/pma/*",
+        "不改 modules/tr/*",
+        "不写运行期 prompt",
+        "不把治理语义写回平台主链",
+        "历史归档只能低权重使用，不能压过现役基线"
+      ],
+      "acceptance": [
+        "查询主链边界类问题时，优先命中 tier_1_foundation",
+        "查询天气义务 / obligation 类问题时，优先命中现役裁决和复验",
+        "可产出 tados-project-governance 的第一版 pack_prd_draft",
+        "可产出对应 pde_input_contract seed",
+        "输出保留来源引用，不允许只给无证据摘要"
+      ],
+      "artifacts": [
+        "docs/project-documents/dkb-seed/project-documents-corpus-v1.json",
+        "docs/roles/01-治理Pack记忆/memory.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "statusMeta": {
+        "createdBy": "pidan",
+        "createdAt": "2026-04-25",
+        "bus": "tad-os-governance-agent-bus"
+      },
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次输出是在补知识视图和建包期能力，不是补运行期能力。",
+        "evidencePriority": "结论优先使用现役基线、现役裁决、现役复验，历史归档只作低权重追溯。",
+        "layerBoundary": "当前只验证 DKB / PDE / DPF 建包期，不进入 TR 业务判断。",
+        "directSupport": "产出直接支撑架构判断、任务分发和验收结论，但不会写运行期 prompt。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-seed.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "modules/dkb/normalization/markdown-frontmatter.js",
+        "api/server.js",
+        "test/task-001-kepler-governance-pack-seed.test.js",
+        "docs/project-documents/TADOS-Project-Governance-DKB知识视图与Pack种子-v1-task_001-Kepler.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-001-kepler-governance-pack-seed.test.js",
+        "full": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-034-kepler-dkb-v1.test.js test/task-040-kepler-pde-input-contract.test.js test/task-043-kepler-external-connector-docx.test.js test/task-047-kepler-webpage-connector.test.js test/task-048b-kepler-source-registry.test.js test/task-050b-kepler-registry-persistence.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    },
+    "task_002": {
+      "taskId": "task_002",
+      "owner": "Kepler",
+      "title": "TADOS Project Governance PDE决策草案与DPF种子正式化 v1",
+      "status": "done",
+      "summary": "已把 `task_001` 的治理知识视图继续推进成 `PDE` 决策草案与 `DPF` 种子：新增治理 `rule_candidate_view`、`decision_rubric`、`compiled_governance_pack_seed`，并把规则候选正式映射到 `tados-project-governance` 的 `pde_input_contract` 与 DPF 输入草案中。",
+      "scope": {
+        "dkbOnly": false,
+        "pdeSeedIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false
+      },
+      "inputs": [
+        "task_001 requiredOutputs",
+        "docs/project-documents/dkb-seed/project-documents-corpus-v1.json",
+        "docs/roles/01-治理Pack记忆/memory.md",
+        "docs/roles/00-项目总记忆/memory.md",
+        ".tad-os-agent-bus.json",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "requiredOutputs": [
+        "governance rule_candidate_view",
+        "governance decision_rubric",
+        "compiled_governance_pack_seed",
+        "tados-project-governance pde_input_contract v2",
+        "tados-project-governance dpf_input_seed"
+      ],
+      "constraints": [
+        "不改 modules/pma/*",
+        "不改 modules/tr/*",
+        "不写运行期 prompt",
+        "不进入 packs/* 的正式运行期实现",
+        "不脱离来源生成空结论"
+      ],
+      "acceptance": [
+        "能说明规则候选如何从治理知识视图提炼出来",
+        "能区分现役基线、裁决、复验、历史归档的不同权重",
+        "能产出治理 Pack 的 DPF 侧正式种子草案",
+        "输出保留证据来源"
+      ],
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次是在把治理知识视图推进成 PDE 决策草案与 DPF 种子，仍然只属于建包期能力。",
+        "evidencePriority": "现役基线、现役裁决、现役复验按决策场景分别赋权，历史归档只作低权重补充。",
+        "layerBoundary": "当前属于 PDE 决策准备和 DPF 种子准备，不进入 PMA / TR。",
+        "directSupport": "产出直接支撑治理 Pack 的规则候选、决策 rubric 和 DPF 输入草案。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-decision-draft.js",
+        "modules/dkb/governance/project-governance-seed.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "test/task-002-kepler-governance-decision-draft.test.js",
+        "docs/project-documents/TADOS-Project-Governance-PDE决策草案与DPF种子正式化-v1-task_002-Kepler.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-002-kepler-governance-decision-draft.test.js",
+        "full": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-034-kepler-dkb-v1.test.js test/task-040-kepler-pde-input-contract.test.js test/task-043-kepler-external-connector-docx.test.js test/task-047-kepler-webpage-connector.test.js test/task-048b-kepler-source-registry.test.js test/task-050b-kepler-registry-persistence.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    },
+    "task_003": {
+      "taskId": "task_003",
+      "owner": "Kepler",
+      "title": "TADOS Project Governance Compile Contract 与可审核Pack草案 v1",
+      "status": "done",
+      "summary": "已把 `task_002` 的规则候选和 `compiled_governance_pack_seed` 进一步整理成 `governance compile contract`、`review bundle` 和 `formal pack draft bundle`，让三类治理能力可以进入正式 Pack 草案评审阶段。",
+      "scope": {
+        "dkbOnly": false,
+        "pdeSeedIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false
+      },
+      "inputs": [
+        "task_002 ruleCandidateView",
+        "task_002 decisionRubric",
+        "task_002 compiledGovernancePackSeed",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "requiredOutputs": [
+        "governance compile contract",
+        "candidate_to_contract mapping",
+        "auditable rule groups",
+        "formal pack draft bundle"
+      ],
+      "constraints": [
+        "不进入运行期",
+        "不写 packs/* 正式执行实现",
+        "不碰 modules/pma/*",
+        "不碰 modules/tr/*"
+      ],
+      "acceptance": [
+        "三类治理能力都能整理成明确 compile contract",
+        "每条合同都带来源证据、优先级、冲突处理、适用范围",
+        "产物能支撑正式 Pack 草案评审"
+      ],
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次是在把决策草案推进成 compile contract 和可审核 Pack 草案，仍然只在建包期。",
+        "evidencePriority": "每条合同都显式带证据优先级、来源证据和历史降权规则。",
+        "layerBoundary": "当前属于 PDE -> DPF 正式化，不进入 PMA / TR 或运行期。",
+        "directSupport": "产物已经可以支撑正式 Pack 草案评审和冻结前审查。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-compile-contract.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "test/task-003-kepler-governance-compile-contract.test.js",
+        "docs/project-documents/TADOS-Project-Governance-Compile-Contract与可审核Pack草案-v1-task_003-Kepler.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-003-kepler-governance-compile-contract.test.js",
+        "full": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-003-kepler-governance-compile-contract.test.js test/task-034-kepler-dkb-v1.test.js test/task-040-kepler-pde-input-contract.test.js test/task-043-kepler-external-connector-docx.test.js test/task-047-kepler-webpage-connector.test.js test/task-048b-kepler-source-registry.test.js test/task-050b-kepler-registry-persistence.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    },
+    "task_004": {
+      "taskId": "task_004",
+      "owner": "Kepler",
+      "title": "TADOS Project Governance Self Audit 最小闭环 v1",
+      "status": "done",
+      "summary": "已建立治理 Pack 自测入口，可接收内部 agent 输出、任务单或验收结论，并基于 governance compile contract 检查证据、证据层级、建包期边界和治理总线隔离。",
+      "scope": {
+        "dkbOnly": false,
+        "pdeSeedIncluded": true,
+        "selfAuditIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false
+      },
+      "inputs": [
+        "task_003 governance compile contract",
+        "task_003 formal pack draft bundle",
+        "artifact.content",
+        "artifact.evidenceRefs",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "requiredOutputs": [
+        "governance self audit result",
+        "audit checks",
+        "issues",
+        "trusted conclusion level",
+        "self test diagnostics"
+      ],
+      "constraints": [
+        "不进入运行期",
+        "不碰 modules/pma/*",
+        "不碰 modules/tr/*",
+        "不写运行期 prompt",
+        "不与 School 交付线混用"
+      ],
+      "acceptance": [
+        "带现役证据的 architecture_judgment 可以通过自测",
+        "缺少证据的 task_dispatch 会被判为不可直接采用",
+        "acceptance_conclusion 可以通过建包期 API 返回自测结论",
+        "自测诊断明确 excludedLayers 包含 PMA / TR"
+      ],
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次是在补治理 Pack 的建包期自测能力，不是补运行期能力。",
+        "evidencePriority": "自测优先检查现役基线、现役裁决和现役复验证据，历史归档只作低权重追溯。",
+        "layerBoundary": "当前只验证 DKB / PDE / DPF，不进入 PMA / TR 或运行期。",
+        "directSupport": "产物可直接支撑架构判断、任务分发和验收结论的可信度审查。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-self-audit.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/task-004-kepler-governance-self-audit.test.js",
+        "docs/project-documents/TADOS-Project-Governance-Self-Audit最小闭环-v1-task_004-Kepler.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-004-kepler-governance-self-audit.test.js",
+        "full": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-003-kepler-governance-compile-contract.test.js test/task-004-kepler-governance-self-audit.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    },
+    "task_005": {
+      "taskId": "task_005",
+      "owner": "Kepler",
+      "title": "TADOS Project Governance Real Sample Audit 真实样本自测 v1",
+      "status": "done",
+      "summary": "已建立治理真实样本批量自测入口，默认覆盖 Adrian 架构汇报、Verdo 规则裁决、Ampere 实现任务边界、Tracewatch 复验结论，并复用 governance compile contract 与 self audit 合同输出 sampleAudits 和 summary。",
+      "scope": {
+        "dkbOnly": false,
+        "pdeSeedIncluded": true,
+        "selfAuditIncluded": true,
+        "realSampleAuditIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false
+      },
+      "inputs": [
+        "task_004 governance self audit contract",
+        "docs/project-documents/TADOS-运行期后端shadow阶段汇报-v1-Adrian-to-Pidan.md",
+        "docs/project-documents/TADOS-SchoolPack-restricted_partial_repair规则DKB裁决-v1-task_089-Verdo.md",
+        ".tad-os-agent-bus.json task_089",
+        "docs/project-documents/TADOS-Task63后关键优化合并真实复验-v1-task_071-Tracewatch.md",
+        "docs/project-documents/TADOS-天气义务闭环复验口径修正-v1-task_076A-Tracewatch.md"
+      ],
+      "requiredOutputs": [
+        "default real governance sample catalog",
+        "sampleAudits",
+        "real sample audit summary",
+        "governance-real-sample-audit API response"
+      ],
+      "constraints": [
+        "不进入运行期",
+        "不碰 modules/pma/*",
+        "不碰 modules/tr/*",
+        "不写运行期 prompt",
+        "不替 Ampere 实现 School Pack 合同接线"
+      ],
+      "acceptance": [
+        "默认样本覆盖 Adrian / Verdo / Ampere / Tracewatch",
+        "样本覆盖 architecture_judgment / task_dispatch / acceptance_conclusion 三类输出",
+        "所有默认样本都带结构化 evidenceRefs",
+        "真实样本批审返回 fail=0 且 readyForHumanReview=true",
+        "建包期 API 可以返回 sampleAudits 与 summary"
+      ],
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次是在补治理 Pack 的建包期真实样本自测能力，不是补运行期能力。",
+        "evidencePriority": "默认样本优先使用现役基线、现役裁决和现役复验证据。",
+        "layerBoundary": "当前只验证 DKB / PDE / DPF，不进入 PMA / TR 或运行期。",
+        "directSupport": "产物直接支撑真实 agent 输出的可信度审查与人工复核。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-real-sample-audit.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/task-005-kepler-governance-real-sample-audit.test.js",
+        "docs/project-documents/TADOS-Project-Governance-Real-Sample-Audit真实样本自测-v1-task_005-Kepler.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-005-kepler-governance-real-sample-audit.test.js",
+        "full": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-003-kepler-governance-compile-contract.test.js test/task-004-kepler-governance-self-audit.test.js test/task-005-kepler-governance-real-sample-audit.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    },
+    "task_006": {
+      "taskId": "task_006",
+      "owner": "Kepler",
+      "title": "TADOS Project Governance Review Workbench 草案 v1",
+      "status": "done",
+      "summary": "已把 task_005 的治理真实样本批审结果整理成最小工作台对象，新增 overview、reviewRows、evidenceColumns、issueFilters、recommendedNextActions 和 sourceRefs，并开放建包期 API 供 Pidan 快速审查 agent 输出。",
+      "scope": {
+        "dkbOnly": false,
+        "pdeSeedIncluded": true,
+        "reviewWorkbenchIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false
+      },
+      "inputs": [
+        "task_005 sampleAudits",
+        "task_005 summary",
+        "task_005 detailedAudits",
+        "task_005 compileContractRef"
+      ],
+      "requiredOutputs": [
+        "governanceReviewWorkbench",
+        "overview",
+        "reviewRows",
+        "evidenceColumns",
+        "issueFilters",
+        "recommendedNextActions",
+        "governance-review-workbench API response"
+      ],
+      "constraints": [
+        "不进入运行期",
+        "不碰 modules/pma/*",
+        "不碰 modules/tr/*",
+        "不写运行期 prompt",
+        "不把 DKB 原始证据全文带入运行期"
+      ],
+      "acceptance": [
+        "overview 与 task_005 summary 对齐",
+        "reviewRows 覆盖 Adrian / Verdo / Ampere / Tracewatch",
+        "evidenceColumns 只保留引用摘要，不含正文全文",
+        "issueFilters 至少支持 auditStatus / role / outputType / checkId / knowledgeTier",
+        "建包期 API 返回最小工作台对象"
+      ],
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次是在补治理 Pack 的建包期审查工作台，不是补运行期能力。",
+        "evidencePriority": "工作台只整理结构化证据引用与层级，不把原始证据全文带入运行期。",
+        "layerBoundary": "当前只服务 DKB / PDE / DPF 的治理审查，不进入 PMA / TR。",
+        "directSupport": "产物直接支撑 Pidan 对 agent 输出做可筛选、可追溯、可进入人工复核的治理审查。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-review-workbench.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/task-006-kepler-governance-review-workbench.test.js",
+        "docs/project-documents/TADOS-Project-Governance-Review-Workbench草案-v1-task_006-Kepler.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-006-kepler-governance-review-workbench.test.js",
+        "full": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-003-kepler-governance-compile-contract.test.js test/task-004-kepler-governance-self-audit.test.js test/task-005-kepler-governance-real-sample-audit.test.js test/task-006-kepler-governance-review-workbench.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    },
+    "task_007": {
+      "taskId": "task_007",
+      "owner": "Codex",
+      "title": "TADOS Project Governance Review Action Contract 复核动作合同 v1",
+      "status": "done",
+      "summary": "已把 task_006 的治理审查工作台结果转成 Pidan 视角的复核动作合同，新增 pass / warn / fail 动作规则、rowActionDecisions、actionQueues、actionFilters、aggregateDecision 与 pidanDecisionChecklist，并开放建包期 API。",
+      "scope": {
+        "dkbOnly": false,
+        "pdeSeedIncluded": true,
+        "reviewWorkbenchConsumed": true,
+        "reviewActionContractIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false
+      },
+      "inputs": [
+        "task_006 governanceReviewWorkbench",
+        "task_006 overview",
+        "task_006 reviewRows",
+        "task_006 issueFilters",
+        "task_006 sourceRefs"
+      ],
+      "requiredOutputs": [
+        "governanceReviewActionContract",
+        "actionRules",
+        "rowActionDecisions",
+        "actionQueues",
+        "aggregateDecision",
+        "pidanDecisionChecklist",
+        "governance-review-action-contract API response"
+      ],
+      "constraints": [
+        "不进入运行期",
+        "不碰 modules/pma/*",
+        "不碰 modules/tr/*",
+        "不写运行期 prompt",
+        "不替 Ampere 实现 School Pack 合同接线",
+        "不做前端 UI"
+      ],
+      "acceptance": [
+        "pass 样本进入 Pidan 人工复核队列",
+        "warn 样本进入补证据或边界澄清队列",
+        "fail 样本进入退回修正队列且阻断正式任务分发",
+        "动作合同包含 Pidan 决策清单",
+        "建包期 API 返回最小复核动作合同"
+      ],
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次是在补治理 Pack 的建包期复核动作合同，不是补运行期能力。",
+        "evidencePriority": "动作合同消费 task_006 工作台结果，间接沿用现役基线、现役裁决和现役复验证据。",
+        "layerBoundary": "当前只服务 DKB / PDE / DPF 的治理审查，不进入 PMA / TR。",
+        "directSupport": "产物直接支撑 Pidan 把审查结果转成人工复核、补证据、边界澄清或退回修正动作。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-review-action-contract.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/task-007-kepler-governance-review-action-contract.test.js",
+        "docs/project-documents/TADOS-Project-Governance-Review-Action-Contract复核动作合同-v1-task_007-Codex.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-007-kepler-governance-review-action-contract.test.js",
+        "full": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-003-kepler-governance-compile-contract.test.js test/task-004-kepler-governance-self-audit.test.js test/task-005-kepler-governance-real-sample-audit.test.js test/task-006-kepler-governance-review-workbench.test.js test/task-007-kepler-governance-review-action-contract.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    },
+    "task_008": {
+      "taskId": "task_008",
+      "owner": "Codex",
+      "title": "TADOS Project Governance Live Review Workbench 实时工作台 v1",
+      "status": "done",
+      "summary": "已把 task_007 复核动作合同整理成轻量 live snapshot，新增事件流更新、轮询兜底和最小实时页面；当前用于内部治理审查，未来可在账号、权限、Pack 隔离齐备后包装成客户侧可信输出审查工作台。",
+      "scope": {
+        "dkbOnly": false,
+        "pdeSeedIncluded": true,
+        "reviewActionContractConsumed": true,
+        "liveWorkbenchIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false,
+        "customerProductReady": false
+      },
+      "inputs": [
+        "task_007 review action contract",
+        "overview",
+        "aggregateDecision",
+        "actionQueues",
+        "rowActionDecisions",
+        "recommendedNextActions"
+      ],
+      "requiredOutputs": [
+        "governance live review snapshot",
+        "revision",
+        "SSE event stream",
+        "polling fallback API",
+        "minimal live workbench page"
+      ],
+      "constraints": [
+        "不进入运行期",
+        "不碰 modules/pma/*",
+        "不碰 modules/tr/*",
+        "不写运行期 prompt",
+        "不返回 detailedAudits 或 DKB 原始证据全文",
+        "不声称已经具备客户账号与权限能力"
+      ],
+      "acceptance": [
+        "live snapshot 是轻量对象",
+        "数据不变时 revision 稳定",
+        "提供事件流路径与轮询兜底路径",
+        "页面通过 EventSource 自动更新",
+        "文档说明当前对内、未来可产品化但需要账号和权限层"
+      ],
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次是在补治理 Pack 的建包期实时工作台能力，不是补运行期能力。",
+        "evidencePriority": "实时工作台消费 task_007 复核动作合同，间接沿用现役基线、现役裁决和现役复验证据。",
+        "layerBoundary": "当前只服务 DKB / PDE / DPF 的治理审查，不进入 PMA / TR。",
+        "directSupport": "产物让 Pidan 可以实时查看审查结果、证据状态和下一步动作。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-live-review-workbench.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "api/governance-review-workbench-view.js",
+        "modules/dkb/README.md",
+        "test/task-008-governance-live-review-workbench.test.js",
+        "docs/project-documents/TADOS-Project-Governance-Live-Review-Workbench实时工作台-v1-task_008-Codex.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-008-governance-live-review-workbench.test.js",
+        "full": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-003-kepler-governance-compile-contract.test.js test/task-004-kepler-governance-self-audit.test.js test/task-005-kepler-governance-real-sample-audit.test.js test/task-006-kepler-governance-review-workbench.test.js test/task-007-kepler-governance-review-action-contract.test.js test/task-008-governance-live-review-workbench.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    },
+    "task_009": {
+      "taskId": "task_009",
+      "owner": "Codex",
+      "title": "TADOS Project Governance Agent Bus Sample Pool 自动样本池 v1",
+      "status": "done",
+      "summary": "已把治理实时工作台的样本来源从固定默认样本升级为 agent bus 自动样本池：从主总线与治理总线读取已完成任务，生成带证据引用的 agent 输出审查样本，并让真实样本批审与实时工作台默认消费 `sampleSource: \"agent_bus\"`。",
+      "scope": {
+        "dkbOnly": false,
+        "pdeSeedIncluded": true,
+        "realSampleAuditConsumed": true,
+        "liveWorkbenchConsumed": true,
+        "agentBusSamplePoolIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false,
+        "customerProductReady": false
+      },
+      "inputs": [
+        ".tad-os-agent-bus.json",
+        ".tad-os-governance-agent-bus.json",
+        "task_005 governance real sample audit",
+        "task_008 governance live review workbench"
+      ],
+      "requiredOutputs": [
+        "governance agent bus sample pool",
+        "agent_bus sampleSource",
+        "samplePoolRef",
+        "governance-sample-pool API response",
+        "live snapshot sampleSource"
+      ],
+      "constraints": [
+        "不进入运行期",
+        "不碰 modules/pma/*",
+        "不碰 modules/tr/*",
+        "不写运行期 prompt",
+        "不返回 DKB 原始证据全文",
+        "不把固定默认样本删除，保留为稳定基线"
+      ],
+      "acceptance": [
+        "自动样本池从主总线与治理总线生成样本",
+        "样本覆盖 Adrian / Verdo / Ampere / Tracewatch / Kepler / Codex 中的代表角色",
+        "每条样本保留 evidenceRefs",
+        "真实样本批审可消费 sampleSource=agent_bus",
+        "实时工作台默认消费 agent_bus 自动样本池",
+        "样本池 API 返回轻量目录，不返回完整正文"
+      ],
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次是在补治理 Pack 的建包期自动样本池能力，不是补运行期能力。",
+        "evidencePriority": "自动样本池优先消费现役主总线与治理总线里的已完成任务记录，并保留任务产物引用。",
+        "layerBoundary": "当前只服务 DKB / PDE / DPF 的治理审查，不进入 PMA / TR。",
+        "directSupport": "产物让真实 agent 输出自动进入治理工作台，直接支撑架构判断、任务分发和验收结论的可信审查。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-sample-pool.js",
+        "modules/dkb/governance/project-governance-real-sample-audit.js",
+        "modules/dkb/governance/project-governance-live-review-workbench.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/task-009-governance-agent-bus-sample-pool.test.js",
+        "docs/project-documents/TADOS-Project-Governance-Agent-Bus-Sample-Pool自动样本池-v1-task_009-Codex.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-009-governance-agent-bus-sample-pool.test.js",
+        "full": "node --test test/task-001-kepler-governance-pack-seed.test.js test/task-002-kepler-governance-decision-draft.test.js test/task-003-kepler-governance-compile-contract.test.js test/task-004-kepler-governance-self-audit.test.js test/task-005-kepler-governance-real-sample-audit.test.js test/task-006-kepler-governance-review-workbench.test.js test/task-007-kepler-governance-review-action-contract.test.js test/task-008-governance-live-review-workbench.test.js test/task-009-governance-agent-bus-sample-pool.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    },
+    "task_011": {
+      "taskId": "task_011",
+      "owner": "Kepler",
+      "title": "TADOS Governance Workbench View Model 展示合同 v1",
+      "status": "done",
+      "summary": "已新增 `governanceWorkbenchViewModelV1`，把治理 live snapshot、review action contract、sample audit summary 和 evidence refs 翻译成前端可直接消费的展示合同，首页不再暴露 `decisionGate / checkId / knowledgeTier` 等内部字段。",
+      "scope": {
+        "dkbOnly": false,
+        "pdeSeedIncluded": true,
+        "liveWorkbenchConsumed": true,
+        "reviewActionContractConsumed": true,
+        "viewModelIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false
+      },
+      "inputs": [
+        "task_008 governance live review workbench",
+        "task_007 review action contract",
+        "task_005 sample audit summary",
+        "evidence refs",
+        "action queues",
+        "docs/project-documents/TADOS-Governance-Workbench信息架构重构方案-v1-task_010-Rowen.md"
+      ],
+      "requiredOutputs": [
+        "governanceWorkbenchViewModelV1",
+        "headline",
+        "actionGroups",
+        "riskFocus",
+        "outputs",
+        "evidenceSummary",
+        "evidenceIndex",
+        "technicalDiagnostics",
+        "governance-workbench-view-model API response"
+      ],
+      "constraints": [
+        "不改 modules/pma/*",
+        "不改 modules/tr/*",
+        "不接 School 业务语义",
+        "不写运行期 prompt",
+        "不改变现有审查规则",
+        "不让前端自己判断业务规则"
+      ],
+      "acceptance": [
+        "headline 不暴露内部 decision 值",
+        "actionGroups 固定四组且为用户语言",
+        "outputs 每条都有 reason / nextAction / evidenceDigest",
+        "riskFocus 最多 3 条",
+        "technicalDiagnostics 默认折叠",
+        "首页字段不包含 checkId / decisionGate / knowledgeTier",
+        "API 返回轻量 view model，不返回 detailedAudits 或原始证据正文"
+      ],
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次是在补治理工作台的建包期展示合同，不是补运行期能力。",
+        "evidencePriority": "展示合同只复用现有审查链里的结构化证据引用和证据摘要，不把原始证据正文带入首页。",
+        "layerBoundary": "当前只服务 DKB / PDE / DPF 的治理工作台，不进入 PMA / TR。",
+        "directSupport": "产物直接支撑 Rowen 前端和 Pidan 复核界面消费稳定的展示字段。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-workbench-view-model.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/task-011-governance-workbench-view-model.test.js",
+        "docs/project-documents/TADOS-Governance-Workbench-View-Model展示合同-v1-task_011-Kepler.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-011-governance-workbench-view-model.test.js",
+        "full": "node --test test/task-011-governance-workbench-view-model.test.js test/task-008-governance-live-review-workbench.test.js test/task-009-governance-agent-bus-sample-pool.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    },
+    "task_013": {
+      "taskId": "task_013",
+      "owner": "Kepler",
+      "title": "TADOS Governance Workbench Detail View Model 单条详情展示合同 v1",
+      "status": "done",
+      "summary": "已新增 `governanceWorkbenchDetailViewModelV1`，让治理工作台详情页也只消费展示合同；单条详情不再直接读取 `detailedAudits / rowActionDecisions / failedChecks / warnedChecks / evidenceRefs` 的原始结构。",
+      "scope": {
+        "dkbOnly": false,
+        "pdeSeedIncluded": true,
+        "viewModelConsumed": true,
+        "detailViewModelIncluded": true,
+        "runtimeCodeChanged": false,
+        "schoolLineTouched": false
+      },
+      "inputs": [
+        "task_011 governanceWorkbenchViewModelV1",
+        "task_008 governance live review snapshot",
+        "task_006 review workbench",
+        "task_007 review action contract",
+        "task_005 real sample audit",
+        "evidence refs"
+      ],
+      "requiredOutputs": [
+        "governanceWorkbenchDetailViewModelV1",
+        "header",
+        "judgment",
+        "reasonBlocks",
+        "evidenceTrail",
+        "actionChecklist",
+        "technicalDiagnostics",
+        "governance-workbench-detail-view-model API response"
+      ],
+      "constraints": [
+        "不改 modules/pma/*",
+        "不改 modules/tr/*",
+        "不接 School Pack 业务语义",
+        "不写运行期 prompt",
+        "不改变现有审查规则",
+        "不把内部审查对象重新暴露给前端"
+      ],
+      "acceptance": [
+        "header 与首页 outputs 对齐",
+        "judgment 使用人话字段，不直接暴露 decisionGate",
+        "reasonBlocks 每条都有 explanation，不只返回 checkId",
+        "evidenceTrail 分 primaryEvidence / supportingEvidence / missingEvidence",
+        "actionChecklist 带 ownerLabel 和 completionCriteria",
+        "technicalDiagnostics 默认折叠",
+        "sampleId 不存在时返回明确错误"
+      ],
+      "boundaryAnswers": {
+        "knowledgeOrRuntime": "这次是在补治理工作台详情页的建包期展示合同，不是补运行期能力。",
+        "evidencePriority": "详情页只复用现有审查链里的结构化证据引用和证据摘要，不把原始证据正文带入主展示。",
+        "layerBoundary": "当前只服务 DKB / PDE / DPF 的治理工作台详情页，不进入 PMA / TR。",
+        "directSupport": "产物直接支撑 Rowen 的详情页实现和 Pidan 的单条输出复核。"
+      },
+      "implementationFiles": [
+        "modules/dkb/governance/project-governance-workbench-detail-view-model.js",
+        "modules/dkb/agents/kepler-agent.js",
+        "modules/dkb/index.js",
+        "api/server.js",
+        "modules/dkb/README.md",
+        "test/task-013-governance-workbench-detail-view-model.test.js",
+        "docs/project-documents/TADOS-Governance-Workbench-Detail-View-Model单条详情展示合同-v1-task_013-Kepler.md",
+        ".tad-os-governance-agent-bus.json"
+      ],
+      "tests": {
+        "targeted": "node --test test/task-013-governance-workbench-detail-view-model.test.js",
+        "full": "node --test test/task-013-governance-workbench-detail-view-model.test.js test/task-012-governance-workbench-home-view.test.js test/task-011-governance-workbench-view-model.test.js test/task-008-governance-live-review-workbench.test.js test/task-009-governance-agent-bus-sample-pool.test.js test/api-server.test.js",
+        "result": "passed"
+      }
+    }
+  }
+}

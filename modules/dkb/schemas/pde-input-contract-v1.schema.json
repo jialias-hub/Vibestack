@@ -1,0 +1,693 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TAD OS PDE Input Contract v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedBy",
+    "lifecycle",
+    "ownerLayer",
+    "targetLayer",
+    "packCandidate",
+    "sourceDocuments",
+    "knowledgeChunks",
+    "retrievalResult",
+    "workbenchViews",
+    "pdeTasks",
+    "contractBoundary"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "tad_os_pde_input_contract_v1" },
+    "generatedBy": { "const": "Kepler" },
+    "generatedAt": { "type": "string" },
+    "lifecycle": { "const": "build_time" },
+    "ownerLayer": { "const": "DKB" },
+    "targetLayer": { "const": "PDE" },
+    "downstreamConsumers": {
+      "type": "array",
+      "items": { "enum": ["PDE", "DPF"] }
+    },
+    "boundaryAnswers": { "type": "object" },
+    "sourceRegistry": { "type": "object" },
+    "evidenceRegistry": { "type": "object" },
+    "packCandidate": {
+      "type": "object",
+      "required": ["packId", "packName", "domain", "sourceQuery"],
+      "properties": {
+        "packId": { "type": "string" },
+        "packName": { "type": "string" },
+        "domain": { "type": "string" },
+        "sourceQuery": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "sourceDocuments": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sourceDocumentRef" }
+    },
+    "knowledgeChunks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/knowledgeChunkRef" }
+    },
+    "retrievalResult": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "query",
+        "filters",
+        "topK",
+        "resultCount",
+        "sourceCount",
+        "chunkCount",
+        "maxScore",
+        "authorityLevelDistribution",
+        "matchedByDistribution"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "tad_os_dkb_retrieval_result_v1" },
+        "query": { "type": "string" },
+        "filters": { "type": "object" },
+        "topK": { "type": "number" },
+        "resultCount": { "type": "number" },
+        "sourceCount": { "type": "number" },
+        "chunkCount": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "authorityLevelDistribution": { "type": "object" },
+        "matchedByDistribution": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "workbenchViews": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "theme_view",
+        "rule_candidate_view",
+        "failure_case_view",
+        "evidence_trace_view"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "tad_os_dkb_workbench_views_v1" },
+        "theme_view": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/themeViewItem" }
+        },
+        "rule_candidate_view": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ruleCandidateViewItem" }
+        },
+        "failure_case_view": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/failureCaseViewItem" }
+        },
+        "evidence_trace_view": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceTraceViewItem" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "pdeTasks": {
+      "type": "object",
+      "required": [
+        "themeStrategyInput",
+        "ruleStrategyInput",
+        "riskAndFailureInput",
+        "policyContextInput"
+      ],
+      "properties": {
+        "themeStrategyInput": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/themeStrategyInputItem" }
+        },
+        "ruleStrategyInput": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ruleStrategyInputItem" }
+        },
+        "riskAndFailureInput": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/riskAndFailureInputItem" }
+        },
+        "policyContextInput": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/policyContextInputItem" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "contractBoundary": { "type": "object" }
+  },
+  "$defs": {
+    "evidenceRef": {
+      "type": "object",
+      "required": [
+        "chunkId",
+        "sourceId",
+        "title",
+        "authorityLevel",
+        "score",
+        "matchedBy",
+        "sourceRef",
+        "sourceRegistryRef"
+      ],
+      "properties": {
+        "chunkId": { "type": ["string", "null"] },
+        "sourceId": { "type": ["string", "null"] },
+        "title": { "type": ["string", "null"] },
+        "authorityLevel": { "type": ["string", "null"] },
+        "score": { "type": "number" },
+        "matchedBy": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sourceRef": { "type": ["object", "null"] },
+        "sourceRegistryRef": { "type": ["object", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "simpleEvidenceRef": {
+      "type": "object",
+      "required": ["chunkId", "sourceId"],
+      "properties": {
+        "chunkId": { "type": "string" },
+        "sourceId": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "sourceDocumentRef": {
+      "type": "object",
+      "required": ["sourceId"],
+      "properties": {
+        "sourceId": { "type": "string" },
+        "title": { "type": ["string", "null"] },
+        "sourceType": { "type": ["string", "null"] },
+        "authorityLevel": { "type": ["string", "null"] },
+        "originPath": { "type": ["string", "null"] },
+        "relativePath": { "type": ["string", "null"] },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "checksum": { "type": ["string", "null"] },
+        "metadata": { "type": "object" },
+        "sourceRegistryRef": { "type": ["object", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "knowledgeChunkRef": {
+      "type": "object",
+      "required": ["chunkId", "sourceId"],
+      "properties": {
+        "chunkId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "titlePath": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "chunkType": { "type": "string" },
+        "authorityLevel": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "metadata": { "type": "object" },
+        "evidenceText": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "themeViewItem": {
+      "type": "object",
+      "required": [
+        "viewType",
+        "themeId",
+        "label",
+        "domain",
+        "evidenceRefs",
+        "candidateSignals",
+        "status",
+        "confidence"
+      ],
+      "properties": {
+        "viewType": { "const": "theme_view" },
+        "themeId": { "type": "string" },
+        "label": { "type": "string" },
+        "domain": { "type": "string" },
+        "evidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        },
+        "candidateSignals": {
+          "type": "object",
+          "required": [
+            "audiences",
+            "timeWindows",
+            "riskPriorities",
+            "seasons",
+            "localityTags",
+            "tags"
+          ],
+          "properties": {
+            "audiences": { "type": "array", "items": { "type": "string" } },
+            "timeWindows": { "type": "array", "items": { "type": "string" } },
+            "riskPriorities": { "type": "array", "items": { "type": "string" } },
+            "seasons": { "type": "array", "items": { "type": "string" } },
+            "localityTags": { "type": "array", "items": { "type": "string" } },
+            "tags": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "status": { "type": "string" },
+        "confidence": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "ruleCandidateViewItem": {
+      "type": "object",
+      "required": [
+        "viewType",
+        "candidateRuleId",
+        "ruleDomain",
+        "ruleType",
+        "statement",
+        "status",
+        "confidence",
+        "appliesTo",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "viewType": { "const": "rule_candidate_view" },
+        "candidateRuleId": { "type": "string" },
+        "ruleDomain": { "type": "string" },
+        "ruleType": { "type": "string" },
+        "statement": { "type": "string" },
+        "status": { "type": "string" },
+        "confidence": { "type": "number" },
+        "appliesTo": {
+          "type": "object",
+          "required": [
+            "topic",
+            "audience",
+            "timeWindow",
+            "riskPriority",
+            "season",
+            "localityTag"
+          ],
+          "properties": {
+            "topic": { "type": ["string", "null"] },
+            "audience": { "type": ["string", "null"] },
+            "timeWindow": { "type": ["string", "null"] },
+            "riskPriority": { "type": ["string", "null"] },
+            "season": { "type": ["string", "null"] },
+            "localityTag": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "failureCaseViewItem": {
+      "type": "object",
+      "required": [
+        "viewType",
+        "failureCaseId",
+        "label",
+        "failureType",
+        "observedInput",
+        "observedOutput",
+        "expectedBehavior",
+        "status",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "viewType": { "const": "failure_case_view" },
+        "failureCaseId": { "type": "string" },
+        "label": { "type": "string" },
+        "failureType": { "type": "string" },
+        "observedInput": { "type": ["string", "null"] },
+        "observedOutput": { "type": ["string", "null"] },
+        "expectedBehavior": { "type": ["string", "null"] },
+        "status": { "type": "string" },
+        "evidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidenceTraceViewItem": {
+      "type": "object",
+      "required": [
+        "viewType",
+        "traceId",
+        "sourceId",
+        "chunkId",
+        "sourceTitle",
+        "sourceType",
+        "authorityLevel",
+        "originPath",
+        "relativePath",
+        "checksum",
+        "sourceRegistryRef",
+        "titlePath",
+        "retrieval",
+        "evidenceText",
+        "metadata"
+      ],
+      "properties": {
+        "viewType": { "const": "evidence_trace_view" },
+        "traceId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "chunkId": { "type": "string" },
+        "sourceTitle": { "type": ["string", "null"] },
+        "sourceType": { "type": ["string", "null"] },
+        "authorityLevel": { "type": "string" },
+        "originPath": { "type": ["string", "null"] },
+        "relativePath": { "type": ["string", "null"] },
+        "checksum": { "type": ["string", "null"] },
+        "sourceRegistryRef": { "type": ["object", "null"] },
+        "titlePath": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "retrieval": {
+          "type": "object",
+          "required": ["query", "score", "matchedBy"],
+          "properties": {
+            "query": { "type": "string" },
+            "score": { "type": "number" },
+            "matchedBy": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "additionalProperties": false
+        },
+        "evidenceText": { "type": "string" },
+        "metadata": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "themeStrategyInputItem": {
+      "type": "object",
+      "required": ["themeId", "label", "domain", "evidenceRefs"],
+      "properties": {
+        "themeId": { "type": "string" },
+        "label": { "type": "string" },
+        "domain": { "type": "string" },
+        "evidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/simpleEvidenceRef" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "lifecycleRef": {
+      "type": "object",
+      "required": [
+        "sourceCandidateId",
+        "sourceCandidateStatus",
+        "knowledgeType",
+        "candidateType",
+        "expressionKind",
+        "trustState",
+        "certificationState",
+        "lifecycleState",
+        "adoptionReadinessState",
+        "sourceAuthorityTier",
+        "sourceAuthorityBand",
+        "confidenceBand",
+        "reviewPriorityBand",
+        "consumerScopes",
+        "knowledgeKey",
+        "knowledgeObjectRefs",
+        "governanceQueueTags"
+      ],
+      "properties": {
+        "sourceCandidateId": { "type": ["string", "null"] },
+        "sourceCandidateStatus": { "type": ["string", "null"] },
+        "knowledgeType": { "type": ["string", "null"] },
+        "candidateType": { "type": ["string", "null"] },
+        "expressionKind": { "type": ["string", "null"] },
+        "trustState": { "type": ["string", "null"] },
+        "certificationState": { "type": ["string", "null"] },
+        "lifecycleState": { "type": ["string", "null"] },
+        "adoptionReadinessState": { "type": ["string", "null"] },
+        "sourceAuthorityTier": { "type": ["string", "null"] },
+        "sourceAuthorityBand": { "type": ["string", "null"] },
+        "confidenceBand": { "type": ["string", "null"] },
+        "reviewPriorityBand": { "type": ["string", "null"] },
+        "consumerScopes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "knowledgeKey": { "type": ["string", "null"] },
+        "knowledgeObjectRefs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "governanceQueueTags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "governanceLoopTaskRef": {
+      "type": "object",
+      "required": [
+        "taskId",
+        "queueItemId",
+        "queueKind",
+        "taskType",
+        "taskState",
+        "nextActionOwner",
+        "queueSource"
+      ],
+      "properties": {
+        "taskId": { "type": ["string", "null"] },
+        "queueItemId": { "type": ["string", "null"] },
+        "queueKind": { "type": ["string", "null"] },
+        "taskType": { "type": ["string", "null"] },
+        "taskState": { "type": ["string", "null"] },
+        "nextActionOwner": { "type": ["string", "null"] },
+        "queueSource": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "governanceLoopSampleTaskRef": {
+      "type": "object",
+      "required": [
+        "taskId",
+        "queueItemId",
+        "queueKind",
+        "taskType",
+        "taskState"
+      ],
+      "properties": {
+        "taskId": { "type": ["string", "null"] },
+        "queueItemId": { "type": ["string", "null"] },
+        "queueKind": { "type": ["string", "null"] },
+        "taskType": { "type": ["string", "null"] },
+        "taskState": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "governanceLoopRef": {
+      "type": "object",
+      "required": [
+        "entryId",
+        "candidateId",
+        "knowledgeType",
+        "candidateType",
+        "expressionKind",
+        "trustState",
+        "certificationState",
+        "lifecycleState",
+        "adoptionReadinessState",
+        "sourceAuthorityTier",
+        "sourceAuthorityBand",
+        "confidenceBand",
+        "reviewPriorityBand",
+        "currentStage",
+        "loopState",
+        "nextAction",
+        "nextActionOwner",
+        "automationDisposition",
+        "automationAction",
+        "eligibleForAutonomousLoop",
+        "needsHumanAfterAutomation",
+        "queueKinds",
+        "taskRefs",
+        "taskRefCount",
+        "sampleTaskRefs",
+        "taskTypeDistribution",
+        "taskStateDistribution",
+        "taskNextActionOwnerDistribution",
+        "taskQueueSourceDistribution",
+        "consumerScopes",
+        "evidenceResolution",
+        "conflictResolution",
+        "requiresHumanDecision",
+        "priority",
+        "projectionSource",
+        "projectionVersion"
+      ],
+      "properties": {
+        "entryId": { "type": ["string", "null"] },
+        "candidateId": { "type": ["string", "null"] },
+        "knowledgeType": { "type": ["string", "null"] },
+        "candidateType": { "type": ["string", "null"] },
+        "expressionKind": { "type": ["string", "null"] },
+        "trustState": { "type": ["string", "null"] },
+        "certificationState": { "type": ["string", "null"] },
+        "lifecycleState": { "type": ["string", "null"] },
+        "adoptionReadinessState": { "type": ["string", "null"] },
+        "sourceAuthorityTier": { "type": ["string", "null"] },
+        "sourceAuthorityBand": { "type": ["string", "null"] },
+        "confidenceBand": { "type": ["string", "null"] },
+        "reviewPriorityBand": { "type": ["string", "null"] },
+        "currentStage": { "type": ["string", "null"] },
+        "loopState": { "type": ["string", "null"] },
+        "nextAction": { "type": ["string", "null"] },
+        "nextActionOwner": { "type": ["string", "null"] },
+        "automationDisposition": { "type": ["string", "null"] },
+        "automationAction": { "type": ["string", "null"] },
+        "eligibleForAutonomousLoop": { "type": "boolean" },
+        "needsHumanAfterAutomation": { "type": "boolean" },
+        "queueKinds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "taskRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/governanceLoopTaskRef" }
+        },
+        "taskRefCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sampleTaskRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/governanceLoopSampleTaskRef" }
+        },
+        "taskTypeDistribution": { "type": "object" },
+        "taskStateDistribution": { "type": "object" },
+        "taskNextActionOwnerDistribution": { "type": "object" },
+        "taskQueueSourceDistribution": { "type": "object" },
+        "consumerScopes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "evidenceResolution": { "type": ["string", "null"] },
+        "conflictResolution": { "type": ["string", "null"] },
+        "requiresHumanDecision": { "type": "boolean" },
+        "priority": { "type": ["string", "null"] },
+        "projectionSource": { "type": ["string", "null"] },
+        "projectionVersion": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "ruleStrategyInputItem": {
+      "type": "object",
+      "required": [
+        "candidateRuleId",
+        "ruleDomain",
+        "ruleType",
+        "status",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "candidateRuleId": { "type": "string" },
+        "ruleDomain": { "type": "string" },
+        "ruleType": { "type": "string" },
+        "status": { "type": "string" },
+        "evidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/simpleEvidenceRef" }
+        },
+        "lifecycleRef": {
+          "type": ["object", "null"],
+          "allOf": [{ "$ref": "#/$defs/lifecycleRef" }]
+        },
+        "governanceLoopRef": {
+          "type": ["object", "null"],
+          "allOf": [{ "$ref": "#/$defs/governanceLoopRef" }]
+        }
+      },
+      "additionalProperties": false
+    },
+    "riskAndFailureInputItem": {
+      "type": "object",
+      "required": ["failureCaseId", "failureType", "status", "evidenceRefs"],
+      "properties": {
+        "failureCaseId": { "type": "string" },
+        "failureType": { "type": "string" },
+        "status": { "type": "string" },
+        "evidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/simpleEvidenceRef" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "policyContextSourceRef": {
+      "type": "object",
+      "required": [
+        "docId",
+        "sourceId",
+        "title",
+        "docType",
+        "knowledgeTier",
+        "sourceRegistryRef"
+      ],
+      "properties": {
+        "docId": { "type": ["string", "null"] },
+        "sourceId": { "type": "string" },
+        "title": { "type": ["string", "null"] },
+        "docType": { "type": ["string", "null"] },
+        "knowledgeTier": { "type": ["string", "null"] },
+        "sourceRegistryRef": { "type": ["object", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "policyContextInputItem": {
+      "type": "object",
+      "required": [
+        "contextId",
+        "contextType",
+        "label",
+        "categoryId",
+        "knowledgeTier",
+        "intendedOutputs",
+        "usageDirective",
+        "sourceRefs",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "contextId": { "type": "string" },
+        "contextType": { "type": "string" },
+        "label": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "knowledgeTier": { "type": ["string", "null"] },
+        "intendedOutputs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "usageDirective": { "type": ["string", "null"] },
+        "sourceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/policyContextSourceRef" }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

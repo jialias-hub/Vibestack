@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DPA Pack Asset Bundle Candidate v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedBy",
+    "generatedAt",
+    "bundleIdentity",
+    "sourceArtifacts",
+    "manifest",
+    "reviewChecklist",
+    "bundleSummary",
+    "trustLayerSummary",
+    "trustSnapshot",
+    "safetyBoundary",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "dpa_pack_asset_bundle_candidate_v1"
+    },
+    "generatedBy": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "sourceMode": {
+      "type": "string"
+    },
+    "bundleIdentity": {
+      "type": "object"
+    },
+    "sourceArtifacts": {
+      "type": "object"
+    },
+    "manifest": {
+      "type": "object"
+    },
+    "reviewChecklist": {
+      "type": "object"
+    },
+    "bundleSummary": {
+      "type": "object"
+    },
+    "trustLayerSummary": {
+      "type": "object"
+    },
+    "trustSnapshot": {
+      "type": "object",
+      "required": [
+        "trustState",
+        "trustedSignals",
+        "openRisks",
+        "humanReviewRequired",
+        "canProceed",
+        "nextStage",
+        "proceedCondition"
+      ],
+      "properties": {
+        "trustState": { "type": "string" },
+        "trustedSignals": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "openRisks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "humanReviewRequired": { "type": "boolean" },
+        "canProceed": { "type": "boolean" },
+        "nextStage": { "type": ["string", "null"] },
+        "proceedCondition": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "safetyBoundary": {
+      "type": "object"
+    },
+    "diagnostics": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

@@ -4,7 +4,7 @@
 
 这份说明用于统一 DKB 的设计口径，避免后续把 `source-materials`、`manual-rules`、`knowledge/rule-library`、PRD 文档和运行时 Pack 合同混成一层。
 
-当前 School 业务里的 `packs/school-safety/source-materials/1530/` 已经具备了 DKB 的原始输入源属性，但它更准确的定位是 **DKB 的 source layer**，不是完整 DKB。
+当前 School 业务里的 `packs/school-safety-v2/source-materials/1530/` 已经具备了 DKB 的原始输入源属性，但它更准确的定位是 **DKB 的 source layer**，不是完整 DKB。
 
 ## DKB 的推荐分层
 
@@ -20,10 +20,10 @@
 
 当前对应：
 
-- `packs/school-safety/source-materials/1530/raw/docs/`
-- `packs/school-safety/source-materials/1530/raw/images/`
-- `packs/school-safety/source-materials/1530/manifests/source-manifest.v1.json`
-- `packs/school-safety/source-materials/1530/notes/source-authority-policy.md`
+- `packs/school-safety-v2/source-materials/1530/raw/docs/`
+- `packs/school-safety-v2/source-materials/1530/raw/images/`
+- `packs/school-safety-v2/source-materials/1530/manifests/source-manifest.v1.json`
+- `packs/school-safety-v2/source-materials/1530/notes/source-authority-policy.md`
 
 这一层最接近你原来设想中的 **Obsidian 原始资料仓**。
 
@@ -48,7 +48,7 @@
 
 建议落点：
 
-- `packs/school-safety/knowledge/rule-library/`
+- `packs/school-safety-v2/knowledge/rule-library/`
 
 这一层对应你设想中的 **RAG 可检索知识层**。
 
@@ -70,7 +70,7 @@
 建议落点：
 
 - `docs/project-documents/`
-- `packs/school-safety/manual-rules/`
+- `packs/school-safety-v2/manual-rules/`
 - `modules/pde/`
 
 这一层对应你设想中的 **PRD + 规则编译合同层**。
@@ -91,9 +91,9 @@
 
 建议落点：
 
-- `packs/school-safety/profiles/`
-- `packs/school-safety/prompts/`
-- `packs/school-safety/build-strategies/`
+- `packs/school-safety-v2/profiles/`
+- `packs/school-safety-v2/prompts/`
+- `packs/school-safety-v2/build-strategies/`
 
 ## Obsidian + RAG + PRD 在 TAD OS 里的对应关系
 

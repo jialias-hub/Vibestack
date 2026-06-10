@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TAD OS DKB Business Knowledge Base v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedBy",
+    "generatedAt",
+    "lifecycle",
+    "ownerLayer",
+    "knowledgeState",
+    "knowledgeScope",
+    "sourceCatalog",
+    "knowledgePipeline",
+    "knowledgeCollections",
+    "knowledgeCollectionsSummary",
+    "entryModelContract",
+    "entryModelSummary",
+    "entryGovernanceLoop",
+    "knowledgeLifecycleSummary",
+    "knowledgeLifecycleRegistrySummary",
+    "knowledgeLifecycleRegistryView",
+    "governanceQueue",
+    "isolationBoundary",
+    "nextActions",
+    "trustSnapshot",
+    "safetyBoundary",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "tad_os_dkb_business_knowledge_base_v1" },
+    "generatedBy": { "const": "Kepler" },
+    "generatedAt": { "type": "string" },
+    "lifecycle": { "const": "build_time" },
+    "ownerLayer": { "const": "DKB" },
+    "knowledgeState": { "const": "candidate_business_knowledge_base" },
+    "targetConsumers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "knowledgeScope": {
+      "type": "object",
+      "required": ["tenantId", "projectId", "domainId", "collectionId", "sourceSetId", "provenance"],
+      "properties": {
+        "tenantId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "collectionId": { "type": "string" },
+        "sourceSetId": { "type": "string" },
+        "provenance": { "type": "object" },
+        "documentScopeIndex": { "type": "object" }
+      }
+    },
+    "sourceCatalog": { "type": "object" },
+    "knowledgePipeline": { "type": "object" },
+    "knowledgeCollections": { "type": "object" },
+    "knowledgeCollectionsSummary": { "type": "object" },
+    "entryModelContract": { "type": "object" },
+    "entryModelSummary": { "type": "object" },
+    "entryGovernanceLoop": { "type": "object" },
+    "knowledgeLifecycleSummary": { "type": "object" },
+    "knowledgeLifecycleRegistrySummary": { "type": "object" },
+    "knowledgeLifecycleRegistryView": { "type": "object" },
+    "governanceQueue": { "type": "object" },
+    "isolationBoundary": { "type": "object" },
+    "nextActions": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "trustSnapshot": {
+      "type": "object",
+      "required": [
+        "trustState",
+        "trustedSignals",
+        "openRisks",
+        "humanReviewRequired",
+        "canProceed",
+        "nextStage",
+        "proceedCondition"
+      ],
+      "properties": {
+        "trustState": { "type": "string" },
+        "trustedSignals": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "openRisks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "humanReviewRequired": { "type": "boolean" },
+        "canProceed": { "type": "boolean" },
+        "nextStage": { "type": ["string", "null"] },
+        "proceedCondition": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "safetyBoundary": { "type": "object" },
+    "diagnostics": { "type": "object" }
+  }
+}

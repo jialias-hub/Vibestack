@@ -1,0 +1,204 @@
+{
+  "packVersion": "v1",
+  "cityPackRef": "school-safety-guangdong-maoming-city-pack-v1",
+  "districtDeltaId": "school-safety-guangdong-maoming-dianbai-primary-delta-v1",
+  "scope": {
+    "countryCode": "CN",
+    "provinceCode": "440000",
+    "cityCode": "440900",
+    "districtCode": "440904",
+    "districtName": "电白区",
+    "schoolStage": "primary"
+  },
+  "routing": {
+    "packKinds": [
+      "dismissal_1m",
+      "weekly_5m",
+      "holiday_30m"
+    ],
+    "scenes": [
+      "anti_drowning",
+      "anti_bullying"
+    ]
+  },
+  "consumptionContract": {
+    "loadOrder": [
+      "mm_city_pack",
+      "districtPriorityProfile",
+      "districtFactBundle",
+      "districtTemplateDelta",
+      "districtRegressionBundle"
+    ],
+    "applyRules": {
+      "districtPriorityProfile": "只允许改变电白层的区级默认强调顺序、主题排序和候选提示优先级，不得直接生成新区级主规则。",
+      "districtFactBundle": "只允许提供受控区级事实候选和使用范围，不得替代茂名城市层事实或动态事实裁决。",
+      "districtTemplateDelta": "只允许改变区级表达偏好与避免信号，不得改写茂名层和广东层的1530结构、anti_bullying主规则或城市层共用导向。",
+      "stayAtCityLayer": "茂名城市层已冻结的暑热近水 / 学生提醒收束 / 节假日秩序提醒，必须继续留在城市层。",
+      "forbiddenDistrictDownscope": "命中禁止下沉项时，应阻断构建或在验收中直接判失败。"
+    }
+  },
+  "districtPriorityProfile": {
+    "deltaMode": "priority_only",
+    "appliesTo": {
+      "schoolStage": "primary",
+      "districtCode": "440904"
+    },
+    "mustInheritFromCity": [
+      "mm.city.delta.summer_near_water_watch",
+      "mm.city.delta.family_school_coordination",
+      "mm.city.delta.holiday_public_order"
+    ],
+    "forbiddenOverrides": [
+      "不得把电白写成茂名全市默认差异",
+      "不得把区级滨海秩序动作上提为城市通用规则",
+      "不得制造电白特有 anti_bullying 主规则"
+    ],
+    "notes": [
+      "电白层优先补滨海栈道码头、村居池塘河涌和节假日海边活动秩序提醒。",
+      "电白层不改茂名层的暑热近水、学生提醒收束和全市公共秩序主方向。"
+    ],
+    "packKindPriorities": {
+      "dismissal_1m": [
+        "pickup_peak_order",
+        "coastal_route_watch",
+        "guardian_following"
+      ],
+      "weekly_5m": [
+        "weekly_recap_preview",
+        "near_water_watch",
+        "teacher_guardian_coordination"
+      ],
+      "holiday_30m": [
+        "holiday_public_order",
+        "coastal_crowd_watch",
+        "holiday_guardianship_coordination"
+      ]
+    }
+  },
+  "districtTemplateDelta": {
+    "deltaMode": "expression_only",
+    "inheritFromCityFrames": {
+      "dismissal_1m": "packs/school-safety-v2/knowledge/rule-library/school-safety-guangdong-maoming-city-pack-assets-v1-sample.json#cityTemplateDelta.dismissal_1m",
+      "weekly_5m": "packs/school-safety-v2/knowledge/rule-library/school-safety-guangdong-maoming-city-pack-assets-v1-sample.json#cityTemplateDelta.weekly_5m",
+      "holiday_30m": "packs/school-safety-v2/knowledge/rule-library/school-safety-guangdong-maoming-city-pack-assets-v1-sample.json#cityTemplateDelta.holiday_30m"
+    },
+    "forbiddenTemplateMoves": [
+      "不得借区级模板差异重写茂名层暑热近水和学生提醒收束骨架",
+      "不得借区级模板差异新增学校义务或应急动作",
+      "不得把区级滨海秩序直接写成学校必须调整安排"
+    ],
+    "dismissal_1m": {
+      "preferredSignals": [
+        "放学高峰跟紧家长",
+        "路过海边河边不停留",
+        "码头栈道不追跑"
+      ],
+      "avoidSignals": [
+        "默认推出实时停课或封控结论"
+      ]
+    },
+    "weekly_5m": {
+      "preferredSignals": [
+        "本周复盘",
+        "下周前瞻",
+        "留意去向和异常线索",
+        "海边河边和村居池塘边都不逗留"
+      ],
+      "avoidSignals": [
+        "制造电白特有 anti_bullying 主规则"
+      ]
+    },
+    "holiday_30m": {
+      "preferredSignals": [
+        "海边码头错峰出行",
+        "池塘河涌边不嬉水",
+        "近水活动要求要讲清楚"
+      ],
+      "avoidSignals": [
+        "把区级应急响应直接写成学校动作结论"
+      ]
+    }
+  },
+  "stayAtCityLayer": [
+    {
+      "assetKey": "mm.city.delta.summer_near_water_watch",
+      "reason": "暑热近水导向属于茂名全市共用差异，不在电白层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "mm.city.delta.family_school_coordination",
+      "reason": "学生提醒收束属于茂名城市层共用导向，不在电白层重写。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    },
+    {
+      "assetKey": "mm.city.delta.holiday_public_order",
+      "reason": "假期公共秩序属于茂名城市层共用导向，电白只补滨海和村居近水秩序提醒。",
+      "consumedBy": [
+        "Ampere",
+        "TraceWatch"
+      ]
+    }
+  ],
+  "forbiddenDistrictDownscope": [
+    {
+      "forbiddenKey": "official_meta_rules",
+      "blockMode": "hard_block",
+      "reason": "国家、省、市共用硬规则不得在电白层重写或放宽。"
+    },
+    {
+      "forbiddenKey": "platform_guardrails",
+      "blockMode": "hard_block",
+      "reason": "平台护栏不能下沉后被区级改写。"
+    },
+    {
+      "forbiddenKey": "mm.city.delta.summer_near_water_watch",
+      "blockMode": "hard_block",
+      "reason": "暑热近水导向属于茂名层共用资产，不得在电白层重写为区级主规则。"
+    },
+    {
+      "forbiddenKey": "district_specific_coastal_orders_as_city_defaults",
+      "blockMode": "hard_block",
+      "reason": "电白区级滨海栈道、码头和村居近水抓手不得写成茂名全市默认规则。"
+    },
+    {
+      "forbiddenKey": "unverified_local_contacts_or_actions",
+      "blockMode": "hard_block",
+      "reason": "未核验校内联系人、学校动作结论不得借区级差异资产注入。"
+    }
+  ],
+  "districtRegressionBundle": [
+    {
+      "sampleId": "db_dismissal_1m_coastal_route",
+      "packKind": "dismissal_1m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保持超短提醒",
+        "体现放学高峰跟家长、路过海边河边不停留和码头栈道不追跑"
+      ]
+    },
+    {
+      "sampleId": "db_weekly_5m_near_water_and_bullying_watch",
+      "packKind": "weekly_5m",
+      "scene": "anti_bullying",
+      "assertions": [
+        "保留复盘加前瞻",
+        "体现去向和异常线索提醒、海边河边及村居池塘边安全"
+      ]
+    },
+    {
+      "sampleId": "db_holiday_30m_coastal_order_and_guardianship",
+      "packKind": "holiday_30m",
+      "scene": "anti_drowning",
+      "assertions": [
+        "体现海边码头秩序和池塘河涌边不嬉水",
+        "不得退化成茂名城市层通用稿"
+      ]
+    }
+  ]
+}
